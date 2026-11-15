@@ -1,7 +1,24 @@
 #!/bin/sh
-# Runs detekt on all modules before pushing; existing findings are in the baselines.
+# Before pushing: release tags v<versionName> must match versionName in the root build.gradle
+# of the tagged commit, then detekt runs on all modules (existing findings are in the baselines).
 # Installed by the root build.gradle (core.hooksPath)
 # Skip once with: git push --no-verify
+
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_ref" in
+        refs/tags/v[0-9]*) ;;
+        *) continue ;;
+    esac
+    # Deleting a tag needs no check
+    [ "$local_sha" = "$zero" ] && continue
+    tag=${local_ref#refs/tags/}
+    version=$(git show "$local_sha:build.gradle" | sed -n "s/^ *versionName *= *['\"]\([^'\"]*\)['\"].*/\1/p" | head -n 1)
+    if [ "v$version" != "$tag" ]; then
+        echo "Tag $tag does not match versionName '$version' in build.gradle of the tagged commit."
+        exit 1
+    fi
+done
 
 echo "detekt: checking all modules"
 ./gradlew --quiet detekt || {
