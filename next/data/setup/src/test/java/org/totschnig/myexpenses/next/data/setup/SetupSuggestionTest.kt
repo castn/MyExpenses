@@ -43,7 +43,7 @@ class SetupSuggestionTest {
 
     @Test
     fun suggestsACategoryNamedForCash() {
-        val cash = SetupCash(300, listOf(1, 2), LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))
+        val cash = SetupCash(300, listOf(1, 2), LocalDate.of(2026, 1, 1), perMonth = 100)
         val withdrawal = CategoryInfo(20, "Bargeldabhebung", "Sonstiges > Bargeldabhebung")
         val income = CategoryInfo(21, "Bargeld", "Einnahmen > Bargeld", isExpense = false)
         val other = CategoryInfo(22, "Lebensmittel", "Lebensmittel")

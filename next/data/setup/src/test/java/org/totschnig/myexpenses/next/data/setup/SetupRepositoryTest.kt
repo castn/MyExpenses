@@ -139,7 +139,7 @@ class SetupRepositoryTest {
                 backgroundScope,
                 cash = cashAccounts
             )
-            val cash = SetupCash(300, listOf(5, 6), today, today)
+            val cash = SetupCash(300, listOf(5, 6), today, perMonth = 300)
             assertEquals(true, repository.canOpenCashAccount.first())
             // As spending: later withdrawals get the category by rule
             val spending = repository.keepCash(cash, 30, balance = null)

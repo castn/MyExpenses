@@ -71,8 +71,14 @@ class SetupRepository(
             .flowOn(Dispatchers.Default)
             .shareWhileShown(scope)
 
-    private val cashMemo = Memo<QueueInput, SetupCash?>("setup: cash") { input ->
-        setupCash(input.ledger, input.cashSince)
+    private data class CashInput(
+        val ledger: Ledger,
+        val today: LocalDate,
+        val cashSince: LocalDate?
+    )
+
+    private val cashMemo = Memo<CashInput, SetupCash?>("setup: cash") { input ->
+        setupCash(input.ledger, input.today, input.cashSince)
     }
 
     /**
@@ -82,8 +88,9 @@ class SetupRepository(
     val cashWithdrawals: SharedFlow<SetupCash?> =
         combine(
             ledgerSource.ledger.filterNotNull(),
+            ledgerSource.today,
             cash?.account?.map { it?.since } ?: flowOf(null)
-        ) { ledger, cashSince -> QueueInput(ledger, emptySet(), cashSince) }
+        ) { ledger, today, cashSince -> CashInput(ledger, today, cashSince) }
             .distinctUntilChanged()
             .map(cashMemo::of)
             .flowOn(Dispatchers.Default)

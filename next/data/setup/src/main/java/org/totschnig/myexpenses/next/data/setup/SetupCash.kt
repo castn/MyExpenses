@@ -11,44 +11,46 @@ import org.totschnig.myexpenses.next.data.categories.Counterpart
  * The cash withdrawals without category, decided on once for all of them in a step of their own
  * rather than with their payee, e.g. the own bank
  *
- * @param amount taken, in minor units of the home currency, positive
- * @param since the date of the first withdrawal
- * @param until the date of the last one
+ * @param amount taken by them, in minor units of the home currency, positive
+ * @param since the date [perMonth] counts from, see [setupCash]
+ * @param perMonth about the cash taken in a month, in minor units of the home currency
  */
 data class SetupCash(
     val amount: Long,
     val transactionIds: List<Long>,
     val since: LocalDate,
-    val until: LocalDate
+    val perMonth: Long
 ) {
-    /** The calendar months from [since] to [until], both counted */
-    val months: Long
-        get() = ChronoUnit.MONTHS.between(YearMonth.from(since), YearMonth.from(until)) + 1
-
-    /** About the money taken in a month */
-    val perMonth: Long get() = amount / months
-
     companion object {
         /** Stands for the cash withdrawals where the setup keeps keys of payees, see [Counterpart.key] */
         const val KEY = "cash"
     }
 }
 
+/** The calendar months, the current one included, that [SetupCash.perMonth] looks at */
+const val CASH_MONTHS = 12L
+
 /**
- * The cash withdrawals of [ledger] without category, null if there are none
+ * The cash withdrawals of [ledger] without category, null if there are none. How much cash is
+ * taken in a month counts all withdrawals of the last [CASH_MONTHS] calendar months up to [today],
+ * those with a category too, so that it tells what the user needs, also after a month without
+ * any; since the first of them, or, if all are older, since the first without category.
  *
  * @param cashSince the day the cash account was created: cash withdrawals from then on are left
  * out, they become transfers to it
  */
-fun setupCash(ledger: Ledger, cashSince: LocalDate? = null): SetupCash? =
-    ledger.categorizableDebits(cashSince)
-        .filter { it.categoryId == null && it.isCashWithdrawal }
-        .takeIf { it.isNotEmpty() }
-        ?.let { withdrawals ->
-            SetupCash(
-                amount = withdrawals.sumOf { -it.homeAmount },
-                transactionIds = withdrawals.map { it.id },
-                since = withdrawals.minOf { it.date },
-                until = withdrawals.maxOf { it.date }
-            )
-        }
+fun setupCash(ledger: Ledger, today: LocalDate, cashSince: LocalDate? = null): SetupCash? {
+    val withdrawals = ledger.categorizableDebits(cashSince).filter { it.isCashWithdrawal }
+    val open = withdrawals.filter { it.categoryId == null }.takeIf { it.isNotEmpty() }
+        ?: return null
+    val start = YearMonth.from(today).minusMonths(CASH_MONTHS - 1).atDay(1)
+    val counted = withdrawals.filter { !it.date.isBefore(start) }.ifEmpty { open }
+    val since = counted.minOf { it.date }
+    val months = ChronoUnit.MONTHS.between(YearMonth.from(since), YearMonth.from(today)) + 1
+    return SetupCash(
+        amount = open.sumOf { -it.homeAmount },
+        transactionIds = open.map { it.id },
+        since = since,
+        perMonth = counted.sumOf { -it.homeAmount } / months.coerceAtLeast(1)
+    )
+}

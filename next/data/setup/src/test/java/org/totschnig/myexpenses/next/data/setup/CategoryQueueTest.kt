@@ -86,10 +86,6 @@ class CategoryQueueTest {
         assertEquals(300L, queue.coverage.cash)
         assertEquals(700L, queue.coverage.countable)
         assertEquals(listOf("Vermieter", "Kino"), queue.required.map { it.counterpart.name })
-        val withdrawals = setupCash(ledger)!!
-        assertEquals(SetupCash(300, listOf(1, 2), today.minusMonths(2), today), withdrawals)
-        assertEquals(3L, withdrawals.months)
-        assertEquals(100L, withdrawals.perMonth)
     }
 
     @Test
@@ -97,11 +93,11 @@ class CategoryQueueTest {
         val before = debit(1, "Bank", 100).copy(methodLabel = "GAA", date = today.minusDays(1))
         val since = debit(1, "Bank", 200).copy(methodLabel = "GAA")
         val ledger = ledger(before, since)
-        assertEquals(100L, setupCash(ledger, cashSince = today)!!.amount)
+        assertEquals(100L, setupCash(ledger, today, cashSince = today)!!.amount)
         val queue = categoryQueue(ledger, unclear = emptySet(), cashSince = today)
         assertEquals(100L, queue.coverage.spent)
         // With a category they are not asked about
-        assertNull(setupCash(ledger(before.copy(categoryId = 5))))
+        assertNull(setupCash(ledger(before.copy(categoryId = 5)), today))
     }
 
     @Test

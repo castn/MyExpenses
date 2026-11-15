@@ -206,7 +206,7 @@ class SetupStatesTest {
     }
 
     private val cash =
-        SetupCash(300, listOf(7, 8), LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))
+        SetupCash(300, listOf(7, 8), LocalDate.of(2026, 1, 1), perMonth = 100)
 
     @Test
     fun keepsCashInAnAccountAtFirstAndFillsInOnlyCertainSuggestions() {
