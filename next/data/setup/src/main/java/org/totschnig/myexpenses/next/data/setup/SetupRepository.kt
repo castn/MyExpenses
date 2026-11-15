@@ -156,13 +156,13 @@ class SetupRepository(
 
     /**
      * The steps there are: contracts only with [contracts], incomes only if it found some, cash
-     * unless there is a cash account, also one made by hand, and then only if a cash account can be
-     * created or there are [cashWithdrawals] to decide on. Cash is asked also without withdrawals,
-     * since they may be on an account not synchronized yet.
+     * unless there is a cash account, and then only if a cash account can be created or there are
+     * [cashWithdrawals] to decide on. Cash is asked also without withdrawals, since they may be on
+     * an account not synchronized yet.
      */
     val steps: Flow<List<SetupStep>> = combine(
         contracts,
-        cash?.hasAnyAccount ?: flowOf(false),
+        cash?.account?.map { it != null } ?: flowOf(false),
         cashWithdrawals
     ) { contracts, hasCashAccount, withdrawals ->
         val available = contracts as? SetupContracts.Available
