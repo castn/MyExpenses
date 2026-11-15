@@ -67,6 +67,11 @@ Between the incomes and the categories the user decides once how to keep cash (`
   Without a way to create one (no `CashRepository`) it is there only for withdrawals.
 - Done, it is open again when withdrawals without category turn up and neither a cash account nor
   a rule for cash takes them (`SetupRepository.progress`), e.g. after "Kein Bargeldkonto".
+- How cash is kept now is `cashChoice` (`CashChoice`: open, spending with the category of the rule
+  for cash, or the cash account). The settings change it both ways, for future withdrawals only:
+  `openCashAccount` creates the account and removes the rule for cash, else the rule would give new
+  withdrawals a category before they can go to the account; `keepCashAsSpending` sets the rule and
+  leaves the cash account, which keeps what was booked on it.
 
 ## Income and contracts steps
 

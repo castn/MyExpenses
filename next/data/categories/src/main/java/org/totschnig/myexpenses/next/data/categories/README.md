@@ -46,4 +46,4 @@ the others are shown in the details.
 a rule, and returns what it changed (`Categorization`) for `takeBack`, which removes the category
 again where it is still set and restores the rule the counterpart had; `markUnclear` and
 `unmarkUnclear` change the unclear counterparts. `categorizeCash` does the same for cash withdrawals
-(`CashCategorization`).
+(`CashCategorization`); `setCashRule` sets or removes only the rule for cash.

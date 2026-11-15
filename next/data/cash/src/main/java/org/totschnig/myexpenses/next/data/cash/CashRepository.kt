@@ -51,6 +51,14 @@ class CashRepository(
         CashAccount(writing.createAccount(balance), today).also { store.set(it) }
 
     /**
+     * The user no longer keeps cash in the cash account: new withdrawals stay where they are, while
+     * the account stays with what was booked on it
+     */
+    suspend fun leave() {
+        store.set(null)
+    }
+
+    /**
      * Takes back [open]: the account is no longer the cash account, and it is deleted unless
      * something was booked on it meanwhile
      */

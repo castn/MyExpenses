@@ -21,6 +21,7 @@ import org.totschnig.myexpenses.next.core.common.shareWhileShown
 import org.totschnig.myexpenses.next.core.model.ledger.CategoryInfo
 import org.totschnig.myexpenses.next.core.model.ledger.Ledger
 import org.totschnig.myexpenses.next.core.model.ledger.LedgerSource
+import org.totschnig.myexpenses.next.data.cash.CashAccount
 import org.totschnig.myexpenses.next.data.cash.CashRepository
 import org.totschnig.myexpenses.next.data.categories.CategoryAnalysis
 import org.totschnig.myexpenses.next.data.categories.CategoryPlan
@@ -220,30 +221,63 @@ class SetupRepository(
     val canOpenCashAccount: Flow<Boolean> =
         cash?.account?.map { it == null }?.distinctUntilChanged() ?: flowOf(false)
 
+    /** Whether a cash account can be created: without a way to, cash can only be spending */
+    val canCreateCashAccount: Boolean get() = cash != null
+
+    /** The paths of the categories by id, to name the category of cash */
+    val categoryPaths: Flow<Map<Long, String>> =
+        ledgerSource.catalog.map { it.categoryPaths }.distinctUntilChanged()
+
+    /** How the user keeps cash, see [CashChoice] */
+    val cashChoice: Flow<CashChoice> = combine(
+        cash?.account ?: flowOf(null),
+        decisions.map { it.cashRuleCategory }
+    ) { account, ruleCategory ->
+        when {
+            account != null -> CashChoice.Account(account.id)
+            ruleCategory != null -> CashChoice.Spending(ruleCategory)
+            else -> CashChoice.Open
+        }
+    }.distinctUntilChanged()
+
     /**
      * The withdrawals of [cash] get [categoryId]. With [balance], what the user holds in cash now in
      * minor units of the home currency, a cash account is created holding it, which later
-     * withdrawals go to; otherwise they get [categoryId] too, by a rule for cash, unless there is a
-     * cash account already, which they go to.
+     * withdrawals go to, see [openCashAccount]; otherwise they get [categoryId] too, by a rule for
+     * cash, unless there is a cash account already, which they go to.
      */
     suspend fun keepCash(cash: SetupCash, categoryId: Long, balance: Long?): SetupDecision.Cash {
         val hasAccount = this.cash?.account?.first() != null
-        val account = balance?.let {
-            requireNotNull(this.cash) { "No cash account without CashRepository" }
-                .open(it, ledgerSource.today.first())
-        }
-        val always = account == null && !hasAccount
+        val opened = balance?.let { openAccountFor(it) }
+        val always = opened == null && !hasAccount
         val categorization = categories.categorizeCash(cash.transactionIds, categoryId, always)
-        return SetupDecision.Cash(categorization, account)
+        return SetupDecision.Cash(categorization, opened?.first, opened?.second)
     }
 
     /**
      * Creates a cash account holding [balance], what the user holds in cash now in minor units of
-     * the home currency, when there are no cash withdrawals to give a category, see [keepCash]
+     * the home currency, which later withdrawals go to. A rule for cash goes, else it would give
+     * them a category first, and they would stay spending.
      */
     suspend fun openCashAccount(balance: Long) {
-        requireNotNull(cash) { "No cash account without CashRepository" }
+        openAccountFor(balance)
+    }
+
+    /** See [openCashAccount]; the account and the category of the rule for cash before, if any */
+    private suspend fun openAccountFor(balance: Long): Pair<CashAccount, Long?> {
+        val account = requireNotNull(cash) { "No cash account without CashRepository" }
             .open(balance, ledgerSource.today.first())
+        return account to categories.setCashRule(null)
+    }
+
+    /**
+     * Later cash withdrawals count as spending with [categoryId], by a rule for cash. A cash account
+     * is no longer one: withdrawals no longer go to it, but it keeps what was booked on it. Past
+     * withdrawals stay as they are.
+     */
+    suspend fun keepCashAsSpending(categoryId: Long) {
+        cash?.leave()
+        categories.setCashRule(categoryId)
     }
 
     /** The user knows no category for [payee] ("Weiß ich nicht") */
@@ -262,6 +296,7 @@ class SetupRepository(
             is SetupDecision.Cash -> {
                 categories.takeBack(decision.categorization)
                 decision.account?.let { cash?.takeBack(it) }
+                decision.cashRuleBefore?.let { categories.setCashRule(it) }
             }
 
             is SetupDecision.Unclear -> categories.unmarkUnclear(decision.counterpart)

@@ -46,10 +46,15 @@ sealed interface SetupDecision : Serializable {
 
     /**
      * The cash withdrawals got a category, and either a rule for later ones or, with [account], a
-     * cash account they go to from now on
+     * cash account they go to from now on, which took the place of the rule for cash before
+     *
+     * @param cashRuleBefore the category of the rule for cash the cash account replaced, if any
      */
-    data class Cash(val categorization: CashCategorization, val account: CashAccount? = null) :
-        SetupDecision {
+    data class Cash(
+        val categorization: CashCategorization,
+        val account: CashAccount? = null,
+        val cashRuleBefore: Long? = null
+    ) : SetupDecision {
         override val key get() = SetupCash.KEY
 
         /** A cash account was created for later withdrawals */

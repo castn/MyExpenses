@@ -958,6 +958,12 @@
     <string name="next_settings_setup_steps">%1$d von %2$d Schritten erledigt</string>
     <string name="next_settings_setup_restart">Einrichtung neu starten</string>
     <string name="next_settings_setup_restart_value">Ab dem ersten Schritt, deine Entscheidungen bleiben</string>
+    <string name="next_settings_cash_open">Noch nicht festgelegt</string>
+    <string name="next_settings_cash_spending">Als Ausgabe: %1$s</string>
+    <string name="next_settings_cash_account">Bargeldkonto in der App</string>
+    <string name="next_settings_cash_text">Das gilt für zukünftige Abhebungen. Bisherige Buchungen bleiben, wie sie sind.</string>
+    <string name="next_settings_cash_account_now">Abhebungen gehen auf dein Bargeldkonto in der App.</string>
+    <string name="next_settings_cash_apply">Übernehmen</string>
     <string name="next_settings_closed_hints">Hinweise wieder anzeigen</string>
     <plurals name="next_settings_closed_hints_count">
         <item quantity="one">%d Art von Hinweisen geschlossen</item>
@@ -1338,6 +1344,7 @@
     <string name="next_setup_cash_none_found">Noch keine Bargeldabhebungen gefunden</string>
     <string name="next_setup_cash_no_account">Kein Bargeldkonto</string>
     <string name="next_setup_cash_no_account_text">Findet die App später Abhebungen, etwa von einem Konto, das noch nicht synchronisiert ist, fragt sie hier noch einmal.</string>
+    <string name="next_setup_cash_changeable">Du kannst das jederzeit in den Einstellungen unter Bargeld ändern.</string>
     <plurals name="next_setup_transactions_chosen">
         <item quantity="one">%d Buchung gewählt</item>
         <item quantity="other">%d Buchungen gewählt</item>

@@ -1,7 +1,7 @@
 # Cash
 
 Cash taken from the bank is no spending yet: it is spent later, in many small payments. In the
-setup the user decides how to keep it (see `:next:data:setup`):
+setup the user decides how to keep it, and can change it in the settings (see `:next:data:setup`):
 
 - as spending: cash withdrawals get a category, from then on by a rule for cash
   (`CategoryRule.isCash` in `:next:data:categories`)
@@ -12,7 +12,8 @@ setup the user decides how to keep it (see `:next:data:setup`):
 `CashRepository` keeps the `CashAccount` with the day it was created (`CashStore`, in the data store,
 which is part of the backup) and creates or deletes it through `CashWriting`, which the shell
 implements with the provider of the app. Taking it back deletes the account only while nothing was
-booked on it.
+booked on it. When the user goes back to spending, `leave` only forgets it: new withdrawals stay
+where they are, while the account keeps what was booked on it.
 
 ## Withdrawals to the cash account
 

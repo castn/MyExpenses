@@ -249,4 +249,63 @@ class SetupRepositoryTest {
             assertEquals(listOf(3L), withoutAccounts.cashWithdrawals.first()!!.transactionIds)
         }
     }
+
+    @Test
+    fun switchesBetweenSpendingAndACashAccount() = withTestDataStore { dataStore ->
+        runTest {
+            val source = FakeLedgerSource(ledger = ledger, today = today)
+            val categoryStore = CategoryStore(dataStore)
+            val categories =
+                CategoryRepository(source, categoryStore, FakeWriting(), backgroundScope)
+            val cashWriting = FakeCashWriting()
+            val cashAccounts =
+                CashRepository(CashStore(dataStore), cashWriting, source, backgroundScope)
+            val repository = SetupRepository(
+                source,
+                categories,
+                SetupStore(dataStore),
+                backgroundScope,
+                cash = cashAccounts
+            )
+            assertEquals(CashChoice.Open, repository.cashChoice.first())
+            repository.keepCashAsSpending(30)
+            assertEquals(CashChoice.Spending(30), repository.cashChoice.first())
+            // The rule goes with the cash account, else it would keep withdrawals from it
+            repository.openCashAccount(4500)
+            assertEquals(null, categoryStore.decisions.first().cashRuleCategory)
+            assertEquals(CashChoice.Account(42), repository.cashChoice.first())
+            // Back to spending: the account is kept, it is just no longer the cash account
+            repository.keepCashAsSpending(31)
+            assertEquals(CashChoice.Spending(31), repository.cashChoice.first())
+            assertEquals(null, cashAccounts.account.first())
+            assertEquals(emptyList<Long>(), cashWriting.deleted)
+        }
+    }
+
+    @Test
+    fun aCashAccountFromTheCashStepReplacesTheRule() = withTestDataStore { dataStore ->
+        runTest {
+            val source = FakeLedgerSource(ledger = ledger, today = today)
+            val categoryStore = CategoryStore(dataStore)
+            val categories =
+                CategoryRepository(source, categoryStore, FakeWriting(), backgroundScope)
+            val cashAccounts =
+                CashRepository(CashStore(dataStore), FakeCashWriting(), source, backgroundScope)
+            val repository = SetupRepository(
+                source,
+                categories,
+                SetupStore(dataStore),
+                backgroundScope,
+                cash = cashAccounts
+            )
+            categories.setCashRule(30)
+            val cash = SetupCash(300, listOf(5, 6), today, perMonth = 300)
+            val decision = repository.keepCash(cash, 31, balance = 4500)
+            assertEquals(null, categoryStore.decisions.first().cashRuleCategory)
+            assertEquals(30L, decision.cashRuleBefore)
+            // Taken back, the rule is there again
+            repository.takeBack(decision)
+            assertEquals(30L, categoryStore.decisions.first().cashRuleCategory)
+        }
+    }
 }

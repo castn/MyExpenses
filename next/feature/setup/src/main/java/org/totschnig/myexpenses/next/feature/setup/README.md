@@ -93,5 +93,7 @@ flows and the visit:
 an `InviteCard` with the steps left, the time and a ring of the steps done above budgets and
 balance. Its close button puts it away (`SetupCardActions.dismissCard`) or, after the longest
 pause, asks whether to stop reminding (`ConfirmDialog`). Opening the setup marks it as opened
-(`SetupCardActions.opened`). The shell adds "Resume setup" and "Restart setup" to the insights
-settings (`SetupSettings`).
+(`SetupCardActions.opened`). The shell adds "Resume setup", "Restart setup" and "Cash" to the insights
+settings (`SetupSettings`). "Cash" tells how cash is kept now (`cashChoiceText`) and opens
+`CashSettingsPage` (`CashSettingsViewModel`): the same choice as in the cash step, applied with
+"Apply" to future withdrawals only. The cash card says that it can be changed there.

@@ -107,6 +107,7 @@ internal fun CashDecision(
         } else {
             SpendingAnswer(card, missing, actions, pickCategory)
         }
+        Hint(R.string.next_setup_cash_changeable)
         // Last, so that their length moves nothing above; they show what was taken for cash
         if (cash != null && cash.recent.isNotEmpty()) {
             val count = cash.transactions.size

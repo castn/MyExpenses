@@ -958,6 +958,12 @@
     <string name="next_settings_setup_steps">%1$d of %2$d steps done</string>
     <string name="next_settings_setup_restart">Restart setup</string>
     <string name="next_settings_setup_restart_value">From the first step, your decisions stay</string>
+    <string name="next_settings_cash_open">Not decided yet</string>
+    <string name="next_settings_cash_spending">As spending: %1$s</string>
+    <string name="next_settings_cash_account">Cash account in the app</string>
+    <string name="next_settings_cash_text">This applies to future withdrawals. Past transactions stay as they are.</string>
+    <string name="next_settings_cash_account_now">Withdrawals go to your cash account in the app.</string>
+    <string name="next_settings_cash_apply">Apply</string>
     <string name="next_settings_closed_hints">Show hints again</string>
     <plurals name="next_settings_closed_hints_count">
         <item quantity="one">%d kind of hint closed</item>
@@ -1338,6 +1344,7 @@
     <string name="next_setup_cash_none_found">No cash withdrawals found yet</string>
     <string name="next_setup_cash_no_account">No cash account</string>
     <string name="next_setup_cash_no_account_text">If withdrawals turn up later, e.g. from an account not synchronized yet, the app asks here again.</string>
+    <string name="next_setup_cash_changeable">You can change this at any time in the settings under Cash.</string>
     <plurals name="next_setup_transactions_chosen">
         <item quantity="one">%d transaction chosen</item>
         <item quantity="other">%d transactions chosen</item>

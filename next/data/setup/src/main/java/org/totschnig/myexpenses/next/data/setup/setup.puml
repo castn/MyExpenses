@@ -48,8 +48,8 @@ shareFn --> share
 repository --> queueFn : Memo
 repository --> shareFn : Memo
 repository --> cashFn : Memo
-repository --> categoryRepository : categorize, assign,\ncategorize cash,\nmark unclear, take back
-repository --> cashRepository : open cash account,\ntake back, has one?
+repository --> categoryRepository : categorize, assign,\ncategorize cash,\nset rule for cash,\nmark unclear, take back
+repository --> cashRepository : open cash account,\nleave it, take back,\nhas one?
 repository --> decision
 cashRepository --> cashStore
 Ledger --> cashRepository : withdrawals\nto move

@@ -169,6 +169,22 @@ class CategoryRepository(
         return CashCategorization(transactionIds, categoryId, always, ruleBefore)
     }
 
+    /**
+     * Cash withdrawals get [categoryId] from now on, or with null none by rule, see
+     * [CategoryRule.isCash]
+     *
+     * @return the category of the rule before, null if there was none
+     */
+    suspend fun setCashRule(categoryId: Long?): Long? {
+        var before: Long? = null
+        store.update { decisions ->
+            before = decisions.cashRuleCategory
+            categoryId?.let { decisions.withCashRule(it) { UUID.randomUUID().toString() } }
+                ?: decisions.withoutCashRule()
+        }
+        return before
+    }
+
     /** Takes back [categorizeCash]: the transactions lose the category, the rule before comes back */
     suspend fun takeBack(categorization: CashCategorization) {
         with(categorization) {
