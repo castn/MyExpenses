@@ -141,9 +141,8 @@ internal fun Ledger.categorizableDebits(cashSince: LocalDate?): List<LedgerTrans
             !(cashSince != null && it.isCashWithdrawal && !it.date.isBefore(cashSince))
     }
 
-private fun setupPayees(debits: List<Pair<LedgerTransaction, Counterpart?>>): List<SetupPayee> {
-    val byLatest = compareByDescending<LedgerTransaction> { it.date }.thenByDescending { it.id }
-    return debits
+private fun setupPayees(debits: List<Pair<LedgerTransaction, Counterpart?>>): List<SetupPayee> =
+    debits
         .mapNotNull { (transaction, counterpart) -> counterpart?.let { transaction to it } }
         .groupBy { (_, counterpart) -> counterpart.key }
         .map { (_, group) ->
@@ -152,20 +151,22 @@ private fun setupPayees(debits: List<Pair<LedgerTransaction, Counterpart?>>): Li
                 amount = group.sumOf { (transaction, _) -> -transaction.homeAmount },
                 transactionIds = group.map { (transaction, _) -> transaction.id },
                 since = group.minOf { (transaction, _) -> transaction.date },
-                transactions = group.map { it.first }
-                    .sortedWith(byLatest)
-                    .map {
-                        SetupTransaction(
-                            it.id,
-                            it.date,
-                            -it.homeAmount,
-                            it.comment?.takeIf { comment -> comment.isNotBlank() }
-                        )
-                    }
+                transactions = group.map { it.first }.toSetupTransactions()
             )
         }
         .sortedWith(compareByDescending<SetupPayee> { it.amount }.thenBy { it.counterpart.name })
-}
+
+/** The debits to show, the latest first, with their purposes */
+internal fun List<LedgerTransaction>.toSetupTransactions(): List<SetupTransaction> =
+    sortedWith(compareByDescending<LedgerTransaction> { it.date }.thenByDescending { it.id })
+        .map {
+            SetupTransaction(
+                it.id,
+                it.date,
+                -it.homeAmount,
+                it.comment?.takeIf { comment -> comment.isNotBlank() }
+            )
+        }
 
 /**
  * Debits that can have a category, as in [org.totschnig.myexpenses.next.data.categories.categoryInputs]:

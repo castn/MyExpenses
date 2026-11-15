@@ -25,13 +25,15 @@ import org.totschnig.myexpenses.next.core.model.ledger.CurrencyInfo
  * bar at the bottom, as on the categories step
  *
  * @param onEnd with whether the step was left for later
+ * @param onShowTransactions shows all withdrawals without category, see [CashDecision]
  */
 @Composable
 internal fun SetupCashPage(
     viewModel: SetupViewModel,
     currency: CurrencyInfo,
     onBack: () -> Unit,
-    onEnd: (skipped: Boolean) -> Unit
+    onEnd: (skipped: Boolean) -> Unit,
+    onShowTransactions: (() -> Unit)? = null
 ) {
     val cash by viewModel.cash.collectAsStateWithLifecycle()
     // Taps on "Next" while something is missing, see [CardInput.missingTaps]
@@ -49,7 +51,16 @@ internal fun SetupCashPage(
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(bottom = Spacing.content)
             )
-            card?.let { CashDecision(it, missingTaps, currency, viewModel, viewModel::picked) }
+            card?.let {
+                CashDecision(
+                    it,
+                    missingTaps,
+                    currency,
+                    viewModel,
+                    viewModel::picked,
+                    onShowTransactions
+                )
+            }
         }
         DecisionBar(
             onNext = {

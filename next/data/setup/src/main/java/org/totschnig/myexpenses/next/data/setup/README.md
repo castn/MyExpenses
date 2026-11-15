@@ -54,7 +54,8 @@ Between the incomes and the categories the user decides once how to keep cash (`
   (`SetupRepository.cashWithdrawals`), null if there are none. "About x a month since y" counts all
   withdrawals of the last 12 calendar months up to today (`CASH_MONTHS`), those with a category
   too, so that it tells what the user needs, also after a month without any; if all are older,
-  those without category up to today.
+  those without category up to today. Its `transactions` are those without category, the latest
+  first, to show them as for a payee.
 - They are kept as spending, with a rule for cash for later ones, or in a cash account
   (`keepCash`, `:next:data:cash`): the user tells what it holds now, and the withdrawals so far
   keep the category they get, without a correction booking. `suggestionFor(cash, …)` offers the

@@ -12,6 +12,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import org.totschnig.myexpenses.next.core.common.R
 import org.totschnig.myexpenses.next.core.model.ledger.CurrencyInfo
+import org.totschnig.myexpenses.next.data.setup.SetupCash
 import org.totschnig.myexpenses.next.data.setup.SetupStep
 
 /**
@@ -42,6 +43,7 @@ fun SetupFlow(
     LaunchedEffect(Unit) { viewModel.opened() }
     val overview by viewModel.overview.collectAsStateWithLifecycle()
     val backStack = rememberNavBackStack(SetupKey.Start)
+    val cashTitle = stringResource(R.string.next_setup_cash_title)
     // The step after [step] that is not done, else the end. A step that is over leaves the back
     // stack, so that back returns to the overview, not to the step. By the order of the steps,
     // since one may be gone already, e.g. cash once there is a cash account.
@@ -130,6 +132,9 @@ fun SetupFlow(
                         viewModel.endStep(SetupStep.CASH, skipped)
                         backStack.remove(SetupKey.Cash)
                         goOnAfter(SetupStep.CASH)
+                    },
+                    onShowTransactions = transactions?.let {
+                        { backStack.add(SetupKey.Transactions(SetupCash.KEY, cashTitle)) }
                     }
                 )
             }

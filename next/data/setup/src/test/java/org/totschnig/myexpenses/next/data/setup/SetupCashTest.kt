@@ -31,8 +31,10 @@ class SetupCashTest {
     @Test
     fun countsTheMonthsUpToToday() {
         // 300 in September, nothing since: three months up to November
-        val cash = setupCash(ledger(withdrawal(300, LocalDate.of(2026, 9, 3))), today)!!
-        assertEquals(SetupCash(300, listOf(1), LocalDate.of(2026, 9, 3), 100), cash)
+        val september = withdrawal(300, LocalDate.of(2026, 9, 3)).copy(comment = "Geldautomat")
+        val cash = setupCash(ledger(september), today)!!
+        val withdrawal = SetupTransaction(1, LocalDate.of(2026, 9, 3), 300, "Geldautomat")
+        assertEquals(SetupCash(300, listOf(1), withdrawal.date, 100, listOf(withdrawal)), cash)
     }
 
     @Test

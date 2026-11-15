@@ -14,7 +14,7 @@ time estimates, progress.
 | `Income` | the regular incomes to confirm and the choice of the salary the shell hands in (`incomes`), finish or skip; only if incomes were found |
 | `Cash` | how cash is kept, on one card (`CashDecision`) with the bar "Later" / "Next" (`SetupCashPage`); unless there is a cash account |
 | `Categories` | `GuideProgressHeader` with the share of the money with a category, a mark at 80 % and the time left; first the backlog question (`Banner`), then one payee after the other (`DecisionCard`) with the bar "Later" / "Next" below, at the target "Next" or "Go on" |
-| `Transactions` | the debits without category of one payee, through the `FixedTransactions` of the shell (`SetupTransactions`); it leaves once they all have a category |
+| `Transactions` | the debits without category of one payee, or the cash withdrawals without category (`SetupCash.KEY`), through the `FixedTransactions` of the shell (`SetupTransactions`); it leaves once they all have a category |
 | `Differs` | the debits without category of one payee with checkboxes ("Different"), to give those that belong together a category without a rule; it leaves once they all have one |
 | `Automatic` | how many of the recent debits now get their category without asking |
 | `Contracts` | the suggestions of contracts the shell hands in (`contracts`), finish or skip; `Income` and `Contracts` share `SetupSectionPage` |
@@ -59,7 +59,9 @@ taken, about how much a month and since when. In the same way as for a payee, th
 segments to keep them in a new cash account, typing what it holds now, or as spending, and confirms
 with "Next" in the same bar as on the categories step; the withdrawals so far get the category on
 the card either way, filled in or offered as for a payee ("Bargeldabhebung"). Without a way to
-create a cash account only the category is asked (`CashActions`).
+create a cash account only the category is asked (`CashActions`). Below, as on the card of a
+payee, the last three withdrawals without category with their purposes, and "Show all"; they show
+what was taken for cash, since it is told only by the booking text of the bank.
 
 Without withdrawals (`CashCard.cash` is null) the card asks only "Bargeldkonto anlegen" or "Kein
 Bargeldkonto", since they may be on an account not synchronized yet. "Next" ends the step, "Later"

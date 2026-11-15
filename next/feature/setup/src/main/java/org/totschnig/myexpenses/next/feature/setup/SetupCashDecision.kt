@@ -3,27 +3,34 @@ package org.totschnig.myexpenses.next.feature.setup
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import java.time.format.FormatStyle
 import org.totschnig.myexpenses.designsystem.ChipRow
 import org.totschnig.myexpenses.designsystem.DecisionCard
+import org.totschnig.myexpenses.designsystem.EntryPreview
 import org.totschnig.myexpenses.designsystem.FormPickerField
 import org.totschnig.myexpenses.designsystem.FormTextField
 import org.totschnig.myexpenses.designsystem.Highlighted
 import org.totschnig.myexpenses.designsystem.LabelChip
 import org.totschnig.myexpenses.designsystem.PayeeTile
+import org.totschnig.myexpenses.designsystem.PreviewEntry
 import org.totschnig.myexpenses.designsystem.SegmentedChoice
 import org.totschnig.myexpenses.designsystem.Spacing
 import org.totschnig.myexpenses.next.core.common.R
 import org.totschnig.myexpenses.next.core.model.ledger.CurrencyInfo
 import org.totschnig.myexpenses.next.core.ui.categories.LocalCategoryPicker
 import org.totschnig.myexpenses.next.core.ui.rememberAmountFormat
+import org.totschnig.myexpenses.next.core.ui.rememberDateFormatter
 import org.totschnig.myexpenses.next.core.ui.rememberMonthFormatter
 import org.totschnig.myexpenses.next.data.transactions.parseAmountText
 
@@ -35,6 +42,8 @@ import org.totschnig.myexpenses.next.data.transactions.parseAmountText
  *
  * @param missingTaps see [CardInput.missingTaps]
  * @param onPicked the category picker returned a category, see [PayeeCardActions.picked]
+ * @param onShowTransactions shows all withdrawals without category; without it the card shows only
+ * the last ones
  */
 @Composable
 internal fun CashDecision(
@@ -42,10 +51,12 @@ internal fun CashDecision(
     missingTaps: Int,
     currency: CurrencyInfo,
     actions: CashActions,
-    onPicked: (Long?) -> Unit
+    onPicked: (Long?) -> Unit,
+    onShowTransactions: (() -> Unit)? = null
 ) {
     val amount = rememberAmountFormat(currency)
     val month = rememberMonthFormatter()
+    val date = rememberDateFormatter(FormatStyle.SHORT)
     val pick = rememberLauncherForActivityResult(LocalCategoryPicker.current) { picked ->
         onPicked(picked?.first)
     }
@@ -95,6 +106,20 @@ internal fun CashDecision(
             }
         } else {
             SpendingAnswer(card, missing, actions, pickCategory)
+        }
+        // Last, so that their length moves nothing above; they show what was taken for cash
+        if (cash != null && cash.recent.isNotEmpty()) {
+            val count = cash.transactions.size
+            EntryPreview(
+                cash.recent.map {
+                    PreviewEntry(date.format(it.date), it.purpose, amount(it.amount))
+                },
+                moreLabel = onShowTransactions?.let {
+                    pluralStringResource(R.plurals.next_setup_show_transactions, count, count)
+                },
+                onMore = { onShowTransactions?.invoke() },
+                modifier = Modifier.padding(top = Spacing.small)
+            )
         }
     }
 }

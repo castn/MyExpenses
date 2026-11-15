@@ -14,13 +14,19 @@ import org.totschnig.myexpenses.next.data.categories.Counterpart
  * @param amount taken by them, in minor units of the home currency, positive
  * @param since the date [perMonth] counts from, see [setupCash]
  * @param perMonth about the cash taken in a month, in minor units of the home currency
+ * @param transactions the withdrawals without category, the latest first, to check that they are
+ * cash indeed, since they are told by the booking text of the bank
  */
 data class SetupCash(
     val amount: Long,
     val transactionIds: List<Long>,
     val since: LocalDate,
-    val perMonth: Long
+    val perMonth: Long,
+    val transactions: List<SetupTransaction> = emptyList()
 ) {
+    /** The last [SetupPayee.RECENT] [transactions] */
+    val recent: List<SetupTransaction> get() = transactions.take(SetupPayee.RECENT)
+
     companion object {
         /** Stands for the cash withdrawals where the setup keeps keys of payees, see [Counterpart.key] */
         const val KEY = "cash"
@@ -51,6 +57,7 @@ fun setupCash(ledger: Ledger, today: LocalDate, cashSince: LocalDate? = null): S
         amount = open.sumOf { -it.homeAmount },
         transactionIds = open.map { it.id },
         since = since,
-        perMonth = counted.sumOf { -it.homeAmount } / months.coerceAtLeast(1)
+        perMonth = counted.sumOf { -it.homeAmount } / months.coerceAtLeast(1),
+        transactions = open.toSetupTransactions()
     )
 }
