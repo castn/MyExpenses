@@ -63,7 +63,9 @@ then entered by hand. The user confirms
 with "Next" in the same bar as on the categories step; the withdrawals so far get the category on
 the card either way, filled in or offered as for a payee ("Bargeldabhebung"). Without a way to
 create a cash account only the category is asked (`CashActions`). Below, as on the card of a
-payee, the last three withdrawals without category with their purposes, and "Show all"; they show
+payee, the last three withdrawals without category with their purposes, and "Show all", with the
+title "Recognised as withdrawals, still without category" above and a line below that a wrong one
+can be changed later in its details without touching the choice here (`TitledPreview`); they show
 what was taken for cash, since it is told only by the booking text of the bank.
 
 Without withdrawals (`CashCard.cash` is null) the card asks only "Bargeldkonto anlegen" or "Kein

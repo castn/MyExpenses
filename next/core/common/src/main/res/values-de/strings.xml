@@ -1341,6 +1341,9 @@
     <string name="next_setup_cash_balance">Bargeld, das du gerade hast</string>
     <string name="next_setup_cash_so_far">Bisherige Abhebungen</string>
     <string name="next_setup_cash_so_far_hint">Bleiben Ausgaben mit dieser Kategorie</string>
+    <string name="next_setup_cash_list_title">Als Abhebung erkannt, noch ohne Kategorie</string>
+    <string name="next_setup_cash_list_text">Erkannt am Buchungstext der Bank. Ist etwas dabei, das keine Abhebung ist, kannst du das später in den Details ändern. Für deine Wahl hier spielt es keine Rolle.</string>
+    <string name="next_setup_payee_list_title">Letzte Buchungen ohne Kategorie</string>
     <string name="next_setup_cash_spending_pro">Kein Aufwand</string>
     <string name="next_setup_cash_spending_con">Du siehst nicht, wofür du das Bargeld ausgibst</string>
     <string name="next_setup_cash_account_pro">Du siehst, wofür du Bargeld ausgibst und wie viel du noch hast</string>

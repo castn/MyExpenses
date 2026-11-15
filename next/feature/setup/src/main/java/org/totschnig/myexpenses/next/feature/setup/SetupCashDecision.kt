@@ -112,16 +112,21 @@ internal fun CashDecision(
         // Last, so that their length moves nothing above; they show what was taken for cash
         if (cash != null && cash.recent.isNotEmpty()) {
             val count = cash.transactions.size
-            EntryPreview(
-                cash.recent.map {
-                    PreviewEntry(date.format(it.date), it.purpose, amount(it.amount))
-                },
-                moreLabel = onShowTransactions?.let {
-                    pluralStringResource(R.plurals.next_setup_show_transactions, count, count)
-                },
-                onMore = { onShowTransactions?.invoke() },
+            TitledPreview(
+                title = stringResource(R.string.next_setup_cash_list_title),
+                note = stringResource(R.string.next_setup_cash_list_text),
                 modifier = Modifier.padding(top = Spacing.small)
-            )
+            ) {
+                EntryPreview(
+                    cash.recent.map {
+                        PreviewEntry(date.format(it.date), it.purpose, amount(it.amount))
+                    },
+                    moreLabel = onShowTransactions?.let {
+                        pluralStringResource(R.plurals.next_setup_show_transactions, count, count)
+                    },
+                    onMore = { onShowTransactions?.invoke() }
+                )
+            }
         }
     }
 }

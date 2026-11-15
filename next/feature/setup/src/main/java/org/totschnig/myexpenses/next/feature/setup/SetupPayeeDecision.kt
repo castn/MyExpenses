@@ -14,6 +14,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import java.time.format.FormatStyle
 import org.totschnig.myexpenses.designsystem.ChipRow
 import org.totschnig.myexpenses.designsystem.DecisionCard
@@ -91,16 +93,48 @@ internal fun PayeeDecision(
             }
         }
         if (payee.recent.isNotEmpty()) {
-            EntryPreview(
-                payee.recent.map {
-                    PreviewEntry(date.format(it.date), it.purpose, amount(it.amount))
-                },
-                moreLabel = onShowTransactions?.let {
-                    pluralStringResource(R.plurals.next_setup_show_transactions, count, count)
-                },
-                onMore = { onShowTransactions?.invoke(payee.counterpart) },
+            TitledPreview(
+                title = stringResource(R.string.next_setup_payee_list_title),
                 // Apart from the answer above, which grows and shrinks with it
                 modifier = Modifier.padding(top = Spacing.small)
+            ) {
+                EntryPreview(
+                    payee.recent.map {
+                        PreviewEntry(date.format(it.date), it.purpose, amount(it.amount))
+                    },
+                    moreLabel = onShowTransactions?.let {
+                        pluralStringResource(R.plurals.next_setup_show_transactions, count, count)
+                    },
+                    onMore = { onShowTransactions?.invoke(payee.counterpart) }
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The last transactions on a card ([preview]), with a [title] above that says what they are, in the
+ * style of the question above the answers, and an optional [note] below
+ */
+@Composable
+internal fun TitledPreview(
+    title: String,
+    modifier: Modifier = Modifier,
+    note: String? = null,
+    preview: @Composable () -> Unit
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        Text(
+            title,
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() }
+        )
+        preview()
+        note?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
