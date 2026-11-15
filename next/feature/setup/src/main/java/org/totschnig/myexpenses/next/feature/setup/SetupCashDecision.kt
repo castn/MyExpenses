@@ -24,6 +24,7 @@ import org.totschnig.myexpenses.designsystem.Highlighted
 import org.totschnig.myexpenses.designsystem.LabelChip
 import org.totschnig.myexpenses.designsystem.PayeeTile
 import org.totschnig.myexpenses.designsystem.PreviewEntry
+import org.totschnig.myexpenses.designsystem.ProsAndCons
 import org.totschnig.myexpenses.designsystem.SegmentedChoice
 import org.totschnig.myexpenses.designsystem.Spacing
 import org.totschnig.myexpenses.next.core.common.R
@@ -92,7 +93,7 @@ internal fun CashDecision(
     ) {
         if (card.canOpenAccount) {
             SegmentedChoice(
-                options = listOf(true, false),
+                options = listOf(false, true),
                 selected = card.toAccount,
                 onSelect = actions::chooseCashAccount,
                 label = { stringResource(it.label(hasWithdrawals = cash != null)) },
@@ -136,6 +137,10 @@ private fun AccountAnswer(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Hint(R.string.next_setup_cash_account_text)
+        ProsAndCons(
+            pros = listOf(stringResource(R.string.next_setup_cash_account_pro)),
+            cons = listOf(stringResource(R.string.next_setup_cash_account_con))
+        )
         Highlighted(trigger = missing.balanceTrigger) {
             FormTextField(
                 label = stringResource(R.string.next_setup_cash_balance),
@@ -150,7 +155,14 @@ private fun AccountAnswer(
             )
         }
         if (card.cash != null) {
-            CashCategory(card, R.string.next_setup_cash_so_far, missing, actions, onPick)
+            CashCategory(
+                card,
+                R.string.next_setup_cash_so_far,
+                missing,
+                actions,
+                onPick,
+                hint = R.string.next_setup_cash_so_far_hint
+            )
         }
     }
 }
@@ -165,6 +177,13 @@ private fun SpendingAnswer(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Hint(R.string.next_setup_cash_spending_text)
+        // Weighed against the cash account, only where there is one to choose
+        if (card.canOpenAccount) {
+            ProsAndCons(
+                pros = listOf(stringResource(R.string.next_setup_cash_spending_pro)),
+                cons = listOf(stringResource(R.string.next_setup_cash_spending_con))
+            )
+        }
         CashCategory(card, R.string.next_setup_category, missing, actions, onPick)
     }
 }
@@ -175,7 +194,8 @@ private fun CashCategory(
     label: Int,
     missing: CashMissing,
     actions: CashActions,
-    onPick: () -> Unit
+    onPick: () -> Unit,
+    hint: Int? = null
 ) {
     Highlighted(trigger = missing.categoryTrigger) {
         FormPickerField(
@@ -186,6 +206,7 @@ private fun CashCategory(
             supportingText = when {
                 missing.showsCategory -> stringResource(R.string.next_setup_category_missing)
                 card.isSuggested -> stringResource(R.string.next_setup_suggestion)
+                hint != null -> stringResource(hint)
                 else -> null
             },
             isError = missing.showsCategory

@@ -209,10 +209,11 @@ class SetupStatesTest {
         SetupCash(300, listOf(7, 8), LocalDate.of(2026, 1, 1), perMonth = 100)
 
     @Test
-    fun keepsCashInAnAccountAtFirstAndFillsInOnlyCertainSuggestions() {
+    fun keepsCashAsSpendingAtFirstAndFillsInOnlyCertainSuggestions() {
         val certain = analysis(suggestion(7, 10, true), suggestion(8, 10, true))
         val card = cashCard(cash, certain, canOpenAccount = true)!!
-        assertTrue(card.toAccount)
+        // As spending at first, which needs nothing more of the user later
+        assertFalse(card.toAccount)
         assertEquals(10L, card.categoryId)
         assertTrue(card.isSuggested)
         // Without a way to create an account, as spending
@@ -221,21 +222,23 @@ class SetupStatesTest {
         assertEquals(null, uncertain.categoryId)
         assertEquals(11L, uncertain.offer)
         // What the user picked and typed
-        val draft = cashCard(cash, certain, true, picked = 11, draft = CashDraft(false, "120"))!!
+        val draft = cashCard(cash, certain, true, picked = 11, draft = CashDraft(true, "120"))!!
         assertEquals(11L, draft.categoryId)
         assertFalse(draft.isSuggested)
-        assertFalse(draft.toAccount)
+        assertTrue(draft.toAccount)
         assertEquals("120", draft.balanceText)
     }
 
     @Test
     fun asksForACashAccountAlsoWithoutWithdrawals() {
         val card = cashCard(null, null, canOpenAccount = true)!!
-        assertTrue(card.toAccount)
+        // No cash account at first, and that needs nothing more
+        assertFalse(card.toAccount)
+        assertTrue(card.canConfirm(CurrencyInfo.Preview))
+        val account = card.copy(toAccount = true)
         // Only what the account holds is needed, no category
-        assertFalse(card.canConfirm(CurrencyInfo.Preview))
-        assertTrue(card.copy(balanceText = "50").canConfirm(CurrencyInfo.Preview))
-        assertTrue(card.copy(toAccount = false).canConfirm(CurrencyInfo.Preview))
+        assertFalse(account.canConfirm(CurrencyInfo.Preview))
+        assertTrue(account.copy(balanceText = "50").canConfirm(CurrencyInfo.Preview))
         // Nothing to ask without withdrawals and without a way to create an account
         assertNull(cashCard(null, null, canOpenAccount = false))
         assertFalse(cashCard(cash, null, canOpenAccount = false)!!.canConfirm(CurrencyInfo.Preview))

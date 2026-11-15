@@ -14,4 +14,6 @@
     <string name="ds_close">Close</string>
     <string name="ds_search">Search</string>
     <string name="ds_none_found">Nothing found</string>
+    <string name="ds_advantage">Advantage</string>
+    <string name="ds_drawback">Drawback</string>
 </resources>

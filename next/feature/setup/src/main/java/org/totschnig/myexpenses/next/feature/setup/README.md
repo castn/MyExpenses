@@ -56,7 +56,10 @@ places, so that a tap does what it did on the card before (`PayeeDecision`, `Pay
 Cash withdrawals are not shown with their payee, nor among the payees, but in a step of their own
 (`SetupCashPage`), on one card (`CashDecision`, `CashCard`, `SetupViewModel.cash`): the money
 taken, about how much a month and since when. In the same way as for a payee, the user chooses with
-segments to keep them in a new cash account, typing what it holds now, or as spending, and confirms
+segments to keep them as spending, chosen at first since it needs nothing more of the user, or in a
+new cash account in the app, typing what it holds now; each option says in a sentence what it means
+and when it suits, and what it brings and costs (`ProsAndCons`), e.g. that every cash payment is
+then entered by hand. The user confirms
 with "Next" in the same bar as on the categories step; the withdrawals so far get the category on
 the card either way, filled in or offered as for a payee ("Bargeldabhebung"). Without a way to
 create a cash account only the category is asked (`CashActions`). Below, as on the card of a

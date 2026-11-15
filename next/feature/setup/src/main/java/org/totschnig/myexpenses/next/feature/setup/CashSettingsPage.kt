@@ -16,6 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.totschnig.myexpenses.designsystem.DetailScaffold
 import org.totschnig.myexpenses.designsystem.FormPickerField
 import org.totschnig.myexpenses.designsystem.FormTextField
+import org.totschnig.myexpenses.designsystem.ProsAndCons
 import org.totschnig.myexpenses.designsystem.SegmentedChoice
 import org.totschnig.myexpenses.designsystem.Spacing
 import org.totschnig.myexpenses.next.core.common.R
@@ -79,6 +80,10 @@ private fun AccountPart(
     } else {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
             Hint(R.string.next_setup_cash_account_text)
+            ProsAndCons(
+                pros = listOf(stringResource(R.string.next_setup_cash_account_pro)),
+                cons = listOf(stringResource(R.string.next_setup_cash_account_con))
+            )
             FormTextField(
                 label = stringResource(R.string.next_setup_cash_balance),
                 value = settings.balanceText,
@@ -95,6 +100,12 @@ private fun AccountPart(
 private fun SpendingPart(settings: CashSettings, onPick: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Hint(R.string.next_setup_cash_spending_text)
+        if (settings.canCreateAccount) {
+            ProsAndCons(
+                pros = listOf(stringResource(R.string.next_setup_cash_spending_pro)),
+                cons = listOf(stringResource(R.string.next_setup_cash_spending_con))
+            )
+        }
         FormPickerField(
             label = stringResource(R.string.next_setup_category),
             value = settings.categoryPath.orEmpty(),

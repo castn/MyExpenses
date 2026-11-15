@@ -14,4 +14,6 @@
     <string name="ds_close">Schließen</string>
     <string name="ds_search">Suchen</string>
     <string name="ds_none_found">Nichts gefunden</string>
+    <string name="ds_advantage">Vorteil</string>
+    <string name="ds_drawback">Nachteil</string>
 </resources>

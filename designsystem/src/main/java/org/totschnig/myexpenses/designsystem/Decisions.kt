@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +30,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -239,5 +243,44 @@ fun LastDecisionRow(
                 .padding(start = Spacing.small)
         )
         TextButton(onClick = onAction) { Text(actionLabel) }
+    }
+}
+
+/**
+ * What an option brings and what it costs, e.g. "No effort" and "You don't see what for", one row
+ * each with a mark, so that they can be skimmed; screen readers read "Advantage" and "Drawback"
+ */
+@Composable
+fun ProsAndCons(pros: List<String>, cons: List<String>, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        pros.forEach {
+            MarkedRow(it, Icons.Outlined.Check, stringResource(R.string.ds_advantage), true)
+        }
+        cons.forEach {
+            MarkedRow(it, Icons.Outlined.Remove, stringResource(R.string.ds_drawback), false)
+        }
+    }
+}
+
+@Composable
+private fun MarkedRow(text: String, icon: ImageVector, description: String, isPro: Boolean) {
+    Row(Modifier.semantics(mergeDescendants = true) {}) {
+        Icon(
+            icon,
+            contentDescription = description,
+            tint = if (isPro) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            modifier = Modifier
+                .padding(top = 2.dp)
+                .size(18.dp)
+        )
+        Text(
+            text,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(start = Spacing.small)
+        )
     }
 }

@@ -1116,6 +1116,10 @@ private fun GuideShowcase() {
                     Text("The part of \"$selected\"", style = MaterialTheme.typography.bodyMedium)
                 }
             }
+            ProsAndCons(
+                pros = listOf("Pros and cons: no effort"),
+                cons = listOf("You don't see what you spend the cash on")
+            )
             SelectionBar("1 chosen", actionLabel = "Choose category", onAction = {}, onCancel = {})
             DetailCard {
                 SelectableEntryRow(

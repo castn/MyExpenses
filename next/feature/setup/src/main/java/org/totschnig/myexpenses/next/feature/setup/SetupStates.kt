@@ -371,7 +371,7 @@ internal fun cashCard(
         isSuggested = picked == null && categoryId != null,
         offer = offer,
         offerPath = path(offer),
-        toAccount = canOpenAccount && (draft?.toAccount ?: true),
+        toAccount = canOpenAccount && draft?.toAccount == true,
         balanceText = draft?.balanceText.orEmpty()
     )
 }
