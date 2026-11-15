@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.next.data.setup
 
 import java.time.LocalDate
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -113,6 +114,7 @@ class SetupRepositoryTest {
     }
 
     private class FakeCashWriting : CashWriting {
+        override val hasCashAccount = MutableStateFlow(false)
         val deleted = mutableListOf<Long>()
         override suspend fun createAccount(balance: Long) = 42L
         override suspend fun moveToAccount(transactionIds: List<Long>, accountId: Long) = Unit
@@ -231,13 +233,19 @@ class SetupRepositoryTest {
             val categories =
                 CategoryRepository(source, CategoryStore(dataStore), FakeWriting(), backgroundScope)
             val store = SetupStore(dataStore)
+            val cashWriting = FakeCashWriting()
             val cashAccounts =
-                CashRepository(CashStore(dataStore), FakeCashWriting(), source, backgroundScope)
+                CashRepository(CashStore(dataStore), cashWriting, source, backgroundScope)
             // Without withdrawals too, they may be on an account not synchronized yet
             val repository =
                 SetupRepository(source, categories, store, backgroundScope, cash = cashAccounts)
             assertEquals(listOf(SetupStep.CASH, SetupStep.CATEGORIES), repository.steps.first())
             assertEquals(null, repository.cashWithdrawals.first())
+            // No step with a cash account made by hand, nor with one made here
+            cashWriting.hasCashAccount.value = true
+            assertEquals(listOf(SetupStep.CATEGORIES), repository.steps.first { it.size == 1 })
+            cashWriting.hasCashAccount.value = false
+            assertEquals(2, repository.steps.first { it.size == 2 }.size)
             repository.openCashAccount(2000)
             assertEquals(listOf(SetupStep.CATEGORIES), repository.steps.first { it.size == 1 })
             // Without a way to create a cash account, only to give withdrawals a category

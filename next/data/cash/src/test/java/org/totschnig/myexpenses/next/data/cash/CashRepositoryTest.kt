@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.next.data.cash
 
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -16,6 +17,7 @@ class CashRepositoryTest {
     private val today = LocalDate.of(2026, 11, 13)
 
     private class FakeWriting : CashWriting {
+        override val hasCashAccount = flowOf(false)
         val created = mutableListOf<Long>()
         val deleted = mutableListOf<Long>()
         val moved = mutableListOf<Pair<List<Long>, Long>>()

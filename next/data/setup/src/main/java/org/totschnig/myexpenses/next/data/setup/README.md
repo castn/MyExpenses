@@ -62,8 +62,9 @@ Between the incomes and the categories the user decides once how to keep cash (`
   category most of them are suggested, else one named for cash, e.g. "Bargeldabhebung".
 - With a cash account, withdrawals from the day it was created are left out (`cashSince`): they
   become transfers to it, and deciding on older ones sets no rule for cash.
-- The step is there unless there is a cash account, also without withdrawals, since they may be on
-  an account not synchronized yet: then only a cash account is offered (`openCashAccount`).
+- The step is there unless there is a cash account, also one made by hand (`hasAnyAccount`), and
+  also without withdrawals, since they may be on an account not synchronized yet: then only a
+  cash account is offered (`openCashAccount`).
   Without a way to create one (no `CashRepository`) it is there only for withdrawals.
 - Done, it is open again when withdrawals without category turn up and neither a cash account nor
   a rule for cash takes them (`SetupRepository.progress`), e.g. after "Kein Bargeldkonto".

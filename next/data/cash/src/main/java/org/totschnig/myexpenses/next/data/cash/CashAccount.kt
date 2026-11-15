@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.next.data.cash
 
 import java.io.Serializable
 import java.time.LocalDate
+import kotlinx.coroutines.flow.Flow
 
 /**
  * The account the user keeps cash in, created with what it held on [since]. From then on cash
@@ -15,6 +16,12 @@ data class CashAccount(val id: Long, val since: LocalDate) : Serializable {
 
 /** What the cash area needs of the app */
 interface CashWriting {
+    /**
+     * Whether there is an open account of the type cash, also one the user made by hand, read
+     * again on each change of the accounts
+     */
+    val hasCashAccount: Flow<Boolean>
+
     /** Creates a cash account in the home currency holding [balance] in minor units, returns its id */
     suspend fun createAccount(balance: Long): Long
 

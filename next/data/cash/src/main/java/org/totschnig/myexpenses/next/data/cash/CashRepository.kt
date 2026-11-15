@@ -6,6 +6,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import org.totschnig.myexpenses.next.core.common.shareWhileShown
@@ -27,6 +28,15 @@ class CashRepository(
 
     /** Null if there is none */
     val account: Flow<CashAccount?> = store.account
+
+    /**
+     * Whether the user keeps cash in an account: the cash account, or one of the type cash made by
+     * hand, which withdrawals are not moved to
+     */
+    val hasAnyAccount: Flow<Boolean> =
+        combine(store.account, writing.hasCashAccount) { account, byType ->
+            account != null || byType
+        }.distinctUntilChanged()
 
     /** Withdrawals handed to [CashWriting.moveToAccount] once, not again if they stay, e.g. in another currency */
     private val tried: MutableSet<Long> = ConcurrentHashMap.newKeySet()

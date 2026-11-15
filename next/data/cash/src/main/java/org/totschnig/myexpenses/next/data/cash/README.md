@@ -13,7 +13,9 @@ setup the user decides how to keep it, and can change it in the settings (see `:
 which is part of the backup) and creates or deletes it through `CashWriting`, which the shell
 implements with the provider of the app. Taking it back deletes the account only while nothing was
 booked on it. When the user goes back to spending, `leave` only forgets it: new withdrawals stay
-where they are, while the account keeps what was booked on it.
+where they are, while the account keeps what was booked on it. `hasAnyAccount` also knows an
+account of the type cash the user made by hand (`CashWriting.hasCashAccount`); withdrawals are not
+moved to such one.
 
 ## Withdrawals to the cash account
 
