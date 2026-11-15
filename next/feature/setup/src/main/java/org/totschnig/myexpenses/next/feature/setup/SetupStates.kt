@@ -58,6 +58,7 @@ fun setupOverview(
     val steps = available.map { step ->
         val decisions = when (step) {
             SetupStep.INCOME -> (contracts as? SetupContracts.Available)?.incomeDecisions ?: 0
+            SetupStep.CASH -> 1
             SetupStep.CATEGORIES -> queue.required.size
             SetupStep.CONTRACTS -> (contracts as? SetupContracts.Available)?.suggestions ?: 0
         }
@@ -139,20 +140,23 @@ data class CashDraft(val toAccount: Boolean? = null, val balanceText: String = "
 }
 
 /**
- * The cash withdrawals to decide on, see [SetupCash]
+ * How the user keeps cash, in the cash step
  *
- * @param categoryId for the withdrawals so far: the one the user picked, else the one chosen before
- * for a decision the user went back to, else a certain suggestion; null if none, with its path
- * @param canOpenAccount a cash account can be created for them, see
+ * @param cash the cash withdrawals to give a category, see [SetupCash]; null if none were found,
+ * then only whether to create a cash account is asked, since they may be on an account not
+ * synchronized yet
+ * @param categoryId for the withdrawals so far: the one the user picked, else a certain
+ * suggestion; null if none, with its path
+ * @param canOpenAccount a cash account can be created, see
  * [org.totschnig.myexpenses.next.data.setup.SetupRepository.canOpenCashAccount]
  * @param isSuggested [categoryId] is the certain suggestion, not changed by the user
  * @param offer an uncertain suggestion, only offered to take while there is no [categoryId]
- * @param toAccount they go to a new cash account rather than count as spending, at first whenever
- * one can be created
+ * @param toAccount cash goes to a new cash account rather than counts as spending, at first
+ * whenever one can be created
  * @param balanceText what the cash account holds now, as typed
  */
 data class CashCard(
-    val cash: SetupCash,
+    val cash: SetupCash?,
     val categoryId: Long?,
     val categoryPath: String?,
     val canOpenAccount: Boolean,
@@ -339,20 +343,24 @@ private fun SetupVisit.lastDecision(
 }
 
 /**
- * The card of the cash withdrawals [cash] as the user left it: with the category [picked], else
- * filled in with a certain suggestion, while an uncertain one is only offered (variant C)
+ * The card of the cash step as the user left it: the withdrawals [cash] with the category [picked],
+ * else filled in with a certain suggestion, while an uncertain one is only offered (variant C).
+ * Null if there is nothing to ask: no withdrawals and no way to create a cash account.
  *
  * @param draft how the user keeps cash, not confirmed yet
  */
 internal fun cashCard(
-    cash: SetupCash,
+    cash: SetupCash?,
     analysis: CategoryAnalysis?,
     canOpenAccount: Boolean,
     picked: Long? = null,
     draft: CashDraft? = null
-): CashCard {
-    val suggestion = analysis?.let { suggestionFor(cash, it.plan.suggestions, it.categories) }
-    val categoryId = picked ?: suggestion?.takeIf { it.isCertain }?.categoryId
+): CashCard? {
+    if (cash == null && !canOpenAccount) return null
+    val suggestion = cash?.let { cash ->
+        analysis?.let { suggestionFor(cash, it.plan.suggestions, it.categories) }
+    }
+    val categoryId = cash?.let { picked ?: suggestion?.takeIf { it.isCertain }?.categoryId }
     val offer = suggestion?.categoryId?.takeIf { categoryId == null }
     val path = { id: Long? -> id?.let { analysis?.paths?.get(it) } }
     return CashCard(

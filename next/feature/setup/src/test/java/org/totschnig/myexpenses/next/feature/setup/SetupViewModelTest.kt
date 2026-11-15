@@ -206,7 +206,7 @@ class SetupViewModelTest {
             val step = viewModel.categories.first { it?.card != null }!!
             viewModel.later(step.card!!)
             assertEquals(null, viewModel.categories.first { it?.card == null }!!.card)
-            assertEquals(400L, viewModel.cash.first { it != null }!!.cash.amount)
+            assertEquals(400L, viewModel.cash.first { it != null }!!.cash!!.amount)
             viewModel.pickCashCategory()
             viewModel.picked(10)
             val card = viewModel.cash.first { it?.categoryId == 10L }!!

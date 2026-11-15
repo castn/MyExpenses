@@ -103,16 +103,15 @@ class SetupViewModel(
         ::categoriesStep
     ).stateWhileShown(viewModelScope, null)
 
-    /** The cash withdrawals to decide on in their own step, null if there are none or while loading */
+    /** The card of the cash step, null while loading or if there is nothing to ask, see [cashCard] */
     val cash: StateFlow<CashCard?> = combine(
         repository.cashWithdrawals,
         repository.analysis,
         repository.canOpenCashAccount,
         cashCategory,
-        cashDraft
-    ) { withdrawals, analysis, canOpenAccount, picked, draft ->
-        withdrawals?.let { cashCard(it, analysis, canOpenAccount, picked, draft) }
-    }.stateWhileShown(viewModelScope, null)
+        cashDraft,
+        ::cashCard
+    ).stateWhileShown(viewModelScope, null)
 
     /** The payees to decide on, to look up the transactions of one, null while loading */
     val payees: StateFlow<List<SetupPayee>?> =
@@ -201,11 +200,21 @@ class SetupViewModel(
     }
 
     override fun keepCash(card: CashCard, balance: Long?) {
-        val categoryId = card.categoryId ?: return
+        val cash = card.cash
+        val categoryId = card.categoryId
+        if (cash != null && categoryId == null) return
         savedState[KEY_CASH_CATEGORY] = null
         savedState[KEY_CASH_DRAFT] = null
         viewModelScope.launch {
-            writes.withLock { repository.keepCash(card.cash, categoryId, balance) }
+            writes.withLock {
+                when {
+                    cash != null && categoryId != null ->
+                        repository.keepCash(cash, categoryId, balance)
+
+                    // No withdrawals: only a cash account, if the user wants one
+                    balance != null -> repository.openCashAccount(balance)
+                }
+            }
         }
     }
 

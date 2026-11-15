@@ -1334,6 +1334,10 @@
     <string name="next_setup_cash_spending_text">Jede Abhebung bekommt die Kategorie, auch spätere.</string>
     <string name="next_setup_cash_balance">Bargeld, das du gerade hast</string>
     <string name="next_setup_cash_so_far">Bisherige Abhebungen</string>
+    <string name="next_setup_cash_text">Was du bar bezahlst, steht nicht in den Daten der Bank. Leg einmal fest, wie die App Bargeld führt.</string>
+    <string name="next_setup_cash_none_found">Noch keine Bargeldabhebungen gefunden</string>
+    <string name="next_setup_cash_no_account">Kein Bargeldkonto</string>
+    <string name="next_setup_cash_no_account_text">Findet die App später Abhebungen, etwa von einem Konto, das noch nicht synchronisiert ist, fragt sie hier noch einmal.</string>
     <plurals name="next_setup_transactions_chosen">
         <item quantity="one">%d Buchung gewählt</item>
         <item quantity="other">%d Buchungen gewählt</item>

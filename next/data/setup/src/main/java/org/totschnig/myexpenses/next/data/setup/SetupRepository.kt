@@ -26,6 +26,7 @@ import org.totschnig.myexpenses.next.data.categories.CategoryAnalysis
 import org.totschnig.myexpenses.next.data.categories.CategoryPlan
 import org.totschnig.myexpenses.next.data.categories.CategoryRepository
 import org.totschnig.myexpenses.next.data.categories.CategoryRule
+import org.totschnig.myexpenses.next.data.categories.cashRuleCategory
 
 /**
  * The guided setup, once for the process: the payees to decide on, how much of the money has a
@@ -114,7 +115,22 @@ class SetupRepository(
             .flowOn(Dispatchers.Default)
             .shareWhileShown(scope)
 
-    val progress: Flow<SetupProgress> = store.progress
+    /**
+     * How far the user is. The cash step is open again when there are [cashWithdrawals] although
+     * it was done, without a cash account or a rule for cash that takes them: e.g. the user had none
+     * and keeps no cash account, then the account with them was synchronized.
+     */
+    val progress: Flow<SetupProgress> = combine(
+        store.progress,
+        cashWithdrawals,
+        decisions.map { it.cashRuleCategory != null }.distinctUntilChanged()
+    ) { progress, withdrawals, hasCashRule ->
+        if (SetupStep.CASH in progress.finished && withdrawals != null && !hasCashRule) {
+            progress.copy(finished = progress.finished - SetupStep.CASH)
+        } else {
+            progress
+        }
+    }
 
     /** Today, to tell whether the card on the overview is still put away, see [SetupReminder] */
     val today: Flow<LocalDate> = ledgerSource.today
@@ -130,12 +146,22 @@ class SetupRepository(
         store.dismiss(ledgerSource.today.first(), decisions)
     }
 
-    /** The steps there are: contracts only with [contracts], incomes only if it found some */
-    val steps: Flow<List<SetupStep>> = contracts.map { contracts ->
+    /**
+     * The steps there are: contracts only with [contracts], incomes only if it found some, cash
+     * unless there is a cash account, and then only if a cash account can be created or there are
+     * [cashWithdrawals] to decide on. Cash is asked also without withdrawals, since they may be on
+     * an account not synchronized yet.
+     */
+    val steps: Flow<List<SetupStep>> = combine(
+        contracts,
+        cash?.account?.map { it != null } ?: flowOf(false),
+        cashWithdrawals
+    ) { contracts, hasCashAccount, withdrawals ->
         val available = contracts as? SetupContracts.Available
         SetupStep.entries.filter {
             when (it) {
                 SetupStep.INCOME -> available?.hasIncomes == true
+                SetupStep.CASH -> !hasCashAccount && (cash != null || withdrawals != null)
                 SetupStep.CATEGORIES -> true
                 SetupStep.CONTRACTS -> available != null
             }
@@ -202,6 +228,15 @@ class SetupRepository(
         val always = account == null && !hasAccount
         val categorization = categories.categorizeCash(cash.transactionIds, categoryId, always)
         return SetupDecision.Cash(categorization, account)
+    }
+
+    /**
+     * Creates a cash account holding [balance], what the user holds in cash now in minor units of
+     * the home currency, when there are no cash withdrawals to give a category, see [keepCash]
+     */
+    suspend fun openCashAccount(balance: Long) {
+        requireNotNull(cash) { "No cash account without CashRepository" }
+            .open(balance, ledgerSource.today.first())
     }
 
     /** The user knows no category for [payee] ("Weiß ich nicht") */

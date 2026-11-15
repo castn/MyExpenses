@@ -12,6 +12,7 @@ time estimates, progress.
 | --- | --- |
 | `Start` | what the setup brings, the steps with what they take (`GuideStepRow`), "Get started" or "Go on", "Skip setup" closes it for good |
 | `Income` | the regular incomes to confirm and the choice of the salary the shell hands in (`incomes`), finish or skip; only if incomes were found |
+| `Cash` | how cash is kept, on one card (`CashDecision`) with the bar "Later" / "Next" (`SetupCashPage`); unless there is a cash account |
 | `Categories` | `GuideProgressHeader` with the share of the money with a category, a mark at 80 % and the time left; first the backlog question (`Banner`), then one payee after the other (`DecisionCard`) with the bar "Later" / "Next" below, at the target "Next" or "Go on" |
 | `Transactions` | the debits without category of one payee, through the `FixedTransactions` of the shell (`SetupTransactions`); it leaves once they all have a category |
 | `Differs` | the debits without category of one payee with checkboxes ("Different"), to give those that belong together a category without a rule; it leaves once they all have one |
@@ -52,13 +53,18 @@ places, so that a tap does what it did on the card before (`PayeeDecision`, `Pay
 
 ## Cash
 
-Cash withdrawals are not shown with their payee, nor among the payees, but on a card of their own
-(`CashDecision`, `CashCard`, `SetupViewModel.cash`): the money taken, about how much a month and
-since when. In the same way as for a payee, the user chooses with segments to keep them in a new
-cash account, typing what it holds now, or as spending, and confirms with "Next" in the same bar;
-the withdrawals so far get the category on the card either way, filled in or offered as for a payee
-("Bargeldabhebung"). Without a way to create a cash account, or with one already, only the category
-is asked (`CashActions`).
+Cash withdrawals are not shown with their payee, nor among the payees, but in a step of their own
+(`SetupCashPage`), on one card (`CashDecision`, `CashCard`, `SetupViewModel.cash`): the money
+taken, about how much a month and since when. In the same way as for a payee, the user chooses with
+segments to keep them in a new cash account, typing what it holds now, or as spending, and confirms
+with "Next" in the same bar as on the categories step; the withdrawals so far get the category on
+the card either way, filled in or offered as for a payee ("Bargeldabhebung"). Without a way to
+create a cash account only the category is asked (`CashActions`).
+
+Without withdrawals (`CashCard.cash` is null) the card asks only "Bargeldkonto anlegen" or "Kein
+Bargeldkonto", since they may be on an account not synchronized yet. "Next" ends the step, "Later"
+leaves it open; the next step is found by the order of the steps, since the cash step is gone once
+there is a cash account.
 
 ## State
 

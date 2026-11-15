@@ -208,7 +208,7 @@ class SetupRepositoryTest {
     @Test
     fun offersTheContractsAndIncomeStepsOnlyWithContracts() = withTestDataStore { dataStore ->
         runTest {
-            val source = FakeLedgerSource()
+            val source = FakeLedgerSource(ledger = ledger, today = today)
             val categories =
                 CategoryRepository(source, CategoryStore(dataStore), FakeWriting(), backgroundScope)
             val store = SetupStore(dataStore)
@@ -220,7 +220,33 @@ class SetupRepositoryTest {
             // The income step comes first, once incomes were found
             val incomes = flowOf(SetupContracts.Available(suggestions = 3, incomeSuggestions = 1))
             val all = SetupRepository(source, categories, store, backgroundScope, incomes)
-            assertEquals(SetupStep.entries, all.steps.first())
+            assertEquals(SetupStep.entries - SetupStep.CASH, all.steps.first())
+        }
+    }
+
+    @Test
+    fun asksAboutCashUntilThereIsACashAccount() = withTestDataStore { dataStore ->
+        runTest {
+            val source = FakeLedgerSource(ledger = ledger, today = today)
+            val categories =
+                CategoryRepository(source, CategoryStore(dataStore), FakeWriting(), backgroundScope)
+            val store = SetupStore(dataStore)
+            val cashAccounts =
+                CashRepository(CashStore(dataStore), FakeCashWriting(), source, backgroundScope)
+            // Without withdrawals too, they may be on an account not synchronized yet
+            val repository =
+                SetupRepository(source, categories, store, backgroundScope, cash = cashAccounts)
+            assertEquals(listOf(SetupStep.CASH, SetupStep.CATEGORIES), repository.steps.first())
+            assertEquals(null, repository.cashWithdrawals.first())
+            repository.openCashAccount(2000)
+            assertEquals(listOf(SetupStep.CATEGORIES), repository.steps.first { it.size == 1 })
+            // Without a way to create a cash account, only to give withdrawals a category
+            val withdrawal = LedgerTransaction(3, today, -100, accountId = 1, methodLabel = "GAA")
+            source.ledger.value = ledger.copy(transactions = ledger.transactions + withdrawal)
+            val withoutAccounts = SetupRepository(source, categories, store, backgroundScope)
+            val steps = withoutAccounts.steps.first()
+            assertEquals(listOf(SetupStep.CASH, SetupStep.CATEGORIES), steps)
+            assertEquals(listOf(3L), withoutAccounts.cashWithdrawals.first()!!.transactionIds)
         }
     }
 }

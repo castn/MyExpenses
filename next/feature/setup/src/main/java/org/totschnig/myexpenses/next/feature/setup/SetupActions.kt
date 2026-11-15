@@ -64,7 +64,7 @@ interface PayeeCardActions {
     fun later(card: PayeeCard)
 }
 
-/** What the user can do with the cash withdrawals in the setup, see [CashCard] */
+/** What the user can do in the cash step, see [CashCard] */
 interface CashActions {
 
     /** The category picker is opened for the cash withdrawals, its choice shows on the card */
@@ -82,11 +82,12 @@ interface CashActions {
     /**
      * The cash withdrawals so far get the category of [card] ("Next"). With [balance], what the
      * user holds in cash now in minor units of the home currency, a cash account is created for
-     * later ones; otherwise they get the category too.
+     * later ones; otherwise they get the category too. Without withdrawals only the cash account
+     * is created, if the user wants one.
      */
     fun keepCash(card: CashCard, balance: Long?)
 
-    /** The cash withdrawals come again after the payees ("Später") */
+    /** The user leaves the cash step for later ("Später"), what was chosen is dropped */
     fun leaveCash()
 }
 

@@ -16,8 +16,8 @@ import org.totschnig.myexpenses.next.data.setup.SetupStep
 
 /**
  * The guided setup after the first start, on a back stack of its own ([SetupKey]): the overview of
- * the steps, the regular incomes, categories by payee up to the target and what that brought, the
- * contracts and the end
+ * the steps, the regular incomes, cash, categories by payee up to the target and what that brought,
+ * the contracts and the end
  *
  * @param currency the home currency, all amounts of the setup are in it
  * @param onClose leaves the setup; it is offered again from the overview unless it was closed
@@ -43,10 +43,11 @@ fun SetupFlow(
     val overview by viewModel.overview.collectAsStateWithLifecycle()
     val backStack = rememberNavBackStack(SetupKey.Start)
     // The step after [step] that is not done, else the end. A step that is over leaves the back
-    // stack, so that back returns to the overview, not to the step.
+    // stack, so that back returns to the overview, not to the step. By the order of the steps,
+    // since one may be gone already, e.g. cash once there is a cash account.
     val goOnAfter = { step: SetupStep? ->
         val steps = overview?.steps.orEmpty()
-        val after = if (step == null) steps else steps.dropWhile { it.step != step }.drop(1)
+        val after = if (step == null) steps else steps.filter { it.step > step }
         val next = after.firstOrNull { it.state != StepState.DONE }?.step
         backStack.add(next?.key() ?: SetupKey.Done)
     }
@@ -120,6 +121,18 @@ fun SetupFlow(
                     section = incomes
                 )
             }
+            entry<SetupKey.Cash> {
+                SetupCashPage(
+                    viewModel = viewModel,
+                    currency = currency,
+                    onBack = { backStack.remove(SetupKey.Cash) },
+                    onEnd = { skipped ->
+                        viewModel.endStep(SetupStep.CASH, skipped)
+                        backStack.remove(SetupKey.Cash)
+                        goOnAfter(SetupStep.CASH)
+                    }
+                )
+            }
             entry<SetupKey.Contracts> {
                 SetupSectionPage(
                     title = stringResource(R.string.next_setup_step_contracts),
@@ -148,6 +161,7 @@ fun SetupFlow(
 
 private fun SetupStep.key(): SetupKey = when (this) {
     SetupStep.INCOME -> SetupKey.Income
+    SetupStep.CASH -> SetupKey.Cash
     SetupStep.CATEGORIES -> SetupKey.Categories
     SetupStep.CONTRACTS -> SetupKey.Contracts
 }

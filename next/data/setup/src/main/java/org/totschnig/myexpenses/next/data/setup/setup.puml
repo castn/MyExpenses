@@ -49,13 +49,13 @@ repository --> queueFn : Memo
 repository --> shareFn : Memo
 repository --> cashFn : Memo
 repository --> categoryRepository : categorize, assign,\ncategorize cash,\nmark unclear, take back
-repository --> cashRepository : open cash account,\ntake back
+repository --> cashRepository : open cash account,\ntake back, has one?
 repository --> decision
 cashRepository --> cashStore
 Ledger --> cashRepository : withdrawals\nto move
 categoryRepository --> categoryStore
 setupContracts --> repository : steps:\nincome, contracts
-store --> repository : progress
+store --> repository : progress\n(cash open again\nwith new withdrawals)
 store --> pace
 store --> offerFn : reminder
 offerFn --> offer

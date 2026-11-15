@@ -7,6 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.totschnig.myexpenses.next.core.model.ledger.CategoryInfo
+import org.totschnig.myexpenses.next.core.model.ledger.CurrencyInfo
 import org.totschnig.myexpenses.next.data.categories.CategoryAnalysis
 import org.totschnig.myexpenses.next.data.categories.CategoryDecisions
 import org.totschnig.myexpenses.next.data.categories.CategoryPlan
@@ -65,8 +66,8 @@ class SetupStatesTest {
         val contracts = SetupContracts.Available(3, incomeSuggestions = 2, incomes = 1)
         val overview = setupOverview(SetupStep.entries, SetupProgress(), queue, contracts)
         assertEquals(SetupStep.INCOME, overview.next)
-        // Two incomes to confirm and the salary
-        assertEquals(listOf(3, 2, 3), overview.steps.map { it.decisions })
+        // Two incomes to confirm and the salary, then one decision on cash
+        assertEquals(listOf(3, 1, 2, 3), overview.steps.map { it.decisions })
     }
 
     @Test
@@ -210,20 +211,33 @@ class SetupStatesTest {
     @Test
     fun keepsCashInAnAccountAtFirstAndFillsInOnlyCertainSuggestions() {
         val certain = analysis(suggestion(7, 10, true), suggestion(8, 10, true))
-        val card = cashCard(cash, certain, canOpenAccount = true)
+        val card = cashCard(cash, certain, canOpenAccount = true)!!
         assertTrue(card.toAccount)
         assertEquals(10L, card.categoryId)
         assertTrue(card.isSuggested)
         // Without a way to create an account, as spending
-        assertFalse(cashCard(cash, certain, canOpenAccount = false).toAccount)
-        val uncertain = cashCard(cash, analysis(suggestion(7, 11, false)), canOpenAccount = true)
+        assertFalse(cashCard(cash, certain, canOpenAccount = false)!!.toAccount)
+        val uncertain = cashCard(cash, analysis(suggestion(7, 11, false)), true)!!
         assertEquals(null, uncertain.categoryId)
         assertEquals(11L, uncertain.offer)
         // What the user picked and typed
-        val draft = cashCard(cash, certain, true, picked = 11, draft = CashDraft(false, "120"))
+        val draft = cashCard(cash, certain, true, picked = 11, draft = CashDraft(false, "120"))!!
         assertEquals(11L, draft.categoryId)
         assertFalse(draft.isSuggested)
         assertFalse(draft.toAccount)
         assertEquals("120", draft.balanceText)
+    }
+
+    @Test
+    fun asksForACashAccountAlsoWithoutWithdrawals() {
+        val card = cashCard(null, null, canOpenAccount = true)!!
+        assertTrue(card.toAccount)
+        // Only what the account holds is needed, no category
+        assertFalse(card.canConfirm(CurrencyInfo.Preview))
+        assertTrue(card.copy(balanceText = "50").canConfirm(CurrencyInfo.Preview))
+        assertTrue(card.copy(toAccount = false).canConfirm(CurrencyInfo.Preview))
+        // Nothing to ask without withdrawals and without a way to create an account
+        assertNull(cashCard(null, null, canOpenAccount = false))
+        assertFalse(cashCard(cash, null, canOpenAccount = false)!!.canConfirm(CurrencyInfo.Preview))
     }
 }

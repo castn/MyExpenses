@@ -28,9 +28,10 @@ import org.totschnig.myexpenses.next.core.ui.rememberMonthFormatter
 import org.totschnig.myexpenses.next.data.transactions.parseAmountText
 
 /**
- * The cash withdrawals: kept in a new cash account, with what the user holds now, or as spending;
- * the withdrawals so far get a category either way. Nothing here decides: "Next" in the bar of the
- * page confirms it, see [CashActions].
+ * How the user keeps cash: in a new cash account, with what the user holds now, or as spending; the
+ * withdrawals so far get a category either way. Without withdrawals ([CashCard.cash] is null) only
+ * whether to create a cash account is asked. Nothing here decides: "Next" in the bar of the page
+ * confirms it, see [CashActions].
  *
  * @param missingTaps see [CardInput.missingTaps]
  * @param onPicked the category picker returned a category, see [PayeeCardActions.picked]
@@ -56,18 +57,22 @@ internal fun CashDecision(
     val missing = CashMissing(
         missingTaps,
         balance = card.toAccount && card.balance(currency) == null,
-        category = card.categoryId == null
+        category = card.cash != null && card.categoryId == null
     )
     val cash = card.cash
     val title = stringResource(R.string.next_setup_cash_title)
     DecisionCard(
         title = title,
-        value = amount(cash.amount),
-        supportingText = stringResource(
-            R.string.next_setup_cash_per_month,
-            amount(cash.perMonth),
-            month.format(cash.since)
-        ),
+        value = cash?.let { amount(it.amount) }.orEmpty(),
+        supportingText = if (cash != null) {
+            stringResource(
+                R.string.next_setup_cash_per_month,
+                amount(cash.perMonth),
+                month.format(cash.since)
+            )
+        } else {
+            stringResource(R.string.next_setup_cash_none_found)
+        },
         leading = {
             PayeeTile(title, logo = null) {
                 Icon(Icons.Outlined.Payments, contentDescription = null)
@@ -79,13 +84,13 @@ internal fun CashDecision(
                 options = listOf(true, false),
                 selected = card.toAccount,
                 onSelect = actions::chooseCashAccount,
-                label = { stringResource(if (it) ACCOUNT_LABEL else SPENDING_LABEL) },
+                label = { stringResource(it.label(hasWithdrawals = cash != null)) },
                 title = stringResource(R.string.next_setup_cash_question)
             ) { toAccount ->
-                if (toAccount) {
-                    AccountAnswer(card, currency, missing, actions, pickCategory)
-                } else {
-                    SpendingAnswer(card, missing, actions, pickCategory)
+                when {
+                    toAccount -> AccountAnswer(card, currency, missing, actions, pickCategory)
+                    cash != null -> SpendingAnswer(card, missing, actions, pickCategory)
+                    else -> Hint(R.string.next_setup_cash_no_account_text)
                 }
             }
         } else {
@@ -94,7 +99,7 @@ internal fun CashDecision(
     }
 }
 
-/** What the cash account holds now, then the category of the withdrawals so far */
+/** What the cash account holds now, then the category of the withdrawals so far, if any */
 @Composable
 private fun AccountAnswer(
     card: CashCard,
@@ -118,7 +123,9 @@ private fun AccountAnswer(
                 trailing = { Text(currency.symbol) }
             )
         }
-        CashCategory(card, R.string.next_setup_cash_so_far, missing, actions, onPick)
+        if (card.cash != null) {
+            CashCategory(card, R.string.next_setup_cash_so_far, missing, actions, onPick)
+        }
     }
 }
 
@@ -191,9 +198,13 @@ private fun Hint(text: Int) {
 internal fun CashCard.balance(currency: CurrencyInfo): Long? =
     parseAmountText(balanceText, currency.fractionDigits)
 
-/** "Next" can confirm: a category, and for a cash account what it holds */
+/** "Next" can confirm: a category for the withdrawals, if any, and for a cash account what it holds */
 internal fun CashCard.canConfirm(currency: CurrencyInfo): Boolean =
-    categoryId != null && (!toAccount || balance(currency) != null)
+    (cash == null || categoryId != null) && (!toAccount || balance(currency) != null)
 
-private val ACCOUNT_LABEL = R.string.next_setup_cash_account
-private val SPENDING_LABEL = R.string.next_setup_cash_spending
+/** The segment: a cash account, else spending, or no cash account when there are no withdrawals */
+private fun Boolean.label(hasWithdrawals: Boolean): Int = when {
+    this -> R.string.next_setup_cash_account
+    hasWithdrawals -> R.string.next_setup_cash_spending
+    else -> R.string.next_setup_cash_no_account
+}

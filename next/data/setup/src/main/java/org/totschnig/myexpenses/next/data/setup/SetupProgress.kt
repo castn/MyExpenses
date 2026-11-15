@@ -5,6 +5,9 @@ enum class SetupStep {
     /** Confirming the regular incomes detected and choosing the salary, see [SetupContracts] */
     INCOME,
 
+    /** How the user keeps cash: in a cash account or as spending, see [SetupCash] */
+    CASH,
+
     /** Categories for the payees with the most money, see [categoryQueue] */
     CATEGORIES,
 

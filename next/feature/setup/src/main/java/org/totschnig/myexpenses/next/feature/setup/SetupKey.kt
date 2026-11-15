@@ -13,6 +13,10 @@ sealed interface SetupKey : NavKey {
     @Serializable
     data object Income : SetupKey
 
+    /** How the user keeps cash, see [CashCard] */
+    @Serializable
+    data object Cash : SetupKey
+
     @Serializable
     data object Categories : SetupKey
 

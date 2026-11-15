@@ -2,10 +2,9 @@
 
 After the first start and the import from the bank, most transactions have no category, and the
 analyses cannot say much yet. The guided setup leads the user through a few decisions that make
-them useful: first the regular incomes and the salary, then categories, by payee and the most money
-first, then the contracts detected. It
-is started from a card on the overview, never on its own, and every step and the whole setup can
-be skipped.
+them useful: first the regular incomes and the salary, then how cash is kept, then categories, by
+payee and the most money first, then the contracts detected. It is started from a card on the
+overview, never on its own, and every step and the whole setup can be skipped.
 
 This module has the logic; the screens are in `:next:feature:setup`. The diagram is the PlantUML
 source [`setup.puml`](setup.puml) next to this file.
@@ -28,15 +27,8 @@ source [`setup.puml`](setup.puml) next to this file.
   of them get it for sure: the card fills in only a certain one.
 - Cash withdrawals (`isCashWithdrawal` of `:next:core:model`, by the booking text of the bank or
   the purpose) are taken out of their payee, e.g. the own bank, and decided on once for all of
-  them in a step of their own (`setupCash`, `SetupRepository.cashWithdrawals`). Without category
-  their money does not count for the target (`CategoryCoverage.cash`), so that putting them off
-  does not make it harder to reach.
-- The cash withdrawals are kept as spending, with a rule for cash for later ones, or in a cash
-  account (`keepCash`, `:next:data:cash`): the user tells what it holds now, and the withdrawals so
-  far keep the category they get, without a correction booking. `suggestionFor(cash, …)` offers the
-  category most of them are suggested, else one named for cash, e.g. "Bargeldabhebung".
-  With a cash account, withdrawals from the day it was created are left out (`cashSince`): they
-  become transfers to it, and deciding on older ones sets no rule for cash.
+  them in the cash step. Without category their money does not count for the target
+  (`CategoryCoverage.cash`), so that putting them off does not make it harder to reach.
 - Debits without counterpart, e.g. Amazon through a payment service, count, but cannot be decided
   on by payee.
 
@@ -53,6 +45,24 @@ comes back (`Categorization`), and an unclear payee is asked about again.
 `automaticShare(ledger, rules, categories, today)` tells what the step brings: of the debits of
 the last three months, how many `CategorySuggester` would categorize without asking if they came
 again.
+
+## Cash step
+
+Between the incomes and the categories the user decides once how to keep cash (`SetupStep.CASH`):
+
+- `setupCash(ledger, cashSince)` gives the cash withdrawals without category
+  (`SetupRepository.cashWithdrawals`), null if there are none.
+- They are kept as spending, with a rule for cash for later ones, or in a cash account
+  (`keepCash`, `:next:data:cash`): the user tells what it holds now, and the withdrawals so far
+  keep the category they get, without a correction booking. `suggestionFor(cash, …)` offers the
+  category most of them are suggested, else one named for cash, e.g. "Bargeldabhebung".
+- With a cash account, withdrawals from the day it was created are left out (`cashSince`): they
+  become transfers to it, and deciding on older ones sets no rule for cash.
+- The step is there unless there is a cash account, also without withdrawals, since they may be on
+  an account not synchronized yet: then only a cash account is offered (`openCashAccount`).
+  Without a way to create one (no `CashRepository`) it is there only for withdrawals.
+- Done, it is open again when withdrawals without category turn up and neither a cash account nor
+  a rule for cash takes them (`SetupRepository.progress`), e.g. after "Kein Bargeldkonto".
 
 ## Income and contracts steps
 

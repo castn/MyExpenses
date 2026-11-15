@@ -235,7 +235,7 @@ internal class CardInput(val always: Boolean, val missingTaps: Int)
 
 /** The bar below the cards: "Later" and "Next", which is always enabled */
 @Composable
-private fun DecisionBar(onNext: () -> Unit, onLater: () -> Unit) {
+internal fun DecisionBar(onNext: () -> Unit, onLater: () -> Unit) {
     IntroBottomBar(
         nextLabel = stringResource(R.string.next_setup_next),
         onNext = onNext,
