@@ -13,6 +13,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.totschnig.myexpenses.db2.checkSealedStatus
 import org.totschnig.myexpenses.db2.createParty
+import org.totschnig.myexpenses.db2.deleteDebt
 import org.totschnig.myexpenses.db2.deleteParty
 import org.totschnig.myexpenses.db2.insertTemplate
 import org.totschnig.myexpenses.db2.instantiateTemplate
@@ -105,27 +106,21 @@ class DebtPersistenceTest : BaseDebtTest() {
         assertThat(saved.currentEquivalentBalance).isEqualTo(2000)
     }
 
-    @Test
-    fun saveDebtThroughTheViewModelEmitsTheId() {
-        val id = viewModel.saveDebt(debt(amount = 100)).await()
-        assertThat(displayDebt(id).amount).isEqualTo(100)
-    }
-
     // Sealing
 
     @Test
     fun closeAndReopenToggleTheSealedFlag() {
         val id = saveDebt(amount = 100)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         assertThat(displayDebt(id).isSealed).isTrue()
-        viewModel.reopenDebt(id)
+        reopenDebt(id)
         assertThat(displayDebt(id).isSealed).isFalse()
     }
 
     @Test
     fun sealedDebtRefusesAnEdit() {
         val id = saveDebt(amount = 100, label = "Before")
-        viewModel.closeDebt(id)
+        closeDebt(id)
         assertThrows(SQLiteConstraintException::class.java) {
             repository.saveDebt(debt(id = id, amount = 200, label = "After"))
         }
@@ -136,8 +131,8 @@ class DebtPersistenceTest : BaseDebtTest() {
     @Test
     fun reopenedDebtCanBeEditedAgain() {
         val id = saveDebt(amount = 100)
-        viewModel.closeDebt(id)
-        viewModel.reopenDebt(id)
+        closeDebt(id)
+        reopenDebt(id)
         repository.saveDebt(debt(id = id, amount = 200))
         assertThat(displayDebt(id).amount).isEqualTo(200)
     }
@@ -145,7 +140,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     @Test
     fun sealedDebtAcceptsAChangeOfTheEquivalentAmountAlone() {
         val id = saveDebt(amount = 100, currency = FOREIGN, equivalentAmount = 200)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         val count = contentResolver.update(
             debtUri(id),
             ContentValues(1).apply { put(KEY_EQUIVALENT_AMOUNT, 300) },
@@ -191,7 +186,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     @Test
     fun sealedDebtRefusesANewTransaction() {
         val id = saveDebt(amount = 100)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         assertThrows(SQLiteConstraintException::class.java) {
             insertLinked(accountId, 50, id)
         }
@@ -201,7 +196,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     fun sealedDebtRefusesAChangeOfALinkedTransaction() {
         val id = saveDebt(amount = 100)
         val transactionId = insertLinked(accountId, 50, id)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         assertThrows(SQLiteConstraintException::class.java) {
             contentResolver.update(
                 ContentUris.withAppendedId(TransactionProvider.TRANSACTIONS_URI, transactionId),
@@ -219,7 +214,7 @@ class DebtPersistenceTest : BaseDebtTest() {
         val open = saveDebt(amount = 100, label = "Open")
         val onSealed = insertLinked(accountId, 50, sealed)
         val onOpen = insertLinked(accountId, 50, open)
-        viewModel.closeDebt(sealed)
+        closeDebt(sealed)
 
         assertThrows(SQLiteConstraintException::class.java) {
             repository.updateTransaction(
@@ -239,7 +234,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     fun sealedDebtRefusesDeletingOrVoidingALinkedTransaction() {
         val id = saveDebt(amount = 100)
         val transactionId = insertLinked(accountId, 50, id)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         assertThrows(SQLiteConstraintException::class.java) {
             repository.deleteTransaction(transactionId)
         }
@@ -255,7 +250,7 @@ class DebtPersistenceTest : BaseDebtTest() {
         val open = saveDebt(amount = 100, label = "Open")
         val onSealed = insertLinked(accountId, 50, sealed)
         val onOpen = insertLinked(accountId, 50, open)
-        viewModel.closeDebt(sealed)
+        closeDebt(sealed)
 
         fun status(id: Long) = runBlocking {
             repository.checkSealedStatus(listOf(id), withTransfer = false).getOrThrow()
@@ -270,7 +265,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     fun checkSealedStatusOfASplitSeesASealedDebtOnAPart() = runBlocking {
         val id = saveDebt(amount = 100)
         val split = insertSplitWithLinkedPart(accountId, id)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         val status = repository.checkSealedStatus(listOf(split), withTransfer = false)
         assertThat(status.getOrThrow().hasSealedDebt).isTrue()
     }
@@ -279,7 +274,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     fun markAsExportedPassesASealedDebtAndLeavesItSealed() {
         val id = saveDebt(amount = 100)
         val transactionId = insertLinked(accountId, 50, id)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         repository.markAsExported(accountId, null)
         contentResolver.query(
             ContentUris.withAppendedId(TransactionProvider.TRANSACTIONS_URI, transactionId),
@@ -300,7 +295,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     fun deleteDebtKeepsTransactionsAndUnlinksThem() {
         val id = saveDebt(amount = 100)
         val transactionId = insertLinked(accountId, 50, id)
-        assertThat(viewModel.deleteDebt(id).await()).isTrue()
+        assertThat(repository.deleteDebt(id)).isTrue()
         assertThat(loadDebts(showSealed = true)).isEmpty()
         assertThat(linkOf(transactionId)).isNull()
         assertThat(amountOf(transactionId)).isEqualTo(50)
@@ -308,7 +303,7 @@ class DebtPersistenceTest : BaseDebtTest() {
 
     @Test
     fun deleteDebtOfUnknownIdReportsFalse() {
-        assertThat(viewModel.deleteDebt(4711).await()).isFalse()
+        assertThat(repository.deleteDebt(4711)).isFalse()
     }
 
     @Test
@@ -317,10 +312,10 @@ class DebtPersistenceTest : BaseDebtTest() {
         val other = saveDebt(amount = 100, label = "Other sealed")
         val transactionId = insertLinked(accountId, 50, id)
         val otherTransactionId = insertLinked(accountId, 50, other)
-        viewModel.closeDebt(id)
-        viewModel.closeDebt(other)
+        closeDebt(id)
+        closeDebt(other)
 
-        assertThat(viewModel.deleteDebt(id).await()).isTrue()
+        assertThat(repository.deleteDebt(id)).isTrue()
 
         assertThat(linkOf(transactionId)).isNull()
         assertThat(linkOf(otherTransactionId)).isEqualTo(other)
@@ -339,7 +334,7 @@ class DebtPersistenceTest : BaseDebtTest() {
             null
         )
 
-        assertThat(viewModel.deleteDebt(id).await()).isTrue()
+        assertThat(repository.deleteDebt(id)).isTrue()
 
         assertThat(linkOf(transactionId)).isNull()
         contentResolver.query(accountUri, arrayOf(KEY_SEALED), null, null, null)!!.use {
@@ -352,7 +347,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     fun deleteAccountWithTransactionsOnASealedDebtIsRefused() {
         val id = saveDebt(amount = 100)
         val transactionId = insertLinked(accountId, 50, id)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         val result = viewModel.deleteAccountsInternal(longArrayOf(accountId))
         assertThat(result.exceptionOrNull()).isInstanceOf(AccountSealedException::class.java)
         assertThat(repository.transactionExists(transactionId)).isTrue()
@@ -373,7 +368,7 @@ class DebtPersistenceTest : BaseDebtTest() {
     fun deletingThePayeeDeletesItsDebtsEvenSealedAndUnlinksTheTransactions() {
         val id = saveDebt(amount = 100)
         val transactionId = insertLinked(accountId, 50, id)
-        viewModel.closeDebt(id)
+        closeDebt(id)
         repository.deleteParty(payee)
         assertThat(loadDebts(showSealed = true)).isEmpty()
         assertThat(linkOf(transactionId)).isNull()
@@ -385,7 +380,7 @@ class DebtPersistenceTest : BaseDebtTest() {
         val open = saveDebt(amount = 100, label = "Open")
         val sealed = saveDebt(amount = 100, label = "Sealed")
         val transactionId = insertLinked(accountId, 50, sealed)
-        viewModel.closeDebt(sealed)
+        closeDebt(sealed)
 
         PartyListViewModel(application, SavedStateHandle())
             .also { application.injector.inject(it) }
@@ -410,7 +405,7 @@ class DebtPersistenceTest : BaseDebtTest() {
             debtId = id
         ).data.id
         assertThat(repository.loadTemplate(templateId)!!.data.debtId).isEqualTo(id)
-        assertThat(viewModel.deleteDebt(id).await()).isTrue()
+        assertThat(repository.deleteDebt(id)).isTrue()
         assertThat(repository.loadTemplate(templateId)!!.data.debtId).isNull()
     }
 
@@ -441,7 +436,7 @@ class DebtPersistenceTest : BaseDebtTest() {
             amount = 10,
             debtId = id
         ).data.id
-        viewModel.closeDebt(id)
+        closeDebt(id)
         assertThrows(SQLiteConstraintException::class.java) {
             runBlocking {
                 repository.instantiateTemplate(

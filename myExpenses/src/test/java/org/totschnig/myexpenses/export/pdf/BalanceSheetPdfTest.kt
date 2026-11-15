@@ -10,16 +10,15 @@ import org.totschnig.myexpenses.model.PREDEFINED_NAME_BANK
 import org.totschnig.myexpenses.model.PREDEFINED_NAME_LIABILITY
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.viewmodel.data.BalanceData
-import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.partitionByAccountType
 
 /**
- * Pins the two other documents that are printed. They share the paper and margins of the print
- * preferences and the header and footer, but not the layout.
+ * Pins the balance sheet as it is printed. It shares the paper and margins of the print
+ * preferences and the header and footer with the transaction list, but not the layout.
  */
 @RunWith(AndroidJUnit4::class)
-class BalanceSheetAndDebtPdfTest : BasePdfTest() {
+class BalanceSheetPdfTest : BasePdfTest() {
 
     private val date = LocalDate.of(2025, 3, 15)
 
@@ -42,29 +41,6 @@ class BalanceSheetAndDebtPdfTest : BasePdfTest() {
         BalanceSheetPdfGenerator(application)
             .generatePdf(newDestDir(), data, debts, date)
             .toPrinted()
-
-    private fun debt(
-        label: String,
-        payeeId: Long,
-        payeeName: String,
-        amount: Long,
-        sum: Long = 0,
-        equivalentAmount: Long? = null
-    ) = DisplayDebt(
-        id = label.hashCode().toLong(),
-        label = label,
-        description = "",
-        payeeId = payeeId,
-        amount = amount,
-        currency = currencyContext[HOME],
-        date = 0,
-        payeeName = payeeName,
-        sum = sum,
-        equivalentAmount = equivalentAmount
-    )
-
-    private fun debtOverview(vararg groups: List<DisplayDebt>) =
-        DebtOverviewPdfGenerator(application).generatePdf(newDestDir(), groups.toList()).toPrinted()
 
     private val mixedAccounts
         get() = listOf(
@@ -145,50 +121,5 @@ class BalanceSheetAndDebtPdfTest : BasePdfTest() {
         assertThat(balanceSheet(emptyList<FullAccount>().partitionByAccountType()).lines)
             .containsAtLeast("Assets | €0.00", "Liabilities | €0.00", "Net Worth | €0.00")
             .inOrder()
-    }
-
-    // Debt overview
-
-    @Test
-    fun debtOverviewFileAndTitle() {
-        val pdf = debtOverview(listOf(debt("Rent", 1, "Alice", 1000)))
-        assertThat(pdf.file.name).matches("""DebtOverview-\d{8}-\d{6}\.pdf""")
-        assertThat(pdf.texts).contains("Debt Overview")
-    }
-
-    @Test
-    fun debtOverviewSumsPerPayeeAndInTotal() {
-        val pdf = debtOverview(
-            listOf(debt("Rent", 1, "Alice", 1000, sum = 200), debt("Car", 1, "Alice", 500)),
-            listOf(debt("Book", 2, "Bob", -300))
-        )
-        assertThat(pdf.lines).containsAtLeast(
-            "Alice | €13.00",
-            "Rent | €8.00",
-            "Car | €5.00",
-            "Bob | €3.00",
-            "Book | €3.00",
-            "Total | €10.00"
-        ).inOrder()
-    }
-
-    @Test
-    fun debtOverviewUsesTheEquivalentAmountAndKeepsTheSign() {
-        showNegativeSignInPdf()
-        val pdf = debtOverview(
-            listOf(debt("Foreign", 1, "Alice", 1000, equivalentAmount = 2500)),
-            listOf(debt("Book", 2, "Bob", -300))
-        )
-        assertThat(pdf.lines).containsAtLeast(
-            "Foreign | 25.00",
-            "Book | N3.00",
-            "Total | 22.00"
-        ).inOrder()
-        assertThat(pdf.pieces.first { it.text == "N3.00" }.color?.rgb).isEqualTo(EXPENSE_COLOR)
-    }
-
-    @Test
-    fun debtOverviewWithoutDebtsPrintsTheTotal() {
-        assertThat(debtOverview().lines).contains("Total | €0.00")
     }
 }

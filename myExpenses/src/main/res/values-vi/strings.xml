@@ -557,7 +557,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Mở lại</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Đã đóng</string>
     <string name="translated_by">Dịch bởi </string>
     <string name="menu_create_budget">Quỹ mới</string>
     <string name="menu_edit_budget">Sửa quỹ</string>
@@ -572,7 +571,6 @@
     <string name="new_version">Phiên bản mới</string>
     <string name="pref_news_title">Tin tức</string>
     <string name="title_scan_receipt_feature">Quét biên lai</string>
-    <string name="debt_managment">Quản lý nợ</string>
     <string name="ui_refinement">Cải tiến giao diện người dùng</string>
     <string name="bug_fixes" tools:ignore="UnusedResources">Sửa lỗi</string>
     <string name="dialog_title_purge_backups">Thanh lọc các bản sao lưu cũ</string>
@@ -622,9 +620,6 @@
     <string name="synchronization_select_folder_dialog_title">Chọn một thư mục hiện có hoặc tạo một thư mục mới</string>
     <string name="debts">Nợ</string>
     <string name="warning_party_delete_debt">Khi xóa bên này, các khoản nợ được xác định cho nó cũng sẽ bị xóa.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="other">Các %1$s nợ đã %2$d các giao dịch được ánh xạ.</item>
-    </plurals>
     <string name="icons_for_categories">Biểu tượng cho danh mục</string>
     <string name="encrypt_database">Mã hóa cơ sở dữ liệu</string>
     <string name="merge_parties_strategy_group">Các bản sao được nhóm lại thành người phụ thuộc.</string>
@@ -641,7 +636,6 @@
     <string name="pref_attachment_mime_types_title">Các loại MIME được phép cho phần đính kèm</string>
     <string name="attachments">Đính kèm</string>
     <string name="widget_title_budget">Ngân sách của tôi</string>
-    <string name="menu_new_debt">Nợ mới</string>
     <string name="backup_is_encrypted">Tệp sao lưu được mã hóa. Để giải mã nó, bạn cần chỉ định cụm mật khẩu của nó.</string>
     <string name="menu_edit_tag">Chỉnh sửa thẻ</string>
     <string name="scan_result_no_amount">Không tìm thấy số tiền</string>

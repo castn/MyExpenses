@@ -613,7 +613,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Reabrir</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Encerrada</string>
     <string name="warning_synced_account_cannot_be_closed">Uma conta vinculada a um destino de sincronização não pode ser encerrada</string>
     <string name="translated_by">Traduzido por</string>
     <string name="content_description_dates_are_linked">A data do lançamento e a data de valor são atualizadas juntas</string>
@@ -765,14 +764,7 @@
     <string name="new_version">Nova versão</string>
     <string name="pref_news_title">Novidades</string>
     <string name="debt_owes_me">%s me deve</string>
-    <string name="menu_new_debt">Nova dívida</string>
-    <string name="debt_managment">Gestão de dívidas</string>
     <string name="object_sealed_debt">O objeto refere-se a uma dívida encerrada.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">A dívida %1$s tem %2$d transação mapeada.</item>
-        <item quantity="many">A dívida %1$s tem %2$d transações mapeadas.</item>
-        <item quantity="other">A dívida %1$s tem %2$d transações mapeadas.</item>
-    </plurals>
     <string name="warning_party_delete_debt">Ao excluir esse parceiro, as dívidas associadas a ele serão excluídas também.</string>
     <string name="debts">Dívidas</string>
     <string name="debt_I_owe">Eu devo para %s</string>

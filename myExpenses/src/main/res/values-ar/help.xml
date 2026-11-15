@@ -145,7 +145,6 @@
     <string name="help_ManageCategories_expand_collapse"><![CDATA[انقر على أيقونة <img src="ic_expand_more">/<img src="ic_expand_less"> لتوسيع أو طي فئة.]]></string>
     <string name="cab_ManageCategories_create_sub_cat_help_text">يفتح مربع حوار لإنشاء فئة فرعية جديدة تحت الفئة المحددة. يمكن أن تتداخل الفئات الفرعية بعمق غير محدود.</string>
     <string name="cab_ManageCategories_move_help_text">يمكن نقل أي فئة (مع فئاتها الفرعية) إلى فئة رئيسية جديدة. يمكن تحويل الفئات الفرعية إلى فئات رئيسية.</string>
-    <string name="menu_show_all_help_text">الديون التي أُغلقت أو سُددت (رصيدها صفر) تظهر فقط إذا تم تحديد هذا الخيار.</string>
     <string name="help_debt_managment">ربط الديون بالأطراف، فحص قائمة المعاملات، وحساب الرصيد المتبقي.</string>
     <string name="help_ManageCategories_manage_context">انقر على إدخال لعرض قائمة السياق الخاصة به. اضغط مطولًا لبدء التحديد المتعدد.</string>
     <string name="form_split_parts_heading_help_text_1">استخدم أيقونة + لإدخال العديد من الأجزاء المقسمة حسب الحاجة.</string>
@@ -159,10 +158,7 @@
     <string name="menu_BudgetActivity_rollover_help_text">إذا أنفقت أقل أو أكثر من ميزانيتك، يمكنك ترحيل الفرق إلى الفترة التالية، بحيث يزيد أو ينقص المبلغ المتاح هناك. هناك ثلاثة خيارات:</string>
     <string name="menu_BudgetActivity_rollover_total">يُرحّل المتبقي للميزانية الإجمالية فقط، بحيث تتأثر الميزانية الإجمالية للفترة التالية فقط.</string>
     <string name="menu_BudgetActivity_rollover_edit">يتيح هذا الخيار تهيئة الترحيل بدقة. على سبيل المثال، يمكنك ضبط ترحيلات جزئية لبعض الفئات أو الفئات الفرعية، وترحيل الجزء المتبقي على الميزانية الإجمالية.</string>
-    <string name="cab_debts_help_text">تتيح هذه القائمة الفرعية تعريف ديون جديدة مرتبطة بالطرف المحدد، وإدارة الديون الموجودة: فحص سجل المعاملات، الرصيد المتبقي، وتعديل، إغلاق، أو حذف الديون.</string>
-    <string name="form_DebtEdit_amount_help_text">أدخل المبلغ الأصلي للدين. تقلل أو تزيد المعاملات المرتبطة بالدين من الرصيد. استخدم المفتاح للتمييز بين الديون التي تدين بها والديون المستحقة لك. إذا اخترت عملة غير العملة الرئيسية، يظهر الدين فقط في الحسابات بنفس العملة.</string>
     <string name="cab_MyExpenses_select_help_text">يمكن بدء التحديد المتعدد باختيار هذا الأمر، أو بالضغط المطول على إدخال في القائمة.</string>
-    <string name="debt_help_overflow">لكل دين، استخدم القائمة في الزاوية العلوية اليمنى لتعديله، إغلاقه، حذفه، أو مشاركته. يمكن إدراج الديون بالعملات الأجنبية اختياريًا بمبالغ مكافئة بالعملة الرئيسية.</string>
     <string name="menu_type_filter_help_text">عند تفعيل هذا الخيار، يمكنك اختيار عرض فئات المصروفات، الإيرادات، أو التحويلات فقط.</string>
     <string name="menu_aggregate_neutral_categories_help_text">تُحسب المعاملات المرتبطة بفئات الإيرادات دائمًا كإيرادات، والمرتبطة بفئات المصروفات دائمًا كمصروفات. يتيح هذا الخيار تهيئة كيفية احتساب المعاملات المرتبطة ب relaxes categories: افتراضيًا، إذا كانت إيجابية تُعتبر إيرادات، وإذا كانت سلبية تُعتبر مصروفات. لكن إذا تم تفعيل هذا الخيار، تُدرج دائمًا في مجموعي الإيرادات والمصروفات.</string>
     <string name="dynamic_exchange_rate_help_text_1">إذا تم تهيئة حساب بالعملة الأجنبية لاستخدام أسعار صرف ديناميكية، يمكنك تعيين مبلغ مكافئ محدد لكل معاملة.</string>
@@ -175,14 +171,11 @@
     <string name="cab_PriceHistory_download_help_text">تنزيل السعر للتاريخ المحدد من المزود المُهيأ. بعض المزودين لا يوفرون أسعارًا لكل تاريخ، مثل عطلات نهاية الأسبوع أو الأعياد، ويعيدون بدلاً من ذلك سعرًا سابقًا.</string>
     <string name="cab_PriceHistory_add_help_text">إدخال السعر يدويًا للتاريخ المحدد. السعر المقدم من المستخدم له الأولوية على الأسعار المنزلة.</string>
     <string name="menu_archive_help_text">بعد تحديد نطاق زمني، تُجمّع جميع المعاملات لهذه الفترة في معاملة أرشيف ملخصة. يؤدي ذلك إلى تنظيف قائمة المعاملات، لكن يمكن فحص المعاملات في الأرشيف، وإذا لزم الأمر، فك تجميعها مجددًا.</string>
-    <string name="form_DebtEdit_date_help_text">أدخل تاريخ نشوء الدين.</string>
     <string name="menu_BudgetActivity_rollover_categories">يُرحّل المتبقي لكل فئة، ويؤثر على التخصيص المقابل في الفترة التالية.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_1">تستند <b>القيمة الأولية</b> إلى السعر المحدد في خصائص الحساب.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_2">تُحسب <b>مجموعات الإيرادات والمصروفات</b> باستخدام المبالغ المكافئة المحددة لكل معاملة.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_3">تستند <b>القيمة الحالية</b> إلى أحدث سعر صرف لعملة الحساب.</string>
-    <string name="form_DebtEdit_label_help_text">تتيح التسمية اختيار الدين في نموذج المعاملات لتعليم معاملة كدفعة مقدمة.</string>
     <string name="menu_parent_category_selection_help_text">يتيح هذا الخيار تخصيص النقر على فئة لها فئات فرعية: إذا تم تحديده، يختار النقر القصير الفئة؛ إذا لم يتم تحديده، يوسع/يطوي النقر القصير الفئة. في الحالة الأخيرة، يكون التحديد متاحًا من قائمة السياق.</string>
-    <string name="help_DebtOverview_info">انقر على إدخال لتوسيعه/طيه.</string>
     <string name="menu_chart_help_text">تبديل رؤية المخطط.</string>
     <string name="cab_ManageCategories_merge_help_text">يمكن دمج الفئات من نفس النوع.</string>
     <string name="help_ManageTags_context_menu_info">اضغط على أيقونة &lt;img src=more&gt; لتعديل أو تعيين لون أو حذف الوسم.</string>

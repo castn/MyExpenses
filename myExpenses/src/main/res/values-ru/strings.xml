@@ -622,7 +622,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Открыть вновь </string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Закрыт</string>
     <string name="warning_synced_account_cannot_be_closed">Счёт, связанный с сервером синхронизации, не может быть закрыт</string>
     <string name="translated_by">Перевод</string>
     <string name="content_description_dates_are_linked">Дата бронирования и дата стоимости обновятся вместе</string>
@@ -736,23 +735,15 @@
     <string name="stability_improvements">Улучшение стабильности</string>
     <string name="new_version">Новая версия</string>
     <string name="pref_news_title">Новости</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Долг %1$s имеет %2$d сопоставленную операцию.</item>
-        <item quantity="few">Долг %1$s имеет %2$d сопоставленные операции.</item>
-        <item quantity="many">Долг %1$s имеет %2$d сопоставленных операций.</item>
-        <item quantity="other">Долг %1$s имеет %2$d сопоставленных операций.</item>
-    </plurals>
     <string name="account_widget_configuration_sum_total">Включить будущие операции</string>
     <string name="warning_link_transfer">Две выбранные транзакции будут связаны как перевод. Информация о контрагенте и категории будет удалена.</string>
     <string name="warning_party_delete_debt">При удалении этого контрагента также будут удалены все связанные с ним долги.</string>
     <string name="merge_parties_select">Выберите имя контрагента после объединения</string>
     <string name="account_widget_configuration">Настройка виджета счета</string>
-    <string name="debt_managment">Управление долгом</string>
     <string name="object_sealed_debt">Объект относится к закрытому долгу.</string>
     <string name="debts">Долги</string>
     <string name="debt_I_owe">Я должен %s</string>
     <string name="debt_owes_me">%s должен мне</string>
-    <string name="menu_new_debt">Новый долг</string>
     <string name="ui_refinement">Усовершенствование пользовательского интерфейса</string>
     <string name="backup_save_to_sync_backend">Сохранить в %s</string>
     <string name="request_for_invoice">Запрос счета-фактуры</string>

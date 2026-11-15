@@ -641,7 +641,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">إعادة فتح</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">تم الإغلاق</string>
     <string name="warning_synced_account_cannot_be_closed">لا يمكن إغلاق حساب مرتبط بخلفية مزامنة</string>
     <string name="translated_by">مت الترجمة بواسطة</string>
     <string name="content_description_dates_are_linked">يتم تحديث تاريخ الحجز وتاريخ القيمة معاً</string>
@@ -787,7 +786,6 @@
     <string name="warning_link_transfer">سيتم ربط المعاملتين المحددتين كتحويل. سيتم تجاهل معلومات المدفوع له/ الدافع والفئة.</string>
     <string name="single_feature_info">بدلاً من ذلك ، يمكنك شراء وصول غير محدود إلى هذه الميزة فقط.</string>
     <string name="account_deleted">تم حذف الحساب</string>
-    <string name="debt_managment">إدارة الديون</string>
     <string name="dialog_title_purge_backups">حذف النسخ الاحتياطية القديمة</string>
     <string name="icons_for_categories">ايقونات الفئات</string>
     <string name="contrib_feature_category_tree_label">التصنيفات لأكثر من 2 مستوي</string>
@@ -796,14 +794,6 @@
     <string name="search_account">البحث عن حساب</string>
     <string name="content_description_remove_icon">إزالة الرمز</string>
     <string name="warning_party_delete_debt">عند حذف هذا الطرف يتم حذف الديون المحددة له أيضا.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="zero">الدين %1$s ليس لديه أي معاملات مرتبطة.</item>
-        <item quantity="one">الدين %1$s لديه معاملة مرتبطة واحدة.</item>
-        <item quantity="two">الدين %1$s لديه معاملتان مرتبطتان.</item>
-        <item quantity="few">الدين %1$s لديه %2$d معاملات مرتبطة.</item>
-        <item quantity="many">الدين %1$s لديه %2$d معاملة مرتبطة.</item>
-        <item quantity="other">الدين %1$s لديه %2$d معاملة مرتبطة.</item>
-    </plurals>
     <string name="title_activity_debt_overview">نظرة عامة على الديون</string>
     <string name="setup_completed">اكتمل الإعداد</string>
     <string name="menu_parent_category_selection">حدد الفئة الأصل بنقرة قصيرة</string>
@@ -827,7 +817,6 @@
     <string name="dialog_contrib_usage_limit_with_dialog">مع حالة الترخيص الحالية (%1$s)، سيتم عرض هذا الحوار عند كل استخدام.</string>
     <string name="cb_label_merge_accounts">دمج الحسابات</string>
     <string name="debt_I_owe">أنا مدين ل %s</string>
-    <string name="menu_new_debt">دين جديد</string>
     <plurals name="import_categories_icons_updated">
         <item quantity="zero">لم يتم تحديث أي فئة مع أيقونة.</item>
         <item quantity="one">تم تحديث فئة واحدة مع أيقونة.</item>

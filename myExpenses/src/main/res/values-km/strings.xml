@@ -567,7 +567,6 @@
     <string name="joining_or">ឬ</string>
     <string name="menu_close">បិទ</string>
     <string name="menu_reopen">បើកឡើងវិញ</string>
-    <string name="content_description_closed">បានបិទ</string>
     <string name="warning_synced_account_cannot_be_closed">គណនីដែលបានភ្ជាប់ទៅផ្នែកខាងក្រោយធ្វើសមកាលកម្មមិនអាចបិទបានទេ</string>
     <string name="translated_by">បកប្រែដោយ</string>
     <string name="content_description_dates_are_linked">កាលបរិច្ឆេទកត់ត្រា និងកាលបរិច្ឆេទតម្លៃត្រូវបានធ្វើបច្ចុប្បន្នភាពជាមួយគ្នា</string>
@@ -677,17 +676,12 @@
     <string name="performance_enhancement" tools:ignore="UnusedResources">ការបង្កើនប្រសិទ្ធភាព</string>
     <string name="stability_improvements" tools:ignore="UnusedResources">ការកែលម្អស្ថិរភាព</string>
     <string name="new_version">កំណែថ្មី</string>
-    <string name="menu_new_debt">បំណុលថ្មី</string>
     <string name="debt_owes_me">%s ជំពាក់ខ្ញុំ</string>
     <string name="debt_I_owe">ខ្ញុំជំពាក់ %s</string>
     <string name="debt">បំណុល</string>
     <string name="debts">បំណុល</string>
     <string name="warning_party_delete_debt">នៅពេលលុបភាគីនេះ បំណុលដែលបានកំណត់សម្រាប់ភាគីនោះនឹងត្រូវលុបចោលផងដែរ។</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="other">បំណុល "%1$s" មានប្រតិបត្តិការភ្ជាប់ %2$d។</item>
-    </plurals>
     <string name="object_sealed_debt">វត្ថុយោងទៅកាន់បំណុលដែលបានបិទ។</string>
-    <string name="debt_managment">ការគ្រប់គ្រងបំណុល</string>
     <string name="title_activity_debt_overview">ទិដ្ឋភាពទូទៅនៃបំណុល</string>
     <string name="cb_label_merge_accounts">បញ្ចូលគណនីចូលគ្នា</string>
     <string name="pref_mlkit_script_title">អត្ថបទស្គ្រីបសម្រាប់ MlKit</string>

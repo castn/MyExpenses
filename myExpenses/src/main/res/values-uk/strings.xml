@@ -629,7 +629,6 @@
     <string name="new_version">Нова версія</string>
     <string name="pref_news_title">Новини</string>
     <string name="title_scan_receipt_feature">Сканувати квитанцію</string>
-    <string name="debt_managment">Управління боргом</string>
     <string name="ui_refinement">Доопрацювання користувацького інтерфейсу</string>
     <string name="add_shortcut">Додати скорочення</string>
     <string name="content_description_download_exchange_rate">Завантажити курс обміну валют</string>
@@ -685,10 +684,8 @@
     <string name="sync_backend_is_not_encrypted">Віддалена серверна частина не зашифрована.</string>
     <string name="debt_owes_me">%s винен мені</string>
     <string name="menu_reopen">Перевідкрити</string>
-    <string name="menu_new_debt">Новий борг</string>
     <string name="debt_I_owe">Я винен %s</string>
     <string name="debts">Борги</string>
-    <string name="content_description_closed">Зачинено</string>
     <string name="translated_by">Переклали</string>
     <string name="content_description_remove_icon">Видалити піктограму</string>
     <string name="dialog_contrib_trial_info_play">Ця безкоштовна пробна версія ніколи не буде перетворена на будь-який тип підписки.</string>
@@ -829,12 +826,6 @@
     <string name="pref_attachment_mime_types_title">Дозволені типи MIME для вкладень</string>
     <string name="pref_unmapped_transaction_as_transfer_title">Незіставлені транзакції</string>
     <string name="pref_csv_export_category_separator_summary">Роздільник між рівнями ієрархії категорій</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Борг %1$s має %2$d зіставлену транзакцію.</item>
-        <item quantity="few">Борг %1$s має %2$d зіставлені транзакції.</item>
-        <item quantity="many">Борг %1$s має %2$d зіставлених транзакцій.</item>
-        <item quantity="other">Борг %1$s має %2$d зіставлених транзакцій.</item>
-    </plurals>
     <plurals name="import_categories_icons_updated">
         <item quantity="one">Оновлено значок для %1$d категорії.</item>
         <item quantity="few">Оновлено значок для %1$d категорій.</item>

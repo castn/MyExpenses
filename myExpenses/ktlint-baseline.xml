@@ -1682,45 +1682,6 @@
         <error line="173" column="32" source="standard:wrapping" />
         <error line="180" column="21" source="standard:wrapping" />
     </file>
-    <file name="src/main/java/org/totschnig/myexpenses/activity/DebtActivity.kt">
-        <error line="21" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="24" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="33" column="32" source="standard:wrapping" />
-        <error line="37" column="11" source="standard:wrapping" />
-        <error line="37" column="28" source="standard:wrapping" />
-        <error line="56" column="19" source="standard:function-signature" />
-        <error line="56" column="38" source="standard:function-signature" />
-        <error line="56" column="80" source="standard:function-signature" />
-        <error line="56" column="100" source="standard:max-line-length" />
-        <error line="56" column="104" source="standard:function-signature" />
-        <error line="75" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="104" column="47" source="standard:argument-list-wrapping" />
-        <error line="127" column="1" source="standard:indent" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/activity/DebtEdit.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="25" column="18" source="standard:class-signature" />
-        <error line="25" column="34" source="standard:class-signature" />
-        <error line="62" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="94" column="1" source="standard:no-blank-line-before-rbrace" />
-        <error line="143" column="80" source="standard:multiline-if-else" />
-        <error line="144" column="21" source="standard:multiline-if-else" />
-        <error line="144" column="22" source="standard:wrapping" />
-        <error line="145" column="33" source="standard:wrapping" />
-        <error line="173" column="1" source="standard:no-blank-line-before-rbrace" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/activity/DebtOverview.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="82" column="24" source="standard:multiline-if-else" />
-        <error line="85" column="21" source="standard:multiline-if-else" />
-        <error line="109" column="21" source="standard:multiline-if-else" />
-        <error line="158" column="65" source="standard:function-expression-body" />
-        <error line="179" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="188" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="208" column="44" source="standard:trailing-comma-on-declaration-site" />
-        <error line="266" column="44" source="standard:trailing-comma-on-declaration-site" />
-        <error line="326" column="1" source="standard:no-consecutive-blank-lines" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/DeepLinkActivity.kt">
         <error line="20" column="23" source="standard:comment-spacing" />
         <error line="32" column="33" source="standard:argument-list-wrapping" />
@@ -2166,10 +2127,10 @@
         <error line="275" column="68" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/ManageParties.kt">
-        <error line="29" column="17" source="standard:no-multi-spaces" />
-        <error line="78" column="68" source="standard:function-expression-body" />
-        <error line="84" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="88" column="1" source="standard:blank-line-between-when-conditions" />
+        <error line="26" column="17" source="standard:no-multi-spaces" />
+        <error line="75" column="68" source="standard:function-expression-body" />
+        <error line="81" column="1" source="standard:blank-line-between-when-conditions" />
+        <error line="85" column="1" source="standard:blank-line-between-when-conditions" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/ManageStaleImages.kt">
         <error line="32" column="50" source="standard:argument-list-wrapping" />
@@ -2831,47 +2792,6 @@
         <error line="20" column="24" source="standard:trailing-comma-on-declaration-site" />
         <error line="20" column="25" source="standard:class-signature" />
         <error line="33" column="37" source="standard:trailing-comma-on-call-site" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/compose/Debt.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="65" column="39" source="standard:trailing-comma-on-declaration-site" />
-        <error line="76" column="42" source="standard:argument-list-wrapping" />
-        <error line="76" column="73" source="standard:argument-list-wrapping" />
-        <error line="76" column="100" source="standard:argument-list-wrapping" />
-        <error line="76" column="101" source="standard:argument-list-wrapping" />
-        <error line="76" column="101" source="standard:max-line-length" />
-        <error line="100" column="44" source="standard:trailing-comma-on-declaration-site" />
-        <error line="102" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="114" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="166" column="101" source="standard:max-line-length" />
-        <error line="171" column="61" source="standard:multiline-if-else" />
-        <error line="172" column="41" source="standard:multiline-if-else" />
-        <error line="186" column="29" source="standard:multiline-if-else" />
-        <error line="188" column="29" source="standard:multiline-if-else" />
-        <error line="191" column="29" source="standard:multiline-if-else" />
-        <error line="192" column="30" source="standard:multiline-if-else" />
-        <error line="197" column="29" source="standard:multiline-if-else" />
-        <error line="199" column="29" source="standard:multiline-if-else" />
-        <error line="211" column="101" source="standard:max-line-length" />
-        <error line="274" column="45" source="standard:trailing-comma-on-declaration-site" />
-        <error line="282" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="330" column="16" source="standard:argument-list-wrapping" />
-        <error line="330" column="33" source="standard:argument-list-wrapping" />
-        <error line="330" column="38" source="standard:argument-list-wrapping" />
-        <error line="330" column="45" source="standard:argument-list-wrapping" />
-        <error line="330" column="50" source="standard:argument-list-wrapping" />
-        <error line="333" column="16" source="standard:argument-list-wrapping" />
-        <error line="333" column="33" source="standard:argument-list-wrapping" />
-        <error line="333" column="39" source="standard:argument-list-wrapping" />
-        <error line="333" column="45" source="standard:comma-spacing" />
-        <error line="333" column="45" source="standard:argument-list-wrapping" />
-        <error line="333" column="51" source="standard:argument-list-wrapping" />
-        <error line="336" column="16" source="standard:argument-list-wrapping" />
-        <error line="336" column="33" source="standard:argument-list-wrapping" />
-        <error line="336" column="40" source="standard:argument-list-wrapping" />
-        <error line="336" column="46" source="standard:comma-spacing" />
-        <error line="336" column="46" source="standard:argument-list-wrapping" />
-        <error line="336" column="53" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/compose/ErrorHandling.kt">
         <error line="22" column="5" source="standard:function-signature" />
@@ -4734,33 +4654,6 @@
         <error line="85" column="78" source="standard:function-signature" />
         <error line="85" column="101" source="standard:max-line-length" />
     </file>
-    <file name="src/main/java/org/totschnig/myexpenses/dialog/DebtDetailsDialogFragment.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="33" column="1" source="standard:indent" />
-        <error line="34" column="1" source="standard:indent" />
-        <error line="35" column="1" source="standard:indent" />
-        <error line="36" column="1" source="standard:indent" />
-        <error line="36" column="63" source="standard:argument-list-wrapping" />
-        <error line="36" column="67" source="standard:argument-list-wrapping" />
-        <error line="36" column="84" source="standard:argument-list-wrapping" />
-        <error line="36" column="95" source="standard:argument-list-wrapping" />
-        <error line="36" column="101" source="standard:max-line-length" />
-        <error line="37" column="1" source="standard:indent" />
-        <error line="38" column="1" source="standard:indent" />
-        <error line="39" column="1" source="standard:indent" />
-        <error line="40" column="1" source="standard:indent" />
-        <error line="41" column="1" source="standard:indent" />
-        <error line="41" column="47" source="standard:function-literal" />
-        <error line="41" column="72" source="standard:argument-list-wrapping" />
-        <error line="41" column="78" source="standard:argument-list-wrapping" />
-        <error line="41" column="92" source="standard:argument-list-wrapping" />
-        <error line="41" column="101" source="standard:max-line-length" />
-        <error line="41" column="109" source="standard:argument-list-wrapping" />
-        <error line="41" column="111" source="standard:function-literal" />
-        <error line="42" column="1" source="standard:indent" />
-        <error line="43" column="1" source="standard:indent" />
-        <error line="44" column="1" source="standard:indent" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/dialog/DonateDialogFragment.kt">
         <error line="17" column="1" source="standard:import-ordering" />
     </file>
@@ -5507,28 +5400,6 @@
         <error line="208" column="13" source="standard:multiline-if-else" />
         <error line="218" column="32" source="standard:trailing-comma-on-call-site" />
     </file>
-    <file name="src/main/java/org/totschnig/myexpenses/export/pdf/DebtOverviewPdfGenerator.kt">
-        <error line="30" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="44" column="46" source="standard:trailing-comma-on-declaration-site" />
-        <error line="46" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="51" column="32" source="standard:argument-list-wrapping" />
-        <error line="54" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="58" column="23" source="standard:argument-list-wrapping" />
-        <error line="118" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="119" column="39" source="standard:multiline-if-else" />
-        <error line="120" column="13" source="standard:multiline-if-else" />
-        <error line="130" column="32" source="standard:trailing-comma-on-call-site" />
-        <error line="140" column="23" source="standard:wrapping" />
-        <error line="148" column="9" source="standard:wrapping" />
-        <error line="152" column="22" source="standard:paren-spacing" />
-        <error line="160" column="13" source="standard:wrapping" />
-        <error line="160" column="14" source="standard:argument-list-wrapping" />
-        <error line="161" column="1" source="standard:no-blank-line-before-rbrace" />
-        <error line="165" column="9" source="standard:function-signature" />
-        <error line="166" column="9" source="standard:function-signature" />
-        <error line="166" column="50" source="standard:function-signature" />
-        <error line="167" column="15" source="standard:function-expression-body" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/export/pdf/PdfPrinter.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="86" column="15" source="standard:enum-wrapping" />
@@ -6034,55 +5905,44 @@
         <error line="565" column="22" source="standard:multiline-if-else" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/fragment/PartiesList.kt">
-        <error line="17" column="1" source="standard:import-ordering" />
-        <error line="85" column="21" source="standard:class-signature" />
-        <error line="85" column="33" source="standard:class-signature" />
-        <error line="107" column="68" source="standard:argument-list-wrapping" />
-        <error line="107" column="71" source="standard:argument-list-wrapping" />
-        <error line="107" column="74" source="standard:argument-list-wrapping" />
-        <error line="127" column="54" source="standard:binary-expression-wrapping" />
-        <error line="127" column="101" source="standard:max-line-length" />
-        <error line="130" column="54" source="standard:binary-expression-wrapping" />
-        <error line="130" column="101" source="standard:max-line-length" />
-        <error line="161" column="56" source="standard:class-signature" />
-        <error line="189" column="41" source="standard:function-signature" />
-        <error line="214" column="36" source="standard:argument-list-wrapping" />
-        <error line="214" column="63" source="standard:argument-list-wrapping" />
-        <error line="222" column="25" source="standard:multiline-if-else" />
-        <error line="223" column="69" source="standard:multiline-if-else" />
-        <error line="244" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="249" column="86" source="standard:argument-list-wrapping" />
-        <error line="249" column="89" source="standard:argument-list-wrapping" />
-        <error line="254" column="83" source="standard:argument-list-wrapping" />
-        <error line="254" column="86" source="standard:argument-list-wrapping" />
-        <error line="278" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="278" column="43" source="standard:wrapping" />
-        <error line="282" column="43" source="standard:wrapping" />
-        <error line="285" column="29" source="standard:wrapping" />
-        <error line="295" column="60" source="standard:argument-list-wrapping" />
-        <error line="298" column="53" source="standard:argument-list-wrapping" />
-        <error line="298" column="75" source="standard:argument-list-wrapping" />
-        <error line="298" column="100" source="standard:argument-list-wrapping" />
-        <error line="298" column="101" source="standard:argument-list-wrapping" />
-        <error line="298" column="101" source="standard:max-line-length" />
-        <error line="345" column="1" source="standard:indent" />
-        <error line="345" column="79" source="standard:multiline-if-else" />
-        <error line="345" column="86" source="standard:multiline-if-else" />
-        <error line="437" column="57" source="standard:function-signature" />
-        <error line="462" column="1" source="standard:indent" />
-        <error line="463" column="62" source="standard:trailing-comma-on-call-site" />
-        <error line="511" column="23" source="standard:wrapping" />
-        <error line="511" column="42" source="standard:wrapping" />
-        <error line="514" column="13" source="standard:wrapping" />
-        <error line="546" column="37" source="standard:multiline-if-else" />
-        <error line="550" column="37" source="standard:multiline-if-else" />
-        <error line="563" column="46" source="standard:function-expression-body" />
-        <error line="580" column="83" source="standard:function-expression-body" />
-        <error line="584" column="86" source="standard:function-expression-body" />
-        <error line="601" column="29" source="standard:multiline-if-else" />
-        <error line="624" column="31" source="standard:wrapping" />
-        <error line="624" column="58" source="standard:wrapping" />
-        <error line="627" column="21" source="standard:wrapping" />
+        <error line="72" column="21" source="standard:class-signature" />
+        <error line="72" column="33" source="standard:class-signature" />
+        <error line="88" column="68" source="standard:argument-list-wrapping" />
+        <error line="88" column="71" source="standard:argument-list-wrapping" />
+        <error line="88" column="74" source="standard:argument-list-wrapping" />
+        <error line="108" column="54" source="standard:binary-expression-wrapping" />
+        <error line="108" column="101" source="standard:max-line-length" />
+        <error line="111" column="54" source="standard:binary-expression-wrapping" />
+        <error line="111" column="101" source="standard:max-line-length" />
+        <error line="138" column="56" source="standard:class-signature" />
+        <error line="166" column="41" source="standard:function-signature" />
+        <error line="190" column="36" source="standard:argument-list-wrapping" />
+        <error line="190" column="63" source="standard:argument-list-wrapping" />
+        <error line="199" column="1" source="standard:blank-line-between-when-conditions" />
+        <error line="204" column="86" source="standard:argument-list-wrapping" />
+        <error line="204" column="89" source="standard:argument-list-wrapping" />
+        <error line="209" column="83" source="standard:argument-list-wrapping" />
+        <error line="209" column="86" source="standard:argument-list-wrapping" />
+        <error line="233" column="1" source="standard:blank-line-between-when-conditions" />
+        <error line="236" column="1" source="standard:no-blank-line-before-rbrace" />
+        <error line="281" column="1" source="standard:indent" />
+        <error line="281" column="79" source="standard:multiline-if-else" />
+        <error line="281" column="86" source="standard:multiline-if-else" />
+        <error line="367" column="57" source="standard:function-signature" />
+        <error line="387" column="1" source="standard:indent" />
+        <error line="388" column="62" source="standard:trailing-comma-on-call-site" />
+        <error line="433" column="23" source="standard:wrapping" />
+        <error line="433" column="42" source="standard:wrapping" />
+        <error line="436" column="13" source="standard:wrapping" />
+        <error line="467" column="33" source="standard:multiline-if-else" />
+        <error line="471" column="33" source="standard:multiline-if-else" />
+        <error line="483" column="46" source="standard:function-expression-body" />
+        <error line="497" column="83" source="standard:function-expression-body" />
+        <error line="501" column="86" source="standard:function-expression-body" />
+        <error line="518" column="29" source="standard:multiline-if-else" />
+        <error line="541" column="31" source="standard:wrapping" />
+        <error line="541" column="58" source="standard:wrapping" />
+        <error line="544" column="21" source="standard:wrapping" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/fragment/StaleImagesList.kt">
         <error line="17" column="1" source="standard:import-ordering" />
@@ -10758,44 +10618,6 @@
         <error line="110" column="86" source="standard:argument-list-wrapping" />
         <error line="110" column="101" source="standard:max-line-length" />
     </file>
-    <file name="src/main/java/org/totschnig/myexpenses/viewmodel/DebtOverViewViewModel.kt">
-        <error line="29" column="20" source="standard:function-signature" />
-        <error line="40" column="22" source="standard:function-signature" />
-        <error line="53" column="26" source="standard:function-signature" />
-        <error line="90" column="72" source="standard:function-literal" />
-        <error line="90" column="101" source="standard:max-line-length" />
-        <error line="90" column="102" source="standard:function-literal" />
-        <error line="92" column="24" source="standard:multiline-if-else" />
-        <error line="94" column="19" source="standard:argument-list-wrapping" />
-        <error line="94" column="35" source="standard:argument-list-wrapping" />
-        <error line="94" column="78" source="standard:binary-expression-wrapping" />
-        <error line="94" column="78" source="standard:argument-list-wrapping" />
-        <error line="94" column="91" source="standard:binary-expression-wrapping" />
-        <error line="94" column="101" source="standard:max-line-length" />
-        <error line="94" column="103" source="standard:argument-list-wrapping" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/viewmodel/DebtViewModel.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="67" column="58" source="standard:function-signature" />
-        <error line="94" column="66" source="standard:argument-list-wrapping" />
-        <error line="97" column="28" source="standard:argument-list-wrapping" />
-        <error line="97" column="38" source="standard:argument-list-wrapping" />
-        <error line="97" column="50" source="standard:argument-list-wrapping" />
-        <error line="97" column="78" source="standard:argument-list-wrapping" />
-        <error line="110" column="65" source="standard:multiline-if-else" />
-        <error line="118" column="24" source="standard:multiline-if-else" />
-        <error line="142" column="54" source="standard:function-signature" />
-        <error line="166" column="11" source="standard:wrapping" />
-        <error line="166" column="12" source="standard:argument-list-wrapping" />
-        <error line="166" column="18" source="standard:argument-list-wrapping" />
-        <error line="171" column="26" source="standard:trailing-comma-on-declaration-site" />
-        <error line="191" column="45" source="standard:binary-expression-wrapping" />
-        <error line="191" column="101" source="standard:max-line-length" />
-        <error line="219" column="1" source="standard:indent" />
-        <error line="220" column="1" source="standard:indent" />
-        <error line="298" column="45" source="standard:trailing-comma-on-declaration-site" />
-        <error line="302" column="43" source="standard:enum-wrapping" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/viewmodel/DistributionViewModel.kt">
         <error line="35" column="23" source="standard:enum-wrapping" />
         <error line="35" column="40" source="standard:enum-wrapping" />
@@ -11219,56 +11041,56 @@
         <error line="39" column="66" source="standard:statement-wrapping" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/viewmodel/PartyListViewModel.kt">
+        <error line="73" column="5" source="standard:class-signature" />
         <error line="74" column="5" source="standard:class-signature" />
+        <error line="74" column="43" source="standard:class-signature" />
         <error line="75" column="5" source="standard:class-signature" />
-        <error line="75" column="43" source="standard:class-signature" />
-        <error line="76" column="5" source="standard:class-signature" />
-        <error line="108" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="118" column="34" source="standard:argument-list-wrapping" />
-        <error line="122" column="74" source="standard:argument-list-wrapping" />
-        <error line="122" column="101" source="standard:max-line-length" />
-        <error line="122" column="102" source="standard:argument-list-wrapping" />
-        <error line="124" column="27" source="standard:argument-list-wrapping" />
-        <error line="124" column="38" source="standard:argument-list-wrapping" />
-        <error line="124" column="53" source="standard:argument-list-wrapping" />
-        <error line="124" column="59" source="standard:argument-list-wrapping" />
-        <error line="125" column="1" source="standard:indent" />
-        <error line="158" column="41" source="standard:multiline-if-else" />
-        <error line="158" column="53" source="standard:multiline-if-else" />
-        <error line="186" column="27" source="standard:wrapping" />
-        <error line="186" column="28" source="standard:argument-list-wrapping" />
-        <error line="186" column="34" source="standard:argument-list-wrapping" />
-        <error line="202" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="216" column="9" source="standard:function-signature" />
-        <error line="217" column="9" source="standard:function-signature" />
-        <error line="218" column="9" source="standard:function-signature" />
-        <error line="218" column="18" source="standard:trailing-comma-on-declaration-site" />
-        <error line="218" column="19" source="standard:function-signature" />
-        <error line="219" column="18" source="standard:function-expression-body" />
-        <error line="227" column="37" source="standard:argument-list-wrapping" />
-        <error line="228" column="69" source="standard:argument-list-wrapping" />
-        <error line="228" column="75" source="standard:argument-list-wrapping" />
-        <error line="240" column="24" source="standard:multiline-if-else" />
-        <error line="244" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="244" column="45" source="standard:wrapping" />
-        <error line="244" column="45" source="standard:argument-list-wrapping" />
-        <error line="245" column="24" source="standard:wrapping" />
-        <error line="245" column="25" source="standard:argument-list-wrapping" />
-        <error line="247" column="43" source="standard:wrapping" />
-        <error line="247" column="43" source="standard:argument-list-wrapping" />
-        <error line="248" column="24" source="standard:wrapping" />
-        <error line="248" column="25" source="standard:argument-list-wrapping" />
-        <error line="277" column="9" source="standard:function-signature" />
-        <error line="278" column="9" source="standard:function-signature" />
-        <error line="279" column="9" source="standard:function-signature" />
-        <error line="279" column="37" source="standard:function-signature" />
-        <error line="338" column="49" source="standard:wrapping" />
-        <error line="340" column="37" source="standard:wrapping" />
-        <error line="353" column="37" source="standard:argument-list-wrapping" />
-        <error line="353" column="47" source="standard:argument-list-wrapping" />
-        <error line="353" column="101" source="standard:max-line-length" />
-        <error line="353" column="112" source="standard:argument-list-wrapping" />
-        <error line="353" column="113" source="standard:argument-list-wrapping" />
+        <error line="99" column="1" source="standard:no-consecutive-blank-lines" />
+        <error line="109" column="34" source="standard:argument-list-wrapping" />
+        <error line="113" column="74" source="standard:argument-list-wrapping" />
+        <error line="113" column="101" source="standard:max-line-length" />
+        <error line="113" column="102" source="standard:argument-list-wrapping" />
+        <error line="115" column="27" source="standard:argument-list-wrapping" />
+        <error line="115" column="38" source="standard:argument-list-wrapping" />
+        <error line="115" column="53" source="standard:argument-list-wrapping" />
+        <error line="115" column="59" source="standard:argument-list-wrapping" />
+        <error line="116" column="1" source="standard:indent" />
+        <error line="149" column="41" source="standard:multiline-if-else" />
+        <error line="149" column="53" source="standard:multiline-if-else" />
+        <error line="167" column="27" source="standard:wrapping" />
+        <error line="167" column="28" source="standard:argument-list-wrapping" />
+        <error line="167" column="34" source="standard:argument-list-wrapping" />
+        <error line="183" column="1" source="standard:no-consecutive-blank-lines" />
+        <error line="197" column="9" source="standard:function-signature" />
+        <error line="198" column="9" source="standard:function-signature" />
+        <error line="199" column="9" source="standard:function-signature" />
+        <error line="199" column="18" source="standard:trailing-comma-on-declaration-site" />
+        <error line="199" column="19" source="standard:function-signature" />
+        <error line="200" column="18" source="standard:function-expression-body" />
+        <error line="208" column="37" source="standard:argument-list-wrapping" />
+        <error line="209" column="69" source="standard:argument-list-wrapping" />
+        <error line="209" column="75" source="standard:argument-list-wrapping" />
+        <error line="221" column="24" source="standard:multiline-if-else" />
+        <error line="225" column="1" source="standard:blank-line-between-when-conditions" />
+        <error line="225" column="45" source="standard:wrapping" />
+        <error line="225" column="45" source="standard:argument-list-wrapping" />
+        <error line="226" column="24" source="standard:wrapping" />
+        <error line="226" column="25" source="standard:argument-list-wrapping" />
+        <error line="228" column="43" source="standard:wrapping" />
+        <error line="228" column="43" source="standard:argument-list-wrapping" />
+        <error line="229" column="24" source="standard:wrapping" />
+        <error line="229" column="25" source="standard:argument-list-wrapping" />
+        <error line="258" column="9" source="standard:function-signature" />
+        <error line="259" column="9" source="standard:function-signature" />
+        <error line="260" column="9" source="standard:function-signature" />
+        <error line="260" column="37" source="standard:function-signature" />
+        <error line="319" column="49" source="standard:wrapping" />
+        <error line="321" column="37" source="standard:wrapping" />
+        <error line="334" column="37" source="standard:argument-list-wrapping" />
+        <error line="334" column="47" source="standard:argument-list-wrapping" />
+        <error line="334" column="101" source="standard:max-line-length" />
+        <error line="334" column="112" source="standard:argument-list-wrapping" />
+        <error line="334" column="113" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/viewmodel/PriceCalculationViewModel.kt">
         <error line="21" column="1" source="standard:no-consecutive-blank-lines" />
@@ -15526,10 +15348,10 @@
         <error line="65" column="1" source="standard:no-blank-line-before-rbrace" />
     </file>
     <file name="src/test/java/org/totschnig/myexpenses/util/HelpDialogHelperTest.kt">
-        <error line="101" column="17" source="standard:comment-spacing" />
-        <error line="102" column="36" source="standard:multiline-if-else" />
-        <error line="141" column="37" source="standard:argument-list-wrapping" />
-        <error line="141" column="65" source="standard:argument-list-wrapping" />
+        <error line="99" column="17" source="standard:comment-spacing" />
+        <error line="100" column="36" source="standard:multiline-if-else" />
+        <error line="139" column="37" source="standard:argument-list-wrapping" />
+        <error line="139" column="65" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/test/java/org/totschnig/myexpenses/util/TextUtilsTest.kt">
         <error line="20" column="14" source="standard:enum-wrapping" />

@@ -609,8 +609,6 @@
     <string name="pref_tesseract_language_title">ภาษาสำหรับ Tesseract</string>
     <string name="ocr_recognition_info">กำลังดำเนินการจดจำข้อความด้วย %s</string>
     <string name="single_feature_info">หรือคุณสามารถซื้อการเข้าถึงไม่จำกัดเฉพาะคุณสมบัตินี้เท่านั้น</string>
-    <string name="menu_new_debt">หนี้ใหม่</string>
-    <string name="debt_managment">การจัดการหนี้สิน</string>
     <string name="setup_completed">การตั้งค่าสำเร็จแล้ว</string>
     <string name="pref_mlkit_script_title">สคริปต์สำหรับ MlKit</string>
     <plurals name="purge_backup_success">
@@ -642,7 +640,6 @@
     <string name="batch_download_result">ดาวน์โหลดและเก็บราคา %d รายการในฐานข้อมูล</string>
     <string name="saving_goal_exceeded">คุณเกินเป้าหมายการออมแล้ว</string>
     <string name="credit_limit_available_credit">เครดิตที่ใช้ได้</string>
-    <string name="content_description_closed">ปิดแล้ว</string>
     <string name="warning_synced_account_cannot_be_closed">บัญชีที่เชื่อมโยงกับแบ็กเอนด์ซิงโครไนซ์ไม่สามารถปิดได้</string>
     <string name="translated_by">แปลโดย</string>
     <string name="content_description_dates_are_not_linked">วันที่บันทึกและวันที่มูลค่าไม่ถูกอัปเดตร่วมกัน</string>
@@ -785,9 +782,6 @@
     <string name="purge_backups">ไฟล์สำรองข้อมูลเก่าดังต่อไปนี้จะถูกลบ:</string>
     <string name="pref_debug_logging_share_summary">แบ่งปันไฟล์บันทึก</string>
     <string name="object_sealed_debt">วัตถุอ้างอิงถึงหนี้สินที่ปิดแล้ว</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="other">หนี้สิน %1$s มี %2$d รายการที่แมปไว้</item>
-    </plurals>
     <string name="pref_transaction_amount_color_source_title">สีสำหรับจำนวนเงิน</string>
     <string name="debt_owes_me">%s เป็นหนี้ฉัน</string>
     <string name="debt_I_owe">ฉันเป็นหนี้ %s</string>

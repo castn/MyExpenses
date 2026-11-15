@@ -629,7 +629,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">পুনরায় খুলুন</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">বন্ধ</string>
     <string name="warning_synced_account_cannot_be_closed">একটি অ্যাকাউন্ট যা একটি সিঙ্ক্রোনাইজেশন ব্যাকএন্ডের সাথে লিঙ্ক করা আছে তা বন্ধ করা যাবে না</string>
     <string name="translated_by">অনুবাদ করেছেন</string>
     <string name="content_description_dates_are_linked">বুকিং তারিখ এবং মূল্য তারিখ একসাথে আপডেট করা হয়</string>
@@ -785,7 +784,6 @@
     <!-- This is used on a recurring basis in Changelog entries -->
     <string name="stability_improvements">স্টেবিলিটি ইম্পুভমেন্ট</string>
     <string name="new_version">নতুন ভার্সন</string>
-    <string name="menu_new_debt">নতুন ঋণ</string>
     <string name="debt_owes_me">%s আমার কাছে ঋণী</string>
     <string name="debt_I_owe">আমি %s এর কাছে ঋণী</string>
     <!-- Appears in the transaction form as label for the checkbox that allows to link the transaction to a debt  -->
@@ -793,12 +791,7 @@
     <string name="debts">ঋণসমূহ</string>
     <!-- When user want to delete a party for which debts are defined, we ask for confirmation. -->
     <string name="warning_party_delete_debt">এই পার্টি মুছার সময়, এর জন্য নির্ধারিত ঋণগুলিও মুছে ফেলা হবে।</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">ঋণ "%1$s" এর %2$d টি ম্যাপ করা লেনদেন আছে।</item>
-        <item quantity="other">ঋণ "%1$s" এর %2$d টি ম্যাপ করা লেনদেন আছে।</item>
-    </plurals>
     <string name="object_sealed_debt">অবজেক্টটি একটি বন্ধ ঋণ সম্পর্কিত।</string>
-    <string name="debt_managment">ঋণ ব্যবস্থাপনা</string>
     <string name="title_activity_debt_overview">ঋণ ওভারভিউ</string>
     <!-- Label for a checkbox on the export dialog. If checked, all accounts will be merged into one file -->
     <string name="cb_label_merge_accounts">অ্যাকাউন্ট একত্রিত করুন</string>

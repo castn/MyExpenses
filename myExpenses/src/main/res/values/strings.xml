@@ -635,7 +635,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Reopen</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Closed</string>
     <string name="warning_synced_account_cannot_be_closed">An account that is linked to a synchronization backend cannot be closed</string>
     <string name="translated_by">Translated by</string>
     <string name="content_description_dates_are_linked">Booking date and value date are updated together</string>
@@ -792,7 +791,6 @@
     <!-- This is used on a recurring basis in Changelog entries -->
     <string name="stability_improvements" tools:ignore="UnusedResources">Stability improvements</string>
     <string name="new_version">New version</string>
-    <string name="menu_new_debt">New debt</string>
     <string name="debt_owes_me">%s owes me</string>
     <!-- %s is replaced with the name of the party to whom the debt is owed -->
     <string name="debt_I_owe">I owe %s</string>
@@ -801,12 +799,7 @@
     <string name="debts">Debts</string>
     <!-- When user want to delete a party for which debts are defined, we ask for confirmation. -->
     <string name="warning_party_delete_debt">When deleting this party, debts defined for it will be deleted as well.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Debt "%1$s" has %2$d mapped transaction.</item>
-        <item quantity="other">Debt "%1$s" has %2$d mapped transactions.</item>
-    </plurals>
     <string name="object_sealed_debt">Object refers to a closed debt.</string>
-    <string name="debt_managment">Debt management</string>
     <string name="title_activity_debt_overview">Debt Overview</string>
     <!-- Label for a checkbox on the export dialog. If checked, all accounts will be merged into one file -->
     <string name="cb_label_merge_accounts">Merge accounts</string>

@@ -86,7 +86,7 @@ class DebtLinksTest : BaseDebtTest() {
         val sealed = saveDebt(amount = 100, label = "Sealed")
         val onSealed = insert(accountId, 50, sealed)
         val free = insert(accountId, 50)
-        viewModel.closeDebt(sealed)
+        closeDebt(sealed)
 
         assertThrows(SQLiteConstraintException::class.java) {
             repository.linkToDebt(onSealed, null)
@@ -102,7 +102,7 @@ class DebtLinksTest : BaseDebtTest() {
     fun debtsOfAPayeeIncludeSealedOnes() {
         val open = saveDebt(amount = 100, label = "Open")
         val sealed = saveDebt(amount = 200, label = "Sealed")
-        viewModel.closeDebt(sealed)
+        closeDebt(sealed)
 
         val debts = repository.loadDebts("$KEY_PAYEEID = ?", arrayOf(payee.toString()))
 

@@ -120,7 +120,6 @@
     <string-array name="ManageParties_manage_cabitems">
         <item>edit</item>
         <item>delete</item>
-        <item>debts</item>
     </string-array>
 
     <string-array name="ManageParties_select_mapping_cabitems">
@@ -479,27 +478,5 @@
         <item>accounts</item>
         <item>filter</item>
         <item>type</item>
-    </string-array>
-
-    <string-array name="DebtEdit_formfields">
-        <item>label</item>
-        <item>description</item>
-        <item>amount</item>
-        <item>date</item>
-    </string-array>
-
-
-    <string-array name="help_DebtOverview_info">
-        <item>help_DebtOverview_info</item>
-        <item>debt_help_overflow</item>
-    </string-array>
-
-    <string-array name="cab_debts_help_text">
-        <item>cab_debts_help_text</item>
-        <item>debt_help_overflow</item>
-    </string-array>
-
-    <string-array name="DebtOverview_menuitems">
-        <item>show_all</item>
     </string-array>
 </resources>

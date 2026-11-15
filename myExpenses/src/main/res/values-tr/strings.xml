@@ -606,7 +606,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Tekrar aç</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Kapatılmış</string>
     <string name="warning_synced_account_cannot_be_closed">Herhangi bir eşzamanlama arka ucuna bağlı bir hesap kapatılamaz</string>
     <string name="translated_by">Çevirenler</string>
     <string name="content_description_dates_are_linked">Muamele tarihi ve değer tarihi birlikte güncellenir</string>
@@ -756,17 +755,11 @@
     <string name="backup_save_to_sync_backend">%s\'a kaydet</string>
     <string name="new_version">Yeni sürüm</string>
     <string name="pref_news_title">Haberler</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">%1$s borcu, %2$d eşlenmiş işleme sahip.</item>
-        <item quantity="other">%1$s borcu, %2$d eşlenmiş işleme sahip.</item>
-    </plurals>
-    <string name="debt_managment">Borç yönetimi</string>
     <string name="object_sealed_debt">Nesne kapalı bir borca atıfta bulunmaktadır.</string>
     <string name="warning_party_delete_debt">Bu taraf silinirken kendisine tanımlanan borçlar da silinecektir.</string>
     <string name="debts">Borçlar</string>
     <string name="debt_I_owe">%s\'e borcum var</string>
     <string name="debt_owes_me">%s bana borçlu</string>
-    <string name="menu_new_debt">Yeni borç</string>
     <string name="debt">Borç</string>
     <string name="title_activity_debt_overview">Borç Genel Görünümü</string>
     <string name="pref_mlkit_script_title">MlKit için alfabe</string>

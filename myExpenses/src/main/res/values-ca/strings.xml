@@ -277,7 +277,6 @@
     <string name="new_version">Nova versió</string>
     <string name="pref_news_title">Notícies</string>
     <string name="title_scan_receipt_feature">Escaneja el rebut</string>
-    <string name="debt_managment">Gestió del deute</string>
     <string name="contrib_feature_attach_picture_label">Adjuntar imatge a la transacció</string>
     <string name="contrib_feature_distribution_label">Gràfic de sectors (Distribuïts per categories)</string>
     <string name="contrib_feature_split_template_label">Número il·limitat de plantilles dividides</string>
@@ -578,7 +577,6 @@
     <string name="pref_exchange_rate_provider_summary">Seleccioni proveïdor per descarregar tipus de canvi</string>
     <string name="pref_exchange_rate_provider_title">Proveïdor de tipus de canvi</string>
     <string name="sub_budget_under_allocated_error">%s ha estat assignat a subcategories. Llevat que vulgui retirar-ne diners, ha d\'assignar al menys aquesta quantitat a la categoria principal.</string>
-    <string name="content_description_closed">Tancat</string>
     <string name="synchronization_select_folder_dialog_title">Seleccioni una carpeta existent o crei\'n una de nova</string>
     <string name="discover_feature_expense_income_switch" tools:ignore="UnusedResources">Utilitzi el botó per registrar els ingressos.</string>
     <string name="sub_budget_exceeded_error_1_2">Tota la quantitat assignada a la categoria principal ha estat assignada a altres subcategories.</string>
@@ -700,14 +698,8 @@
     <string name="debt_I_owe">Dec %s</string>
     <string name="dialog_confirm_rollover_delete">S\'eliminaran tots els imports transferits per a aquest període.</string>
     <string name="scan_result_no_payee">No s\'ha trobat cap beneficiari</string>
-    <string name="menu_new_debt">Deute nou</string>
     <string name="debt_owes_me">%s em deu</string>
     <string name="warning_party_delete_debt">En suprimir aquesta part, també se suprimiran els deutes definits per a ella.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">El deute %1$s té %2$d operació assignada.</item>
-        <item quantity="many">El deute %1$s té %2$d operacions assignades.</item>
-        <item quantity="other"/>
-    </plurals>
     <string name="title_activity_debt_overview">Resum del deute</string>
     <plurals name="purge_backup_success">
         <item quantity="one">S\'ha purgat un fitxer antic de còpia de seguretat.</item>

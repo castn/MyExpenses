@@ -410,7 +410,6 @@
     <string name="bug_fixes">Bug fixat</string>
     <string name="new_version">Versiune nouă</string>
     <string name="pref_news_title">Știri</string>
-    <string name="debt_managment">Gestionarea datoriilor</string>
     <string name="title_scan_receipt_feature">Scanați chitanța</string>
     <string name="all_contrib_key_features">Toate caracteristicile Contrib Cheie</string>
     <string name="all_extended_key_features">Toate caracteristicile Cheii Extinse</string>
@@ -631,7 +630,6 @@
     <string name="content_description_dates_are_not_linked">Data rezervării și data valutei nu sunt actualizate împreună</string>
     <string name="warning_synced_account_cannot_be_closed">Un cont care este legat la un backend de sincronizare nu poate fi închis</string>
     <string name="menu_reopen">Redeschide</string>
-    <string name="content_description_closed">Inchisa</string>
     <string name="content_description_dates_are_linked">Data rezervării și data valutei sunt actualizate împreună</string>
     <string name="roadmap_vote">Vot pentru foaia de parcurs</string>
     <string name="language_download_requested">Traducerile pentru limba %s sunt solicitate din Magazin Play</string>
@@ -698,11 +696,6 @@
     <string name="pref_backup_file_prefix_title">Prefixul fișierului</string>
     <string name="feature_downloaded">Caracteristica %s a fost instalată.</string>
     <string name="pref_debug_logging_share_summary">Partajarea fișierelor jurnal</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Datoria %1$s are tranzacție mapată %2$d.</item>
-        <item quantity="few">Debt %1$s are %2$d tranzacții cartografiate.</item>
-        <item quantity="other">Debt %1$s are %2$d de tranzacții cartografiate.</item>
-    </plurals>
     <string name="notifications_channel_required">Vă rugăm să activați canalul %s.</string>
     <string name="template_shortcut">Comandă rapidă pentru șablon</string>
     <string name="select_template">Selectați șablonul</string>
@@ -770,7 +763,6 @@
     <string name="ocr_recognition_info">Rularea recunoașterii textului cu %s</string>
     <string name="warning_unencrypted_backup">În timp ce datele dvs. sunt protejate împotriva accesului neautorizat pe acest dispozitiv, copiile de rezervă sunt create fără criptare, cu excepția cazului în care configurați %s.</string>
     <string name="merge_parties_select">Selectați numele părții fuzionate</string>
-    <string name="menu_new_debt">Noua datorie</string>
     <string name="cb_label_merge_accounts">Îmbinați conturile</string>
     <string name="warning_party_delete_debt">La ștergerea acestei părți, datoriile definite pentru aceasta vor fi șterse, de asemenea.</string>
     <string name="purge_backups">Următoarele fișiere vechi de rezervă vor fi șterse:</string>

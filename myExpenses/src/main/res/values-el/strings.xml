@@ -554,7 +554,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Άνοιγμα ξανά</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Κλειστός</string>
     <string name="translated_by">Μεταφράστηκε από</string>
     <string name="content_description_dates_are_linked">Η ημερομηνία δέσμευσης και η ημερομηνία αξίας ενημερώνονται μαζί</string>
     <string name="content_description_dates_are_not_linked">Η ημερομηνία δέσμευσης και η ημερομηνία αξίας δεν ενημερώνονται μαζί</string>
@@ -601,7 +600,6 @@
     <string name="bug_fixes">Διορθώσεις σφαλμάτων</string>
     <string name="new_version">Νέα έκδοση</string>
     <string name="pref_news_title">Νέα</string>
-    <string name="debt_managment">Διαχείριση χρέους</string>
     <string name="warning_party_delete_debt">Κατά τη διαγραφή αυτού του συμβαλλόμενου μέρους, θα διαγραφούν και οι οφειλές που έχουν οριστεί γι\' αυτό.</string>
     <string name="pref_feature_uninstall_title">Ζητήστε απεγκατάσταση λειτουργιών και γλωσσών</string>
     <string name="pref_feature_uninstall_summary">Το Play Store προσπαθεί να αφαιρέσει αυτές τις ενότητες στο παρασκήνιο.</string>
@@ -609,11 +607,6 @@
     <string name="licence_has_expired_n_days">Το επαγγελματικό σας κλειδί έχει λήξει πριν από %d ημέρες.</string>
     <string name="synchronization_postponed">Ο συγχρονισμός αναβάλλεται.</string>
     <string name="budget_exceeded_error_2">Αυξήστε το προϋπολογισμένο ποσό ή καταργήστε χρήματα από άλλες κατηγορίες.</string>
-    <string name="menu_new_debt">Νέο χρέος</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Το χρέος %1$s έχει %2$d αντιστοιχισμένη συναλλαγή.</item>
-        <item quantity="other">Το χρέος %1$s έχει %2$d αντιστοιχισμένες συναλλαγές.</item>
-    </plurals>
     <string name="cb_label_merge_accounts">Συγχώνευση λογαριασμών</string>
     <string name="scan_result_no_amount">Δεν βρέθηκε ποσό</string>
     <string name="scan_result_no_date">Δεν βρέθηκε ημερομηνία</string>

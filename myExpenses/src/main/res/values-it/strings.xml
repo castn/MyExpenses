@@ -610,7 +610,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Riapri</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Chiuso</string>
     <string name="warning_synced_account_cannot_be_closed">Un conto collegato al back-end di sincronizzazione non può essere chiuso</string>
     <string name="translated_by">Tradotto da</string>
     <string name="content_description_dates_are_linked">Data di prenotazione e data di valuta vengono aggiornate insieme</string>
@@ -760,17 +759,11 @@
     <string name="backup_save_to_sync_backend">Salvato in %s</string>
     <string name="new_version">Nuova versione</string>
     <string name="pref_news_title">Notizie</string>
-    <string name="debt_managment">Gestione dei debiti</string>
     <string name="object_sealed_debt">L\'oggetto si riferisce a un debito chiuso.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Il debito %1$s ha una transazione mappata %2$d.</item>
-        <item quantity="other">Il debito %1$s ha %2$d transazioni mappate.</item>
-    </plurals>
     <string name="warning_party_delete_debt">Quando si elimina questa parte, anche i debiti definiti per essa saranno eliminati.</string>
     <string name="debts">Debiti</string>
     <string name="debt_I_owe">Devo %s</string>
     <string name="debt_owes_me">%s mi deve</string>
-    <string name="menu_new_debt">Nuovo debito</string>
     <string name="debt">Debito</string>
     <string name="title_activity_debt_overview">Panoramica dei Debiti</string>
     <string name="cb_label_merge_accounts">Unisci i conti</string>

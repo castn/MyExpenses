@@ -606,7 +606,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Направи отворена</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Затворена</string>
     <string name="warning_synced_account_cannot_be_closed">Сметка, която е свързана с хранилище за синхронизиране, не може да бъде затворена</string>
     <string name="translated_by">Превод на български</string>
     <string name="content_description_dates_are_linked">Датата на резервиране и вальорът да се актуализират заедно</string>
@@ -756,17 +755,11 @@
     <string name="backup_save_to_sync_backend">Запази в %s</string>
     <string name="new_version">Нова версия</string>
     <string name="pref_news_title">Новини</string>
-    <string name="debt_managment">Управление на задължения</string>
     <string name="object_sealed_debt">Обекта сочи към затворено задължение.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Задължението %1$s има %2$d отнесена транзакция.</item>
-        <item quantity="other">Задължението %1$s има %2$d отнесени транзакции.</item>
-    </plurals>
     <string name="warning_party_delete_debt">При изтриване на страна, задълженията дефинирани към нея също ще бъдат изтрити.</string>
     <string name="debts">Задължения</string>
     <string name="debt_owes_me">%s ми се длъжат</string>
     <string name="debt_I_owe">Дължа %s</string>
-    <string name="menu_new_debt">Ново задължение</string>
     <string name="debt">Дълг</string>
     <string name="title_activity_debt_overview">Преглед на дълга</string>
     <string name="cb_label_merge_accounts">Всичко в една сметка</string>

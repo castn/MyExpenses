@@ -624,7 +624,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Znovu otevřít</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Uzavřeno</string>
     <string name="warning_synced_account_cannot_be_closed">Účet spojený se synchronizačním back-endem nelze zavřít</string>
     <string name="translated_by">Přeložil</string>
     <string name="content_description_dates_are_linked">Datum rezervace a datum hodnoty jsou aktualizovány společně</string>
@@ -765,7 +764,6 @@
     <string name="bug_fixes">Opravy chyb</string>
     <string name="new_version">Nová verze</string>
     <string name="pref_news_title">Novinky</string>
-    <string name="debt_managment">Správa dluhů</string>
     <string name="ui_refinement">Zdokonalení uživatelského rozhraní</string>
     <string name="dialog_title_purge_backups">Vyčištění starých záloh</string>
     <string name="menu_reconfigure">Překonfigurovat</string>
@@ -810,18 +808,12 @@
     <string name="widget_title_budget">Můj rozpočet</string>
     <string name="cb_label_merge_accounts">Sloučení účtů</string>
     <string name="purge_backups">Budou odstraněny následující staré záložní soubory:</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Dluhová %1$s má %2$d zmapovanou transakci.</item>
-        <item quantity="few">Dluhová %1$s má %2$d zmapované transakce.</item>
-        <item quantity="other">Dluhová %1$s má %2$d zmapované transakce.</item>
-    </plurals>
     <string name="encrypt_database">Šifrování databáze</string>
     <string name="menu_unlink_transfer">Odpojit přenos</string>
     <string name="roadmap_intro">Hlasování o plánu %d je nyní otevřeno! Hlasujte pro funkce a vylepšení, které jsou pro vás nejdůležitější.</string>
     <string name="backup_save_to_sync_backend">Uložit do %s</string>
     <string name="contact_us">Napište nám</string>
     <string name="icons_for_categories">Ikony pro kategorie</string>
-    <string name="menu_new_debt">Nový dluh</string>
     <string name="pref_csv_export_split_categories_summary">Použití samostatných sloupců pro každou úroveň hierarchie kategorií</string>
     <string name="budget_table_header_rollover">Převrácení</string>
     <string name="rollover_edit_invalid">Součet rolloverů přiřazených ke kategorii a rolloverů přiřazených k podkategoriím nesmí překročit zbývající část.</string>

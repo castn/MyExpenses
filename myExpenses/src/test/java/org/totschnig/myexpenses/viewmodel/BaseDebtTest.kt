@@ -2,8 +2,6 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.content.ContentUris
 import android.os.Looper
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.Observer
 import androidx.lifecycle.viewModelScope
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -21,6 +19,7 @@ import org.totschnig.myexpenses.db2.createSplitTransaction
 import org.totschnig.myexpenses.db2.entities.Transaction
 import org.totschnig.myexpenses.db2.insertTransaction
 import org.totschnig.myexpenses.db2.requireParty
+import org.totschnig.myexpenses.db2.setDebtSealed
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.preference.PrefKey
@@ -37,14 +36,15 @@ import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
  */
 abstract class BaseDebtTest : BaseViewModelTest() {
 
-    protected lateinit var viewModel: DebtOverViewViewModel
+    protected lateinit var viewModel: ContentResolvingAndroidViewModel
 
     protected val payee by lazy { repository.requireParty("Alice")!! }
 
     @Before
     fun setUpDebtTest() {
         prefHandler.putString(PrefKey.HOME_CURRENCY, HOME)
-        viewModel = DebtOverViewViewModel(application).also { application.injector.inject(it) }
+        viewModel = ContentResolvingAndroidViewModel(application)
+        application.injector.inject(viewModel)
     }
 
     @After
@@ -137,6 +137,10 @@ abstract class BaseDebtTest : BaseViewModelTest() {
         ).id
     }
 
+    protected fun closeDebt(id: Long) = repository.setDebtSealed(id, true)
+
+    protected fun reopenDebt(id: Long) = repository.setDebtSealed(id, false)
+
     protected fun debtUri(id: Long) = ContentUris.withAppendedId(TransactionProvider.DEBTS_URI, id)
 
     protected fun loadDebts(
@@ -171,22 +175,6 @@ abstract class BaseDebtTest : BaseViewModelTest() {
             job.cancel()
         }
         return seen.lastOrNull(predicate) ?: seen.last()
-    }
-
-    protected fun <T> LiveData<T>.await(): T {
-        var value: T? = null
-        val observer = Observer<T> { value = it }
-        observeForever(observer)
-        try {
-            val deadline = System.currentTimeMillis() + TIMEOUT_MILLIS
-            while (value == null && System.currentTimeMillis() < deadline) {
-                shadowOf(Looper.getMainLooper()).idle()
-                if (value == null) Thread.sleep(10)
-            }
-        } finally {
-            removeObserver(observer)
-        }
-        return checkNotNull(value) { "LiveData value was never set." }
     }
 
     companion object {

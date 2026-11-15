@@ -606,7 +606,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Erneut öffnen</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Geschlossen</string>
     <string name="warning_synced_account_cannot_be_closed">Ein Konto, das mit einem Synchronisations-Backend verknüpft ist, kann nicht geschlossen werden</string>
     <string name="translated_by">Übersetzt von</string>
     <string name="content_description_dates_are_linked">Buchungsdatum und Wertstellung werden zusammen aktualisiert</string>
@@ -756,17 +755,11 @@
     <string name="stability_improvements">Stabilitätsverbesserungen</string>
     <string name="new_version">Neue Version</string>
     <string name="pref_news_title">Neuigkeiten</string>
-    <string name="debt_managment">Schuldenverwaltung</string>
     <string name="object_sealed_debt">Objekt bezieht sich auf eine geschlossene Schuld.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Schuld %1$s hat %2$d zugeordnete Buchung.</item>
-        <item quantity="other">Schuld %1$s hat %2$d zugeordnete Buchungen.</item>
-    </plurals>
     <string name="warning_party_delete_debt">Wenn Sie diese Partei löschen, werden auch die für sie definierten Schulden gelöscht.</string>
     <string name="debts">Schulden</string>
     <string name="debt_I_owe">Ich schulde %s</string>
     <string name="debt_owes_me">%s schuldet mir</string>
-    <string name="menu_new_debt">Neue Schuld</string>
     <string name="debt">Schuld</string>
     <string name="title_activity_debt_overview">Schuldenübersicht</string>
     <string name="pref_mlkit_script_title">Skript für MlKit</string>

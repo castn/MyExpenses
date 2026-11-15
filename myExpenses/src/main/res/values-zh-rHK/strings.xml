@@ -556,7 +556,6 @@
     <string name="joining_or">或</string>
     <string name="menu_close">關閉</string>
     <string name="menu_reopen">重新开启</string>
-    <string name="content_description_closed">已关闭的</string>
     <string name="warning_synced_account_cannot_be_closed">链接到同步后端的账户无法关闭</string>
     <string name="translated_by">翻译者</string>
     <string name="content_description_dates_are_linked">账面交易日期(booking date)和生效日期(value date)会一起更新</string>
@@ -666,17 +665,12 @@
     <string name="performance_enhancement">性能增强</string>
     <string name="stability_improvements">稳定性改进</string>
     <string name="new_version">新版本</string>
-    <string name="menu_new_debt">新债务</string>
     <string name="debt_owes_me">欠债人 %s</string>
     <string name="debt_I_owe">债主 %s</string>
     <string name="debt">债务</string>
     <string name="debts">债务</string>
     <string name="warning_party_delete_debt">刪除此交易對象時，為其定義的債務也將一併刪除。</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="other">债务“%1$s”有 %2$d 笔映射交易。</item>
-    </plurals>
     <string name="object_sealed_debt">物件是指已關閉的債務。</string>
-    <string name="debt_managment">债务管理</string>
     <string name="title_activity_debt_overview">债务概览</string>
     <string name="cb_label_merge_accounts">合并账户</string>
     <string name="pref_mlkit_script_title">MlKit 腳本</string>

@@ -15,16 +15,13 @@
 package org.totschnig.myexpenses.activity
 
 import android.os.Bundle
-import androidx.activity.viewModels
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.fragment.PartiesList
 import org.totschnig.myexpenses.provider.KEY_ROWID
-import org.totschnig.myexpenses.viewmodel.DebtViewModel
 
 const val HELP_VARIANT_MERGE_MODE = "mergeMode"
 
-class ManageParties : DebtActivity() {
-    override val debtViewModel: DebtViewModel by viewModels()
+class ManageParties : ProtectedFragmentActivity() {
     private val listFragment: PartiesList
         get() =  supportFragmentManager.findFragmentById(R.id.fragment_container) as PartiesList
 

@@ -117,12 +117,8 @@
     <string name="help_ManageTags_select_mapping_info">點選標籤即可對應或取消對應標籤。使用浮動動作按鈕確認對應。</string>
     <string name="help_ManageTags_context_menu_info">點選 &lt;img src=more&gt; 圖示即可編輯、指派顏色或刪除標籤。</string>
     <string name="help_debt_managment">將債務與交易對象關聯，檢查交易列表並計算剩餘餘額。</string>
-    <string name="form_DebtEdit_label_help_text">標籤允許在交易表單上選取債務，以便將交易標記為預付款。</string>
-    <string name="form_DebtEdit_date_help_text">輸入債務產生的日期。</string>
     <string name="help_SetupSync_info">此畫面允許您選擇要在裝置和後端之間同步的資料。它會列出您裝置上所有尚未同步到其他後端的帳戶，以及儲存在後端的所有帳戶。點選 &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; 將會選取或取消選取要同步的帳戶。如果您選取一個在本機和遠端都已存在的帳戶，您需要決定最初是要使用裝置上的資料覆寫後端上的現有資料，還是反過來。</string>
     <string name="cab_ManageCategories_select_help_text">將所選類別對應到交易，然後返回交易表單。</string>
-    <string name="help_DebtOverview_info">點選項目即可展開／收合。</string>
-    <string name="menu_show_all_help_text">已結清或償還的債務（餘額為 0）只有在勾選此選項時才會顯示。</string>
     <string name="menu_type_filter_help_text">啟用此選項後，您可以選擇僅顯示支出、收入或轉帳類別。</string>
     <string name="form_BudgetEdit_amount_help_text">在此預算範圍內有多少可用資金。</string>
     <string name="menu_archive_help_text">選取日期範圍後，此期間的所有交易將會彙總成摘要封存交易。這將會清除交易列表，但仍可以檢查封存中的交易，如果需要，還可以再次解除封存。</string>
@@ -157,10 +153,8 @@
     <string name="help_ManageBudgets_title">所有預算列表</string>
     <string name="help_ManageBudgets_info">此畫面顯示您已建立的所有預算的摘要。使用浮動動作按鈕建立新預算。點選列表項目會顯示單一預算。</string>
     <string name="help_BudgetEdit_info">使用此表單建立新預算或編輯現有預算。</string>
-    <string name="form_DebtEdit_amount_help_text">輸入債務的原始金額。與債務相關聯的交易將會減少或增加餘額。使用切換鈕來區分您積欠的債務和您應收的債務。如果您選擇的貨幣不是您的本國貨幣，則該債務只會在使用相同貨幣的帳戶中顯示。</string>
     <string name="menu_parent_category_selection_help_text">使用此選項，您可以自訂點選具有子類別的類別時的動作：如果勾選此選項，輕點將會選取該類別；如果未勾選，輕點將會展開／收合該類別。在後一種情況下，可以從捷徑選單中選取。</string>
     <string name="cab_MyExpenses_select_help_text">可以透過選取此指令或長按列表項目來開始多選。</string>
-    <string name="debt_help_overflow">對於每筆債務，請使用右上角的選單進行編輯、結清、刪除或分享。外幣債務可以選擇以本國貨幣的等值金額列出。</string>
     <string name="menu_status_handle_help_text">交易狀態以彩色矩形表示：灰色表示未核對，藍色表示已清算，綠色表示已核對。點選矩形可更改狀態。</string>
     <string name="menu_equivalent_amount_help_text">為了計算所有帳戶的總計，外幣帳戶的交易會乘以您為該帳戶設定的匯率。</string>
     <string name="help_ManageParties_mergeMode_info_1">選擇您要合併的重複交易對象。</string>
@@ -172,7 +166,6 @@
     <string name="form_BudgetEdit_type_help_text">預算定義為定期（每日、每月、每週、每年）或單次。對於單次預算，您可以指定其開始和結束日期。定期預算（未篩選）可以設定為預設值：這表示交易列表（如果設定為按日、週、月或年分組資料）將顯示每個期間此預算的進度。</string>
     <string name="help_ManageTags_select_filter_info">點選標籤即可選取或取消選取標籤以篩選交易列表。</string>
     <string name="menu_chart_help_text">切換圖表的可視性。</string>
-    <string name="cab_debts_help_text">此子選單允許定義與所選交易對象關聯的新債務，以及管理現有債務：檢查交易記錄和剩餘餘額，以及編輯、結清或刪除它們。</string>
     <string name="menu_aggregate_neutral_categories_help_text">對應到收入類別的交易一律計為收入，對應到支出類別的交易一律計為支出。此選項允許您設定如何計算對應到中性類別的交易：根據預設，如果它們是正數，則代表收入；如果是負數，則代表支出。但是，如果啟用此選項，它們將一律包含在您的收入和支出總和中。</string>
     <string name="help_fab_confirm_selection">使用浮動動作按鈕確認選擇。</string>
 </resources>

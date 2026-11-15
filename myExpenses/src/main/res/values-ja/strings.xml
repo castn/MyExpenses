@@ -594,7 +594,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">再度開く</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">閉じています</string>
     <string name="warning_synced_account_cannot_be_closed">同期バックエンドにリンクされている勘定は閉じられません</string>
     <string name="translated_by">翻訳者</string>
     <string name="content_description_dates_are_linked">予約日と約定日は一緒に更新されます</string>
@@ -675,7 +674,6 @@
     <string name="new_version">新バージョン</string>
     <string name="pref_news_title">ニュース</string>
     <string name="title_scan_receipt_feature">レシートのスキャン</string>
-    <string name="debt_managment">債務管理</string>
     <string name="ui_refinement">ユーザーインターフェースの洗練</string>
     <string name="dialog_title_purge_backups">古いバックアップをパージする</string>
     <string name="icons_for_categories">分類のアイコン</string>

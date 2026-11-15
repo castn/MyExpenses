@@ -566,7 +566,6 @@
     <string name="content_description_dates_are_linked">A data do movimento e a data valor são atualizadas juntas</string>
     <string name="translated_by">Traduzido por</string>
     <string name="warning_synced_account_cannot_be_closed">Uma conta vinculada a um destino de sincronização não pode ser encerrada</string>
-    <string name="content_description_closed">Encerrada</string>
     <string name="menu_reopen">Reabrir</string>
     <string name="menu_close">Encerrar</string>
     <string name="joining_or">ou</string>
@@ -693,10 +692,6 @@
     <string name="account_deleted">A conta foi apagada</string>
     <string name="performance_enhancement" tools:ignore="UnusedResources">Melhoria de performance</string>
     <string name="warning_party_delete_debt">Ao apagar esse parceiro, as dívidas lhe associadas serão excluídas também.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">A dívida %1$s tem %2$d transação mapeada.</item>
-        <item quantity="other">A dívida %1$s tem %2$d transações mapeadas.</item>
-    </plurals>
     <string name="pref_purge_backup_require_confirmation_summary">Exibir mensagem de confirmação antes de purgar ficheiros</string>
     <string name="pref_purge_backup_keep_title">Quantidade máxima de backups recentes a serem preservados</string>
     <string name="warning_link_transfer">As duas transações selecionadas serão vinculadas como uma transferência. As informações de beneficiário/pagador e da categoria serão descartadas.</string>
@@ -709,7 +704,6 @@
     <string name="stability_improvements" tools:ignore="UnusedResources">Melhorias de estabilidade</string>
     <string name="debt">Dívida</string>
     <string name="object_sealed_debt">O objeto refere-se a uma dívida encerrada.</string>
-    <string name="debt_managment">Gestão de dívidas</string>
     <string name="title_activity_debt_overview">Visão geral da dívida</string>
     <string name="pref_mlkit_script_title">Script para MlKit</string>
     <plurals name="import_categories_icons_updated">
@@ -734,7 +728,6 @@
     <string name="redesign">Redesenhar</string>
     <string name="account_widget_configuration_sum">Tipo de soma exibida</string>
     <string name="ui_refinement">Melhorias na interface do utilizador</string>
-    <string name="menu_new_debt">Nova dívida</string>
     <string name="debt_owes_me">%s me deve</string>
     <string name="debt_I_owe">Devo para %s</string>
     <string name="cb_label_merge_accounts">Fundir contas</string>

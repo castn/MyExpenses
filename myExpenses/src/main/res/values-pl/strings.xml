@@ -615,7 +615,6 @@
     <string name="new_version">Nowa wersja</string>
     <string name="pref_news_title">Aktualności</string>
     <string name="title_scan_receipt_feature">Zeskanuj paragon</string>
-    <string name="debt_managment">Zarządzanie długiem</string>
     <string name="ui_refinement">Udoskonalenie interfejsu użytkownika</string>
     <string name="dialog_title_purge_backups">Wyczyść stare kopie zapasowe</string>
     <string name="dialog_title_warning_delete_account">Usunąć konto\?</string>
@@ -638,12 +637,6 @@
     <string name="budget_filter_all_methods">Wszystkie metody</string>
     <string name="exchange_rate_not_supported">Skonfigurowany dostawca kursów wymiany nie udostępnia %1$s kursu : %2$s. Możesz spróbować wybrać innego w ustawieniach.</string>
     <string name="dialog_title_warning_delete_budget">Usunąć budżet?</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Dłużna %1$s ma %2$d zmapowaną transakcję.</item>
-        <item quantity="few"/>
-        <item quantity="many">Dług %1$s ma %2$d zmapowanych transakcji.</item>
-        <item quantity="other">Dług %1$s ma %2$d zmapowanych transakcji.</item>
-    </plurals>
     <string name="input_label_passphrase">Hasło dostępu</string>
     <string name="no_budgets">Zdefiniuj swój pierwszy budżet, dotykając przycisku +.</string>
     <string name="sync_backend_is_not_encrypted">Zdalny backend nie jest szyfrowany.</string>
@@ -721,7 +714,6 @@
     <string name="maximum_size">Maksymalna wielkość</string>
     <string name="pref_ocr_total_indicators_summary">Lista ciągów, które identyfikują łączną wartość na paragonie. Umieść każdą wartość w nowym wierszu. Pozostaw puste, aby przywrócić wartość domyślną.</string>
     <string name="menu_reopen">Otwórz ponownie</string>
-    <string name="content_description_closed">Zamknięte</string>
     <string name="tags_create_or_select">Tworzenie lub wybieranie tagów</string>
     <string name="budget_table_header_rollover">Przerzucanie</string>
     <string name="warning_delete_budget">Budżet \"%1$s\" zostanie usunięty.</string>
@@ -822,7 +814,6 @@
     <string name="dialog_title_confirm_remap">Zmienić mapowanie (%s) ?</string>
     <string name="budget_exceeded_error_1_1">Całość budżetu z wyjątkiem %s została przydzielona do innych kategorii.</string>
     <string name="remap_empty_list">Nie znaleziono pozycji, którą można przypisać do wszystkich wybranych transakcji.</string>
-    <string name="menu_new_debt">Nowe zadłużenie</string>
     <string name="move_category_failure">Jedna kategoria nie została przeniesiona, ponieważ ta sama etykieta już istnieje w miejscu docelowym.</string>
     <plurals name="import_categories_icons_updated">
         <item quantity="one">%1$d kategoria została zaktualizowana o ikonę.</item>

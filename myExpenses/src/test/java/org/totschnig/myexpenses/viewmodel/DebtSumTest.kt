@@ -87,7 +87,7 @@ class DebtSumTest : BaseDebtTest() {
     fun sealedDebtsAreHiddenByDefault() {
         val open = saveDebt(amount = 100, label = "Open")
         val sealed = saveDebt(amount = 100, label = "Sealed")
-        viewModel.closeDebt(sealed)
+        closeDebt(sealed)
         assertThat(loadDebts().map { it.id }).containsExactly(open)
         assertThat(loadDebts(showSealed = true).map { it.id }).containsExactly(open, sealed)
     }
@@ -132,7 +132,7 @@ class DebtSumTest : BaseDebtTest() {
         val settled = saveDebt(amount = 40, label = "Settled")
         insertLinked(accountId, 100, first)
         insertLinked(accountId, 40, settled)
-        viewModel.closeDebt(sealed)
+        closeDebt(sealed)
 
         val myExpenses = MyExpensesViewModel(application, SavedStateHandle())
             .also { application.injector.inject(it) }

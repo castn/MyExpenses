@@ -6,7 +6,6 @@
     <string name="content_description_dates_are_linked">బుకింగ్ తేదీ మరియు విలువ తేదీ కలిసి నవీకరించబడతాయి</string>
     <string name="translated_by">అనువాదించినవారు</string>
     <string name="warning_synced_account_cannot_be_closed">సమకాలీకరణ బ్యాకెండ్‌తో అనుసంధానించబడిన ఖాతా మూసివేయబడదు</string>
-    <string name="content_description_closed">మూసివేయబడింది</string>
     <string name="menu_reopen">తిరిగి తెరవండి</string>
     <string name="menu_close">దగ్గరగా</string>
     <string name="joining_or">లేదా</string>
@@ -653,17 +652,11 @@
     <string name="backup_save_to_sync_backend">%s కు సేవ్ చేయండి</string>
     <string name="new_version">క్రొత్త సంస్కరణ</string>
     <string name="pref_news_title">వార్తలు</string>
-    <string name="debt_managment">రుణ నిర్వహణ</string>
     <string name="object_sealed_debt">ఆబ్జెక్ట్ అనేది క్లోజ్డ్ డెట్‌ని సూచిస్తుంది.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">%1$s రుణానికి %2$d మ్యాప్ చేసిన లావాదేవీ ఉంది.</item>
-        <item quantity="other">%1$s రుణానికి %2$d మ్యాప్ చేయబడిన లావాదేవీలు ఉన్నాయి.</item>
-    </plurals>
     <string name="warning_party_delete_debt">ఈ పార్టీని తొలగించేటప్పుడు, దాని కోసం నిర్వచించబడిన అప్పులు కూడా తొలగించబడతాయి.</string>
     <string name="debts">అప్పులు</string>
     <string name="debt_I_owe">నేను %s కి రుణపడి ఉన్నాను</string>
     <string name="debt_owes_me">%s నాకు రుణపడి ఉంది</string>
-    <string name="menu_new_debt">కొత్త అప్పు</string>
     <string name="title_activity_debt_overview">రుణ స్థూలదృష్టి</string>
     <string name="debt">అప్పు</string>
     <string name="cb_label_merge_accounts">ఖాతాలను విలీనం చేయండి</string>

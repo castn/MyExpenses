@@ -613,7 +613,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Reabrir</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Cerrada</string>
     <string name="warning_synced_account_cannot_be_closed">No se pudo cerrar una cuenta ligada al servicio de sincronización</string>
     <string name="translated_by">Traducido por</string>
     <string name="content_description_dates_are_linked">Las fechas de reserva y su valor se actualizan de forma conjunta</string>
@@ -763,16 +762,10 @@
     <string name="stability_improvements">Mejoras en la estabilidad</string>
     <string name="new_version">Nueva versión</string>
     <string name="pref_news_title">Novedades</string>
-    <string name="debt_managment">Gestión de la deuda</string>
     <string name="backup_save_to_sync_backend">Guardar como %s</string>
     <string name="debt_I_owe">Yo debo a %s</string>
     <string name="debt_owes_me">Me deben %s</string>
     <string name="debt">Deuda</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">La deuda %1$s tiene %2$d transacciones asignadas.</item>
-        <item quantity="many">Las deudas %1$s tienen %2$d transacciones asignadas.</item>
-        <item quantity="other">Las deudas %1$s tienen %2$d transacciones asignadas.</item>
-    </plurals>
     <string name="title_activity_debt_overview">Vista general de la deuda</string>
     <plurals name="import_categories_icons_updated">
         <item quantity="one">Se ha actualizado %1$d categoría con un icono.</item>
@@ -781,7 +774,6 @@
     </plurals>
     <string name="warning_party_delete_debt">Al eliminar esta cuenta, también se eliminarán las deudas asignadas a ella.</string>
     <string name="object_sealed_debt">El objeto se refiere a una deuda cerrada.</string>
-    <string name="menu_new_debt">Nueva deuda</string>
     <string name="cb_label_merge_accounts">Combinar cuentas</string>
     <string name="debts">Deudas</string>
     <string name="pref_mlkit_script_title">Guion para MlKit</string>

@@ -89,7 +89,6 @@
     <string name="form_split_parts_heading_help_text_1">Utilitzeu la icona + per a introduir tantes parts dividides com sigui necessari.</string>
     <string name="form_split_parts_heading_help_text_3">Només podeu desar l\'operació desglossada, si l\'import de l\'operació s\'ha assignat exactament.</string>
     <string name="form_MethodEdit_label_help_text">L\'etiqueta identificarà el mètode quan hi assigneu una transacció.</string>
-    <string name="help_DebtOverview_info">Feu clic sobre una entrada per expandir/contraure.</string>
     <string name="menu_HistoryActivity_history_transfers_help_text">Canvia, si les transferències s\'han de tractar com un ingrés o una despesa regulars.</string>
     <string name="cab_sync_unlink_help_text">El compte seleccionat ja no se sincronitzarà amb el servei</string>
     <string name="menu_BudgetActivity_delete_help_text">Se suprimirà el pressupost mostrat actualment.</string>
@@ -136,8 +135,6 @@
     <string name="help_ManageTags_select_filter_info">Seleccioneu o desseleccioneu les etiquetes per a filtrar la llista d\'operacions tocant-les.</string>
     <string name="help_ManageTags_manage_info">Creeu etiquetes noves introduint-les al camp de text.</string>
     <string name="help_debt_managment">Associa deutes amb parts, inspecciona la llista de transaccions i calcula el saldo restant.</string>
-    <string name="cab_debts_help_text">Aquest submenú permet definir nous deutes associats amb la part seleccionada, i gestionar els deutes existents: inspeccionar l\'historial de transaccions i el saldo restant i editar-los, tancar-los o suprimir-los.</string>
-    <string name="form_DebtEdit_date_help_text">Introduïu la data en què es va contreure el deute.</string>
     <string name="help_SetupSync_info">Aquesta pantalla permet seleccionar les dades que voleu sincronitzar entre el dispositiu i el servei. Llista tots els comptes del dispositiu que encara no estan sincronitzats amb altres serveis, i tots els comptes emmagatzemats al servei. En fer clic a &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; se seleccionarà o desseleccionarà un compte per a la sincronització. Si seleccioneu un compte que ja existeix tant localment com remotament, haureu de decidir si inicialment les dades del dispositiu haurien de substituir les dades existents al servei, o a l\'inrevés.</string>
     <string name="help_fab_confirm_selection">Utilitzeu el botó d\'acció flotant per a confirmar la selecció.</string>
     <string name="help_ManageParties_mergeMode_info_1">Seleccioneu les parts duplicades que voleu fusionar.</string>
@@ -163,13 +160,9 @@
     <string name="help_Budget_spent_click">En fer clic sobre els imports gastats es llisten totes les operacions rellevants per al pressupost actual i la categoria corresponent.</string>
     <string name="form_BudgetEdit_type_help_text">Un pressupost es defineix com a regular (diari, mensual, setmanal, anual) o unipersonal. Per als pressupostos d\'un sol ús, especifiqueu el començament i el final de la seva durada. Un pressupost normal (que no es filtra) es pot establir com a predeterminat: Això significa que la llista d\'operacions (si està configurada per agrupar dades per dia, setmana, mes o any) mostrarà el progrés d\'aquest pressupost per a cada període.</string>
     <string name="help_ManageTags_select_mapping_info">Assigna o desassigna les etiquetes tocant-les. Utilitzeu el botó d\'acció flotant per a confirmar l\'assignació.</string>
-    <string name="form_DebtEdit_label_help_text">L\'etiqueta permet seleccionar el deute en el formulari per a operacions, per tal de marcar una operació com a pagament a la baixa.</string>
-    <string name="form_DebtEdit_amount_help_text">Introduïu l\'import original del deute. Les transaccions vinculades al deute disminuiran o augmentaran el saldo. Utilitzeu l\'interruptor per distingir entre els deutes que deveu i els deutes que us deuen. Si seleccioneu una divisa diferent de la vostra divisa d\'origen, el deute només serà visible en comptes amb la mateixa divisa.</string>
     <string name="menu_parent_category_selection_help_text">Amb aquesta opció personalitzeu el toc sobre una categoria que té categories filles: si està marcada, un toc curt seleccionarà la categoria; si no està marcada, un toc curt ampliarà / reduirà la categoria. En aquest últim cas, la selecció està disponible des del menú contextual.</string>
     <string name="cab_ManageCategories_select_help_text">Assigna la categoria seleccionada a l\'operació i torna al formulari de l\'operació.</string>
     <string name="cab_MyExpenses_select_help_text">La selecció múltiple es pot iniciar seleccionant aquesta ordre, o fent un toc llarg a una entrada de llista.</string>
-    <string name="debt_help_overflow">Per a cada deute, utilitzeu el menú de la cantonada superior dreta per editar-lo, tancar-lo, suprimir-lo o compartir-lo. Els deutes de divises estrangeres poden ser llistats opcionalment amb quantitats equivalents en la divisa d\'origen.</string>
-    <string name="menu_show_all_help_text">Els deutes que s\'hagin tancat o pagat (el seu saldo és 0), només es mostraran, si aquesta opció està marcada.</string>
     <string name="menu_type_filter_help_text">Quan aquesta opció està activada, podeu seleccionar només mostrar les categories de despeses, ingressos o transferències.</string>
     <string name="menu_aggregate_neutral_categories_help_text">Les operacions assignades a categories d\'ingressos es compten sempre com a ingressos, les operacions assignades a categories de despeses es compten sempre com a despeses. Aquesta opció permet configurar com es compten les operacions assignades a categories neutres: per defecte si són positives representen un ingrés, si són negatives una despesa. Però si aquesta opció està activada, sempre s\'inclouen tant en les quantitats dels teus ingressos com en la despesa.</string>
     <string name="cab_MyExpenses_filter_help_text">Cerca transaccions amb les mateixes propietats.</string>

@@ -10,7 +10,6 @@ import org.totschnig.myexpenses.activity.AccountEdit
 import org.totschnig.myexpenses.activity.BudgetActivity
 import org.totschnig.myexpenses.activity.BudgetEdit
 import org.totschnig.myexpenses.activity.CsvImportActivity
-import org.totschnig.myexpenses.activity.DebtEdit
 import org.totschnig.myexpenses.activity.DistributionActivity
 import org.totschnig.myexpenses.activity.HELP_VARIANT_MANGE
 import org.totschnig.myexpenses.activity.HELP_VARIANT_MERGE_MODE
@@ -41,7 +40,6 @@ class HelpDialogHelperTest(private val activity: Class<out ProtectedFragmentActi
             arrayOf(BudgetActivity::class.java),
             arrayOf(BudgetEdit::class.java),
             arrayOf(CsvImportActivity::class.java),
-            arrayOf(DebtEdit::class.java),
             arrayOf(DistributionActivity::class.java),
             arrayOf(HistoryActivity::class.java),
             arrayOf(ManageBudgets::class.java),

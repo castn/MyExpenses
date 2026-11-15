@@ -59,7 +59,6 @@ import org.totschnig.myexpenses.provider.filter.PayeeCriterion
 import org.totschnig.myexpenses.provider.getLong
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.replace
-import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
 import org.totschnig.myexpenses.viewmodel.data.Party
 import timber.log.Timber
 
@@ -75,8 +74,6 @@ class PartyListViewModel(
     val savedStateHandle: SavedStateHandle
 ) : ContentResolvingAndroidViewModel(application) {
 
-    private lateinit var debts: Map<Long, List<DisplayDebt>>
-
     var filter: String?
         get() = savedStateHandle[KEY_FILTER]
         set(value) {
@@ -88,12 +85,6 @@ class PartyListViewModel(
         set(value) {
             savedStateHandle[KEY_EXPANDED_ITEM] = value
         }
-
-    fun getDebts(partyId: Long): List<DisplayDebt>? =
-        if (::debts.isInitialized) debts[partyId] else null
-
-    val hasDebts: Boolean
-        get() = if (::debts.isInitialized) debts.isNotEmpty() else false
 
     val unusedCount: StateFlow<Int> by lazy {
         contentResolver.observeQuery(
@@ -164,16 +155,6 @@ class PartyListViewModel(
                 }
             }
             .distinctUntilChanged()
-
-    fun loadDebts(): LiveData<Unit> = liveData(context = coroutineContext()) {
-        contentResolver.observeQuery(DEBTS_URI, notifyForDescendants = true)
-            .mapToList {
-                DisplayDebt.fromCursor(it, currencyContext)
-            }.collect { list ->
-                this@PartyListViewModel.debts = list.groupBy { it.payeeId }
-                emit(Unit)
-            }
-    }
 
     fun deleteParty(id: Long): LiveData<Result<Int>> = liveData(context = coroutineContext()) {
         try {

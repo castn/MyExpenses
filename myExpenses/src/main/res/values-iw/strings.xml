@@ -617,7 +617,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">פתח מחדש</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">סגור</string>
     <string name="warning_synced_account_cannot_be_closed">לא ניתן לסגור חשבון שמקושר לסנכרון אחורי</string>
     <string name="translated_by">המתרגם</string>
     <string name="content_description_dates_are_linked">תאריך ההזמנה ותאריך הערך מתעדכנים יחד</string>
@@ -768,18 +767,11 @@
     <string name="stability_improvements">שיפורים ביציבות</string>
     <string name="new_version">גרסה חדשה</string>
     <string name="pref_news_title">חדשות</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">לחוב %1$s יש העברה ממופת אחת.</item>
-        <item quantity="two">לחוב %1$s יש %2$d העברות ממופות.</item>
-        <item quantity="other">לחוב %1$s יש %2$d העברות ממופות.</item>
-    </plurals>
     <string name="warning_party_delete_debt">מחיקת הגוף תוביל גם למחיקת החובות שמוגדרים מולו.</string>
-    <string name="debt_managment">ניהול חובות</string>
     <string name="object_sealed_debt">הפריט מתייחס לחוב שנסגר.</string>
     <string name="debts">חובות</string>
     <string name="debt_I_owe">חוב ממני לטובת %s</string>
     <string name="debt_owes_me">חוב כלפי מצד %s</string>
-    <string name="menu_new_debt">חוב חדש</string>
     <string name="debt">חוב</string>
     <string name="title_activity_debt_overview">סקירת חוב</string>
     <string name="pref_mlkit_script_title">סקריפט ל־MlKit</string>

@@ -552,7 +552,6 @@
     <string name="budget_exceeded_error_1_2">Увесь ваш бюджэт быў размеркаваны на іншыя катэгорыі.</string>
     <string name="budget_exceeded_error_2">Павялічце запланаваную суму або выдаліце грошы з іншых катэгорый.</string>
     <string name="menu_reopen">Пераадкрыць</string>
-    <string name="content_description_closed">Зачынен</string>
     <string name="pref_category_exchange_rates">Абменныя курсы</string>
     <string name="menu_budget_allocated_only">Паказаць толькі катэгорыі з размеркаваннем</string>
     <string name="budget_filter_all_categories">Усе катэгорыі</string>
@@ -646,7 +645,6 @@
     <string name="dialog_title_warning_delete_tag">Выдаліць тэг?</string>
     <string name="feature_downloaded">Функцыя %s была ўсталяваная.</string>
     <string name="bug_fixes" tools:ignore="UnusedResources">Выпраўленне памылак</string>
-    <string name="debt_managment">Кіраванне доўгам</string>
     <string name="dialog_multi_tag">Усе выбраныя транзакцыі будуць пазначаны тэгам %s.</string>
     <plurals name="warning_delete_tag">
         <item quantity="one">Тэг %1$s супастаўлены з %2$d транзакцыяй. Ці павінен ён быць выдалены?</item>
@@ -691,12 +689,6 @@
     <string name="account_widget_configuration_sum_total">Уключыць будучыя транзакцыі</string>
     <string name="backup_save_to_sync_backend">Захаваць у %s</string>
     <string name="performance_enhancement" tools:ignore="UnusedResources">Паляпшэнне прадукцыйнасці</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Доўг %1$s мае %2$d супастаўленую аперацыю.</item>
-        <item quantity="few">Доўг %1$s мае %2$d супастаўленыя аперацыі.</item>
-        <item quantity="many">Доўг %1$s мае %2$d супастаўленых аперацый.</item>
-        <item quantity="other">Доўг %1$s мае %2$d супастаўленых аперацый.</item>
-    </plurals>
     <string name="budget_table_header_rollover">Перанос</string>
     <string name="database_is_encrypted">База дадзеных зашыфравана.</string>
     <string name="notifications_permission_required_sync">Даўшы дазвол на адпраўку апавяшчэнняў, вы можаце сачыць за ходам аперацый сінхранізацыі.</string>
@@ -750,7 +742,6 @@
     <string name="debt_installment_receive">Я атрымліваю частку %s.</string>
     <string name="debt_paid_off_other">%s цалкам разьлічыўся з абавязкам.</string>
     <string name="stability_improvements" tools:ignore="UnusedResources">Паляпшэнне стабільнасці</string>
-    <string name="menu_new_debt">Новы доўг</string>
     <string name="pref_ocr_time_formats_title">Фарматы часу</string>
     <string name="budget_widget_configuration">Выберыце бюджэт</string>
     <string name="merge_parties_select">Абярыце назву аб\'яднанага боку</string>

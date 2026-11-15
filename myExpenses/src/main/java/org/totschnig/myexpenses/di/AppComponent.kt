@@ -23,7 +23,6 @@ import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.dialog.ArchiveDialogFragment
 import org.totschnig.myexpenses.dialog.BaseDialogFragment
 import org.totschnig.myexpenses.dialog.ContribDialogFragment
-import org.totschnig.myexpenses.dialog.DebtDetailsDialogFragment
 import org.totschnig.myexpenses.dialog.DonateDialogFragment
 import org.totschnig.myexpenses.dialog.ExtendProLicenceDialogFragment
 import org.totschnig.myexpenses.dialog.RemindRateDialogFragment
@@ -38,7 +37,6 @@ import org.totschnig.myexpenses.feature.OcrFeature
 import org.totschnig.myexpenses.fragment.CsvImportDataFragment
 import org.totschnig.myexpenses.fragment.CsvImportParseFragment
 import org.totschnig.myexpenses.fragment.HistoryChart
-import org.totschnig.myexpenses.fragment.PartiesList
 import org.totschnig.myexpenses.fragment.StaleImagesList
 import org.totschnig.myexpenses.fragment.SyncBackendList
 import org.totschnig.myexpenses.fragment.preferences.BasePreferenceFragment
@@ -66,7 +64,6 @@ import org.totschnig.myexpenses.viewmodel.BudgetViewModel
 import org.totschnig.myexpenses.viewmodel.BudgetViewModel2
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
-import org.totschnig.myexpenses.viewmodel.DebtViewModel
 import org.totschnig.myexpenses.viewmodel.DistributionViewModel
 import org.totschnig.myexpenses.viewmodel.ExportViewModel
 import org.totschnig.myexpenses.viewmodel.FeatureViewModel
@@ -261,13 +258,7 @@ interface AppComponent {
 
     fun inject(csvImportDataFragment: CsvImportDataFragment)
 
-    fun inject(debtViewModel: DebtViewModel)
-
-    fun inject(debtDetailsDialogFragment: DebtDetailsDialogFragment)
-
     fun inject(exportViewModel: ExportViewModel)
-
-    fun inject(partiesList: PartiesList)
 
     fun inject(distributionViewModel: DistributionViewModel)
 

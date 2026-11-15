@@ -608,7 +608,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Újranyitás</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Zárva</string>
     <string name="warning_synced_account_cannot_be_closed">A szinkronizációs háttérprogramhoz kapcsolt fiókot nem lehet bezárni</string>
     <string name="translated_by">A fordítást készítette</string>
     <string name="content_description_dates_are_linked">A foglalás és az érték dátuma együtt van frissítve</string>
@@ -744,7 +743,6 @@
     <string name="active_tags">Aktív cimkék</string>
     <string name="new_version">Új verzió</string>
     <string name="pref_news_title">Hírek</string>
-    <string name="debt_managment">Adósságkezelés</string>
     <string name="ui_refinement">A felhasználói felület finomítása</string>
     <string name="bug_fixes" tools:ignore="UnusedResources">Hibajavítások</string>
     <string name="dialog_title_purge_backups">Régi biztonsági mentések törlése</string>
@@ -790,7 +788,6 @@
     <string name="search_account">Fiók keresése</string>
     <string name="budget_table_header_overspent">Túlköltekezés</string>
     <string name="pref_acra_user_email_summary">Kérjük, adja meg e-mail címét, ha szeretne segíteni a hibakeresésben, és lehetővé teszi, hogy kapcsolatba léphessünk Önnel.</string>
-    <string name="menu_new_debt">Új adósság</string>
     <string name="setup_completed">Beállítás sikerült.</string>
     <string name="menu_parent_category_selection">Válassza ki a szülőkategóriát rövid érintéssel</string>
     <string name="pref_purge_backup_keep_title">A megtartandó legutóbbi biztonsági mentési fájlok maximális száma</string>
@@ -799,10 +796,6 @@
     <string name="notifications_permission_required_planner"><i>{app_name} engedélyre van szüksége</i> ahhoz, hogy értesítéseket küldhessen Önnek a jövőbeli tranzakciók feladásakor.</string>
     <string name="debt_installment_receive">%s részletet kapok.</string>
     <string name="debt_borrow_additional">Kölcsönkérek %s.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Az adósság %1$s %2$d leképezett tranzakcióval rendelkezik.</item>
-        <item quantity="other">Az adósság %1$s %2$d leképezett tranzakcióval rendelkezik.</item>
-    </plurals>
     <string name="dialog_contrib_usage_limit_with_dialog">Az aktuális licencállapottal (%1$s) ez a párbeszédpanel minden használatkor megjelenik.</string>
     <string name="budget_deleted">A költségvetést törölték</string>
     <string name="pref_enable_acra">Összeomlási jelentések automatikus küldésének engedélyezése</string>

@@ -378,7 +378,6 @@
     <string name="new_version">Ny version</string>
     <string name="pref_news_title">Nyheder</string>
     <string name="title_scan_receipt_feature">Scan kvittering</string>
-    <string name="debt_managment">Gældshåndtering</string>
     <string name="synchronization">Synkronisering</string>
     <string name="ui_refinement">Forbedring af brugergrænsefladen</string>
     <string name="menu_budget">Budgettering</string>
@@ -640,7 +639,6 @@
     <string name="pref_exchange_rate_provider_title">Valutakursudbyder</string>
     <string name="menu_create_budget">Nyt budget</string>
     <string name="sync_backend_wrong_passphrase">Den eksterne backend ser ud til at være krypteret med en anden adgangssætning.</string>
-    <string name="content_description_closed">Lukket</string>
     <string name="remap_empty_list">Intet element blev fundet, som kan knyttes til alle de valgte transaktioner.</string>
     <string name="menu_tag">Mærk</string>
     <string name="dialog_multi_tag">Alle de valgte transaktioner mærkes med %s.</string>
@@ -685,15 +683,10 @@
     <string name="account_widget_configuration_sum_total">Inkluder fremtidige transaktioner</string>
     <string name="debt">Gæld</string>
     <string name="stability_improvements" tools:ignore="UnusedResources">Forbedringer af stabiliteten</string>
-    <string name="menu_new_debt">Ny gæld</string>
     <string name="setup_completed">Opsætning fuldført</string>
     <string name="performance_enhancement" tools:ignore="UnusedResources">Forbedringer af ydeevnen</string>
     <string name="backup_save_to_sync_backend">Gem på %s</string>
     <string name="object_sealed_debt">Objekt henviser til en lukket gæld.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Gælden %1$s har %2$d tilknyttet transaktion.</item>
-        <item quantity="other">Gælden %1$s har %2$d tilknyttede transaktioner.</item>
-    </plurals>
     <plurals name="import_categories_icons_updated">
         <item quantity="one">%1$d kategori blev opdateret med ikon.</item>
         <item quantity="other">%1$d kategorier blev opdateret med ikoner.</item>

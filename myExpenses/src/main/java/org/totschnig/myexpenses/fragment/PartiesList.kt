@@ -18,7 +18,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
@@ -45,50 +44,32 @@ import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.Action
 import org.totschnig.myexpenses.activity.BaseActivity
-import org.totschnig.myexpenses.activity.DebtEdit
-import org.totschnig.myexpenses.activity.DebtOverview
 import org.totschnig.myexpenses.activity.HELP_VARIANT_MANGE
 import org.totschnig.myexpenses.activity.HELP_VARIANT_MERGE_MODE
 import org.totschnig.myexpenses.activity.ManageParties
 import org.totschnig.myexpenses.activity.asAction
 import org.totschnig.myexpenses.databinding.PartiesListBinding
 import org.totschnig.myexpenses.databinding.PayeeRowBinding
-import org.totschnig.myexpenses.dialog.DebtDetailsDialogFragment
 import org.totschnig.myexpenses.dialog.MergePartiesDialogFragment
 import org.totschnig.myexpenses.dialog.MergePartiesDialogFragment.Companion.KEY_POSITION
 import org.totschnig.myexpenses.dialog.MergePartiesDialogFragment.Companion.KEY_STRATEGY
 import org.totschnig.myexpenses.dialog.buildPartyEditDialog
-import org.totschnig.myexpenses.model.CurrencyContext
-import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_LABEL
-import org.totschnig.myexpenses.provider.KEY_PAYEEID
 import org.totschnig.myexpenses.provider.KEY_PAYEE_NAME
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SHORT_NAME
 import org.totschnig.myexpenses.provider.filter.NULL_ITEM_ID
 import org.totschnig.myexpenses.provider.filter.preSelected
-import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.TextUtils.concatResStrings
-import org.totschnig.myexpenses.util.TextUtils.withAmountColor
 import org.totschnig.myexpenses.util.configureSearch
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import org.totschnig.myexpenses.util.formatMoney
 import org.totschnig.myexpenses.util.prepareSearch
 import org.totschnig.myexpenses.util.setEnabledAndVisible
 import org.totschnig.myexpenses.viewmodel.MergeStrategy
 import org.totschnig.myexpenses.viewmodel.PartyListViewModel
 import org.totschnig.myexpenses.viewmodel.data.Party
-import javax.inject.Inject
-import kotlin.math.sign
 
 class PartiesList : Fragment(), OnDialogResultListener {
-
-    @Inject
-    lateinit var currencyFormatter: ICurrencyFormatter
-
-    @Inject
-    lateinit var currencyContext: CurrencyContext
 
     val manageParties: ManageParties
         get() = (activity as ManageParties)
@@ -134,7 +115,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
                     }
                 }
             }
-            binding.Debt.isVisible = party.hasOpenDebts()
             with(binding.BankDetails) {
                 val hasBankDetails = party.iban != null || party.bic != null
                 isVisible = hasBankDetails
@@ -147,9 +127,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
 
             binding.root.setOnClickListener { itemCallback.onItemClick(binding, party) }
         }
-
-        private fun Party.hasOpenDebts() =
-            viewModel.getDebts(id)?.any { !it.isSealed && it.currentBalance != 0L } == true
     }
 
     interface ItemCallback {
@@ -197,7 +174,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
                 binding.checkBox.toggle()
                 return
             }
-            val index2IdMap: MutableMap<Int, Long> = mutableMapOf()
             with(PopupMenu(requireContext(), binding.root)) {
                 if (action == Action.SELECT_MAPPING) {
                     menu.add(Menu.NONE, SELECT_COMMAND, Menu.NONE, R.string.select)
@@ -215,27 +191,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
                         getString(R.string.remove_from_group)
                     )
                         .setIcon(R.drawable.ic_group_remove)
-                }
-                if (action == Action.MANAGE) {
-                    val debts = viewModel.getDebts(party.id)
-                    val subMenu = if ((debts?.size ?: 0) > 0)
-                        menu.addSubMenu(Menu.NONE, DEBT_SUB_MENU, Menu.NONE, R.string.debts)
-                            .setIcon(R.drawable.balance_scale) else menu
-                    debts?.forEachIndexed { index, debt ->
-                        index2IdMap[index] = debt.id
-                        val menuTitle = TextUtils.concat(
-                            debt.label,
-                            " ",
-                            currencyFormatter.formatMoney(Money(debt.currency, debt.currentBalance))
-                                .withAmountColor(resources, debt.currentBalance.sign)
-                        )
-                        val item = subMenu.add(Menu.NONE, index, Menu.NONE, menuTitle)
-                        if (debt.isSealed) {
-                            item.setIcon(R.drawable.ic_lock)
-                        }
-                    }
-                    subMenu.add(Menu.NONE, NEW_DEBT_COMMAND, Menu.NONE, R.string.menu_new_debt)
-                        .setIcon(R.drawable.ic_menu_add)
                 }
 
                 setOnMenuItemClickListener { item ->
@@ -275,29 +230,10 @@ class PartiesList : Fragment(), OnDialogResultListener {
                         }
 
                         SELECT_COMMAND -> doSingleSelection(party)
-                        DEBT_SUB_MENU -> { /*submenu*/
-                        }
-
-                        NEW_DEBT_COMMAND -> {
-                            startActivity(Intent(context, DebtEdit::class.java).apply {
-                                putExtra(KEY_PAYEEID, party.id)
-                                putExtra(KEY_PAYEE_NAME, party.name)
-                            })
-                        }
-
                         REMOVE_FROM_GROUP_COMMAND -> {
                             viewModel.removeDuplicateFromGroup(party.id)
                         }
 
-                        else -> {
-                            index2IdMap[item.itemId]?.also {
-                                DebtDetailsDialogFragment.newInstance(it).show(
-                                    parentFragmentManager, DIALOG_DEBT_DETAILS
-                                )
-                            } ?: run {
-                                CrashHandler.report(IllegalStateException("debtId not found in map"))
-                            }
-                        }
                     }
                     true
                 }
@@ -377,10 +313,7 @@ class PartiesList : Fragment(), OnDialogResultListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setHasOptionsMenu(true)
-        with((requireActivity().application as MyApplication).appComponent) {
-            inject(this@PartiesList)
-            inject(viewModel)
-        }
+        (requireActivity().application as MyApplication).appComponent.inject(viewModel)
         childFragmentManager.setFragmentResultListener(DIALOG_MERGE_PARTY, this) { _, bundle ->
             mergeMode = false
             updateUiMergeMode()
@@ -424,9 +357,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
                 setIcon(R.drawable.ic_menu_split_transaction)
                 isCheckable = true
             }
-            menu.add(Menu.NONE, R.id.DEBT_COMMAND, 0, R.string.title_activity_debt_overview)
-                .setIcon(R.drawable.balance_scale)
-                .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
             menu.add(Menu.NONE, R.id.CLEANUP_COMMAND, 0, R.string.menu_cleanup)
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
         }
@@ -441,11 +371,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
                 viewModel.expandedItem = null
                 updateUiMergeMode()
                 resetAdapter()
-                true
-            }
-
-            R.id.DEBT_COMMAND -> {
-                startActivity(Intent(context, DebtOverview::class.java))
                 true
             }
 
@@ -490,9 +415,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
             menuItem.isChecked = mergeMode
         }
         menu.prepareSearch(viewModel.filter)
-        menu.findItem(R.id.DEBT_COMMAND)?.let { menuItem ->
-            menuItem.isVisible = viewModel.hasDebts
-        }
         menu.findItem(R.id.CLEANUP_COMMAND)?.let { menuItem ->
             menuItem.isVisible = viewModel.unusedCount.value > 0
         }
@@ -530,31 +452,29 @@ class PartiesList : Fragment(), OnDialogResultListener {
             adapter.onRestoreInstanceState(savedInstanceState)
         }
         binding.list.adapter = adapter
-        viewModel.loadDebts().observe(viewLifecycleOwner) {
-            lifecycleScope.launch {
-                repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    viewModel.parties(action != Action.SELECT_FILTER)
-                        .collect { parties: List<Party> ->
-                            if (action != Action.SELECT_FILTER) {
-                                binding.empty.visibility =
-                                    if (parties.isEmpty()) View.VISIBLE else View.GONE
-                                binding.list.visibility =
-                                    if (parties.isEmpty()) View.GONE else View.VISIBLE
-                            }
-                            adapter.submitList(
-                                if (action != Action.MANAGE)
-                                    listOf(Party(NULL_ITEM_ID, getString(R.string.unmapped))).plus(
-                                        parties
-                                    )
-                                else
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.parties(action != Action.SELECT_FILTER)
+                    .collect { parties: List<Party> ->
+                        if (action != Action.SELECT_FILTER) {
+                            binding.empty.visibility =
+                                if (parties.isEmpty()) View.VISIBLE else View.GONE
+                            binding.list.visibility =
+                                if (parties.isEmpty()) View.GONE else View.VISIBLE
+                        }
+                        adapter.submitList(
+                            if (action != Action.MANAGE)
+                                listOf(Party(NULL_ITEM_ID, getString(R.string.unmapped))).plus(
                                     parties
-                            ) {
-                                if (viewModel.filter.isNullOrEmpty()) {
-                                    activity?.invalidateOptionsMenu()
-                                }
+                                )
+                            else
+                                parties
+                        ) {
+                            if (viewModel.filter.isNullOrEmpty()) {
+                                activity?.invalidateOptionsMenu()
                             }
                         }
-                }
+                    }
             }
         }
         return binding.root
@@ -565,14 +485,11 @@ class PartiesList : Fragment(), OnDialogResultListener {
     }
 
     companion object {
-        const val DIALOG_DEBT_DETAILS = "DEBT_DETAILS"
         const val DIALOG_EDIT_PARTY = "dialogEditParty"
         const val DIALOG_MERGE_PARTY = "dialogMergeParty"
         const val SELECT_COMMAND = -1
         const val EDIT_COMMAND = -2
         const val DELETE_COMMAND = -3
-        const val NEW_DEBT_COMMAND = -4
-        const val DEBT_SUB_MENU = -5
         const val REMOVE_FROM_GROUP_COMMAND = -7
         const val STATE_CHECK_STATES = "checkStates"
 

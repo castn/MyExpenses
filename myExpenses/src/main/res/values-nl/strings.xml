@@ -610,7 +610,6 @@
     <string name="warning_unencrypted_backup">Hoewel je gegevens beschermd zijn tegen ongeoorloofde toegang op dit apparaat, worden er back-ups gemaakt zonder codering, tenzij je %s configureert.</string>
     <string name="warning_link_transfer">De twee geselecteerde transacties worden als overboeking aan elkaar gekoppeld. Informatie over begunstigde/betaler en categorie wordt verwijderd.</string>
     <string name="pref_acra_user_email_summary">Voer je e-mailadres in als je bereid bent te helpen met het opsporen van fouten en ons de mogelijkheid geeft contact met u op te nemen.</string>
-    <string name="debt_managment">Schuldenbeheer</string>
     <string name="title_activity_debt_overview">Schuldenoverzicht</string>
     <string name="pref_purge_backup_keep_title">Maximaal aantal meest recente back-upbestanden om te bewaren</string>
     <string name="pref_csv_export_split_date_time_summary">Gebruik aparte kolommen voor datum en tijd</string>
@@ -659,7 +658,6 @@
     <string name="clear_all_filters">Wis alle filters</string>
     <string name="budget_allocated_amount">Toegewezen bedrag</string>
     <string name="currency_code">Code</string>
-    <string name="content_description_closed">Gesloten</string>
     <string name="synchronization_select_folder_dialog_title">Selecteer een bestaande map of maak een nieuwe aan</string>
     <string name="budget_filter_all_accounts">Alle rekeningen</string>
     <string name="remap_payee">Alle geselecteerde transacties worden toegewezen aan betaler/begunstigde %s.</string>
@@ -677,7 +675,6 @@
     <string name="select_package">Selecteer een licentiepakket.</string>
     <string name="bug_fixes" tools:ignore="UnusedResources">Foutoplossingen</string>
     <string name="performance_enhancement" tools:ignore="UnusedResources">Prestatieverbetering</string>
-    <string name="menu_new_debt">Nieuwe schuld</string>
     <string name="debt_owes_me">%s is mij schuldig</string>
     <string name="debt_I_owe">Ik ben %s verschuldigd</string>
     <string name="pref_purge_backup_require_confirmation_summary">Toon bevestigingsprompt voordat bestanden worden opgeschoond</string>
@@ -707,10 +704,6 @@
     <string name="extend_until">Verlengen tot %1$s voor %2$s</string>
     <string name="input_label_passphrase">Wachtwoordzin</string>
     <string name="icons_for_categories">Iconen voor categorieën</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">Schuld %1$s heeft %2$d toegewezen transactie.</item>
-        <item quantity="other">Schuld %1$s heeft %2$d toegewezen transacties.</item>
-    </plurals>
     <plurals name="purge_backup_failure">
         <item quantity="one">Eén oud back-upbestand kon niet worden verwijderd.</item>
         <item quantity="other">%d oude back-upbestanden konden niet worden verwijderd.</item>

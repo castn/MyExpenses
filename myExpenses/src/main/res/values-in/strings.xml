@@ -81,8 +81,6 @@
     <string name="debts">Utang</string>
     <string name="debt_I_owe">Saya berutang kepada %s</string>
     <string name="debt_owes_me">%s berutang kepada saya</string>
-    <string name="menu_new_debt">Utang baru</string>
-    <string name="debt_managment">Pengelolaan utang</string>
     <string name="account_type_liability">Liabilitas lainnya</string>
     <string name="account">Akun</string>
     <string name="account_types">Jenis akun</string>
@@ -603,7 +601,6 @@
     <string name="joining_or">atau</string>
     <string name="menu_close">Tutup</string>
     <string name="menu_reopen">Buka kembali</string>
-    <string name="content_description_closed">Ditutup</string>
     <string name="warning_synced_account_cannot_be_closed">Akun yang ditautkan ke backend sinkronisasi tidak dapat ditutup</string>
     <string name="translated_by">Diterjemahkan oleh</string>
     <string name="content_description_dates_are_linked">Tanggal pembukuan dan tanggal valuta diperbarui bersama</string>
@@ -685,9 +682,6 @@
     <string name="pref_acra_user_email">Email pengguna yang akan disertakan dalam laporan crash</string>
     <string name="pref_acra_user_email_summary">Harap masukkan alamat email Anda jika Anda bersedia membantu proses debug dan mengizinkan kami menghubungi Anda.</string>
     <string name="warning_party_delete_debt">Saat menghapus pihak ini, utang yang ditentukan untuk pihak tersebut juga akan dihapus.</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="other">Utang %1$s memiliki %2$d transaksi yang dipetakan.</item>
-    </plurals>
     <string name="object_sealed_debt">Objek merujuk ke utang yang ditutup.</string>
     <string name="pref_debug_logging_share_summary">Bagikan file log</string>
     <string name="pref_csv_export_split_categories_summary">Gunakan kolom terpisah untuk setiap tingkat hierarki kategori</string>

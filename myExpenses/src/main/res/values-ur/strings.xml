@@ -438,7 +438,6 @@
     <string name="button_label_no_encryption">خفیہ کاری کے بغیر</string>
     <string name="joining_or">یا</string>
     <string name="menu_reopen">دوبارہ کھولیں</string>
-    <string name="content_description_closed">بند</string>
     <string name="warning_synced_account_cannot_be_closed">ایک اکاؤنٹ جو مطابقت پذیری کے پس منظر سے منسلک ہے بند نہیں کیا جا سکتا</string>
     <string name="translated_by">کی طرف سے ترجمہ</string>
     <string name="content_description_dates_are_not_linked">بکنگ کی تاریخ اور قیمت کی تاریخ ایک ساتھ اپ ڈیٹ نہیں کی جاتی ہے</string>
@@ -496,15 +495,9 @@
     <string name="bug_fixes" tools:ignore="UnusedResources">بگ کی اصلاحات</string>
     <string name="stability_improvements" tools:ignore="UnusedResources">استحکام میں بہتری</string>
     <string name="new_version">نیا ورژن</string>
-    <string name="menu_new_debt">نیا قرض</string>
     <string name="debt_owes_me">%s میرا مقروض ہے</string>
     <string name="debt_I_owe">میں %s کا مقروض ہوں</string>
     <string name="debt">قرضہ</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="one">قرض %1$s میں %2$d میپ شدہ ٹرانزیکشن ہے.</item>
-        <item quantity="other">قرض %1$s میں %2$d میپ شدہ ٹرانزیکشنز ہیں.</item>
-    </plurals>
-    <string name="debt_managment">قرض کا انتظام</string>
     <string name="title_activity_debt_overview">قرض کا جائزہ</string>
     <string name="setup_completed">سیٹ اپ مکمل ہو گیا</string>
     <string name="menu_parent_category_selection">شارٹ ٹیپ پر پیرنٹ زمرہ منتخب کریں</string>

@@ -581,7 +581,6 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Buka Semula</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="content_description_closed">Ditutup</string>
     <string name="warning_synced_account_cannot_be_closed">Satu akaun yang terpaut dengan bahagian belakang penyegerakan tidak dapat ditutup</string>
     <string name="translated_by">terjemahan</string>
     <string name="content_description_dates_are_linked">Tarikh tempahan dan tarikh nilai dikemaskini bersama-sama</string>
@@ -607,7 +606,6 @@
     <string name="stability_improvements">Penambahbaikan kestabilan</string>
     <string name="pref_news_title">Berita</string>
     <string name="title_scan_receipt_feature">Imbas resit</string>
-    <string name="debt_managment">Pengurusan hutang</string>
     <string name="ui_refinement">Penghalusan antara muka pengguna</string>
     <string name="icons_for_categories">Ikon-ikon untuk kategori-kategori</string>
     <string name="one_time_payment">Pembayaran sekali sahaja</string>
@@ -639,9 +637,6 @@
     <string name="budget_filter_all_categories">Semua kategori</string>
     <string name="button_scan">Imbas</string>
     <string name="template_shortcut">Pintasan templat</string>
-    <plurals name="debt_mapped_transactions">
-        <item quantity="other">Hutang %1$s mempunyai %2$d transaksi yang dipetakan.</item>
-    </plurals>
     <string name="remap_account">Semua transaksi yang dipilih akan dipetakan ke akaun %s.</string>
     <string name="object_sealed_debt">Objek merujuk kepada hutang tertutup.</string>
     <string name="pref_manage_tags_summary">Tambah, edit, padam tag.</string>
@@ -654,7 +649,6 @@
     <string name="pref_ocr_time_formats_title">Format Masa</string>
     <string name="new_balance">Baki baharu</string>
     <string name="active_tags">Tag Aktif</string>
-    <string name="menu_new_debt">Hutang baharu</string>
     <string name="title_activity_debt_overview">Ringkasan Hutang</string>
     <string name="budget_table_header_rollover">Peralihan</string>
     <string name="content_description_attachment">Lampiran</string>
