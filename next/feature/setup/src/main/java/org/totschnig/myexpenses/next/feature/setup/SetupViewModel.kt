@@ -86,11 +86,11 @@ class SetupViewModel(
     private val visit = combine(
         combine(decided, skipped, unclear) { d, s, u -> Triple(d.toSet(), s.toSet(), u.toSet()) },
         beyondTarget,
-        combine(revisit, draft, ::Pair),
+        revisit,
         history,
-        combine(cashCategory, cashDraft, ::Pair)
-    ) { (d, s, u), beyond, (revisit, draft), history, (cashCategory, cashDraft) ->
-        SetupVisit(d, s, u, beyond, revisit, history.lastOrNull(), cashCategory, draft, cashDraft)
+        draft
+    ) { (d, s, u), beyond, revisit, history, draft ->
+        SetupVisit(d, s, u, beyond, revisit, history.lastOrNull(), draft)
     }
 
     /** Null while loading */
@@ -99,9 +99,19 @@ class SetupViewModel(
         repository.analysis,
         visit,
         repository.progress.map { it.pace },
-        combine(repository.backlog, repository.canOpenCashAccount, ::Pair)
-    ) { queue, analysis, visit, pace, (backlog, canOpenCashAccount) ->
-        categoriesStep(queue, analysis, visit, pace, backlog, canOpenCashAccount)
+        repository.backlog,
+        ::categoriesStep
+    ).stateWhileShown(viewModelScope, null)
+
+    /** The cash withdrawals to decide on in their own step, null if there are none or while loading */
+    val cash: StateFlow<CashCard?> = combine(
+        repository.cashWithdrawals,
+        repository.analysis,
+        repository.canOpenCashAccount,
+        cashCategory,
+        cashDraft
+    ) { withdrawals, analysis, canOpenAccount, picked, draft ->
+        withdrawals?.let { cashCard(it, analysis, canOpenAccount, picked, draft) }
     }.stateWhileShown(viewModelScope, null)
 
     /** The payees to decide on, to look up the transactions of one, null while loading */
@@ -194,7 +204,9 @@ class SetupViewModel(
         val categoryId = card.categoryId ?: return
         savedState[KEY_CASH_CATEGORY] = null
         savedState[KEY_CASH_DRAFT] = null
-        decide(SetupCash.KEY) { repository.keepCash(card.cash, categoryId, balance) }
+        viewModelScope.launch {
+            writes.withLock { repository.keepCash(card.cash, categoryId, balance) }
+        }
     }
 
     override fun takeCashSuggestion(card: CashCard) {
@@ -210,8 +222,8 @@ class SetupViewModel(
     }
 
     override fun leaveCash() {
+        savedState[KEY_CASH_CATEGORY] = null
         savedState[KEY_CASH_DRAFT] = null
-        putOff(SetupCash.KEY)
     }
 
     /** [key] comes again after the others ("Später"), nothing is written */
@@ -229,11 +241,7 @@ class SetupViewModel(
             writes.withLock {
                 val last = history.value.lastOrNull() ?: return@withLock
                 val key = last.key
-                val categoryId = when (last) {
-                    is SetupDecision.Categorized -> last.categorization.categoryId
-                    is SetupDecision.Cash -> last.categorization.categoryId
-                    else -> null
-                }
+                val categoryId = (last as? SetupDecision.Categorized)?.categorization?.categoryId
                 // The card comes back with the decided payees, so all else is set before
                 savedState[KEY_REVISIT] = Revisit(key, categoryId, last is SetupDecision.Unclear)
                 savedState[KEY_DRAFT] = null

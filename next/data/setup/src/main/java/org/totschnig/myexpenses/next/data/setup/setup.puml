@@ -21,7 +21,9 @@ package "contracts (optional)" {
 
 package "setup" {
   [categoryQueue()] as queueFn
-  artifact "CategoryQueue\n(coverage, required,\noptional, cash)" as queue
+  artifact "CategoryQueue\n(coverage, required,\noptional)" as queue
+  [setupCash()] as cashFn
+  artifact "SetupCash\n(cash withdrawals\nwithout category)" as setupCash
   [automaticShare()] as shareFn
   artifact AutomaticShare as share
   [SetupRepository] as repository
@@ -36,12 +38,16 @@ Ledger --> queueFn
 categoryStore --> queueFn : unclear payees
 cashStore --> queueFn : since, withdrawals\nleft out
 queueFn --> queue
+Ledger --> cashFn
+cashStore --> cashFn : since
+cashFn --> setupCash
 Ledger --> shareFn
 categoryStore --> shareFn : rules
 suggester --> shareFn : certain?
 shareFn --> share
 repository --> queueFn : Memo
 repository --> shareFn : Memo
+repository --> cashFn : Memo
 repository --> categoryRepository : categorize, assign,\ncategorize cash,\nmark unclear, take back
 repository --> cashRepository : open cash account,\ntake back
 repository --> decision

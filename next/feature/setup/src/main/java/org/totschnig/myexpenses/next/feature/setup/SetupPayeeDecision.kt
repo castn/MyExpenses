@@ -169,19 +169,8 @@ internal fun lastDecisionText(last: LastDecision): String {
     val path = last.categoryPath ?: "…"
     return when (last.kind) {
         LastKind.CATEGORY -> stringResource(R.string.next_setup_last_category, name, path)
-
         LastKind.SOME -> stringResource(R.string.next_setup_last_some, name, path)
-
         LastKind.UNCLEAR -> stringResource(R.string.next_setup_last_unclear, name)
-
         LastKind.LATER -> stringResource(R.string.next_setup_last_later, name)
-
-        LastKind.CASH -> if (last.categoryPath != null) {
-            stringResource(R.string.next_setup_last_cash, path)
-        } else {
-            stringResource(R.string.next_setup_last_cash_later)
-        }
-
-        LastKind.CASH_ACCOUNT -> stringResource(R.string.next_setup_last_cash_account)
     }
 }

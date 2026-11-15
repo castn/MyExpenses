@@ -1324,9 +1324,6 @@
     <string name="next_setup_last_some">Last: %1$s, some transactions → %2$s</string>
     <string name="next_setup_last_unclear">Last: %1$s, don\'t know</string>
     <string name="next_setup_last_later">Last: %1$s, later</string>
-    <string name="next_setup_last_cash">Last: cash → %1$s</string>
-    <string name="next_setup_last_cash_later">Last: cash, later</string>
-    <string name="next_setup_last_cash_account">Last: cash → cash account</string>
     <string name="next_setup_differs_text">Choose the transactions that belong together and give them a category. This applies only to them, later transactions of the payee are asked again.</string>
     <string name="next_setup_cash_title">Cash</string>
     <string name="next_setup_cash_per_month">About %1$s a month since %2$s</string>

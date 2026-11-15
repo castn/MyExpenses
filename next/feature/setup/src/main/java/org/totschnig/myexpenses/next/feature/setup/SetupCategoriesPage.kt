@@ -63,9 +63,8 @@ internal fun SetupCategoriesPage(
     val always by viewModel.always.collectAsStateWithLifecycle()
     val current = step
     val card = current?.card?.takeIf { current.backlog == 0 }
-    val cashCard = current?.cashCard?.takeIf { current.backlog == 0 && card == null }
     // Taps on "Next" while something is missing on the card shown, see [CardInput.missingTaps]
-    var missingTaps by remember(card?.key, cashCard != null) { mutableIntStateOf(0) }
+    var missingTaps by remember(card?.key) { mutableIntStateOf(0) }
     val haptic = LocalHapticFeedback.current
     Column(Modifier.fillMaxSize()) {
         DetailScaffold(
@@ -93,7 +92,7 @@ internal fun SetupCategoriesPage(
                     onSkip,
                     onFinish
                 )
-                val isDeciding = card != null || current.cashCard != null || current.backlog > 0
+                val isDeciding = card != null || current.backlog > 0
                 if (!current.isTargetReached && isDeciding) {
                     TextButton(onClick = onSkip) {
                         Text(stringResource(R.string.next_setup_skip_step))
@@ -116,18 +115,6 @@ internal fun SetupCategoriesPage(
                     }
                 },
                 onLater = { viewModel.later(card) }
-            )
-        } else if (cashCard != null) {
-            DecisionBar(
-                onNext = {
-                    if (cashCard.canConfirm(currency)) {
-                        val balance = cashCard.balance(currency)?.takeIf { cashCard.toAccount }
-                        viewModel.keepCash(cashCard, balance)
-                    } else {
-                        refuse()
-                    }
-                },
-                onLater = viewModel::leaveCash
             )
         }
     }
@@ -153,7 +140,7 @@ private fun CoverageHeader(step: CategoriesStep) {
     )
 }
 
-/** The backlog question, the card of a payee or the cash withdrawals, or what comes after them */
+/** The backlog question, the card of a payee, or what comes after them */
 @Composable
 private fun StepContent(
     current: CategoriesStep,
@@ -180,15 +167,6 @@ private fun StepContent(
         ) { shown ->
             PayeeDecision(shown, input, currency, viewModel, onShowTransactions)
         }
-
-        current.cashCard != null ->
-            CashDecision(
-                current.cashCard,
-                input.missingTaps,
-                currency,
-                viewModel,
-                viewModel::picked
-            )
 
         current.isTargetReached || !current.hasSkipped -> ActionCard(
             icon = Icons.Outlined.CheckCircle,

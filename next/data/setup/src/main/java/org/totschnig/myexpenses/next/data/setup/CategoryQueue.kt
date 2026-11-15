@@ -1,8 +1,6 @@
 package org.totschnig.myexpenses.next.data.setup
 
 import java.time.LocalDate
-import java.time.YearMonth
-import java.time.temporal.ChronoUnit
 import org.totschnig.myexpenses.next.core.model.ledger.Ledger
 import org.totschnig.myexpenses.next.core.model.ledger.LedgerTransaction
 import org.totschnig.myexpenses.next.core.model.ledger.isCashWithdrawal
@@ -58,10 +56,17 @@ data class SetupTransaction(
  * @param spent by all debits that can have a category
  * @param categorized of [spent] by debits with a category
  * @param unclear of [spent] by debits of payees the user knows no category for, which do not count
+ * @param cash of [spent] by cash withdrawals without category, which do not count either: they are
+ * decided on in a step of their own, see [SetupCash]
  */
-data class CategoryCoverage(val spent: Long, val categorized: Long, val unclear: Long = 0) {
+data class CategoryCoverage(
+    val spent: Long,
+    val categorized: Long,
+    val unclear: Long = 0,
+    val cash: Long = 0
+) {
     /** The money that can get a category */
-    val countable: Long get() = spent - unclear
+    val countable: Long get() = spent - unclear - cash
 
     /** Share of [countable] with a category, 1 if there is nothing to categorize */
     val share: Double get() = if (countable <= 0) 1.0 else categorized.toDouble() / countable
@@ -71,46 +76,15 @@ data class CategoryCoverage(val spent: Long, val categorized: Long, val unclear:
 }
 
 /**
- * The cash withdrawals without category, decided on once for all of them rather than with their
- * payee, e.g. the own bank
- *
- * @param amount taken, in minor units of the home currency, positive
- * @param since the date of the first withdrawal
- * @param until the date of the last one
- */
-data class SetupCash(
-    val amount: Long,
-    val transactionIds: List<Long>,
-    val since: LocalDate,
-    val until: LocalDate
-) {
-    /** The calendar months from [since] to [until], both counted */
-    val months: Long
-        get() = ChronoUnit.MONTHS.between(YearMonth.from(since), YearMonth.from(until)) + 1
-
-    /** About the money taken in a month */
-    val perMonth: Long get() = amount / months
-
-    companion object {
-        /** Stands for the cash withdrawals where the setup keeps keys of payees, see [Counterpart.key] */
-        const val KEY = "cash"
-    }
-}
-
-/**
  * The payees of the categories step, the most money first
  *
  * @param required decided on, they bring [coverage] up to the target of [categoryQueue]
  * @param optional the others, decided on to come closer to all of the money
- * @param cash the cash withdrawals without category, null if there are none
- * @param isCashRequired [cash] is needed for the target, like the payees in [required]
  */
 data class CategoryQueue(
     val coverage: CategoryCoverage,
     val required: List<SetupPayee>,
-    val optional: List<SetupPayee>,
-    val cash: SetupCash? = null,
-    val isCashRequired: Boolean = false
+    val optional: List<SetupPayee>
 ) {
     val all: List<SetupPayee> get() = required + optional
 }
@@ -124,7 +98,8 @@ const val TARGET_SHARE = 0.8
  * no category for ([unclear], see [Counterpart.key]) are left out and their money does not count.
  * Debits without counterpart, e.g. through a payment service without merchant, count, but cannot be
  * decided on by payee. Cash withdrawals are not decided on with their payee, e.g. the own bank,
- * but once for all of them, see [SetupCash].
+ * but once for all of them in a step of their own, see [setupCash]; without category their money
+ * does not count.
  *
  * @param cashSince the day the cash account was created: cash withdrawals from then on are left
  * out, they become transfers to it
@@ -135,10 +110,7 @@ fun categoryQueue(
     target: Double = TARGET_SHARE,
     cashSince: LocalDate? = null
 ): CategoryQueue {
-    val debits = ledger.transactions.filter {
-        it.isCategorizableDebit() &&
-            !(cashSince != null && it.isCashWithdrawal && !it.date.isBefore(cashSince))
-    }
+    val debits = ledger.categorizableDebits(cashSince)
     val (cashDebits, open) = debits.filter { it.categoryId == null }
         .partition { it.isCashWithdrawal }
     val (unclearDebits, toDecide) = open.map { it to it.categoryInput().counterpart() }
@@ -146,36 +118,28 @@ fun categoryQueue(
     val coverage = CategoryCoverage(
         spent = debits.sumOf { -it.homeAmount },
         categorized = debits.filter { it.categoryId != null }.sumOf { -it.homeAmount },
-        unclear = unclearDebits.sumOf { (transaction, _) -> -transaction.homeAmount }
+        unclear = unclearDebits.sumOf { (transaction, _) -> -transaction.homeAmount },
+        cash = cashDebits.sumOf { -it.homeAmount }
     )
     val payees = setupPayees(toDecide)
-    val cash = cashDebits.takeIf { it.isNotEmpty() }?.let { withdrawals ->
-        SetupCash(
-            amount = withdrawals.sumOf { -it.homeAmount },
-            transactionIds = withdrawals.map { it.id },
-            since = withdrawals.minOf { it.date },
-            until = withdrawals.maxOf { it.date }
-        )
-    }
-    // The payees and the cash withdrawals, the most money first, until the target is reached
+    // The payees, the most money first, until the target is reached
     val goal = target * coverage.countable
     var covered = coverage.categorized.toDouble()
-    val required = mutableListOf<SetupPayee>()
-    var isCashRequired = false
-    while (covered < goal) {
-        val payee = payees.getOrNull(required.size)
-        if (cash != null && !isCashRequired && cash.amount >= (payee?.amount ?: 0)) {
-            isCashRequired = true
-            covered += cash.amount
-        } else if (payee != null) {
-            required += payee
-            covered += payee.amount
-        } else {
-            break
-        }
+    val required = payees.takeWhile { payee ->
+        (covered < goal).also { if (it) covered += payee.amount }
     }
-    return CategoryQueue(coverage, required, payees.drop(required.size), cash, isCashRequired)
+    return CategoryQueue(coverage, required, payees.drop(required.size))
 }
+
+/**
+ * The debits that can have a category, without the cash withdrawals from [cashSince] on, the day
+ * the cash account was created: they become transfers to it
+ */
+internal fun Ledger.categorizableDebits(cashSince: LocalDate?): List<LedgerTransaction> =
+    transactions.filter {
+        it.isCategorizableDebit() &&
+            !(cashSince != null && it.isCashWithdrawal && !it.date.isBefore(cashSince))
+    }
 
 private fun setupPayees(debits: List<Pair<LedgerTransaction, Counterpart?>>): List<SetupPayee> {
     val byLatest = compareByDescending<LedgerTransaction> { it.date }.thenByDescending { it.id }

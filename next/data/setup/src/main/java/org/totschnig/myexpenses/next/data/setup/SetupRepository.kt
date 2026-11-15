@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -66,6 +67,24 @@ class SetupRepository(
         }
             .mapMemo(queueMemo)
             .logTimings("setup: queue")
+            .flowOn(Dispatchers.Default)
+            .shareWhileShown(scope)
+
+    private val cashMemo = Memo<QueueInput, SetupCash?>("setup: cash") { input ->
+        setupCash(input.ledger, input.cashSince)
+    }
+
+    /**
+     * The cash withdrawals without category, decided on in a step of their own; null if there are
+     * none. Nothing is emitted while the ledger is loading.
+     */
+    val cashWithdrawals: SharedFlow<SetupCash?> =
+        combine(
+            ledgerSource.ledger.filterNotNull(),
+            cash?.account?.map { it?.since } ?: flowOf(null)
+        ) { ledger, cashSince -> QueueInput(ledger, emptySet(), cashSince) }
+            .distinctUntilChanged()
+            .map(cashMemo::of)
             .flowOn(Dispatchers.Default)
             .shareWhileShown(scope)
 

@@ -52,9 +52,9 @@ places, so that a tap does what it did on the card before (`PayeeDecision`, `Pay
 
 ## Cash
 
-Cash withdrawals are not shown with their payee but on a card of their own (`CashDecision`,
-`CashCard`), where their money puts them among the payees: the money taken, about how much a month
-and since when. In the same way as for a payee, the user chooses with segments to keep them in a new
+Cash withdrawals are not shown with their payee, nor among the payees, but on a card of their own
+(`CashDecision`, `CashCard`, `SetupViewModel.cash`): the money taken, about how much a month and
+since when. In the same way as for a payee, the user chooses with segments to keep them in a new
 cash account, typing what it holds now, or as spending, and confirms with "Next" in the same bar;
 the withdrawals so far get the category on the card either way, filled in or offered as for a payee
 ("Bargeldabhebung"). Without a way to create a cash account, or with one already, only the category

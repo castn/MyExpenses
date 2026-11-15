@@ -58,7 +58,7 @@ fun setupOverview(
     val steps = available.map { step ->
         val decisions = when (step) {
             SetupStep.INCOME -> (contracts as? SetupContracts.Available)?.incomeDecisions ?: 0
-            SetupStep.CATEGORIES -> queue.required.size + if (queue.isCashRequired) 1 else 0
+            SetupStep.CATEGORIES -> queue.required.size
             SetupStep.CONTRACTS -> (contracts as? SetupContracts.Available)?.suggestions ?: 0
         }
         val state = when {
@@ -166,17 +166,14 @@ data class CashCard(
 /**
  * What the user did in this visit of the categories step. Payees decided on ([decided]) are left
  * out at once and their money counted in, since the ledger knows their categories only a moment
- * later; payees put off ([skipped]) come last. The cash withdrawals take part under
- * [SetupCash.KEY].
+ * later; payees put off ([skipped]) come last.
  *
  * @param unclear of [decided], the payees the user knows no category for: their money no longer
  * counts
  * @param beyondTarget the user wants to go on after the target
  * @param revisit the payee the user went back to, shown first
  * @param last the decision to go back to, null if there is none
- * @param cashCategory the category the user picked for the cash withdrawals, not yet decided on
  * @param draft the answer chosen on the card shown, not confirmed yet
- * @param cashDraft how the user keeps cash on its card, not confirmed yet
  */
 data class SetupVisit(
     val decided: Set<String> = emptySet(),
@@ -185,9 +182,7 @@ data class SetupVisit(
     val beyondTarget: Boolean = false,
     val revisit: Revisit? = null,
     val last: SetupDecision? = null,
-    val cashCategory: Long? = null,
-    val draft: PayeeDraft? = null,
-    val cashDraft: CashDraft? = null
+    val draft: PayeeDraft? = null
 )
 
 /**
@@ -209,9 +204,8 @@ data class Revisit(val key: String, val categoryId: Long?, val isUnclear: Boolea
  * The categories step
  *
  * @param share of the money with a category, decisions already made counted in
- * @param card the payee to decide on, null when none is left for now or [cashCard] is shown
- * @param cashCard the cash withdrawals to decide on instead of a payee, see [CashCard]
- * @param left payees still to decide on up to the target, the cash withdrawals counted as one
+ * @param card the payee to decide on, null when none is left for now
+ * @param left payees still to decide on up to the target
  * @param seconds [left] take at the pace of the user
  * @param isTargetReached [share] reached [TARGET_SHARE]
  * @param hasSkipped payees the user put off in this visit
@@ -229,97 +223,60 @@ data class CategoriesStep(
     val hasSkipped: Boolean,
     val hasMore: Boolean,
     val backlog: Int,
-    val last: LastDecision? = null,
-    val cashCard: CashCard? = null
+    val last: LastDecision? = null
 ) {
     val canGoBack: Boolean get() = last != null
 }
 
-/** What a decision of the setup was, for the line "Last: …" */
-enum class LastKind { CATEGORY, SOME, UNCLEAR, LATER, CASH, CASH_ACCOUNT }
+/** What a decision of the categories step was, for the line "Last: …" */
+enum class LastKind { CATEGORY, SOME, UNCLEAR, LATER }
 
 /**
  * The decision last made in this visit, see [SetupVisit.last]
  *
- * @param name of the payee, null for the cash withdrawals or if it is no longer known
+ * @param name of the payee, null if it is no longer known
  * @param categoryPath the category it gave, null if none
  */
 data class LastDecision(val kind: LastKind, val name: String?, val categoryPath: String?)
 
 /**
- * What the categories step shows after what the user did in this [visit]. The cash withdrawals come
- * where their money puts them among the payees.
- *
- * @param canOpenCashAccount see [CashCard.canOpenAccount]
+ * What the categories step shows after what the user did in this [visit]. The cash withdrawals
+ * are not among the payees, they have a step of their own.
  */
 fun categoriesStep(
     queue: CategoryQueue,
     analysis: CategoryAnalysis?,
     visit: SetupVisit,
     pace: Pace,
-    backlog: Int,
-    canOpenCashAccount: Boolean = false
+    backlog: Int
 ): CategoriesStep = with(visit) {
     val share =
         coverageShare(queue.coverage, queue.amountOf(decided - unclear), queue.amountOf(unclear))
     val isTargetReached = share >= TARGET_SHARE
     val open = { payees: List<SetupPayee> -> payees.filter { it.counterpart.key !in decided } }
-    val openCash = queue.cash?.takeIf { SetupCash.KEY !in decided }
-    val left = if (isTargetReached) 0 else queue.requiredLeft(decided)
+    val left = if (isTargetReached) 0 else queue.required.count { it.counterpart.key !in decided }
     val isClosed = isTargetReached && !beyondTarget
     val candidates = if (isClosed) emptyList() else open(queue.all)
     val revisited = revisit?.let { revisit ->
         open(queue.all).find { it.counterpart.key == revisit.key }
     }
     val next = revisited ?: candidates.firstOrNull { it.counterpart.key !in skipped }
-    val isCashNext = isCashNext(openCash, isClosed, revisited, next)
-    val cashCandidates = listOfNotNull(openCash?.takeIf { !isClosed }).map { SetupCash.KEY }
     CategoriesStep(
         share = share,
-        card = next?.takeIf { !isCashNext }?.let { payeeCard(it, it == revisited, analysis) },
+        card = next?.let { payeeCard(it, it == revisited, analysis) },
         left = left,
         seconds = pace.secondsFor(left),
         isTargetReached = isTargetReached,
-        hasSkipped = (candidates.map { it.counterpart.key } + cashCandidates).any { it in skipped },
-        hasMore = !beyondTarget && queue.hasOptionalLeft(decided),
+        hasSkipped = candidates.any { it.counterpart.key in skipped },
+        hasMore = !beyondTarget && queue.optional.any { it.counterpart.key !in decided },
         backlog = backlog,
-        last = lastDecision(queue, analysis),
-        cashCard = openCash?.takeIf { isCashNext }?.let {
-            cashCard(it, analysis, canOpenCashAccount)
-        }
+        last = lastDecision(queue, analysis)
     )
 }
 
-/** The payees up to the target not decided on, the cash withdrawals counted as one */
-private fun CategoryQueue.requiredLeft(decided: Set<String>): Int =
-    required.count { it.counterpart.key !in decided } +
-        if (isCashRequired && cash != null && SetupCash.KEY !in decided) 1 else 0
-
-/** Whether payees or cash withdrawals beyond the target are not decided on */
-private fun CategoryQueue.hasOptionalLeft(decided: Set<String>): Boolean =
-    optional.any { it.counterpart.key !in decided } ||
-        (cash != null && !isCashRequired && SetupCash.KEY !in decided)
-
-/** The money of the payees of [keys], and of the cash withdrawals with [SetupCash.KEY] */
+/** The money of the payees of [keys] */
 private fun CategoryQueue.amountOf(keys: Set<String>): Long =
-    all.filter { it.counterpart.key in keys }.sumOf { it.amount } +
-        (cash?.takeIf { SetupCash.KEY in keys }?.amount ?: 0)
-
-/**
- * Whether the open cash withdrawals [cash] come before the payee [next]: when gone back to, else
- * if they are not put off and their money is more
- */
-private fun SetupVisit.isCashNext(
-    cash: SetupCash?,
-    isClosed: Boolean,
-    revisited: SetupPayee?,
-    next: SetupPayee?
-): Boolean = when {
-    cash == null -> false
-    revisit?.key == SetupCash.KEY -> true
-    revisited != null || isClosed || SetupCash.KEY in skipped -> false
-    else -> cash.amount >= (next?.amount ?: 0)
-}
+    all.filter { it.counterpart.key in keys }.sumOf { it.amount }
 
 /**
  * The card of [payee] as the user left it ([SetupVisit.draft]), else filled in: with the category
@@ -371,28 +328,31 @@ private fun SetupVisit.lastDecision(
             LastDecision(LastKind.UNCLEAR, decision.counterpart.name, null)
 
         is SetupDecision.Later -> LastDecision(
-            if (decision.key == SetupCash.KEY) LastKind.CASH else LastKind.LATER,
+            LastKind.LATER,
             queue.all.find { it.counterpart.key == decision.key }?.counterpart?.name,
             null
         )
 
-        is SetupDecision.Cash -> LastDecision(
-            if (decision.hasAccount) LastKind.CASH_ACCOUNT else LastKind.CASH,
-            null,
-            path(decision.categorization.categoryId)
-        )
+        // Made in the cash step, not among the payees
+        is SetupDecision.Cash -> null
     }
 }
 
-private fun SetupVisit.cashCard(
+/**
+ * The card of the cash withdrawals [cash] as the user left it: with the category [picked], else
+ * filled in with a certain suggestion, while an uncertain one is only offered (variant C)
+ *
+ * @param draft how the user keeps cash, not confirmed yet
+ */
+internal fun cashCard(
     cash: SetupCash,
     analysis: CategoryAnalysis?,
-    canOpenAccount: Boolean
+    canOpenAccount: Boolean,
+    picked: Long? = null,
+    draft: CashDraft? = null
 ): CashCard {
-    val before = revisit?.takeIf { it.key == SetupCash.KEY }
     val suggestion = analysis?.let { suggestionFor(cash, it.plan.suggestions, it.categories) }
-    val filledIn = before?.categoryId ?: suggestion?.takeIf { it.isCertain }?.categoryId
-    val categoryId = cashCategory ?: filledIn
+    val categoryId = picked ?: suggestion?.takeIf { it.isCertain }?.categoryId
     val offer = suggestion?.categoryId?.takeIf { categoryId == null }
     val path = { id: Long? -> id?.let { analysis?.paths?.get(it) } }
     return CashCard(
@@ -400,11 +360,11 @@ private fun SetupVisit.cashCard(
         categoryId = categoryId,
         categoryPath = path(categoryId),
         canOpenAccount = canOpenAccount,
-        isSuggested = before == null && cashCategory == null && categoryId != null,
+        isSuggested = picked == null && categoryId != null,
         offer = offer,
         offerPath = path(offer),
-        toAccount = canOpenAccount && (cashDraft?.toAccount ?: true),
-        balanceText = cashDraft?.balanceText.orEmpty()
+        toAccount = canOpenAccount && (draft?.toAccount ?: true),
+        balanceText = draft?.balanceText.orEmpty()
     )
 }
 

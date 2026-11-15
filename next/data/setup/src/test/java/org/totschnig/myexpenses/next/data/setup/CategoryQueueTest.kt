@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.next.data.setup
 
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.totschnig.myexpenses.next.core.model.ledger.Ledger
@@ -81,33 +82,26 @@ class CategoryQueueTest {
         // The bank keeps only its other debits
         val bank = queue.all.single { it.counterpart.name == "Sparkasse" }
         assertEquals(50L, bank.amount)
-        assertEquals(SetupCash(300, listOf(1, 2), today.minusMonths(2), today), queue.cash)
-        assertEquals(3L, queue.cash!!.months)
-        assertEquals(100L, queue.cash!!.perMonth)
-        // 500 + 300 of 1000 reach 80 %: the cash comes after the rent, before the cinema
-        assertEquals(listOf("Vermieter"), queue.required.map { it.counterpart.name })
-        assertTrue(queue.isCashRequired)
+        // The cash is decided on in its own step and does not count: 500 + 150 of 700 reach 80 %
+        assertEquals(300L, queue.coverage.cash)
+        assertEquals(700L, queue.coverage.countable)
+        assertEquals(listOf("Vermieter", "Kino"), queue.required.map { it.counterpart.name })
+        val withdrawals = setupCash(ledger)!!
+        assertEquals(SetupCash(300, listOf(1, 2), today.minusMonths(2), today), withdrawals)
+        assertEquals(3L, withdrawals.months)
+        assertEquals(100L, withdrawals.perMonth)
     }
 
     @Test
     fun leavesOutWithdrawalsThatGoToTheCashAccount() {
         val before = debit(1, "Bank", 100).copy(methodLabel = "GAA", date = today.minusDays(1))
         val since = debit(1, "Bank", 200).copy(methodLabel = "GAA")
-        val queue = categoryQueue(ledger(before, since), unclear = emptySet(), cashSince = today)
-        assertEquals(100L, queue.cash!!.amount)
+        val ledger = ledger(before, since)
+        assertEquals(100L, setupCash(ledger, cashSince = today)!!.amount)
+        val queue = categoryQueue(ledger, unclear = emptySet(), cashSince = today)
         assertEquals(100L, queue.coverage.spent)
-    }
-
-    @Test
-    fun cashIsNotRequiredWhenThePayeesReachTheTarget() {
-        val ledger = ledger(
-            debit(1, "Vermieter", 900),
-            debit(2, "Bank", 100).copy(methodLabel = "GAA-AUSZAHLUNG")
-        )
-        val queue = categoryQueue(ledger, unclear = emptySet())
-        assertEquals(listOf("Vermieter"), queue.required.map { it.counterpart.name })
-        assertEquals(false, queue.isCashRequired)
-        assertEquals(100L, queue.cash!!.amount)
+        // With a category they are not asked about
+        assertNull(setupCash(ledger(before.copy(categoryId = 5))))
     }
 
     @Test

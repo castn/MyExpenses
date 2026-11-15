@@ -145,52 +145,18 @@ class SetupStatesTest {
         assertEquals("p:1", categoriesStep(before, null, visit, Pace(), backlog = 0).card?.key)
     }
 
-    /** 1000 spent: 500 rent, 300 cash, 200 cinema; rent and cash reach the target */
-    private val withCash = CategoryQueue(
-        CategoryCoverage(spent = 1000, categorized = 0),
-        required = listOf(payee(1, 500)),
-        optional = listOf(payee(3, 200)),
-        cash = SetupCash(300, listOf(7, 8), LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1)),
-        isCashRequired = true
-    )
-
-    private fun cashStep(visit: SetupVisit = SetupVisit(), canOpen: Boolean = true) =
-        categoriesStep(withCash, null, visit, Pace(), backlog = 0, canOpenCashAccount = canOpen)
-
     @Test
-    fun showsTheCashWithdrawalsWhereTheirMoneyPutsThem() {
-        val first = cashStep()
-        assertEquals("p:1", first.card?.key)
-        assertNull(first.cashCard)
-        assertEquals(2, first.left)
-        val cash = cashStep(SetupVisit(decided = setOf("p:1")))
-        assertNull(cash.card)
-        assertEquals(300L, cash.cashCard!!.cash.amount)
-        assertTrue(cash.cashCard!!.canOpenAccount)
-        assertEquals(1, cash.left)
-        // Decided on, their money counts and the target is reached
-        val done = cashStep(SetupVisit(decided = setOf("p:1", SetupCash.KEY)))
-        assertTrue(done.isTargetReached)
-        assertNull(done.cashCard)
-        assertEquals(0.8, done.share, 0.001)
-        val overview = setupOverview(
-            listOf(SetupStep.CATEGORIES),
-            SetupProgress(),
-            withCash,
-            SetupContracts.None
+    fun cashWithoutCategoryDoesNotCountForTheTarget() {
+        // 1000 spent: 500 rent, 300 cash, 200 cinema; without the cash 500 of 700 is not yet 80 %
+        val queue = CategoryQueue(
+            CategoryCoverage(spent = 1000, categorized = 0, cash = 300),
+            required = listOf(payee(1, 500), payee(3, 200)),
+            optional = emptyList()
         )
-        assertEquals(2, overview.steps.first().decisions)
-    }
-
-    @Test
-    fun cashWithdrawalsCanBePutOffAndGoneBackTo() {
-        val putOff = cashStep(SetupVisit(decided = setOf("p:1"), skipped = setOf(SetupCash.KEY)))
-        assertEquals("p:3", putOff.card?.key)
-        assertTrue(putOff.hasSkipped)
-        // Gone back to, they come first with the category chosen before, unless one was picked
-        val revisit = SetupVisit(revisit = Revisit(SetupCash.KEY, categoryId = 10))
-        assertEquals(10L, cashStep(revisit).cashCard?.categoryId)
-        assertEquals(11L, cashStep(revisit.copy(cashCategory = 11)).cashCard?.categoryId)
+        val step = categoriesStep(queue, null, SetupVisit(decided = setOf("p:1")), Pace(), 0)
+        assertEquals("p:3", step.card?.key)
+        assertEquals(500.0 / 700, step.share, 0.001)
+        assertEquals(1, step.left)
     }
 
     private fun analysis(vararg suggestions: CategorySuggestion) = CategoryAnalysis(
@@ -238,25 +204,25 @@ class SetupStatesTest {
         )
     }
 
+    private val cash =
+        SetupCash(300, listOf(7, 8), LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))
+
     @Test
     fun keepsCashInAnAccountAtFirstAndFillsInOnlyCertainSuggestions() {
-        val decided = setOf("p:1")
-        val step = { visit: SetupVisit, canOpen: Boolean, analysis: CategoryAnalysis? ->
-            categoriesStep(withCash, analysis, visit, Pace(), 0, canOpen).cashCard!!
-        }
         val certain = analysis(suggestion(7, 10, true), suggestion(8, 10, true))
-        val card = step(SetupVisit(decided = decided), true, certain)
+        val card = cashCard(cash, certain, canOpenAccount = true)
         assertTrue(card.toAccount)
         assertEquals(10L, card.categoryId)
         assertTrue(card.isSuggested)
         // Without a way to create an account, as spending
-        assertFalse(step(SetupVisit(decided = decided), false, certain).toAccount)
-        val uncertain =
-            step(SetupVisit(decided = decided), true, analysis(suggestion(7, 11, false)))
+        assertFalse(cashCard(cash, certain, canOpenAccount = false).toAccount)
+        val uncertain = cashCard(cash, analysis(suggestion(7, 11, false)), canOpenAccount = true)
         assertEquals(null, uncertain.categoryId)
         assertEquals(11L, uncertain.offer)
-        val typed = SetupVisit(decided = decided, cashDraft = CashDraft(false, "120"))
-        val draft = step(typed, true, null)
+        // What the user picked and typed
+        val draft = cashCard(cash, certain, true, picked = 11, draft = CashDraft(false, "120"))
+        assertEquals(11L, draft.categoryId)
+        assertFalse(draft.isSuggested)
         assertFalse(draft.toAccount)
         assertEquals("120", draft.balanceText)
     }

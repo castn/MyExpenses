@@ -28,8 +28,9 @@ source [`setup.puml`](setup.puml) next to this file.
   of them get it for sure: the card fills in only a certain one.
 - Cash withdrawals (`isCashWithdrawal` of `:next:core:model`, by the booking text of the bank or
   the purpose) are taken out of their payee, e.g. the own bank, and decided on once for all of
-  them (`SetupCash`). They count towards the target like a payee: `isCashRequired` says whether
-  they are needed for it.
+  them in a step of their own (`setupCash`, `SetupRepository.cashWithdrawals`). Without category
+  their money does not count for the target (`CategoryCoverage.cash`), so that putting them off
+  does not make it harder to reach.
 - The cash withdrawals are kept as spending, with a rule for cash for later ones, or in a cash
   account (`keepCash`, `:next:data:cash`): the user tells what it holds now, and the withdrawals so
   far keep the category they get, without a correction booking. `suggestionFor(cash, …)` offers the

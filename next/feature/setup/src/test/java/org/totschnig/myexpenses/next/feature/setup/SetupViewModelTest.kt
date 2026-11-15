@@ -201,21 +201,21 @@ class SetupViewModelTest {
             val setup = backgroundScope.setup(dataStore, ledger = ledger)
             val viewModel = setup.viewModel
             viewModel.categories.launchIn(backgroundScope)
-            val rent = viewModel.categories.first { it?.card != null }!!.card!!
-            viewModel.later(rent)
-            viewModel.categories.first { it?.cashCard != null }
+            viewModel.cash.launchIn(backgroundScope)
+            // Not among the payees, the cash withdrawals have a step of their own
+            val step = viewModel.categories.first { it?.card != null }!!
+            viewModel.later(step.card!!)
+            assertEquals(null, viewModel.categories.first { it?.card == null }!!.card)
+            assertEquals(400L, viewModel.cash.first { it != null }!!.cash.amount)
             viewModel.pickCashCategory()
             viewModel.picked(10)
-            val card = viewModel.categories.first { it?.cashCard?.categoryId == 10L }!!.cashCard!!
+            val card = viewModel.cash.first { it?.categoryId == 10L }!!
             // Nothing is written until the user decides
             assertEquals(emptyList<Pair<List<Long>, Long>>(), setup.writing.set)
             viewModel.keepCash(card, balance = null)
-            viewModel.categories.first { it?.cashCard == null }
             assertEquals(listOf(listOf(2L) to 10L), setup.writing.set)
-            viewModel.back()
-            val again = viewModel.categories.first { it?.cashCard != null }!!.cashCard!!
-            assertEquals(10L, again.categoryId)
-            assertEquals(listOf(2L to 10L), setup.writing.removed)
+            // What was picked is not kept for a next time
+            assertEquals(null, viewModel.cash.first { it?.categoryId != 10L }!!.categoryId)
         }
     }
 
