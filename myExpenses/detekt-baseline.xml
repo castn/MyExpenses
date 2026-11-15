@@ -43,7 +43,6 @@
     <ID>CyclomaticComplexMethod:ManageBudgets.kt:ManageBudgets$@OptIn(ExperimentalMaterial3Api::class) public override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:ManageCategories.kt:ManageCategories$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
-    <ID>CyclomaticComplexMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>CyclomaticComplexMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
     <ID>CyclomaticComplexMethod:PreferenceActivity.kt:PreferenceActivity$override fun onSharedPreferenceChanged</ID>
     <ID>CyclomaticComplexMethod:ProviderUtils.kt:ProviderUtils$fun buildFromExtras: TransactionEditData?</ID>
@@ -116,9 +115,6 @@
     <ID>LongMethod:DbConstants.kt:fun accountQueryCTE: String</ID>
     <ID>LongMethod:DbConstants.kt:fun accountQueryCTEV1: String</ID>
     <ID>LongMethod:DbConstants.kt:fun buildTransactionGroupCte: String</ID>
-    <ID>LongMethod:DebtEdit.kt:DebtEdit$override fun onCreate</ID>
-    <ID>LongMethod:DebtOverview.kt:DebtOverview$override fun onCreate</ID>
-    <ID>LongMethod:DebtViewModel.kt:DebtViewModel$fun exportHtml: LiveData&lt;Uri&gt;</ID>
     <ID>LongMethod:DualSplitTransactionTest.kt:DualSplitTransactionTest$@Test fun testPromotionToDualSplit</ID>
     <ID>LongMethod:DualSplitTransactionTest.kt:DualSplitTransactionTest$@Test fun testUpdateToDualSplit</ID>
     <ID>LongMethod:ExportDialogFragment.kt:ExportDialogFragment$override fun onClick</ID>
@@ -228,10 +224,6 @@
     <ID>MagicNumber:DateInfo.kt:DateInfoExtra.Companion$11</ID>
     <ID>MagicNumber:DateUtils.kt:1000</ID>
     <ID>MagicNumber:DbUtils.kt:DbUtils$7</ID>
-    <ID>MagicNumber:DebtOverviewPdfGenerator.kt:DebtOverviewPdfGenerator$100f</ID>
-    <ID>MagicNumber:DebtOverviewPdfGenerator.kt:DebtOverviewPdfGenerator$10f</ID>
-    <ID>MagicNumber:DebtOverviewPdfGenerator.kt:DebtOverviewPdfGenerator$3f</ID>
-    <ID>MagicNumber:DebtViewModel.kt:DebtViewModel$4</ID>
     <ID>MagicNumber:DisplayProgress.kt:DisplayProgress.Companion$100</ID>
     <ID>MagicNumber:DisplayProgress.kt:DisplayProgress.Companion$100f</ID>
     <ID>MagicNumber:DisplayProgress.kt:DisplayProgress.Companion$200</ID>
@@ -411,7 +403,6 @@
     <ID>NestedBlockDepth:CSVParser.kt:CSVParser$fun parse</ID>
     <ID>NestedBlockDepth:CsvImportDataFragment.kt:CsvImportDataFragment$@Deprecated("Deprecated in Java") override fun onOptionsItemSelected: Boolean</ID>
     <ID>NestedBlockDepth:CsvImportDataFragment.kt:CsvImportDataFragment$fun setHeader</ID>
-    <ID>NestedBlockDepth:DebtEdit.kt:DebtEdit$override fun saveState</ID>
     <ID>NestedBlockDepth:DeepLinkActivity.kt:DeepLinkActivity$override fun onCreate</ID>
     <ID>NestedBlockDepth:HelpDialogFragment.kt:HelpDialogFragment$@Throws(Resources.NotFoundException::class) private fun handleMenuItems</ID>
     <ID>NestedBlockDepth:HelpDialogHelper.kt:HelpDialogHelper$override fun getDrawable</ID>
@@ -517,7 +508,6 @@
     <ID>TooManyFunctions:CursorExt.kt:org.totschnig.myexpenses.provider.CursorExt.kt</ID>
     <ID>TooManyFunctions:DateUtils.kt:org.totschnig.myexpenses.util.DateUtils.kt</ID>
     <ID>TooManyFunctions:DbConstants.kt:org.totschnig.myexpenses.provider.DbConstants.kt</ID>
-    <ID>TooManyFunctions:DebtViewModel.kt:DebtViewModel : PrintViewModel</ID>
     <ID>TooManyFunctions:FeatureManager.kt:FeatureManager</ID>
     <ID>TooManyFunctions:FilterHandler.kt:FilterHandlerScope</ID>
     <ID>TooManyFunctions:GenericAccountService.kt:GenericAccountService$Companion</ID>
