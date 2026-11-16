@@ -265,7 +265,6 @@
     <string name="pref_visit_website_summary">Seznam změn a FAQ</string>
     <string name="pref_visit_website_title">Navštivte webové stránky</string>
     <string name="progress_dialog_deleting">Odstraňování objektů</string>
-    <string name="progress_dialog_printing">Vytváření souboru %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">V souboru %s bylo nalezeno několik účtů.</string>
     <string name="reference_number">Referenční číslo</string>
     <string name="restore_db_failure">Obnovení databáze se nezdařilo.</string>
@@ -943,7 +942,6 @@
     <string name="warning_batch_download_quota">Hromadné stahování z %s nese riziko vyčerpání limitu spotřeby.</string>
     <string name="batch_download_result">%d ceny byly staženy a uloženy do databáze.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Zobrazit nový zůstatek po uložení transakce</string>
-    <string name="print_configuration_empty">Prosím, přidejte alespoň jedno pole, které bude vytištěno.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Platná data nalezena na %d lince.</item>
         <item quantity="few">Platná data nalezená na %d řádkech.</item>
@@ -978,7 +976,6 @@
     </plurals>
     <string name="edit_account_type">Upravit typ účtu</string>
     <string name="new_account_type">Nový typ účtu</string>
-    <string name="pref_print_layout_summary">Nastavte šířku a složení sloupců</string>
     <string name="menu_account_flags">Značky</string>
     <string name="menu_flag">Značka</string>
     <string name="edit_account_flag">Upravit značku</string>

@@ -25,7 +25,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Done
-import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DisplayMode
@@ -74,7 +73,6 @@ import org.totschnig.myexpenses.compose.ColoredAmountText
 import org.totschnig.myexpenses.compose.LocalCurrencyContext
 import org.totschnig.myexpenses.compose.LocalDateFormatter
 import org.totschnig.myexpenses.compose.PieChartCompose
-import org.totschnig.myexpenses.compose.TooltipIconButton
 import org.totschnig.myexpenses.compose.TooltipIconMenu
 import org.totschnig.myexpenses.compose.conditional
 import org.totschnig.myexpenses.compose.filter.ActionButton
@@ -98,14 +96,8 @@ fun BalanceSheetOptions(
     showHiddenState: MutableState<Boolean>?,
     showZeroState: MutableState<Boolean>?,
     showChartState: MutableState<Boolean>,
-    highlight: MutableState<Triple<Boolean, Int, Long?>?>,
-    onPrint: () -> Unit
+    highlight: MutableState<Triple<Boolean, Int, Long?>?>
 ) {
-    TooltipIconButton(
-        tooltip = stringResource(R.string.menu_print),
-        imageVector = Icons.Filled.Print,
-        onClick = onPrint
-    )
     TooltipIconMenu(
         tooltip = stringResource(R.string.options),
         imageVector = Icons.Filled.Tune,
@@ -150,7 +142,6 @@ fun BalanceSheetView(
     onClose: () -> Unit = {},
     onNavigate: (FullAccount) -> Unit = {},
     onSetDate: (LocalDate) -> Unit = {},
-    onPrint: () -> Unit = {},
     showHiddenState: MutableState<Boolean>,
     showZeroState: MutableState<Boolean>,
     showChartState: MutableState<Boolean>,
@@ -179,8 +170,7 @@ fun BalanceSheetView(
                     showHiddenState.takeIf { accounts.any { !it.isVisible } },
                     showZeroState.takeIf { accounts.any { it.effectiveBalance == 0L } },
                     showChartState,
-                    highlight,
-                    onPrint,
+                    highlight
                 )
             },
             colors = TopAppBarDefaults.topAppBarColors()

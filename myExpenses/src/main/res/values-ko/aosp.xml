@@ -139,15 +139,9 @@
     <string name="action_move_top">"맨 위로 이동"</string>
     <string name="action_move_bottom">"맨 아래로 이동"</string>
     <string name="negation">"부정"</string>
-    <string name="layout">"레이아웃"</string>
-    <string name="top">"위쪽"</string>
     <string name="bottom">"아래쪽"</string>
     <string name="left">"왼쪽"</string>
     <string name="right">"오른쪽"</string>
-    <string name="margins">"페이지 여백"</string>
-    <string name="menu_restore">"초기화"</string>
-    <string name="at_start">개시 일자</string>
-    <string name="at_end">종료 일자</string>
     <string name="widgets">"위젯"</string>
     <string name="menu_import">"가져오기"</string>
     <string name="already_exists">"이름이 이미 있음"</string>

@@ -6,7 +6,6 @@ import android.content.Intent
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.preference.PreferenceFragmentCompat
-import kotlinx.serialization.json.Json
 import org.totschnig.myexpenses.BuildConfig
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.mainScreenIntent
@@ -18,18 +17,6 @@ import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.util.toDayOfWeek
-import org.totschnig.myexpenses.viewmodel.Account
-import org.totschnig.myexpenses.viewmodel.Amount
-import org.totschnig.myexpenses.viewmodel.Category
-import org.totschnig.myexpenses.viewmodel.ColumnFeed
-import org.totschnig.myexpenses.viewmodel.CombinedField
-import org.totschnig.myexpenses.viewmodel.Date
-import org.totschnig.myexpenses.viewmodel.Notes
-import org.totschnig.myexpenses.viewmodel.OriginalAmount
-import org.totschnig.myexpenses.viewmodel.Payee
-import org.totschnig.myexpenses.viewmodel.Position
-import org.totschnig.myexpenses.viewmodel.ReferenceNumber
-import org.totschnig.myexpenses.viewmodel.Tags
 import java.util.Calendar
 import java.util.Locale
 
@@ -212,40 +199,6 @@ fun PrefHandler.getStringSafe(prefKey: String, default: String) = try {
 } catch (_: ClassCastException) {
     default
 }
-
-fun PrefHandler.saveIntList(key: PrefKey, list: List<Int>) {
-    putString(key, list.joinToString(","))
-}
-
-fun PrefHandler.loadIntList(key: PrefKey) = getString(key, null)?.let { value ->
-    value.split(",").mapNotNull { it.toIntOrNull() }
-}
-
-val printLayoutDefault = listOf(
-    Date,
-    ColumnFeed,
-    Account, Category, Tags,
-    ColumnFeed,
-    Payee, CombinedField(listOf(ReferenceNumber, Notes)),
-    ColumnFeed,
-    OriginalAmount, Amount
-)
-
-val printLayoutDefaultColumnsWidths = listOf(150, 350, 350, 200)
-
-var PrefHandler.printLayout: List<Position>
-    get() = getString(PrefKey.PRINT_LAYOUT, null)?.let { Json.decodeFromString(it) }
-        ?: printLayoutDefault
-    set(value) {
-        putString(PrefKey.PRINT_LAYOUT, Json.encodeToString(value))
-    }
-
-var PrefHandler.printLayoutColumnWidths: List<Int>
-    get() = loadIntList(PrefKey.PRINT_LAYOUT_COLUMN_WIDTH)
-        ?: printLayoutDefaultColumnsWidths
-    set(value) {
-        saveIntList(PrefKey.PRINT_LAYOUT_COLUMN_WIDTH, value)
-    }
 
 var PrefHandler.isOnboardingCompleted: Boolean
     get() =  getBoolean(PrefKey.ONBOARDING_COMPLETED, false) ||

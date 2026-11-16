@@ -131,17 +131,11 @@
     <!-- LibreOffice sw/messages.po DB3VN -->
     <string name="header_footer">"Header and Footer"</string>
     <!-- LibreOffice cui/messages.po G5a9F -->
-    <string name="top_left">"Top Left"</string>
     <!-- LibreOffice cui/messages.po PubBY -->
-    <string name="top_center">"Top Center"</string>
     <!-- LibreOffice cui/messages.po jDChg -->
-    <string name="top_right">"Top Right"</string>
     <!-- LibreOffice cui/messages.po 2Ds63 -->
-    <string name="bottom_left">"Bottom Left"</string>
     <!-- LibreOffice cui/messages.po G34X6 -->
-    <string name="bottom_center">"Bottom Center"</string>
     <!-- LibreOffice cui/messages.po D5Uwp -->
-    <string name="bottom_right">"Bottom Right"</string>
     <!-- LibreOffice cui/messages.po u8DFb -->
     <string name="paper_format">"Paper format"</string>
     <!--/opt/extra/AOSP/packages/apps/TvSettings/Settings$  grep -ri system_accessibility_config | sed 's/ msgid="[[:digit:]]*"//' | sed 's/system_accessibility_config/configuration/' | aosp_helper -->
@@ -281,9 +275,7 @@
     <!-- LibreOffice /helpcontent2/source/text/scalc/01.po Cy2wm -->
     <string name="negation">"Negation"</string>
     <!-- /opt/extra/AOSP/packages/inputmethods/LatinIME/java$ grep -ri keyboard_layout_set |  sed 's/ msgid="[[:digit:]]*"//' | sed 's/keyboard_layout_set/layout/' | aosp_helper -->
-    <string name="layout">"Layout"</string>
     <!-- LibreOffice cui/messages.po R7VbC -->
-    <string name="top">"Top"</string>
     <!-- LibreOffice cui/messages.po WU9cc -->
     <string name="bottom">"Bottom"</string>
     <!-- LibreOffice cui/messages.po XAgVD -->
@@ -291,12 +283,8 @@
     <!-- LibreOffice cui/messages.po NNBsv -->
     <string name="right">"Right"</string>
     <!-- LibreOffice cui/messages.po Tvwu6 -->
-    <string name="margins">"Margins"</string>
     <!-- /opt/extra/AOSP/packages/apps/Settings$ grep -ri menu_restore  | sed 's/ msgid="[[:digit:]]*"//' | aosp_helper -->
-    <string name="menu_restore">"Reset to default"</string>
     <!-- Thunderbird calendar-event-listing-column-start-date calendar-event-listing-column-end-date-->
-    <string name="at_start">Start</string>
-    <string name="at_end">End</string>
     <!-- /opt/extra/AOSP/packages/apps/Launcher3$ grep -ri widget_button_text | sed 's/widget_button_text/widgets/' | sed 's/ msgid="[[:digit:]]*"//' | aosp_helper -->
     <string name="widgets">"Widgets"</string>
     <!-- LibreOffice basctl/messages.po 6ubXB -->

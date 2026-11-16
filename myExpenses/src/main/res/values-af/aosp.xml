@@ -14,12 +14,6 @@
     <string name="notes">"Notas"</string>
     <string name="cannot_be_undone">"Hierdie handeling kan nie ontdoen word nie."</string>
     <string name="header_footer">"Kopstuk en voetstuk"</string>
-    <string name="top_left">"Bo Links"</string>
-    <string name="top_center">"Bo Middel"</string>
-    <string name="top_right">"Bo Regs"</string>
-    <string name="bottom_left">"Onder Links"</string>
-    <string name="bottom_center">"Onder Middel"</string>
-    <string name="bottom_right">"Onder Regs"</string>
     <string name="paper_format">"Bladsyformaat"</string>
     <string name="configuration">"Opstelling"</string>
     <string name="menu_open">"Maak oop"</string>
@@ -86,13 +80,9 @@
     <string name="done_label">"Klaar"</string>
     <string name="action_move_top">"Skuif na bo"</string>
     <string name="action_move_bottom">"Skuif na onder"</string>
-    <string name="layout">"Uitleg"</string>
-    <string name="top">"Bokant"</string>
     <string name="bottom">"Onderkant"</string>
     <string name="left">"Links"</string>
     <string name="right">"Regs"</string>
-    <string name="margins">"Kantlyne"</string>
-    <string name="menu_restore">"Stel terug na verstek"</string>
     <string name="widgets">"Legstukke"</string>
     <string name="menu_import">"Voer in"</string>
     <string name="already_exists">"Naam bestaan reeds"</string>

@@ -263,7 +263,6 @@
     <string name="pref_visit_website_summary">Journal des modifications et FAQ</string>
     <string name="pref_visit_website_title">Visiter le site Web</string>
     <string name="progress_dialog_deleting">Les objets sont effacés</string>
-    <string name="progress_dialog_printing">Génération du %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Plusieurs comptes trouvés dans le fichier %s.</string>
     <string name="reference_number">Numéro de référence</string>
     <string name="restore_db_failure">La restauration de la base de données a échoué.</string>
@@ -928,7 +927,6 @@
     <string name="warning_batch_download_quota">Le téléchargement par lots à partir de %s risque d’épuiser votre limite d’utilisation.</string>
     <string name="batch_download_result">%d prix ont été téléchargés et stockés dans la base de données.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Afficher le nouveau solde après l\'enregistrement de l\'opération</string>
-    <string name="print_configuration_empty">Veuillez ajouter au moins un champ à imprimer.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Données valides trouvées sur %d ligne.</item>
         <item quantity="many">Données valides trouvées sur %d lignes.</item>
@@ -957,7 +955,6 @@
     <string name="edit_account_type">Modifier le type de compte</string>
     <string name="new_account_type">Nouveau type de compte</string>
     <string name="pref_account_list_display_configuration_title">Liste des comptes</string>
-    <string name="pref_print_layout_summary">Configurer la largeur et la composition des colonnes</string>
     <string name="supports_reconciliation">Soutient le rapprochement</string>
     <string name="menu_account_flags">Indicateurs</string>
     <string name="menu_flag">Indicateur</string>

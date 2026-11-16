@@ -83,7 +83,6 @@ import eltos.simpledialogfragment.form.Hint
 import eltos.simpledialogfragment.form.SimpleFormDialog
 import eltos.simpledialogfragment.form.Spinner
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.MyApplication
@@ -862,20 +861,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
 
             R.id.HELP_COMMAND -> doHelp(tag as String?)
 
-            R.id.OPEN_PDF_COMMAND -> {
-                startActionView((tag as String).toUri(), "application/pdf")
-                true
-            }
-
-            R.id.SHARE_PDF_COMMAND -> {
-                baseViewModel.share(
-                    this, listOf(ensureContentUri((tag as String).toUri(), this)),
-                    shareTarget,
-                    "application/pdf"
-                )
-                true
-            }
-
             android.R.id.home -> {
                 doHome()
                 true
@@ -1617,42 +1602,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
             // preventing them from also applying padding for these consumed parts.
             builder.build()
         }
-    }
-
-    suspend fun StateFlow<Result<Pair<Uri, String>>?>.collectPrintResult() {
-        collect { result ->
-            result?.let {
-                dismissSnackBar()
-                result.onSuccess { (uri, name) ->
-                    recordUsage(ContribFeature.PRINT)
-                    showMessage(
-                        message = getString(R.string.export_sdcard_success, name),
-                        positive = MessageDialogFragment.Button(
-                            R.string.menu_open,
-                            R.id.OPEN_PDF_COMMAND,
-                            uri.toString(),
-                            true
-                        ),
-                        neutral = MessageDialogFragment.nullButton(R.string.button_label_close),
-                        negative = MessageDialogFragment.Button(
-                            R.string.share,
-                            R.id.SHARE_PDF_COMMAND,
-                            uri.toString(),
-                            true
-                        ),
-                        cancellable = false
-                    )
-                }.onFailure {
-                    report(it)
-                    showSnackBar(it.safeMessage)
-                }
-                onPdfResultProcessed()
-            }
-        }
-    }
-
-    open fun onPdfResultProcessed() {
-
     }
 
     fun showConfirmationDialog(

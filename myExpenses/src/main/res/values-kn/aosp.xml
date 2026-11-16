@@ -130,13 +130,9 @@
     <string name="done_label">"ಆಯಿತು"</string>
     <string name="action_move_top">"ಮೇಲಕ್ಕೆ ಸರಿಸು"</string>
     <string name="action_move_bottom">"ಕೆಳಕ್ಕೆ ಸರಿಸು"</string>
-    <string name="layout">"ಲೇಔಟ್"</string>
-    <string name="top">"ಮೇಲೆ"</string>
     <string name="bottom">"ಕೆಳಗೆ"</string>
     <string name="left">"ಎಡ"</string>
     <string name="right">"ಬಲ"</string>
-    <string name="margins">"ಅಂಚುಗಳು"</string>
-    <string name="menu_restore">"ಡೀಫಾಲ್ಟ್‌ಗೆ  ಮರುಹೊಂದಿಸಿ"</string>
     <string name="widgets">"ವಿಜೆಟ್‌ಗಳು"</string>
     <string name="menu_import">"ಆಮದು ಮಾಡಿ"</string>
     <string name="already_exists">"ಹೆಸರು ಈಗಾಗಲೆ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ"</string>

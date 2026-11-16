@@ -22,7 +22,6 @@
         <item>sync</item>
         <item>balance</item>
         <item>reset</item>
-        <item>print</item>
         <item>archive</item>
         <item>status_handle</item>
         <item>tune</item>
@@ -83,7 +82,6 @@
         <item>sort_direction</item>
         <item>status_handle</item>
         <item>balance</item>
-        <item>print</item>
         <item>archive</item>
     </string-array>
 

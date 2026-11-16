@@ -125,13 +125,9 @@
     <string name="action_move_top">"শীর্ষে সরান"</string>
     <string name="action_move_bottom">"নিচে সরান"</string>
     <string name="negation">"তাৎপর্য"</string>
-    <string name="layout">"লেআউট"</string>
-    <string name="top">শীর্ষ</string>
     <string name="bottom">নীচে</string>
     <string name="left">বাম</string>
     <string name="right">ডান</string>
-    <string name="margins">"মার্জিন"</string>
-    <string name="menu_restore">"ডিফল্টে রিসেট করুন"</string>
     <string name="widgets">"উইজেট"</string>
     <string name="menu_import">"আমদানি করুন"</string>
     <string name="already_exists">"এই নাম ইতোমধ্যে আছে"</string>
@@ -140,12 +136,6 @@
     <string name="actions">"কাজ"</string>
     <string name="screenshot">স্ক্রীনশট</string>
     <string name="header_footer">হেডার এবং ফুটার</string>
-    <string name="top_left">উপরে বামে</string>
-    <string name="top_center">উপরের মাঝখানে</string>
-    <string name="top_right">উপরের ডানদিকে</string>
-    <string name="bottom_left">নিচের বামদিকে</string>
-    <string name="bottom_center">নিচের মাঝখানে</string>
-    <string name="bottom_right">নিচের ডানদিকে</string>
     <string name="share">শেয়ার করুন</string>
     <string name="file_format">ফাইল ফরম্যাট</string>
     <string name="quality">কোয়ালিটি</string>
@@ -159,8 +149,6 @@
     <string name="contains">অন্তর্ভুক্ত আছে</string>
     <string name="does_not_contain">অন্তর্ভুক্ত নেই</string>
     <string name="no_matches_found">কোনো মিল পাওয়া যায়নি</string>
-    <string name="at_start">শুরু করুন</string>
-    <string name="at_end">শেষ</string>
     <string name="count">গণনা</string>
     <string name="empty">খালি</string>
 </resources>

@@ -261,7 +261,6 @@
     <string name="pref_visit_website_summary">Änderungsprotokoll und FAQ</string>
     <string name="pref_visit_website_title">Website besuchen</string>
     <string name="progress_dialog_deleting">Objekte werden gelöscht</string>
-    <string name="progress_dialog_printing">Generierung von %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">In der %s Datei wurden mehrere Konten gefunden.</string>
     <string name="reference_number">Referenznummer</string>
     <string name="restore_db_failure">Fehler bei der Wiederherstellung der Datenbank.</string>
@@ -917,7 +916,6 @@
     <string name="batch_download">Batch-Download</string>
     <string name="sort_direction">Sortierrichtung</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Neuen Kontostand anzeigen, nachdem die Buchung gespeichert wurde</string>
-    <string name="print_configuration_empty">Bitte fügen Sie mindestens ein Feld hinzu, das gedruckt werden soll.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Gültige Daten wurden in %d Zeile gefunden.</item>
         <item quantity="other">Gültige Daten wurden in %d Zeilen gefunden.</item>
@@ -943,7 +941,6 @@
     <string name="edit_account_type">Kontotyp bearbeiten</string>
     <string name="new_account_type">Neuer Kontotyp</string>
     <string name="pref_account_list_display_configuration_title">Kontenliste</string>
-    <string name="pref_print_layout_summary">Konfigurieren der Breite und Zusammensetzung von Spalten</string>
     <string name="supports_reconciliation">Unterstützt Kontenabgleich</string>
     <string name="menu_account_flags">Markierungen</string>
     <string name="menu_flag">Markierung</string>

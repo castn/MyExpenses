@@ -308,7 +308,6 @@
     <string name="restore_db_failure">డేటాబేస్ పునరుద్ధరణ విఫలమైంది.</string>
     <string name="reference_number">సూచన సంఖ్య</string>
     <string name="qif_parse_failure_found_multiple_accounts">%s ఫైల్‌లో బహుళ ఖాతాలు కనుగొనబడ్డాయి.</string>
-    <string name="progress_dialog_printing">%s ను ఉత్పత్తి చేస్తోంది</string>
     <string name="progress_dialog_deleting">వస్తువులను తొలగిస్తోంది</string>
     <string name="pref_visit_website_title">వెబ్‌సైట్‌ను సందర్శించండి</string>
     <string name="pref_visit_website_summary">చేంజ్లాగ్ మరియు తరచుగా అడిగే ప్రశ్నలు</string>

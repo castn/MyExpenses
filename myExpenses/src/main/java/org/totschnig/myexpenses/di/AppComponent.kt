@@ -30,7 +30,6 @@ import org.totschnig.myexpenses.dialog.TransactionDetailFragment
 import org.totschnig.myexpenses.dialog.TransactionListComposeDialogFragment
 import org.totschnig.myexpenses.dialog.VersionDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectFromTableDialogFragment
-import org.totschnig.myexpenses.export.pdf.PdfPrinter
 import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.feature.FeatureManager
 import org.totschnig.myexpenses.feature.OcrFeature
@@ -72,7 +71,6 @@ import org.totschnig.myexpenses.viewmodel.MainViewModel
 import org.totschnig.myexpenses.viewmodel.MyExpensesViewModel
 import org.totschnig.myexpenses.viewmodel.OcrViewModel
 import org.totschnig.myexpenses.viewmodel.PriceHistoryViewModel
-import org.totschnig.myexpenses.viewmodel.PrintLayoutConfigurationViewModel
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel
 import org.totschnig.myexpenses.viewmodel.RoadmapViewModel
 import org.totschnig.myexpenses.viewmodel.SettingsViewModel
@@ -198,8 +196,6 @@ interface AppComponent {
 
     fun inject(staleImagesList: StaleImagesList)
 
-    fun inject(pdfPrinter: PdfPrinter)
-
     fun inject(transactionListComposeDialogFragment: TransactionListComposeDialogFragment)
 
     fun inject(adHandler: BaseAdHandlerImpl)
@@ -283,8 +279,6 @@ interface AppComponent {
     fun inject(budgetListViewModel: BudgetListViewModel)
 
     fun inject(dailyExchangeRateService: DailyExchangeRateDownloadService)
-
-    fun inject(printLayoutConfigurationViewModel: PrintLayoutConfigurationViewModel)
 
     fun inject(priceHistoryViewModel: PriceHistoryViewModel)
 

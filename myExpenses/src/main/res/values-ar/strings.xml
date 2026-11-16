@@ -269,7 +269,6 @@
     <string name="pref_visit_website_summary">التغييرات والاسئلة المتكررة</string>
     <string name="pref_visit_website_title">زيارة الموقع</string>
     <string name="progress_dialog_deleting">جارِ حذف الكائنات</string>
-    <string name="progress_dialog_printing">انشاء ملف %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">تم العثور على أكثر من حساب في ملف %s.</string>
     <string name="reference_number">رقم المرجع</string>
     <string name="restore_db_failure">فشلت عملية استعادة قاعدة البيانات.</string>
@@ -961,7 +960,6 @@
     <string name="account_type_investment">الاستثمارات</string>
     <string name="remap_payee_null">ستتم إزالة الدافع الدافع / المستفيد من جميع المعاملات المحددة.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">إظهار رصيد جديد بعد حفظ المعاملة</string>
-    <string name="print_configuration_empty">يرجى إضافة حقل واحد على الأقل ليتم طباعته.</string>
     <string name="confirm_process_file_message">هل أنت متأكد من أنك تريد استيراد أسعار \"%1$s\" من \"%2$s\"؟ قد تؤثر الأسعار الجديدة على المبالغ المعادلة الحالية.</string>
     <string name="warning_expense_category_credit">أنت تقوم بتعيين فئة مصروفات لحركة دخل. نتيجة لذلك ، ستقلل المعاملة من مجموع نفقاتك ، وستظهر افتراضيا باللون الأحمر.</string>
     <string name="warning_income_category_debit">أنت تقوم بتعيين فئة دخل لحركة مصروفات. نتيجة لذلك ، ستقلل المعاملة من مجموع دخلك ، وستظهر افتراضيا باللون الأخضر.</string>
@@ -981,7 +979,6 @@
     </plurals>
     <string name="edit_account_type">تعديل نوع حساب</string>
     <string name="new_account_type">نوع الحساب الجديد</string>
-    <string name="pref_print_layout_summary">تكوين عرض الأعمدة وتكوينها</string>
     <string name="menu_account_flags">الأعلام</string>
     <string name="menu_flag">علم</string>
     <string name="edit_account_flag">تحرير العلم</string>

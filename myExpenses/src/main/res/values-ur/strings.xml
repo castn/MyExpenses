@@ -227,7 +227,6 @@
     <string name="restore_preferences_failure">ترجیحات کی بحالی ناکام ہو گئی</string>
     <string name="pref_visit_website_title">ویب سائیٹ پر جائیں</string>
     <string name="progress_dialog_deleting">اشیاء کو حذف کرنا</string>
-    <string name="progress_dialog_printing">%s تیار کر رہا ہے</string>
     <string name="reference_number">حوالہ نمبر</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_on">پاس ورڈ کے بغیر اجازت ہے.</string>
     <string name="pref_news_title">خبریں</string>

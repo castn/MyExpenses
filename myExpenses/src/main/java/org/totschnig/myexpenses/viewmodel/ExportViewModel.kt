@@ -63,9 +63,6 @@ class ExportViewModel(application: Application) : ContentResolvingAndroidViewMod
         const val EXPORT_HANDLE_DELETED_DO_NOTHING = -1
         const val EXPORT_HANDLE_DELETED_UPDATE_BALANCE = 0
         const val EXPORT_HANDLE_DELETED_CREATE_HELPER = 1
-
-        const val PRINT_TRANSACTION_LIST = 1
-        const val PRINT_BALANCE_SHEET = 2
     }
 
     private val _publishProgress: MutableSharedFlow<String?> = MutableSharedFlow()

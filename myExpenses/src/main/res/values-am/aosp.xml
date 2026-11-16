@@ -14,12 +14,6 @@
     <string name="notes">"ማስታወሻዎች"</string>
     <string name="cannot_be_undone">"ይህ እርምጃ ሊቀለበስ አይችልም።"</string>
     <string name="header_footer">"ራስጌ እና ግርጌ"</string>
-    <string name="top_left">"ከ ላይ በ ግራ"</string>
-    <string name="top_center">"ከ ላይ መሀከል"</string>
-    <string name="top_right">"ከ ላይ በ ቀኝ"</string>
-    <string name="bottom_left">"ከ ታች በ ግራ"</string>
-    <string name="bottom_center">"ከ ታች መሀከል"</string>
-    <string name="bottom_right">"ከ ታች በ ቀኝ"</string>
     <string name="paper_format">"የ ወረቀት አቀራረብ"</string>
     <string name="configuration">"ውቅር"</string>
     <string name="menu_open">"ክፈት"</string>
@@ -86,13 +80,9 @@
     <string name="action_move_top">"ወደ ላይ ውሰድ"</string>
     <string name="action_move_bottom">"ወደ ታች ውሰድ"</string>
     <string name="negation">"አሉታዊ"</string>
-    <string name="layout">"አቀማመጥ"</string>
-    <string name="top">"ከ ላይ"</string>
     <string name="bottom">"ከ ታች"</string>
     <string name="left">"በ ግራ"</string>
     <string name="right">"በ ቀኝ"</string>
-    <string name="margins">"መስመሮች"</string>
-    <string name="menu_restore">"ወደ ነባሪ ዳግም አስጀምር"</string>
     <string name="widgets">"ፍርግሞች"</string>
     <string name="menu_import">"አምጣ"</string>
     <string name="already_exists">"ስሙ በቅድሚያ ነበር"</string>

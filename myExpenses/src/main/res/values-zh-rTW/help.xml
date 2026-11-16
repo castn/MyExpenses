@@ -28,7 +28,6 @@
     <string name="help_contextual_actions">情境操作</string>
     <string name="help_contextual_actions_help">長按列表項目會顯示情境操作選單。</string>
     <string name="menu_history_help_text">顯示現金流量圖：您的支出和收入如何隨著日、週、月或年而變化？</string>
-    <string name="menu_print_help_text">產生目前顯示交易的可列印檢視。</string>
     <string name="help_ManageParties_manage_info">此畫面列出用於自動完成「付款人／收款人」欄位的交易對象。</string>
     <string name="help_ManageParties_select_filter_info">選擇您要用於篩選交易列表的所有交易對象。</string>
     <string name="help_ManageParties_floating_action_button">使用浮動動作按鈕新增項目。</string>

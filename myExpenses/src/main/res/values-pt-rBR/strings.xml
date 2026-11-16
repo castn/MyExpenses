@@ -263,7 +263,6 @@
     <string name="pref_visit_website_summary">Alterações e perguntas frequentes</string>
     <string name="pref_visit_website_title">Visitar o site web</string>
     <string name="progress_dialog_deleting">Excluindo objetos</string>
-    <string name="progress_dialog_printing">Gerando %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Foram encontradas várias contas no ficheiro %s.</string>
     <string name="reference_number">Número de referência</string>
     <string name="restore_db_failure">Não foi possível restaurar o banco de dados.</string>
@@ -929,7 +928,6 @@
     <string name="account_type_investment">Investimentos</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostrar novo saldo após a transação ser salva</string>
     <string name="remap_payee_null">A contraparte será removida de todas as transações selecionadas.</string>
-    <string name="print_configuration_empty">Por favor, adicione pelo menos um campo para ser impresso.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Dados válidos encontrados em %d linha.</item>
         <item quantity="many">Dados válidos encontrados em %d de linhas.</item>
@@ -956,7 +954,6 @@
     </plurals>
     <string name="edit_account_type">Editar tipo de conta</string>
     <string name="new_account_type">Novo tipo de conta</string>
-    <string name="pref_print_layout_summary">Configurar largura e composição das colunas</string>
     <string name="menu_account_flags">Marcadores</string>
     <string name="menu_flag">Marcador</string>
     <string name="edit_account_flag">Editar marcador</string>

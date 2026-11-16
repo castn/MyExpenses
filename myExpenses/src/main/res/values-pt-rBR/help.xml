@@ -21,7 +21,6 @@
     <string name="menu_history_help_text">Mostre um diagrama de fluxo de caixa: Como suas despesas e receitas evoluíram ao longo dos dias, semanas, meses ou anos?</string>
     <string name="menu_manage_plans_help_text">Abre a lista de modelos e planos, onde você pode aplicá-los, editá-los ou exclui-los, além de poder também definir planos para transações futuras e recorrentes.</string>
     <string name="menu_balance_help_text">Esse comando abre uma tela que exibe os últimos saldos reconciliado e compensado. Você pode comparar o confirmado com seu extrato bancário e marcar todas as transações compensadas como reconciliadas. Opcionalmente, você pode optar por excluir transações reconciliadas.</string>
-    <string name="menu_print_help_text">Gera uma versão imprimível das transações atualmente exibidas.</string>
     <string name="menu_search_help_text">Esta entrada abre um submenu que permite que você defina os critérios de pesquisa com base na categoria, quantia, comentário, status, pagador/beneficiário e forma de pagamento.</string>
     <string name="cab_create_template_from_transaction_help_text">Define um novo modelo baseado na transação selecionada. Vocẽ deverá fornecer o título do modelo.</string>
     <string name="cab_clone_transaction_help_text">As transações selecionadas serão clonadas com a data e hora atuais. Você pode fazer alterações antes de salvar a cópia.</string>
@@ -171,7 +170,6 @@
     <string name="dynamic_exchange_rate_help_text_2">O valor atual de uma conta em moeda estrangeira com taxas de câmbio dinâmicas é calculado baseado na taxa de câmbio mais recente.</string>
     <string name="help_user_exchange_rate">Essa taxa foi providenciada pelo usuário enquanto editava a quantia equivalente de uma transação.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_3">O <b>valor atual</b> é baseado na taxa de câmbio mais recente para a moeda da conta.</string>
-    <string name="help_PrintLayoutConfiguration_info">As colunas podem ser redimensionadas arrastando o retângulo preto entre as colunas. Os ícones &lt;img src=add_column_start&gt; e &lt;img src=add_column_end&gt; permitem adicionar novas colunas. Os campos podem ser arrastados e soltos em uma nova posição ou na área de reciclagem. Se você soltar um campo sobre outro, você criará um campo combinado, ou seja, os dois campos serão impressos juntos em uma linha.</string>
     <string name="dynamic_exchange_rate_help_text_1">Se uma moeda estrangeira está configurada para usar taxas de câmbio dinâmicas, você pode definir um valor equivalente específico para cada transação.</string>
     <string name="dynamic_exchange_rate_help_text_3">A opção %s permite que você acompanhe o valor líquido atualizado de todas as suas contas.</string>
     <string name="help_calculated_exchange_rate">Essa taxa foi calculada automaticamente a partir de taxas existentes, quando a moeda de origem foi reconfigurada.</string>

@@ -140,7 +140,6 @@
     <string name="no_accounts">Inga konton.</string>
     <string name="transfer_from_account">Från</string>
     <string name="type">Typ</string>
-    <string name="progress_dialog_printing">Genererar %s</string>
     <string name="dialog_contrib_trial_info_play">Den här gratisperioden kommer inte att konvertera till någon typ av prenumeration.</string>
     <string name="pref_import_from_grisbi_title">Importera från Grisbi</string>
     <string name="menu_edit_method">Rwdigera betalningsmetod</string>
@@ -828,7 +827,6 @@
     <string name="warning_batch_download_quota">Batchnedladdning från %s innebär risken att din användningsgräns töms.</string>
     <string name="batch_download_result">%d priser laddades ned och lagrades i databasen.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Visa nytt saldo efter att transaktionen sparats</string>
-    <string name="print_configuration_empty">Vänligen lägg till minst ett fält som ska skrivas ut.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Giltiga data hittades på %d rad.</item>
         <item quantity="other">Giltiga data hittade på %d rader.</item>
@@ -847,7 +845,6 @@
         <item quantity="one">, innehåller en underkategori av nivå %2$d.</item>
         <item quantity="other">, innehåller %1$d underkategorier av nivå %2$d.</item>
     </plurals>
-    <string name="pref_print_layout_summary">Konfigurera bredd och fördelning av kolumner</string>
     <string name="supports_reconciliation">Stöder försoning</string>
     <string name="aggregate_invisible">Inkludera osynliga konton i aggregerade konton och balansräkning</string>
     <string name="select_accounts_for_flag">Välj konton för flaggan %s</string>

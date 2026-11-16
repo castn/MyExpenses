@@ -259,7 +259,6 @@
     <string name="pref_visit_website_summary">Αρχείο καταγραφής αλλαγών και συχνές Ερωτήσεις</string>
     <string name="pref_visit_website_title">Επισκεφθείτε την ιστοσελίδα</string>
     <string name="progress_dialog_deleting">Διαγραφή αντικειμένων</string>
-    <string name="progress_dialog_printing">Δημιουργία %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Πολλαπλοί λογαριασμοί βρέθηκαν στο αρχείο %s.</string>
     <string name="reference_number">Αριθμός αναφοράς</string>
     <string name="restore_db_failure">Απέτυχε η επαναφορά της βάσης δεδομένων.</string>
@@ -887,7 +886,6 @@
     <string name="warning_batch_download_quota">Η μαζική λήψη από το %s ενέχει τον κίνδυνο εξάντλησης του ορίου χρήσης σας.</string>
     <string name="batch_download_result">%d τιμές λήφθηκαν και αποθηκεύτηκαν στη βάση δεδομένων.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Εμφάνιση νέου υπολοίπου μετά την αποθήκευση της συναλλαγής</string>
-    <string name="print_configuration_empty">Παρακαλώ προσθέστε τουλάχιστον ένα πεδίο προς εκτύπωση.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Βρέθηκαν έγκυρα δεδομένα στη γραμμή %d.</item>
         <item quantity="other">Βρέθηκαν έγκυρα δεδομένα στις γραμμές %d.</item>
@@ -911,7 +909,6 @@
     </plurals>
     <string name="edit_account_type">Επεξεργασία τύπου λογαριασμού</string>
     <string name="new_account_type">Νέος τύπος λογαριασμού</string>
-    <string name="pref_print_layout_summary">Διαμόρφωση πλάτους και σύνθεσης στηλών</string>
     <string name="menu_account_flags">Σημάνσεις</string>
     <string name="menu_flag">Σήμανση</string>
     <string name="edit_account_flag">Επεξεργασία σήμανσης</string>

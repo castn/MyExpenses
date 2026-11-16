@@ -68,9 +68,6 @@ sealed interface ContribPayload : Parcelable {
     data class Synchronization(val itemId: Int) : ContribPayload
 
     @Parcelize
-    data class Print(val printType: Int) : ContribPayload
-
-    @Parcelize
     data class Distribution(val groupingInfo: GroupingInfo) : ContribPayload
 
     @Parcelize

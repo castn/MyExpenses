@@ -263,7 +263,6 @@
     <string name="pref_visit_website_summary">Registro de cambios y preguntas frecuentes</string>
     <string name="pref_visit_website_title">Visitar página web</string>
     <string name="progress_dialog_deleting">Eliminar objetivos</string>
-    <string name="progress_dialog_printing">Generar %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Se han encontrado varias cuenta en el archivo %s.</string>
     <string name="reference_number">Número de referencia</string>
     <string name="restore_db_failure">La restauración de la base de datos ha fallado.</string>
@@ -935,7 +934,6 @@
     <string name="pref_account_list_display_configuration_title">Lista de cuentas</string>
     <string name="account_type_investment">Inversiones</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostrar nuevo saldo después de guardar la transacción</string>
-    <string name="print_configuration_empty">Agregue al menos un campo para imprimir.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">El dato válido encontrado encima %d línea.</item>
         <item quantity="many">Datos válidos encontrados en %d líneas.</item>
@@ -954,7 +952,6 @@
     <string name="pref_dynamic_exchange_rates_per_account">Configurar cada cuenta individualmente</string>
     <string name="edit_account_type">Editar tipo de cuenta</string>
     <string name="new_account_type">Nuevo tipo de cuenta</string>
-    <string name="pref_print_layout_summary">Configurar el ancho y la composición de las columnas</string>
     <string name="menu_account_flags">Indicadores</string>
     <string name="menu_flag">Indicador</string>
     <string name="edit_account_flag">Editar indicador</string>

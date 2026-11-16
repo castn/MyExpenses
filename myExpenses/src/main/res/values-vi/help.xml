@@ -15,7 +15,6 @@
     <string name="menu_history_help_text">Hiển thị biểu đồ dòng tiền: Chi phí và thu nhập của bạn phát triển như thế nào qua các ngày, tuần, tháng hoặc năm?</string>
     <string name="menu_manage_plans_help_text">Mở danh sách các mẫu và kế hoạch, nơi bạn có thể áp dụng, chỉnh sửa hoặc xóa chúng và cũng xác định kế hoạch cho các giao dịch trong tương lai và lặp lại.</string>
     <string name="menu_balance_help_text">Lệnh này mở một hộp thoại hiển thị các số dư  được điều chỉnh và số dư đã xoá gần nhất. Bạn có thể so sánh chúng với bản sao kê ngân hàng cảu bạn, và đánh dấu tất cả các giao dịch đã bị xoá là các giao dịch được điều chỉnh. Bạn cũng có thể tự quyết định xoá các giao dịch được điều chỉnh. </string>
-    <string name="menu_print_help_text">Tạo một chế độ xem có thể in của một giao dịch đang hiển thị</string>
     <string name="cab_create_template_from_transaction_help_text">Định nghĩa một bản mẩu mới dựa trên giao dịch được chọn. Sẽ nhắc bạn cho tiêu đề của mẫu.</string>
     <string name="cab_clone_transaction_help_text">Các giao dịch được chọn sẽ được nhân bản với ngày và giờ hiện tại. Bạn có thể thay đổi trước khi lưu bản sao đó.</string>
     <string name="cab_split_help_text">Bạn có thể chỉnh sửa các giao dịch để tạo các phần bổ sung như mong muốn</string>

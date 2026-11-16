@@ -69,7 +69,6 @@ class HelpDialogFragment : DialogViewBinding<HelpDialogBinding>() {
             "save" to R.drawable.ic_menu_done,
             "search" to R.drawable.ic_menu_search,
             "select" to R.drawable.ic_menu_done,
-            "print" to R.drawable.ic_menu_print,
             "create_template_from_transaction" to R.drawable.ic_action_template_add,
             "categories_export" to R.drawable.ic_menu_download,
             "split_transaction" to R.drawable.ic_menu_split_transaction,

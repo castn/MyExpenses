@@ -69,13 +69,9 @@
     <string name="done_label">"ပြီးပါပြီ"</string>
     <string name="action_move_top">"အပေါ်ဆုံးသို့ ရွှေ့ပါ"</string>
     <string name="action_move_bottom">"အောက်ပိုင်းသို့ ရွှေ့ပါ"</string>
-    <string name="layout">"အပြင်အဆင်"</string>
-    <string name="top">"ထိပ်"</string>
     <string name="bottom">"အောက်ခြေ"</string>
     <string name="left">"ဘယ်ဘက်"</string>
     <string name="right">"ညာဘက်"</string>
-    <string name="margins">"ဘေးမျဉ်းများ"</string>
-    <string name="menu_restore">"မူရင်းသို့ ပြန်လည်သတ်မှတ်ရန်"</string>
     <string name="widgets">"ဝိဂျက်များ"</string>
     <string name="menu_import">"ထည့်သွင်းရန်"</string>
     <string name="already_exists">"အမည်ရှိပြီးသားဖြစ်သည်။"</string>

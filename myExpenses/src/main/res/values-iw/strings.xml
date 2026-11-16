@@ -263,7 +263,6 @@
     <string name="pref_visit_website_summary">רשימת עדכונים ושאלות נפוצות</string>
     <string name="pref_visit_website_title">בקר באתר</string>
     <string name="progress_dialog_deleting">מחיקת אובייקטים</string>
-    <string name="progress_dialog_printing">מיצר קובץ %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">נמצאו מספר חשבונות בקובץ %s.</string>
     <string name="reference_number">מספר סימוכין</string>
     <string name="restore_db_failure">שחזור בסיס הנתונים נכשל.</string>
@@ -889,7 +888,6 @@
     <string name="price_history">היסטוריית מחירים</string>
     <string name="account_type_investment">השקעות</string>
     <string name="pref_account_list_display_configuration_title">רשימת חשבונות</string>
-    <string name="pref_print_layout_summary">הגדרת רוחב והרכב עמודות</string>
     <string name="menu_account_flags">דגלונים</string>
     <string name="menu_flag">דגלון</string>
     <string name="edit_account_flag">עריכת דגלון</string>

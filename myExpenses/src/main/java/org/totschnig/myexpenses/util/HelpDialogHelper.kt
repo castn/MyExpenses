@@ -14,7 +14,6 @@ import androidx.core.text.HtmlCompat
 import androidx.core.text.bold
 import androidx.core.text.parseAsHtml
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.activity.PrintLayoutConfiguration.Companion.screenTitle
 import org.totschnig.myexpenses.model.CommodityType
 import org.totschnig.myexpenses.retrofit.ExchangeRateApi
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
@@ -179,7 +178,6 @@ class HelpDialogHelper(val context: Context, val extra: CharSequence? = null) : 
                 context.localizedQuote(getString(R.string.enable_automatic_daily_exchange_rate_download))
             )
 
-            "help_PrintLayoutConfiguration_title" -> context.screenTitle
 
             "help_ManageCurrencies_title" -> CommodityType.title(resources)
 

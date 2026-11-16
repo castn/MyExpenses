@@ -78,19 +78,6 @@ import org.totschnig.myexpenses.preference.PrefKey.OPTIMIZE_PICTURE_MAX_SIZE
 import org.totschnig.myexpenses.preference.PrefKey.OPTIMIZE_PICTURE_QUALITY
 import org.totschnig.myexpenses.preference.PrefKey.PERFORM_SHARE
 import org.totschnig.myexpenses.preference.PrefKey.PERSONALIZED_AD_CONSENT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_FONT_SIZE
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_FOOTER_CENTER
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_FOOTER_LEFT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_FOOTER_RIGHT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_HEADER_CENTER
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_HEADER_LEFT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_HEADER_RIGHT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_MARGIN_BOTTOM
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_MARGIN_LEFT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_MARGIN_RIGHT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_MARGIN_TOP
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_PAPER_FORMAT
-import org.totschnig.myexpenses.preference.PrefKey.PRINT_PAPER_ORIENTATION
 import org.totschnig.myexpenses.preference.PrefKey.PROTECTION_ALLOW_SCREENSHOT
 import org.totschnig.myexpenses.preference.PrefKey.PROTECTION_DELAY_SECONDS
 import org.totschnig.myexpenses.preference.PrefKey.PROTECTION_DEVICE_LOCK_SCREEN
@@ -171,7 +158,6 @@ enum class SettingsSection(val group: SettingsGroup) {
     BACKUP_AUTO(SettingsGroup.BACKUP),
     BACKUP_PURGE(SettingsGroup.BACKUP),
     BACKUP_IMPORT_EXPORT(SettingsGroup.BACKUP),
-    BACKUP_PRINT(SettingsGroup.BACKUP),
     BACKUP_APP_DIR(SettingsGroup.BACKUP),
     SECURITY_LOCK(SettingsGroup.SECURITY),
     SECURITY_WIDGETS(SettingsGroup.SECURITY),
@@ -250,7 +236,6 @@ enum class LegacyScreen(val xml: Int, val header: SettingKey?) {
     OCR(R.xml.preferences_ocr, SettingKey.Plain("ocr")),
     SYNC(R.xml.preferences_sync, SettingKey.Plain("sync")),
     ATTACH_PICTURE(R.xml.preferences_attach_picture, SettingKey.Plain("attach_picture")),
-    PRINT(R.xml.preferences_print, SettingKey.Plain("print")),
     CONTRIB(0, SettingKey.Pref(CONTRIB_PURCHASE)),
     PROTECTION(R.xml.preferences_protection, SettingKey.Pref(CATEGORY_SECURITY)),
     FEEDBACK(R.xml.preferences_feedback, SettingKey.Plain("feedback")),
@@ -425,23 +410,6 @@ object SettingsCatalog {
                     switch(CSV_EXPORT_SPLIT_AMOUNT)
                     switch(CSV_EXPORT_SPLIT_DATE_TIME)
                     switch(CSV_EXPORT_ORIGINAL_EQUIVALENT_AMOUNTS)
-                }
-            }
-            section(SettingsSection.BACKUP_PRINT) {
-                on(LegacyScreen.PRINT) {
-                    choice(PRINT_PAPER_FORMAT)
-                    choice(PRINT_PAPER_ORIENTATION)
-                    slider(PRINT_FONT_SIZE)
-                    text(PRINT_HEADER_LEFT)
-                    text(PRINT_HEADER_CENTER)
-                    text(PRINT_HEADER_RIGHT)
-                    text(PRINT_FOOTER_LEFT)
-                    text(PRINT_FOOTER_CENTER)
-                    text(PRINT_FOOTER_RIGHT)
-                    slider(PRINT_MARGIN_TOP)
-                    slider(PRINT_MARGIN_RIGHT)
-                    slider(PRINT_MARGIN_BOTTOM)
-                    slider(PRINT_MARGIN_LEFT)
                 }
             }
             section(SettingsSection.BACKUP_APP_DIR) {

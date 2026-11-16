@@ -82,7 +82,6 @@ val SettingsSection.title: Int
         SettingsSection.BACKUP_AUTO -> R.string.next_settings_section_backup_auto
         SettingsSection.BACKUP_PURGE -> R.string.next_settings_section_backup_purge
         SettingsSection.BACKUP_IMPORT_EXPORT -> R.string.next_settings_section_backup_import_export
-        SettingsSection.BACKUP_PRINT -> R.string.next_settings_section_backup_print
         SettingsSection.BACKUP_APP_DIR -> R.string.next_settings_section_backup_app_dir
         SettingsSection.SECURITY_LOCK -> R.string.next_settings_section_security_lock
         SettingsSection.SECURITY_WIDGETS -> R.string.next_settings_section_security_widgets

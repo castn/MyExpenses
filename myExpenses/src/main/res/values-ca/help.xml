@@ -30,7 +30,6 @@
     <string name="menu_budget_help_text">Gestiona pressupostos diaris, setmanals, mensuals o anuals per al compte mostrat.</string>
     <string name="menu_grouping_help_text">Pots agrupar transaccions per dia, setmana, mes o any. Es mostra i calcula la suma d\'ingressos, despeses i transferències per cada grup. Quan toques una capçalera de grup, el grup de transaccions es plega i es mostra una altra capçalera. Toca de nou per expandir-la.</string>
     <string name="menu_sort_direction_help_text">Les transaccions es poden desar en ordre ascendent (la més antiga a dalt) o descendent (la més actual a dalt).</string>
-    <string name="menu_print_help_text">Genera una versió imprimible de les transaccions que es mostren actualment.</string>
     <string name="cab_create_template_from_transaction_help_text">Defineix una nova plantilla basada en la transacció selecionada. Us demanarà el títol de la plantilla.</string>
     <string name="cab_clone_transaction_help_text">Les transaccions seleccionades es poden clotar amb la data i temps actuals. Abans de desar la còpia s\'hi poden fer canvis.</string>
     <string name="menu_scan_mode_help_text">Activi el mode escaneig per a escanejar rebuts ràpidament.</string>

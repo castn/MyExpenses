@@ -70,13 +70,9 @@
     <string name="done_label">"पूर्ण झाले"</string>
     <string name="action_move_top">"शीर्षस्थानी हलवा"</string>
     <string name="action_move_bottom">"तळाशी हलवा"</string>
-    <string name="layout">"लेआउट"</string>
-    <string name="top">"शीर्ष"</string>
     <string name="bottom">"तळ"</string>
     <string name="left">"डावे"</string>
     <string name="right">"उजवे"</string>
-    <string name="margins">"समास"</string>
-    <string name="menu_restore">"डीफॉल्टवर रीसेट करा"</string>
     <string name="widgets">"विजेट"</string>
     <string name="menu_import">"इंपोर्ट करा"</string>
     <string name="already_exists">"नाव आधीच अस्तित्वात आहे"</string>

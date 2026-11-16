@@ -74,8 +74,6 @@ import org.totschnig.myexpenses.db2.setSort
 import org.totschnig.myexpenses.db2.tagMapFlow
 import org.totschnig.myexpenses.db2.unarchive
 import org.totschnig.myexpenses.db2.undeleteTransaction
-import org.totschnig.myexpenses.export.pdf.BalanceSheetPdfGenerator
-import org.totschnig.myexpenses.export.pdf.PdfPrinter
 import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CrStatus
@@ -85,7 +83,6 @@ import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model.sort.Sort
 import org.totschnig.myexpenses.model.sort.TransactionSort
 import org.totschnig.myexpenses.model2.Bank
-import org.totschnig.myexpenses.preference.ColorSource
 import org.totschnig.myexpenses.preference.Mapper
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.PreferenceAccessor
@@ -134,7 +131,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider.URI_SEGMENT_UNLINK_
 import org.totschnig.myexpenses.provider.appendBooleanQueryParameter
 import org.totschnig.myexpenses.provider.asSequence
 import org.totschnig.myexpenses.provider.filter.CrStatusCriterion
-import org.totschnig.myexpenses.provider.filter.Criterion
 import org.totschnig.myexpenses.provider.filter.FilterPersistence
 import org.totschnig.myexpenses.provider.filter.NULL_ITEM_ID
 import org.totschnig.myexpenses.provider.getDouble
@@ -144,7 +140,6 @@ import org.totschnig.myexpenses.provider.getLongOrNull
 import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.mapToListWithExtra
 import org.totschnig.myexpenses.provider.triggerAccountListRefresh
-import org.totschnig.myexpenses.util.AppDirHelper
 import org.totschnig.myexpenses.util.ResultUnit
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.enumValueOrDefault
@@ -154,7 +149,6 @@ import org.totschnig.myexpenses.viewmodel.data.BudgetRow
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.fromCursor
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.nest
-import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.partitionByAccountType
 import org.totschnig.myexpenses.viewmodel.data.HeaderData
 import org.totschnig.myexpenses.viewmodel.data.HeaderDataEmpty
 import org.totschnig.myexpenses.viewmodel.data.HeaderDataError
@@ -179,7 +173,7 @@ sealed class ResolvedExtraInfo {
 open class MyExpensesViewModel(
     application: Application,
     val savedStateHandle: SavedStateHandle,
-) : PrintViewModel(application) {
+) : ContentResolvingAndroidViewModel(application) {
 
     @OptIn(SavedStateHandleSaveableApi::class)
     var showFilterDialog: Boolean by savedStateHandle.saveable {
@@ -865,38 +859,6 @@ open class MyExpensesViewModel(
             }.onFailure {
                 CrashHandler.report(it)
             }.getOrNull()
-        }
-    }
-
-    fun print(account: PageAccount, whereFilter: Criterion?) {
-        viewModelScope.launch(coroutineContext()) {
-            mutablePdfResult.update {
-                AppDirHelper.checkAppDir(getApplication()).mapCatching {
-                    val colorSource = enumValueOrDefault(
-                        dataStore.data.first()[
-                            prefHandler.getStringPreferencesKey(PrefKey.TRANSACTION_AMOUNT_COLOR_SOURCE)
-                        ],
-                        ColorSource.TYPE
-                    )
-                    PdfPrinter.print(localizedContext, account, it, whereFilter, colorSource)
-                }
-            }
-        }
-    }
-
-    fun printBalanceSheet() {
-        viewModelScope.launch(coroutineContext()) {
-            mutablePdfResult.update {
-                AppDirHelper.checkAppDir(getApplication()).mapCatching {
-                    val (date, accounts) = accountsForBalanceSheet.first()
-                    BalanceSheetPdfGenerator(localizedContext).generatePdf(
-                        destDir = it,
-                        data = accounts.partitionByAccountType(),
-                        date = date,
-                        debts = debtSum.first()
-                    )
-                }
-            }
         }
     }
 

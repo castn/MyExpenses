@@ -261,7 +261,6 @@
     <string name="pref_visit_website_summary">Değişiklikler ve SSS</string>
     <string name="pref_visit_website_title">Siteyi ziyaret et</string>
     <string name="progress_dialog_deleting">Nesneler siliniyor</string>
-    <string name="progress_dialog_printing">%s oluşturuluyor</string>
     <string name="qif_parse_failure_found_multiple_accounts">%s dosyasında birden çok hesap bulundu.</string>
     <string name="reference_number">Referans sayısı</string>
     <string name="restore_db_failure">Veri tabanı geri yüklemesi başarısız oldu.</string>
@@ -913,7 +912,6 @@
     <string name="category_description_base">%1$s, seviye %2$d</string>
     <string name="edit_account_type">Hesap Türünü Düzenle</string>
     <string name="new_account_type">Yeni Hesap Türü</string>
-    <string name="pref_print_layout_summary">Sütunların genişliğini ve bileşimini yapılandır</string>
     <string name="menu_account_flags">Bayraklar</string>
     <string name="menu_flag">Bayrak</string>
     <string name="edit_account_flag">Bayrağı Düzenle</string>
@@ -949,7 +947,6 @@
     <string name="warning_batch_download_quota">%s\'den toplu indirme, kullanım sınırınızın tükenmesi riskini doğurur.</string>
     <string name="batch_download_result">%d fiyat indirildi ve veri tabanına kaydedildi.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">İşlem kaydedildikten sonra yeni bakiyeyi göster</string>
-    <string name="print_configuration_empty">Lütfen yazdırılacak en az bir alan ekleyin.</string>
     <string name="confirm_process_file_message">\'%1$s\' için ‘%2$s’ fiyatlarını içe aktarmak istediğinizden emin misiniz? Yeni fiyatlar var olan eş değer tutarları etkileyebilir.</string>
     <string name="warning_expense_category_credit">Bir gelir işlemine gider kategorisi atıyorsunuz. Sonuç olarak, işlem giderlerinizin toplamını azaltacak ve öntanımlı olarak kırmızı renkte gösterilecektir.</string>
     <string name="warning_income_category_debit">Bir gider işlemine gelir kategorisi atıyorsunuz. Sonuç olarak, işlem gelirinizin toplamını azaltacak ve öntanımlı olarak yeşil renkte gösterilecektir.</string>

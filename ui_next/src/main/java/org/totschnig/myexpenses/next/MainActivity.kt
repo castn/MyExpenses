@@ -300,8 +300,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
                     is AppEvent.SetTransactionSort -> viewModel.persistSortV2(event.transactionSort)
 
-                    AppEvent.PrintBalanceSheet -> printBalanceSheet()
-
                     is AppEvent.ContextMenuItemClicked -> onContextItemClicked(event.itemId)
 
                     is AppEvent.MenuItemClicked -> when (event.itemId) {

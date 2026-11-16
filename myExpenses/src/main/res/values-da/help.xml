@@ -8,7 +8,6 @@
     <string name="help_MyExpenses_title">Transaktionsliste</string>
     <string name="help_MyExpenses_fab_long_press">Hold nede på den flydende handlingsknap for at åbne en menu til at forberede formularen til overførsel, opdelt transaktion eller indtægt.</string>
     <string name="menu_distribution_help_text">Vis fordelingen af dine udgifter per kategori. Du kan også holde nede på en gruppeoverskrift for at se fordelingen for en bestemt periode.</string>
-    <string name="menu_print_help_text">Genererer en udskrivbar visning af de aktuelt viste transaktioner.</string>
     <string name="menu_search_help_text">Denne post åbner en undermenu, der lader dig definere søgekriterier baseret på kategori, beløb, kommentar, status, betaler/modtager og betalingsmetode.</string>
     <string name="cab_split_help_text">Du kan senere redigere transaktionen for at oprette yderligere dele efter behov.</string>
     <string name="menu_scan_mode_help_text">Aktivér scantilstand for hurtigt at scanne kvitteringer.</string>
@@ -181,5 +180,4 @@
     <string name="cab_PriceHistory_download_help_text">Hent kursen for den givne dato fra den konfigurerede udbyder. Nogle udbydere leverer ikke kurser for alle datoer, f.eks. weekender eller helligdage, og returnerer i stedet en tidligere kurs.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_intro">Med denne indstilling aktiveret kan du se, hvordan hver udenlandsk valuta-konto bidrager til den samlede værdi i din hjemmevaluta. Hvis en konto ikke bruger dynamiske valutakurser, beregnes værdien ud fra den kurs, der er angivet i kontoens egenskaber. Ellers:</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_3">Baseres den <b>aktuelle værdi</b> på den seneste valutakurs for kontoens valuta.</string>
-    <string name="help_PrintLayoutConfiguration_info">Kolonner kan ændres i størrelsen ved at trække i den sorte rektangel mellem dem. Ikonerne &lt;img src=add_column_start&gt; og &lt;img src=add_column_end&gt; giver mulighed for at tilføje nye kolonner. Felter kan trækkes og enten placeres et nyt sted eller smides i papirkurven. Hvis du slipper et felt oven på et andet, oprettes et kombineret felt – dvs. de to felter vises sammen på én linje.</string>
 </resources>

@@ -233,7 +233,6 @@
     <string name="pref_visit_website_summary">Dnevnik promjena i često postavljena pitanja</string>
     <string name="pref_visit_website_title">Posjeti web stranicu</string>
     <string name="progress_dialog_deleting">Brisanje predmeta</string>
-    <string name="progress_dialog_printing">Generiranje %s-a</string>
     <string name="qif_parse_failure_found_multiple_accounts">Pronađeno je više računa u %s datoteci.</string>
     <string name="reference_number">Broj reference</string>
     <string name="restore_db_failure">Obnavljanje baze podataka nije uspjelo.</string>
@@ -872,7 +871,6 @@
     <string name="warning_batch_download_quota">Skupno preuzimanje s %s može dovesti do prekoračenja tvoje kvote korištenja.</string>
     <string name="batch_download_result">%d cijene su preuzete i spremljene u bazu podataka.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Prikaži novi saldo nakon što se transakcija spremi</string>
-    <string name="print_configuration_empty">Dodaj barem jedno polje za ispis.</string>
     <string name="confirm_process_file_message">Stvarno želiš uvesti cijene za „%1$s” od „%2$s”? Nove cijene mogu utjecati na postojeće ekvivalentne iznose.</string>
     <string name="account_type_investment">Investicije</string>
     <string name="pref_account_list_display_configuration_title">Popis računa</string>
@@ -889,7 +887,6 @@
     </plurals>
     <string name="edit_account_type">Uredi vrstu računa</string>
     <string name="new_account_type">Nova vrsta računa</string>
-    <string name="pref_print_layout_summary">Konfiguriraj širinu i sastav stupaca</string>
     <string name="flag_favorite">Favorit</string>
     <string name="warning_expense_category_credit">Dodjeljuješ kategoriju troškova transakciji prihoda. Zbog toga će transakcija smanjiti zbroj tvojih troškova i standardno će se prikazati crvenom bojom.</string>
     <string name="warning_income_category_debit">Dodjeljuješ kategoriju prihoda transakciji trošakova. Zbog toga će transakcija smanjiti zbroj tvojih prihoda i standardno će se prikazati zelenom bojom.</string>

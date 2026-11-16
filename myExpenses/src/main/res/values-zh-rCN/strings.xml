@@ -237,7 +237,6 @@
     <string name="pref_visit_website_summary">活动日志和常见问题</string>
     <string name="pref_visit_website_title">浏览官方网站</string>
     <string name="progress_dialog_deleting">删除对象</string>
-    <string name="progress_dialog_printing">生成%s</string>
     <string name="qif_parse_failure_found_multiple_accounts">在%s文件中找到多个账户。</string>
     <string name="reference_number">参考编号</string>
     <string name="restore_db_failure">数据库还原失败。</string>
@@ -809,7 +808,6 @@
     <string name="warning_batch_download_quota">从 %s 批量下载可能会消耗你的使用配额。</string>
     <string name="batch_download_result">已下载 %d 个价格并保存至数据库。</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">保存交易后显示新余额</string>
-    <string name="print_configuration_empty">请至少添加一个要打印的列。</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">在 %d 行中找到有效数据。</item>
     </plurals>
@@ -834,7 +832,6 @@
     <string name="edit_account_type">编辑账户类型</string>
     <string name="new_account_type">新建账户类型</string>
     <string name="pref_account_list_display_configuration_title">账户列表</string>
-    <string name="pref_print_layout_summary">配置列宽和组合</string>
     <string name="menu_account_flags">标记</string>
     <string name="menu_flag">标记</string>
     <string name="edit_account_flag">编辑标记</string>

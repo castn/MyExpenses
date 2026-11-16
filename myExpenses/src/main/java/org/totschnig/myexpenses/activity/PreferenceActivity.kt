@@ -36,7 +36,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.service.AutoBackupWorker
 import org.totschnig.myexpenses.service.DailyExchangeRateDownloadService
 import org.totschnig.myexpenses.sync.GenericAccountService
-import org.totschnig.myexpenses.util.LazyFontSelector
 import org.totschnig.myexpenses.util.config.Configurator.Configuration.USE_SET_DECOR_PADDING_WORKAROUND
 import org.totschnig.myexpenses.util.config.get
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
@@ -256,8 +255,6 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
                 contentResolver.notifyChange(TRANSACTIONS_URI, null, false)
                 contentResolver.notifyChange(ACCOUNTS_URI, null, false)
             }
-
-            getKey(PrefKey.PRINT_FONT_SIZE) -> LazyFontSelector.FontType.clearCache()
 
             getKey(PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD) -> DailyExchangeRateDownloadService.enqueueOrCancel(
                 this,

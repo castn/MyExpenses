@@ -59,8 +59,6 @@
     <string name="done_label">"Imekamilika"</string>
     <string name="action_move_top">"Hamishia juu"</string>
     <string name="action_move_bottom">"Hamishia chini"</string>
-    <string name="layout">"Muundo"</string>
-    <string name="menu_restore">"Rudisha kwenye chaguomsingi"</string>
     <string name="widgets">"Wijeti"</string>
     <string name="menu_import">"Leta"</string>
     <string name="flag_inactive">"Haitumiki"</string>

@@ -259,7 +259,6 @@
     <string name="pref_visit_website_summary">Aldaketen erregistroa eta maiz egindako galderak</string>
     <string name="pref_visit_website_title">Bisitatu webgunea</string>
     <string name="progress_dialog_deleting">Objektuak ezabatzen</string>
-    <string name="progress_dialog_printing">%sa sortzen</string>
     <string name="qif_parse_failure_found_multiple_accounts">Hainbat kontu aurkitu dira %s fitxategian.</string>
     <string name="reference_number">Erreferentzia zenbakia</string>
     <string name="restore_db_failure">Huts egin du datu-basea berreskuratzean.</string>

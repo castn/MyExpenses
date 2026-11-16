@@ -281,7 +281,6 @@
     <string name="save_transaction_and_new_success">บันทึกเรียบร้อยแล้ว</string>
     <string name="warning_delete_category_with_budget">สำหรับอย่างน้อยหนึ่งหมวดหมู่ที่เลือก มีการจัดสรรงบประมาณที่จะถูกลบด้วย</string>
     <string name="reference_number">หมายเลขอ้างอิง</string>
-    <string name="progress_dialog_printing">กำลังสร้าง %s</string>
     <string name="crash_dialog_comment_prompt">คุณอาจเพิ่มความคิดเห็นเกี่ยวกับปัญหาด้านล่างนี้:</string>
     <string name="menu_sync_link">เริ่มการซิงค์</string>
     <string name="licence_has_expired_n_days" tools:ignore="PluralsCandidate">คีย์มืออาชีพของคุณหมดอายุไปแล้ว %d วัน</string>

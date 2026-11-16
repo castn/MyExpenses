@@ -84,13 +84,9 @@
     <string name="action_move_top">"Pārvietot uz sākumu"</string>
     <string name="action_move_bottom">"Pārvietot uz beigām"</string>
     <string name="negation">"Negācija"</string>
-    <string name="layout">"Izkārtojums"</string>
-    <string name="top">"Augšā"</string>
     <string name="bottom">"Apakšā"</string>
     <string name="left">"Pa kreisi"</string>
     <string name="right">"Pa labi"</string>
-    <string name="margins">"Apmales"</string>
-    <string name="menu_restore">"Atiestatīt noklusējuma vērtības"</string>
     <string name="widgets">"Logrīki"</string>
     <string name="menu_import">"Importēt"</string>
     <string name="already_exists">"Nosaukums jau pastāv"</string>

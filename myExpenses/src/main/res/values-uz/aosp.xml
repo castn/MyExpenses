@@ -70,11 +70,6 @@
     <string name="done_label">"Tayyor"</string>
     <string name="action_move_top">"Tepaga o‘tkazish"</string>
     <string name="action_move_bottom">"Oxiriga o‘tkazish"</string>
-    <string name="layout">"Tugmalar tartibi"</string>
-    <string name="margins">"Maydonlar"</string>
-    <string name="menu_restore">"Asliga qaytarish"</string>
-    <string name="at_start">Boshlash</string>
-    <string name="at_end">Tugashi</string>
     <string name="widgets">"Vidjetlar"</string>
     <string name="menu_import">"Import qilish"</string>
     <string name="already_exists">"Bunday nom allaqachon mavjud"</string>

@@ -260,7 +260,6 @@
     <string name="pref_visit_website_summary">ಚೇಂಜ್ಲಾಗ್ ಮತ್ತು FAQ</string>
     <string name="pref_visit_website_title">ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ</string>
     <string name="progress_dialog_deleting">ವಸ್ತುಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ</string>
-    <string name="progress_dialog_printing">%s ರಚಿಸಲಾಗುತ್ತಿದೆ</string>
     <string name="qif_parse_failure_found_multiple_accounts">%s ಫೈಲ್‌ನಲ್ಲಿ ಬಹು ಖಾತೆಗಳು ಕಂಡುಬರುತ್ತವೆ.</string>
     <string name="reference_number">ರೆಫ಼ರೆನ್ಸ್ ಸಂಖ್ಯೆ</string>
     <string name="restore_db_failure">ಡೇಟಾಬೇಸ್ ಮರುಸ್ಥಾಪನೆ ವಿಫಲವಾಗಿದೆ.</string>

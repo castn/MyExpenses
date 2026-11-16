@@ -7,8 +7,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.DatabaseCurrencyContext
-import org.totschnig.myexpenses.util.PdfHelper
-import org.totschnig.myexpenses.util.PdfHelper.Companion.hasAnyRtl
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.Utils.validateNumber
 import java.math.BigDecimal
@@ -40,13 +38,6 @@ class UtilsTest {
         }
         assertThat(validateNumber(nfDLocal, "470")).isEqualTo(BigDecimal(470))
         assertThat(validateNumber(nfDLocal, "470.123")).isNull()
-    }
-
-    @Test
-    fun testPdfHelper() {
-        assertThat(hasAnyRtl("test")).isFalse()
-        assertThat(hasAnyRtl("مصروفاتي")).isTrue()
-        assertThat(hasAnyRtl("הנושאים שלי")).isTrue()
     }
 
     @Test

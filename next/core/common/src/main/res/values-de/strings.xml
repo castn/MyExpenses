@@ -870,7 +870,6 @@
     <string name="next_settings_section_backup_auto">Automatische Sicherung</string>
     <string name="next_settings_section_backup_purge">Aufräumen &amp; Teilen</string>
     <string name="next_settings_section_backup_import_export">Import &amp; Export</string>
-    <string name="next_settings_section_backup_print">Drucken</string>
     <string name="next_settings_section_backup_app_dir">App-Verzeichnis</string>
     <string name="next_settings_section_security_lock">Sperre</string>
     <string name="next_settings_section_security_widgets">Widgets &amp; Homescreen</string>

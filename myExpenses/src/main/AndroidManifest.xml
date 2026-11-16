@@ -318,7 +318,6 @@
             android:theme="@style/Translucent" />
 
         <activity android:name=".activity.PriceHistory" />
-        <activity android:name=".activity.PrintLayoutConfiguration" android:label="Layout" />
 
         <activity
             android:name=".activity.ManageAccountTypes"

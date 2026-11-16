@@ -40,7 +40,6 @@
     <string name="menu_history_help_text">Display a cash flow diagram: How have your expenses and income evolved throughout the last days, weeks, months or years?</string>
     <string name="menu_manage_plans_help_text">Opens the list of templates and plans, where you can apply, edit or delete them, and also define plans for future and recurrent transactions.</string>
     <string name="menu_balance_help_text">This command opens a dialog displaying the last reconciled balance and the cleared balance. You can compare the latter to your bank statement, and mark all cleared transactions as reconciled. Optionally you can decide to delete reconciled transactions.</string>
-    <string name="menu_print_help_text">Generates a printable view of the transactions currently displayed.</string>
     <string name="menu_search_help_text">This entry opens a submenu which allows you to define search criteria based on category, amount, comment, status, payer/payee and payment method.</string>
     <string name="cab_create_template_from_transaction_help_text">Define a new template based on the selected transaction. Will prompt you for the title of the template.</string>
     <string name="cab_clone_transaction_help_text">The selected transactions will be cloned with the current date and time. You can make changes before saving the copy.</string>
@@ -212,7 +211,6 @@
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_1">The <b>initial value</b> is based on the rate set in the account’s properties.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_2"><b>Income and expense sums</b> are calculated using the equivalent amounts specified for each transaction.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_3">The <b>current value</b> is based on the latest exchange rate for the account’s currency.</string>
-    <string name="help_PrintLayoutConfiguration_info">Columns can be resized by dragging the black rectangle between columns. The icons &lt;img src=add_column_start&gt; and &lt;img src=add_column_end&gt; allow to add new columns. Fields can be dragged, and either dropped to a new position or to the recycle area. If you drop a field onto another field, you create a combined field, i.e. the two fields will be printed together on one line.</string>
     <string name="account_types_help_v2">Account types classify accounts as
         \n\u2022 <b>Assets</b> (something you own, such as cash, bank accounts, or investments) or as
         \n\u2022 <b>Liabilities</b> (something you owe, such as credit cards or loans).

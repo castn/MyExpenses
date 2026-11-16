@@ -257,7 +257,6 @@
     <string name="pref_visit_website_summary">Log Perubahan dan FAQ</string>
     <string name="pref_visit_website_title">Lawati Laman Sesawang</string>
     <string name="progress_dialog_deleting">Memadam objek</string>
-    <string name="progress_dialog_printing">Menjana %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Akaun berbilang ditemui dalam fail %s.</string>
     <string name="reference_number">Nombor Rujukan</string>
     <string name="restore_db_failure">Pemulihan pangkalan data gagal.</string>

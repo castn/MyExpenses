@@ -261,7 +261,6 @@
     <string name="pref_visit_website_summary">மாற்றக் குறிப்பு மற்றும் அடிக்கடி கேட்கப்படும் கேள்விகள்</string>
     <string name="pref_visit_website_title">வலைத்தளத்தைப் பார்க்கவும்</string>
     <string name="progress_dialog_deleting">பொருட்கள் நீக்கப்படுகிறது</string>
-    <string name="progress_dialog_printing">%s உருவாக்கப்படுகிறது</string>
     <string name="qif_parse_failure_found_multiple_accounts">%s கோப்பில் பல கணக்குகள் கண்டுபிடிக்கப்பட்டன.</string>
     <string name="reference_number">குறிப்பு எண்</string>
     <string name="restore_db_failure">தரவுத்தள மீட்டமைப்பு தோல்வியடைந்தது.</string>
@@ -918,7 +917,6 @@
     <string name="account_type_investment">முதலீடுகள்</string>
     <string name="remap_payee_null">தேர்ந்தெடுக்கப்பட்ட அனைத்து பரிவர்த்தனைகளிலிருந்தும் பணம் செலுத்துபவர்/பணம் பெறுபவர் அகற்றப்படுவார்.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">பரிவர்த்தனை சேமிக்கப்பட்ட பிறகு புதிய இருப்பைக் காட்டு</string>
-    <string name="print_configuration_empty">அச்சிடுவதற்கு குறைந்தபட்சம் ஒரு புலத்தையாவது சேர்க்கவும்.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">%d வரியில் சரியான தரவு கண்டறியப்பட்டது.</item>
         <item quantity="other">%d வரிகளில் சரியான தரவு கண்டறியப்பட்டது.</item>
@@ -942,7 +940,6 @@
     </plurals>
     <string name="edit_account_type">கணக்கு வகையைத் திருத்தவும்</string>
     <string name="new_account_type">புதிய கணக்கு வகை</string>
-    <string name="pref_print_layout_summary">நெடுவரிசைகளின் அகலம் மற்றும் கலவையை உள்ளமைக்கவும்</string>
     <string name="menu_account_flags">கொடிகள்</string>
     <string name="menu_flag">கொடி</string>
     <string name="edit_account_flag">கொடியைத் திருத்தவும்</string>

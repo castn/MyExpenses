@@ -61,10 +61,6 @@
             android:key="attach_picture"
             android:title="@string/contrib_feature_attach_picture_label" />
         <Preference
-            android:fragment="org.totschnig.myexpenses.fragment.preferences.PreferencesPrintFragment"
-            android:key="print"
-            android:title="@string/menu_print" />
-        <Preference
             android:key="@string/pref_banking_fints_key"
             android:title="Multibanking" />
     </PreferenceCategory>

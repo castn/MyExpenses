@@ -272,7 +272,6 @@
     <string name="pref_visit_website_title">ওয়েবসাইট দেখুন</string>
     <string name="progress_dialog_deleting">অবজেক্ট মুছছে</string>
     <!-- %s is replaced with format (PDF, HTML) -->
-    <string name="progress_dialog_printing">%s তৈরি করছে</string>
     <!-- %s is replaced with format (CSV, QIF) -->
     <string name="qif_parse_failure_found_multiple_accounts">%s ফাইলে একাধিক অ্যাকাউন্ট পাওয়া গেছে।</string>
     <string name="reference_number">রেফারেন্স নম্বর</string>

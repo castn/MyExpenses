@@ -261,7 +261,6 @@
     <string name="pref_visit_website_summary">Історія змін та поширені запитання</string>
     <string name="pref_visit_website_title">Відвідати вебсайт</string>
     <string name="progress_dialog_deleting">Видалення об\'єктів</string>
-    <string name="progress_dialog_printing">Створення %s-файлу</string>
     <string name="qif_parse_failure_found_multiple_accounts">Знайдено декілька рахунків у файлі %s.</string>
     <string name="reference_number">Номер посилання</string>
     <string name="restore_db_failure">Не вдалося відновити базу даних.</string>
@@ -907,7 +906,6 @@
     <string name="warning_batch_download_quota">Пакетне завантаження з %s несе ризик вичерпання ліміту використання.</string>
     <string name="batch_download_result">Завантажено та збережено в базі даних ціни: %d.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Показувати новий баланс після збереження транзакції</string>
-    <string name="print_configuration_empty">Будь ласка, додайте принаймні одне поле для друку.</string>
     <string name="recalculate_equivalent_amounts_warning">Еквівалентні суми буде оновлено, якщо доступні збережені курси валют.</string>
     <string name="category_type_main">Головна категорія</string>
     <string name="category_type_sub">Підкатегорія</string>
@@ -953,7 +951,6 @@
     <string name="pref_dynamic_exchange_rates_dynamic">Динамічні курси для всіх рахунків</string>
     <string name="pref_dynamic_exchange_rates_static">Статичні курси для всіх рахунків</string>
     <string name="pref_dynamic_exchange_rates_per_account">Налаштувати кожен рахунок окремо</string>
-    <string name="pref_print_layout_summary">Налаштувати ширину та вміст стовпців</string>
     <string name="supports_reconciliation">Підтримує звірку</string>
     <string name="aggregate_invisible">Включати приховані рахунки до зведених рахунків та балансового звіту</string>
     <string name="menu_cleanup">Очистити</string>

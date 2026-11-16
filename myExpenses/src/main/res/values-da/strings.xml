@@ -236,7 +236,6 @@
     <string name="pref_visit_website_summary">Ændringer og FAQ</string>
     <string name="pref_visit_website_title">Besøg hjemmeside</string>
     <string name="progress_dialog_deleting">Sletter objekter</string>
-    <string name="progress_dialog_printing">Genererer %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Flere konti blev fundet i %s-filen.</string>
     <string name="reference_number">Referencenummer</string>
     <string name="restore_db_failure">Gendannelse af database mislykkedes.</string>

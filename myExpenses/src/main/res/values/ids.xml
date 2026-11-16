@@ -79,8 +79,6 @@
     <item name="FILTER_SEARCH_TEXT_COMMAND" type="id" />
     <item name="FILTER_DATE_COMMAND" type="id" />
     <item name="FILTER_TAG_COMMAND" type="id" />
-    <item name="PRINT_COMMAND" type="id" />
-    <item name="OPEN_PDF_COMMAND" type="id" />
     <item name="AUTO_FILL_COMMAND" type="id" />
     <item name="EXCLUDE_FROM_TOTALS_COMMAND" type="id" />
     <item name="QUIT_COMMAND" type="id" />
@@ -140,7 +138,6 @@
     <item name="ROADMAP_DETAILS_COMMAND" type="id" />
     <item name="ROADMAP_ISSUE_VOTE_COMMAND" type="id" />
     <item name="ROADMAP_SUBMIT_VOTE" type="id" />
-    <item name="SHARE_PDF_COMMAND" type="id" />
     <item name="HISTORY_COMMAND" type="id" />
     <item name="TOGGLE_BALANCE_COMMAND" type="id" />
     <item name="TOGGLE_INCLUDE_TRANSFERS_COMMAND" type="id" />
@@ -222,7 +219,6 @@
     <item name="OPENEXCHANGERATES_ID" type="id" />
     <item name="CLEAR_FILTER_COMMAND" type="id" />
     <item name="BALANCE_SHEET_COMMAND" type="id" />
-    <item name="DEFAULT_COMMAND" type="id" />
     <item name="SORT_ASCENDING_COMMAND" type="id" />
     <item name="SORT_DESCENDING_COMMAND" type="id" />
     <item name="BATCH_DOWNLOAD_COMMAND" type="id" />

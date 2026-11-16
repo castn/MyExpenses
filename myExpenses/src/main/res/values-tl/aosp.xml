@@ -59,8 +59,6 @@
     <string name="done_label">"Tapos na"</string>
     <string name="action_move_top">"Ilipat sa itaas"</string>
     <string name="action_move_bottom">"Ilipat sa ibaba"</string>
-    <string name="layout">"Layout"</string>
-    <string name="menu_restore">"I-reset sa default"</string>
     <string name="widgets">"Mga Widget"</string>
     <string name="menu_import">"I-import"</string>
     <string name="flag_inactive">"Hindi aktibo"</string>

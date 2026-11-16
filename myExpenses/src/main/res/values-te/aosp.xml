@@ -125,13 +125,9 @@
     <string name="done_label">"పూర్తయింది"</string>
     <string name="action_move_top">"ఎగువకు తరలించు"</string>
     <string name="action_move_bottom">"దిగువకు తరలించు"</string>
-    <string name="layout">"లేఅవుట్"</string>
-    <string name="top">"పైన"</string>
     <string name="bottom">"కింద"</string>
     <string name="left">"ఎడమ"</string>
     <string name="right">"కుడి"</string>
-    <string name="margins">"అంచులు"</string>
-    <string name="menu_restore">"ఆటోమేటిక్‌కు రీసెట్ చేయి"</string>
     <string name="widgets">"విడ్జెట్‌లు"</string>
     <string name="menu_import">"దిగుమతి చేయండి"</string>
     <string name="already_exists">"పేరు ముందుగానే వున్నది"</string>

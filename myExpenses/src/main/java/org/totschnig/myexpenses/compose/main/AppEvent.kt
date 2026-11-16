@@ -16,7 +16,6 @@ sealed class AppEvent {
     data class SetAccountGrouping(val newGrouping: AccountGrouping<*>) : AppEvent()
     data class SetTransactionGrouping(val grouping: Grouping) : AppEvent()
     data class SetTransactionSort(val transactionSort: TransactionSort) : AppEvent()
-    object PrintBalanceSheet : AppEvent()
     data class ContextMenuItemClicked(@param:IdRes val itemId: Int) : AppEvent()
     data class MenuItemClicked(@param:IdRes val itemId: Int, val tag: Any? = null) : AppEvent()
     object Sort : AppEvent()

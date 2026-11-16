@@ -545,12 +545,6 @@ class UpgradeHandlerViewModel(application: Application) :
                         }
                 }
 
-                if (fromVersion < 738) {
-                    if (prefHandler.getString(PrefKey.PRINT_FOOTER_RIGHT, null) == "{@page}") {
-                        prefHandler.putString(PrefKey.PRINT_FOOTER_RIGHT, "{page}")
-                    }
-                }
-
                 if (fromVersion < 749) {
                     try {
                         prefHandler.putString(PrefKey.SCROLL_TO_CURRENT_DATE,

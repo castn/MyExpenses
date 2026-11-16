@@ -15,7 +15,6 @@
     <string name="menu_budget_help_text">Hantera dagliga, veckovisa, månatliga eller årliga budgetar för det konto som visas för tillfället.</string>
     <string name="help_MyExpenses_title">Lista över transaktioner</string>
     <string name="popup_MyExpenses_toolbar_intro">Vid tryck på (kontoetikett eller aktuellt saldo) så dyker en meny upp med följande inmatningar:</string>
-    <string name="menu_print_help_text">Genererar en utskriftsvänlig vy över de transaktioner som visas för tillfället.</string>
     <string name="help_ManageParties_manage_info">Den här skärmen listar alla parter som används för automatisk komplettering för Betalare/Betalningsmottagare-fältet.</string>
     <string name="menu_scan_mode_help_text">Aktivera skanningsläge för att snabbt kunna skanna kvitton.</string>
     <string name="help_ManageParties_floating_action_button">Använd den flytande åtgärdsknappen för att lägga till en ny post.</string>

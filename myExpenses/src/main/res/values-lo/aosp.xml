@@ -70,12 +70,9 @@
     <string name="done_label">"ແລ້ວໆ"</string>
     <string name="action_move_top">"ຍ້າຍໄປເທິງສຸດ"</string>
     <string name="action_move_bottom">"ຍ້າຍໄປລຸ່ມສຸດ"</string>
-    <string name="layout">"ໂຄງຮ່າງ"</string>
-    <string name="top">"ເທິງ"</string>
     <string name="bottom">"ລຸ່ມ"</string>
     <string name="left">"ຊ້າຍ"</string>
     <string name="right">ຂວາ</string>
-    <string name="menu_restore">"ຣີເຊັດໄປໃຊ້ຄ່າເລີ່ມຕົ້ນ"</string>
     <string name="widgets">"ວິດເຈັດ"</string>
     <string name="menu_import">"ນຳເຂົ້າ"</string>
     <string name="already_exists">"ມີຊື່ນີ້ແລ້ວ"</string>

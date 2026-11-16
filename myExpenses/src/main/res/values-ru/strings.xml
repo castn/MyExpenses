@@ -264,7 +264,6 @@
     <string name="pref_visit_website_summary">Список изменений и ЧаВО</string>
     <string name="pref_visit_website_title">Посетить веб-сайт</string>
     <string name="progress_dialog_deleting">Удалить объекты</string>
-    <string name="progress_dialog_printing">Создание %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Найдено несколько счетов в %s-файле.</string>
     <string name="reference_number">Номер ссылки</string>
     <string name="restore_db_failure">Восстановление БД не удалось.</string>
@@ -911,7 +910,6 @@
     <string name="batch_download_result">В базу данных было загружено и сохранено %d цен.</string>
     <string name="warning_batch_download_quota">Пакетная загрузка с %s может привести к истощению вашего лимита использования.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Отображение нового баланса после сохранения транзакции</string>
-    <string name="print_configuration_empty">Добавьте хотя бы одно поле для печати.</string>
     <string name="confirm_process_file_message">Вы уверены, что хотите импортировать цены для \'%1$s\' из \'%2$s\'? Новые цены могут повлиять на существующие эквивалентные суммы.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Найдены достоверные данные в %d строке.</item>
@@ -943,7 +941,6 @@
     <string name="edit_account_type">Редактировать тип счета</string>
     <string name="new_account_type">Новый тип счета</string>
     <string name="pref_account_list_display_configuration_title">Список счетов</string>
-    <string name="pref_print_layout_summary">Настройка ширины и набора столбцов</string>
     <string name="supports_reconciliation">Поддерживает сверку</string>
     <string name="select_accounts_for_flag">Выберите счета для флага %s</string>
     <string name="aggregate_invisible">Включать невидимые счета в совокупные счета и баланс</string>

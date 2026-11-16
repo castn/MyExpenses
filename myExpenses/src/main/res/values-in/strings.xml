@@ -318,7 +318,6 @@
     <string name="pref_visit_website_summary">Log perubahan dan FAQ</string>
     <string name="pref_visit_website_title">Kunjungi Situs Web</string>
     <string name="progress_dialog_deleting">Menghapus objek</string>
-    <string name="progress_dialog_printing">Membuat %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Ditemukan beberapa akun dalam file %s.</string>
     <string name="reference_number">Nomor Referensi</string>
     <string name="restore_db_failure">Pemulihan database gagal.</string>
@@ -801,7 +800,6 @@
     <string name="warning_batch_download_quota">Unduhan massal dari %s menimbulkan risiko menghabiskan batas penggunaan Anda.</string>
     <string name="batch_download_result">%d harga berhasil diunduh dan disimpan ke database.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Tampilkan saldo baru setelah transaksi disimpan</string>
-    <string name="print_configuration_empty">Harap tambahkan setidaknya satu bidang untuk dicetak.</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">Data valid ditemukan pada %d baris.</item>
     </plurals>
@@ -823,7 +821,6 @@
     <string name="edit_account_type">Edit Jenis Akun</string>
     <string name="new_account_type">Jenis Akun Baru</string>
     <string name="pref_account_list_display_configuration_title">Daftar akun</string>
-    <string name="pref_print_layout_summary">Konfigurasikan lebar dan susunan kolom</string>
     <string name="menu_account_flags">Penanda</string>
     <string name="menu_flag">Penanda</string>
     <string name="edit_account_flag">Edit Penanda</string>

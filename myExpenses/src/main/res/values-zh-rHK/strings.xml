@@ -237,7 +237,6 @@
     <string name="pref_visit_website_summary">活動日誌和常見問題</string>
     <string name="pref_visit_website_title">瀏覽官方網站</string>
     <string name="progress_dialog_deleting">刪除對象</string>
-    <string name="progress_dialog_printing">生成%s</string>
     <string name="qif_parse_failure_found_multiple_accounts">在 %s 檔案中找到多個帳戶。</string>
     <string name="reference_number">參考編號</string>
     <string name="restore_db_failure">數據庫恢復失敗。</string>
@@ -809,7 +808,6 @@
     <string name="warning_batch_download_quota">從 %s 批次下載可能會消耗您的使用配額。</string>
     <string name="batch_download_result">已下載 %d 個價格並儲存至數據庫。</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">儲存交易後顯示新餘額</string>
-    <string name="print_configuration_empty">請至少新增一個要列印的欄位。</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">在 %d 行中找到有效數據。</item>
     </plurals>
@@ -834,7 +832,6 @@
     <string name="edit_account_type">編輯帳戶類型</string>
     <string name="new_account_type">新增帳戶類型</string>
     <string name="pref_account_list_display_configuration_title">帳戶清單</string>
-    <string name="pref_print_layout_summary">設定欄位寬度與組合</string>
     <string name="menu_account_flags">標籤</string>
     <string name="menu_flag">標籤</string>
     <string name="edit_account_flag">編輯標籤</string>

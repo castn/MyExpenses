@@ -264,7 +264,6 @@
     <string name="pref_visit_website_summary">Dziennik zmian i Często zadawane pytania</string>
     <string name="pref_visit_website_title">Odwiedź stronę internetową</string>
     <string name="progress_dialog_deleting">Usuwanie obiektów</string>
-    <string name="progress_dialog_printing">Generowanie pliku %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Znaleziono wiele kont w pliku %s.</string>
     <string name="reference_number">Numer Odniesienia</string>
     <string name="restore_db_failure">Przywracanie bazy danych nie powiodło się.</string>
@@ -909,7 +908,6 @@
     <string name="warning_batch_download_quota">Pobieranie wsadowe z %s wiąże się z ryzykiem zużycia limitu zużycia.</string>
     <string name="batch_download_result">Pobrano %d cen i zapisano je w bazie danych.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Pokaż nowe saldo po zapisaniu transakcji</string>
-    <string name="print_configuration_empty">Proszę dodać przynajmniej jedno pole do wydrukowania.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Znaleziono poprawne dane w %d wierszu.</item>
         <item quantity="few">Znaleziono poprawne dane w %d wierszach.</item>
@@ -939,7 +937,6 @@
     <string name="category_description_base">%1$s%2$d poziom</string>
     <string name="edit_account_type">Edytuj Typ konta</string>
     <string name="new_account_type">Nowy typ konta</string>
-    <string name="pref_print_layout_summary">Konfiguruj szerokość i skład kolumn</string>
     <string name="menu_account_flags">Flagi</string>
     <string name="menu_flag">Flaga</string>
     <string name="edit_account_flag">Edytuj flagę</string>

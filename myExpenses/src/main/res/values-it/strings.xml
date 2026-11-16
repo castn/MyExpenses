@@ -264,7 +264,6 @@
     <string name="pref_visit_website_summary">Aggiornamenti e FAQ</string>
     <string name="pref_visit_website_title">Visita il sito Web</string>
     <string name="progress_dialog_deleting">Cancellazione di oggetti</string>
-    <string name="progress_dialog_printing">Creazione di %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Più conti sono stati trovati nel file %s.</string>
     <string name="reference_number">Numero di riferimento</string>
     <string name="restore_db_failure">Ripristino del database non riuscito.</string>
@@ -923,7 +922,6 @@
     <string name="pref_account_list_display_configuration_title">Elenco dei conti</string>
     <string name="account_type_investment">Investimenti</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostra il nuovo saldo dopo che la transazione è stata salvata</string>
-    <string name="print_configuration_empty">Si prega di aggiungere almeno un campo da stampare.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Dati validi trovati sulla %d linea.</item>
         <item quantity="many">Dati validi trovati sulle righe %d .</item>
@@ -950,7 +948,6 @@
     </plurals>
     <string name="edit_account_type">Modifica tipo di conto</string>
     <string name="new_account_type">Nuovo tipo di conto</string>
-    <string name="pref_print_layout_summary">Configurare la larghezza e la composizione delle colonne</string>
     <string name="menu_account_flags">Indicatori</string>
     <string name="menu_flag">Indicatore</string>
     <string name="edit_account_flag">Modifica indicatore</string>

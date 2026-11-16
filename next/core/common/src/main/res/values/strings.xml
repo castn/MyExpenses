@@ -870,7 +870,6 @@
     <string name="next_settings_section_backup_auto">Automatic backup</string>
     <string name="next_settings_section_backup_purge">Clean up &amp; share</string>
     <string name="next_settings_section_backup_import_export">Import &amp; export</string>
-    <string name="next_settings_section_backup_print">Print</string>
     <string name="next_settings_section_backup_app_dir">App directory</string>
     <string name="next_settings_section_security_lock">Screen lock</string>
     <string name="next_settings_section_security_widgets">Widgets &amp; home screen</string>

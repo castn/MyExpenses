@@ -350,7 +350,6 @@
     <string name="warning_delete_account">खाता \"%1$s\" उसके सभी लेन-देन सहित हटा दिया जाएगा।</string>
     <string name="sum_expenses">खर्च</string>
     <string name="pref_shortcut_summary">शॉर्टकट को होम स्क्रीन पर रखें।</string>
-    <string name="progress_dialog_printing">%s उत्पन्न हो रहा है</string>
     <string name="dialog_contrib_trial_info_play">यह निःशुल्क परीक्षण <b>कभी</b>किसी भी प्रकार की सदस्यता में परिवर्तित नहीं होगा।</string>
     <string name="dialog_contrib_trial_info">आपकी वर्तमान लाइसेंस स्थिति (%1$s) आपको %3$d दिनों (%4$s तक) के लिए %2$s आज़माने की अनुमति देती है।</string>
     <string name="move_category_success">एक श्रेणी सफलतापूर्वक स्थानांतरित कर दी गई।</string>

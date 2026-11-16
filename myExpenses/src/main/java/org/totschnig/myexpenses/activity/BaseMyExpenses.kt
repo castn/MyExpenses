@@ -118,7 +118,6 @@ import org.totschnig.myexpenses.provider.filter.PayeeCriterion
 import org.totschnig.myexpenses.provider.filter.SimpleCriterion
 import org.totschnig.myexpenses.provider.filter.TagCriterion
 import org.totschnig.myexpenses.ui.SnackbarAction
-import org.totschnig.myexpenses.util.AppDirHelper
 import org.totschnig.myexpenses.util.ContribUtils
 import org.totschnig.myexpenses.util.GroupingInfo
 import org.totschnig.myexpenses.util.TextUtils
@@ -372,11 +371,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
             }
         }
 
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.pdfResult.collectPrintResult()
-            }
-        }
         viewModel.cloneAndRemapProgress.observe(
             this
         ) { (first, second): Pair<Int, Int> ->
@@ -573,16 +567,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                     ArchiveDialogFragment.newInstance(it).show(supportFragmentManager, "ARCHIVE")
                 }
             }
-
-            R.id.PRINT_COMMAND -> AppDirHelper.checkAppDir(this)
-                .onSuccess {
-                    contribFeatureRequested(
-                        ContribFeature.PRINT,
-                        ContribPayload.Print(ExportViewModel.PRINT_TRANSACTION_LIST)
-                    )
-                }.onFailure {
-                    showDismissibleSnackBar(it.safeMessage)
-                }
 
             R.id.RESET_COMMAND -> checkReset()
 
@@ -833,18 +817,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         showSnackBar(TextUtils.concatResStrings(this, *resIds.toIntArray()))
     }
 
-    fun printBalanceSheet() {
-        AppDirHelper.checkAppDir(this)
-            .onSuccess {
-                contribFeatureRequested(
-                    ContribFeature.PRINT,
-                    ContribPayload.Print(ExportViewModel.PRINT_BALANCE_SHEET)
-                )
-            }.onFailure {
-                showDismissibleSnackBar(it.safeMessage)
-            }
-    }
-
     private fun Intent.fillIntentForGroupingFromTag(tag: Int) {
         val year = (tag / 1000)
         val groupingSecond = (tag % 1000)
@@ -909,23 +881,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                     }
                 } else {
                     createRowDo(TYPE_SPLIT, false)
-                }
-            }
-
-            ContribFeature.PRINT -> {
-                currentAccount?.let {
-                    showProgressSnackBar(
-                        getString(R.string.progress_dialog_printing, "PDF")
-                    )
-                    val printType = (tag as? ContribPayload.Print)?.printType
-                    if (printType == ExportViewModel.PRINT_TRANSACTION_LIST) {
-                        viewModel.print(
-                            it.toPageAccount(this),
-                            currentFilter.whereFilter.value
-                        )
-                    } else if (printType == ExportViewModel.PRINT_BALANCE_SHEET) {
-                        viewModel.printBalanceSheet()
-                    }
                 }
             }
 
@@ -1144,7 +1099,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                 val isReal = this is FullAccount && !isAggregate
                 when (itemId) {
                     R.id.SYNC_COMMAND -> (this as? FullAccount)?.syncAccountName != null
-                    R.id.HISTORY_COMMAND, R.id.RESET_COMMAND, R.id.PRINT_COMMAND -> hasItems
+                    R.id.HISTORY_COMMAND, R.id.RESET_COMMAND -> hasItems
                     R.id.DISTRIBUTION_COMMAND -> sumInfo.value.mappedCategories
                     R.id.BALANCE_COMMAND -> isReal && type.supportsReconciliation && !sealed
                     R.id.FINTS_SYNC_COMMAND -> (this as? FullAccount)?.bankId != null
@@ -1707,10 +1662,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         }
     }
 
-    override fun onPdfResultProcessed() {
-        viewModel.pdfResultProcessed()
-    }
-
     fun Throwable.processDataLoadingFailure() = when (this) {
         is SQLiteDowngradeFailedException -> "Database cannot be downgraded from a newer version. Please either " +
             "uninstall MyExpenses, before reinstalling, or upgrade to a new version." to true
@@ -1766,7 +1717,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                     showSnackBar(R.string.no_mapped_transactions)
                 }
             }
-            //HeaderEvent.Print -> {}
         }
     }
 

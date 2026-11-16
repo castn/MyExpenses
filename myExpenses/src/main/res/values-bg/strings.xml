@@ -261,7 +261,6 @@
     <string name="pref_visit_website_summary">Често задавани въпроси (FAQ)</string>
     <string name="pref_visit_website_title">Посетете сайта ни</string>
     <string name="progress_dialog_deleting">Изтриване на обекти</string>
-    <string name="progress_dialog_printing">Генериране на %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">Открити са множество сметки в %s файла.</string>
     <string name="reference_number">Референтен номер</string>
     <string name="restore_db_failure">Неуспешно възстановяване на база данни.</string>
@@ -915,7 +914,6 @@
     <string name="warning_batch_download_quota">Груповото зареждане от %s поражда риск от изразходване на лимита на употреба.</string>
     <string name="sort_direction">Посока на сортиране</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Покажи новия баланс след запис на транзакция</string>
-    <string name="print_configuration_empty">Моля, изберете поне едно поле за печат.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Намерени валидни данни в %d ред.</item>
         <item quantity="other">Намерени валидни данни в %d реда.</item>
@@ -941,7 +939,6 @@
     <string name="edit_account_type">Редактиране на типа на сметката</string>
     <string name="new_account_type">Нов тип на сметка</string>
     <string name="pref_account_list_display_configuration_title">Списък на сметките</string>
-    <string name="pref_print_layout_summary">Настройка на ширината и разположението на колоните</string>
     <string name="menu_account_flags">Флагове</string>
     <string name="menu_flag">Флаг</string>
     <string name="edit_account_flag">Редактиране на флаг</string>

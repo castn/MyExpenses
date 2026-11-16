@@ -249,7 +249,6 @@
     <string name="pref_visit_website_summary">ការផ្លាស់ប្ដូរ និងសំណួរ​គេសួរ​ញឹក​ញាប់</string>
     <string name="pref_visit_website_title">សូមចូលទស្សនាគេហទំព័រ</string>
     <string name="progress_dialog_deleting">កំពុងលុប​អ្វីផ្សេងៗ</string>
-    <string name="progress_dialog_printing">កំពុងបង្កើត %s</string>
     <string name="qif_parse_failure_found_multiple_accounts">រកឃើញគណនីច្រើននៅក្នុងឯកសារ %s។</string>
     <string name="reference_number">លេខ​យោង</string>
     <string name="restore_db_failure">ការ​ restore មូលដ្ឋានទិន្នន័យមិនបានសំរេច</string>
@@ -819,7 +818,6 @@
     <string name="warning_batch_download_quota">ការទាញយកជាក្រុមពី %s ប្រឈមនឹងហានិភ័យនៃការប្រើប្រាស់អស់ដែនកំណត់ប្រើប្រាស់របស់អ្នក។</string>
     <string name="batch_download_result">តម្លៃ %d ត្រូវបានទាញយក និងរក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ។</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">បង្ហាញសមតុល្យថ្មីបន្ទាប់ពីប្រតិបត្តិការត្រូវបានរក្សាទុក</string>
-    <string name="print_configuration_empty">សូមបន្ថែមយ៉ាងហោចណាស់វាលមួយដើម្បីបោះពុម្ព។</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">រកឃើញទិន្នន័យត្រឹមត្រូវនៅលើជួរ %d។</item>
     </plurals>
@@ -844,7 +842,6 @@
     <string name="edit_account_type">កែសម្រួលប្រភេទគណនី</string>
     <string name="new_account_type">ប្រភេទគណនីថ្មី</string>
     <string name="pref_account_list_display_configuration_title">បញ្ជីគណនី</string>
-    <string name="pref_print_layout_summary">កំណត់រចនាសម្ព័ន្ធទទឹង និងសមាសភាពនៃជួរឈរ</string>
     <string name="menu_account_flags">ទង់</string>
     <string name="menu_flag">ទង់</string>
     <string name="edit_account_flag">កែសម្រួលទង់</string>

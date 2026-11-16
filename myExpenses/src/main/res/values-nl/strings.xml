@@ -229,7 +229,6 @@
     <string name="pref_visit_website_summary">Wijzigingslog en FAQ</string>
     <string name="pref_visit_website_title">Bezoek Website</string>
     <string name="progress_dialog_deleting">Objecten verwijderen</string>
-    <string name="progress_dialog_printing">%s genereren</string>
     <string name="restore_db_failure">Databaseherstel is mislukt.</string>
     <string name="restore_db_success">Database is hersteld vanaf back-up.</string>
     <string name="restore_preferences_success">Voorkeuren zijn hersteld vanaf back-up.</string>
@@ -827,7 +826,6 @@
     <string name="batch_download_result">%d prijzen werden gedownload en opgeslagen in de database.</string>
     <string name="sort_direction">Sorteerrichting</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Toon nieuw saldo nadat de transactie is opgeslagen</string>
-    <string name="print_configuration_empty">Voeg minimaal één veld toe dat moet worden afgedrukt.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Geldige gegevens gevonden op regel %d.</item>
         <item quantity="other">Geldige gegevens gevonden op %d regels.</item>
@@ -853,7 +851,6 @@
     </plurals>
     <string name="edit_account_type">Accounttype Bewerken</string>
     <string name="new_account_type">Nieuw Accounttype</string>
-    <string name="pref_print_layout_summary">Breedte en samenstelling van kolommen configureren</string>
     <string name="menu_account_flags">Vlaggen</string>
     <string name="menu_flag">Vlag</string>
     <string name="edit_account_flag">Bewerk Vlag</string>

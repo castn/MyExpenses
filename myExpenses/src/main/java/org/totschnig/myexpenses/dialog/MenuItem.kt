@@ -144,12 +144,6 @@ sealed class MenuItem(
         R.menu.grouping
     )
 
-    data object Print : MenuItem(
-        R.id.PRINT_COMMAND,
-        R.string.menu_print,
-        R.drawable.ic_menu_print
-    )
-
     data object Archive : MenuItem(
         R.id.ARCHIVE_COMMAND,
         R.string.action_archive,
@@ -298,7 +292,6 @@ sealed class MenuItem(
                 FinTsSync,
                 Balance,
                 Reset,
-                Print,
                 Tune,
                 Archive,
                 ShowStatusHandle,

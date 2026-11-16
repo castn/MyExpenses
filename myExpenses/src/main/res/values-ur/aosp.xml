@@ -114,8 +114,6 @@
     <string name="done_label">"ہو گیا"</string>
     <string name="action_move_top">"اوپر منتقل کریں"</string>
     <string name="action_move_bottom">"نیچے منتقل کریں"</string>
-    <string name="layout">"لے آؤٹ"</string>
-    <string name="menu_restore">"ڈیفالٹ پر دوبارہ ترتیب دیں"</string>
     <string name="widgets">"ویجیٹس"</string>
     <string name="menu_import">"درآمد کریں"</string>
     <string name="already_exists">"نام پہلے سے موجود ہے"</string>
