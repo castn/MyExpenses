@@ -39,11 +39,9 @@
     <ID>CyclomaticComplexMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
     <ID>CyclomaticComplexMethod:ImportTradesParser.kt:ImportTradesParser$suspend fun parse: ImportTradesParseResult</ID>
     <ID>CyclomaticComplexMethod:ImportUtils.kt:ImportUtils$private fun reduceTransfers: List&lt;ImportTransaction&gt;</ID>
-    <ID>CyclomaticComplexMethod:LazyFontSelector.kt:LazyFontSelector$@Throws(DocumentException::class, IOException::class) fun processChar: Chunk?</ID>
     <ID>CyclomaticComplexMethod:ManageBudgets.kt:ManageBudgets$@OptIn(ExperimentalMaterial3Api::class) public override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:ManageCategories.kt:ManageCategories$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
-    <ID>CyclomaticComplexMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
     <ID>CyclomaticComplexMethod:PreferenceActivity.kt:PreferenceActivity$override fun onSharedPreferenceChanged</ID>
     <ID>CyclomaticComplexMethod:ProviderUtils.kt:ProviderUtils$fun buildFromExtras: TransactionEditData?</ID>
     <ID>CyclomaticComplexMethod:RepositoryBudget.kt:suspend fun Repository.importBudget: Long</ID>
@@ -69,8 +67,6 @@
     <ID>LargeClass:BaseTransactionProvider.kt:BaseTransactionProvider : ContentProvider</ID>
     <ID>LargeClass:ExportTest.kt:ExportTest : BaseTestWithRepository</ID>
     <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
-    <ID>LargeClass:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
-    <ID>LargeClass:PdfPrinter.kt:PdfPrinter</ID>
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
     <ID>LongMethod:AbstractExporter.kt:AbstractExporter$@Throws(IOException::class) open fun export: Result&lt;DocumentFile&gt;</ID>
     <ID>LongMethod:AbstractExporter.kt:AbstractExporter$fun Cursor.toDTO: TransactionDTO</ID>
@@ -138,8 +134,6 @@
     <ID>LongMethod:MoreUiUtils.kt:fun attachmentInfoMap: Map&lt;Uri, AttachmentInfo&gt;</ID>
     <ID>LongMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
-    <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
-    <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(IOException::class, DocumentException::class) fun print: Pair&lt;Uri, String&gt;</ID>
     <ID>LongMethod:PreferenceActivity.kt:PreferenceActivity$override fun onSharedPreferenceChanged</ID>
     <ID>LongMethod:PreferenceDataFragment.kt:PreferenceDataFragment$override fun onCreatePreferences</ID>
     <ID>LongMethod:PreferenceUiFragment.kt:PreferenceUiFragment$override fun onCreatePreferences</ID>
@@ -174,7 +168,6 @@
     <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
     <ID>LoopWithTooManyJumpStatements:ImportTradesParser.kt:ImportTradesParser$while</ID>
-    <ID>LoopWithTooManyJumpStatements:LazyFontSelector.kt:LazyFontSelector$for</ID>
     <ID>LoopWithTooManyJumpStatements:SyncAdapter.kt:SyncAdapter$do</ID>
     <ID>LoopWithTooManyJumpStatements:TransactionList.kt:while</ID>
     <ID>MagicNumber:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$10</ID>
@@ -186,9 +179,6 @@
     <ID>MagicNumber:BalanceSheet.kt:0.75f</ID>
     <ID>MagicNumber:BalanceSheet.kt:0.95f</ID>
     <ID>MagicNumber:BalanceSheet.kt:1000</ID>
-    <ID>MagicNumber:BalanceSheetPdfGenerator.kt:BalanceSheetPdfGenerator$100f</ID>
-    <ID>MagicNumber:BalanceSheetPdfGenerator.kt:BalanceSheetPdfGenerator$10f</ID>
-    <ID>MagicNumber:BalanceSheetPdfGenerator.kt:BalanceSheetPdfGenerator$3f</ID>
     <ID>MagicNumber:BaseAdHandlerImpl.kt:BaseAdHandlerImpl$10</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$3</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$5</ID>
@@ -249,11 +239,6 @@
     <ID>MagicNumber:ImportUtils.kt:ImportUtils$3</ID>
     <ID>MagicNumber:ImportUtils.kt:ImportUtils$8</ID>
     <ID>MagicNumber:LaunchActivity.kt:LaunchActivity$7</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.BALANCE_CHAPTER$1.2f</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.HEADER$1.2f</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.TITLE$1.5f</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.TRANSFER$16777088</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.TRANSFER_SMALL$16777088</ID>
     <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$100</ID>
     <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$1000</ID>
     <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$3</ID>
@@ -309,13 +294,6 @@
     <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_24$24</ID>
     <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_6$6</ID>
     <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_6$659</ID>
-    <ID>MagicNumber:PdfHelper.kt:PdfHelper$100f</ID>
-    <ID>MagicNumber:PdfHelper.kt:PdfHelper$32</ID>
-    <ID>MagicNumber:PdfHelper.kt:PdfHelper$5f</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$100f</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$3</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$5f</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$8f</ID>
     <ID>MagicNumber:PieChart.kt:0.1f</ID>
     <ID>MagicNumber:PreferenceUiFragment.kt:PreferenceUiFragment$31</ID>
     <ID>MagicNumber:PreferenceUiFragment.kt:PreferenceUiFragment$7</ID>
@@ -323,10 +301,6 @@
     <ID>MagicNumber:PriceCalculationViewModel.kt:PriceCalculationViewModel$3</ID>
     <ID>MagicNumber:PriceCalculationViewModel.kt:PriceCalculationViewModel$4</ID>
     <ID>MagicNumber:PriceHistory.kt:PriceHistory$3</ID>
-    <ID>MagicNumber:PrintLayoutConfiguration.kt:PrintLayoutConfiguration$0.01f</ID>
-    <ID>MagicNumber:PrintLayoutConfiguration.kt:PrintLayoutConfiguration$100</ID>
-    <ID>MagicNumber:PrintLayoutConfigurationViewModel.kt:PrintLayoutConfigurationViewModel$100</ID>
-    <ID>MagicNumber:PrintLayoutConfigurationViewModel.kt:PrintLayoutConfigurationViewModel$250f</ID>
     <ID>MagicNumber:Receipts.kt:3</ID>
     <ID>MagicNumber:RepositoryCategory.kt:3</ID>
     <ID>MagicNumber:RepositoryCategory.kt:4</ID>
@@ -379,7 +353,6 @@
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$637</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$666</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$705</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$738</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$749</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$774</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$775</ID>
@@ -408,11 +381,9 @@
     <ID>NestedBlockDepth:HelpDialogHelper.kt:HelpDialogHelper$override fun getDrawable</ID>
     <ID>NestedBlockDepth:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
     <ID>NestedBlockDepth:LaunchActivity.kt:LaunchActivity$override fun onPostCreate</ID>
-    <ID>NestedBlockDepth:LazyFontSelector.kt:LazyFontSelector$@Throws(DocumentException::class, IOException::class) fun processChar: Chunk?</ID>
     <ID>NestedBlockDepth:MoreDbUtils.kt:fun insertUuidsForDefaultCategories</ID>
     <ID>NestedBlockDepth:MoreDbUtils.kt:private fun setupCategoriesInternal: Pair&lt;Int, Int&gt;</ID>
     <ID>NestedBlockDepth:NewDialogUtils.kt:fun ContentResolver.getDisplayName: String</ID>
-    <ID>NestedBlockDepth:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
     <ID>NestedBlockDepth:Receipts.kt:fun saveReceipt: Bundle</ID>
     <ID>NestedBlockDepth:SyncAdapter.kt:SyncAdapter$@Throws(RemoteException::class) private fun getLocalChanges: List&lt;TransactionChange&gt;</ID>
     <ID>ReturnCount:AbstractSyncSetup.kt:AbstractSyncSetup$override fun onResult: Boolean</ID>
@@ -440,7 +411,6 @@
     <ID>ThrowsCount:Archive.kt:fun SupportSQLiteDatabase.archive: Long</ID>
     <ID>ThrowsCount:ImageOptimizer.kt:ImageOptimizer$fun optimize</ID>
     <ID>ThrowsCount:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
-    <ID>ThrowsCount:PdfPrinter.kt:PdfPrinter$@Throws(IOException::class, DocumentException::class) fun print: Pair&lt;Uri, String&gt;</ID>
     <ID>TooGenericExceptionCaught:AbstractSetupViewModel.kt:AbstractSetupViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AccountRemovedReceiver.kt:AccountRemovedReceiver$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BackupSourcesDialogFragment.kt:BackupSourcesDialogFragment$throwable: Throwable</ID>
@@ -465,13 +435,11 @@
     <ID>TooGenericExceptionCaught:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$throwable: Throwable</ID>
     <ID>TooGenericExceptionCaught:ImportTradesParser.kt:ImportTradesParser$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportUtils.kt:ImportUtils$e: IndexOutOfBoundsException</ID>
-    <ID>TooGenericExceptionCaught:LazyFontSelector.kt:LazyFontSelector$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ManageCategoriesViewModel.kt:ManageCategoriesViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:MoreDbUtils.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:MyApplication.kt:MyApplication$e: Exception</ID>
     <ID>TooGenericExceptionCaught:OnboardingHostActivity.kt:OnboardingHostActivity$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PartyListViewModel.kt:PartyListViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:PdfHelper.kt:PdfHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PriceHistory.kt:PriceHistory$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PriceHistoryViewModel.kt:PriceHistoryViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ProtectedCursorLoader.kt:ProtectedCursorLoader$e: Exception</ID>
@@ -521,9 +489,8 @@
     <ID>TooManyFunctions:MoreDbUtils.kt:org.totschnig.myexpenses.provider.MoreDbUtils.kt</ID>
     <ID>TooManyFunctions:MoreUiUtils.kt:org.totschnig.myexpenses.util.ui.MoreUiUtils.kt</ID>
     <ID>TooManyFunctions:MyApplication.kt:MyApplication : ApplicationOnSharedPreferenceChangeListener</ID>
-    <ID>TooManyFunctions:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
+    <ID>TooManyFunctions:MyExpensesViewModel.kt:MyExpensesViewModel : ContentResolvingAndroidViewModel</ID>
     <ID>TooManyFunctions:PrefHandler.kt:PrefHandler</ID>
-    <ID>TooManyFunctions:PrintLayoutConfigurationViewModel.kt:PrintLayoutConfigurationViewModel : AndroidViewModel</ID>
     <ID>TooManyFunctions:RemapHandler.kt:RemapHandler : FragmentResultListener</ID>
     <ID>TooManyFunctions:RepositoryAccount.kt:org.totschnig.myexpenses.db2.RepositoryAccount.kt</ID>
     <ID>TooManyFunctions:RepositoryBudget.kt:org.totschnig.myexpenses.db2.RepositoryBudget.kt</ID>
