@@ -868,7 +868,6 @@
     <string name="rounding">Kerekítés</string>
     <string name="important_upgrade_information_heading">Fontos információ</string>
     <string name="account_type_investment">Befektetések</string>
-    <string name="parse_error_at_line">Hiba a %1$d. sornál: %2$s</string>
     <string name="pref_sync_frequency_summary_0">0-ra állítva, hogy deaktiváld az automatikus szinkront.</string>
     <string name="buy">Vásárlás</string>
     <string name="pref_scroll_to_current_date_title">Görgess tranzakciós lista a jelenlegi dátumig</string>
@@ -916,18 +915,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">Automatikusan frissítse az egyenértékű összegeket, amikor az árak változnak</string>
     <string name="sort_direction">Rendezési irány</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Új egyenleg megjelenítése a tranzakció mentése után</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Érvényes adatok találhatók %d vonalon.</item>
-        <item quantity="other">Érvényes adatok találhatók %d vonalakon.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d vonalat nem lehetett feldolgozni.</item>
-        <item quantity="other">%d vonalakat nem lehetett feldolgozni.</item>
-    </plurals>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d sor ismeretlen eszközökre utal: %2$s.</item>
-        <item quantity="other">%1$d sorok ismeretlen eszközökre utalnak: %2$s.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Egy jövedelem-tranzakcióhoz költségkategóriát rendelsz. Ennek következtében a tranzakció csökkenti a kiadásaid összegét, és alapértelmezés szerint pirossal jelenik meg.</string>
     <string name="warning_income_category_debit">Jövedelemkategóriát rendelsz egy kiadási tranzakcióhoz. Ennek következtében a tranzakció csökkenti a jövedelmed összegét, és alapértelmezés szerint zölddel jelenik meg.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Dinamikus kamatok minden számlára</string>
@@ -977,16 +964,12 @@
     <string name="trade_price">Árfolyam</string>
     <string name="trade_fee">Díj</string>
     <string name="trade_target_asset">Eszköz</string>
-    <string name="menu_create_portfolio">Új portfólió</string>
     <string name="asset_type_fiat_plural">Devizák</string>
     <string name="asset_type_security">Értékpapír</string>
     <string name="asset_type_security_plural">Értékpapírok</string>
     <string name="asset_type_crypto">Kripto</string>
     <string name="asset_type_commodity">Áru</string>
     <string name="asset_type_commodity_plural">Áruk</string>
-    <string name="trade_funding_source">Elszámolási számla</string>
-    <string name="trade_funding_portfolio">Portfólió egyenleg</string>
-    <string name="trade_funding_external_description">Forrásokból származó források nem szerepelnek ebben az alkalmazásban</string>
     <string name="trade_deposit">Befizetés</string>
     <string name="trade_withdraw">Kifizetés</string>
     <string name="trade_matching_transaction_found">A finanszírozási számlán talált egyező tranzakció. Válaszd a linket:</string>

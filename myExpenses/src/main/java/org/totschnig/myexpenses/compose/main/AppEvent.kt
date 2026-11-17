@@ -9,7 +9,6 @@ import org.totschnig.myexpenses.model.sort.TransactionSort
 
 sealed class AppEvent {
     object CreateAccount : AppEvent()
-    object CreatePortfolio : AppEvent()
     data class CreateTransaction(val action: Action, val transferEnabled: Boolean = true) :
         AppEvent()
 
@@ -23,7 +22,6 @@ sealed class AppEvent {
     object ToggleNavigation : AppEvent()
 
     /** Opens the form of a trade for [action] of the plus button in the portfolio shown */
-    data class CreateTrade(val action: Action) : AppEvent()
     data class ShowUpgrade(val feature: ContribFeature) : AppEvent()
 }
 

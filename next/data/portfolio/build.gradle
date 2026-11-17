@@ -1,9 +1,0 @@
-plugins {
-    id 'next.data'
-}
-
-android {
-    namespace 'org.totschnig.myexpenses.next.data.portfolio'
-}
-
-// Portfolios: their trades, the rules of a trade that is entered and what is needed of the app to save it.

@@ -2,12 +2,9 @@ package org.totschnig.myexpenses.viewmodel
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
-import java.math.RoundingMode
 import java.time.LocalDate
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.totschnig.myexpenses.db2.findAccountType
-import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.savePrice
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.CurrencyUnit
@@ -186,76 +183,5 @@ class PortfolioValuationTest : BaseTradeTest() {
                 it.getString(it.getColumnIndexOrThrow("base"))
         }
         assertThat(pairs).containsExactly(AAPL to FOREIGN)
-    }
-
-    // Creating and updating
-
-    private val investmentType by lazy {
-        repository.findAccountType(AccountType.INVESTMENT.name)!!
-    }
-
-    private fun createdPortfolio(
-        currency: String,
-        dynamic: Boolean = false,
-        rate: Double = 2.0
-    ): Long {
-        viewModel.createPortfolio("Created", currency, 1, rate, dynamic, investmentType)
-        return viewModel.selectedAccountId.value
-    }
-
-    @Test
-    fun createdPortfolioIsSelectedAndAContainer() {
-        val id = createdPortfolio(HOME)
-        val account = repository.loadAccount(id)!!
-        assertThat(account.label).isEqualTo("Created")
-        assertThat(account.portfolioRole).isEqualTo(PORTFOLIO_CONTAINER)
-        assertThat(account.exchangeRate).isEqualTo(1.0)
-    }
-
-    @Test
-    fun createdPortfolioInForeignCurrencyStoresTheRate() {
-        val id = createdPortfolio(FOREIGN, rate = 0.5)
-        assertThat(repository.loadAccount(id)!!.exchangeRate).isEqualTo(0.5)
-    }
-
-    @Test
-    fun updatingAPortfolioStoresARateUnlessItIsDynamic() {
-        val id = createdPortfolio(FOREIGN, rate = 0.5)
-        viewModel.updatePortfolio(id, "New", FOREIGN, 2, 0.75, true, investmentType)
-        val dynamic = repository.loadAccount(id)!!
-        assertThat(dynamic.label).isEqualTo("New")
-        assertThat(dynamic.dynamicExchangeRates).isTrue()
-        assertThat(dynamic.exchangeRate).isEqualTo(0.5)
-        viewModel.updatePortfolio(id, "New", FOREIGN, 2, 0.75, false, investmentType)
-        assertThat(repository.loadAccount(id)!!.exchangeRate).isEqualTo(0.75)
-    }
-
-    // Rounding of imported and entered amounts
-
-    @Test
-    fun roundingModeIsHalfUpAndKeptPerAccount() {
-        assertThat(viewModel.getRoundingMode(portfolio.id).awaitMatching { true })
-            .isEqualTo(RoundingMode.HALF_UP)
-        viewModel.setRoundingMode(portfolio.id, RoundingMode.DOWN)
-        assertThat(
-            viewModel.getRoundingMode(portfolio.id).awaitMatching { it == RoundingMode.DOWN }
-        ).isEqualTo(RoundingMode.DOWN)
-        assertThat(viewModel.getRoundingMode(portfolio.id + 1).awaitMatching { true })
-            .isEqualTo(RoundingMode.HALF_UP)
-    }
-
-    // Lists of accounts
-
-    @Test
-    fun minimalListHidesPortfoliosAndSubAccountsUnlessAsked() {
-        save(tradeIntent())
-        val plain = insertAccount("Plain", currency = HOME)
-        val default = viewModel.accountsMinimal(withAggregates = false)
-            .awaitMatching { it.isNotEmpty() }
-        assertThat(default.map { it.id }).containsExactly(plain)
-        val withPortfolios = viewModel
-            .accountsMinimal(withAggregates = false, withPortfolios = true)
-            .awaitMatching { it.isNotEmpty() }
-        assertThat(withPortfolios.map { it.id }).containsExactly(plain, portfolio.id)
     }
 }

@@ -8,7 +8,6 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,29 +40,22 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import java.math.RoundingMode
 import java.util.Optional
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseMyExpenses
-import org.totschnig.myexpenses.compose.accounts.PortfolioSetupDialog
 import org.totschnig.myexpenses.compose.main.AppEvent
 import org.totschnig.myexpenses.compose.main.AppEventHandler
 import org.totschnig.myexpenses.compose.transactions.Action
-import org.totschnig.myexpenses.compose.transactions.ImportTradesDialog
 import org.totschnig.myexpenses.compose.transactions.TransactionEvent
 import org.totschnig.myexpenses.compose.transactions.TransactionEventHandler
 import org.totschnig.myexpenses.designsystem.ActionChipRow
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.CommodityType
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.ContribPayload
-import org.totschnig.myexpenses.model.CrStatus
-import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.next.core.model.transactions.ShownTransaction
 import org.totschnig.myexpenses.next.onboarding.NextOnboarding
-import org.totschnig.myexpenses.next.portfolio.TradeEditorActivity
 import org.totschnig.myexpenses.next.search.SearchResult
 import org.totschnig.myexpenses.next.settings.NextSettings
 import org.totschnig.myexpenses.next.settings.SettingsGroup
@@ -77,7 +69,6 @@ import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.util.ads.AdHandlerV2
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
-import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
 import org.totschnig.myexpenses.viewmodel.MainViewModel
 import org.totschnig.myexpenses.viewmodel.SumInfo
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
@@ -94,17 +85,11 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
  * transactions, the context menu and the commands of the menus, until those are ported to the
  * new UI. Here it adds:
  * - the main screen of the new UI ([NextMainScreen]) in its theme ([NextTheme])
- * - the dialogs for portfolios, the trades open [TradeEditorActivity]
  * - navigation to screens of the new UI ([NextRouter])
  */
 class MainActivity : BaseMyExpenses<MainViewModel>() {
 
-    private val currencyViewModel: CurrencyViewModel by viewModels()
-
     private lateinit var adHandler: AdHandlerV2
-
-    private var showPortfolioSetup by mutableStateOf(false)
-    private var portfolioToEditId by mutableStateOf<Long?>(null)
 
     /** Actions on transactions shown outside of the list of an account, e.g. those of a contract */
     private val transactionEvents = object : TransactionEventHandler {
@@ -161,14 +146,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         }
     }
 
-    override fun editAccount(account: FullAccount) {
-        if (account.isPortfolio) {
-            portfolioToEditId = account.id
-        } else {
-            super.editAccount(account)
-        }
-    }
-
     override fun injectDependencies() {
         injector.inject(this)
     }
@@ -176,10 +153,7 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
-        with(injector) {
-            inject(viewModel)
-            inject(currencyViewModel)
-        }
+        injector.inject(viewModel)
         if (!prefHandler.isOnboardingCompleted) {
             // Fresh install: the first start of the new UI, which opens this screen again once done
             startActivity(Intent(this, NextOnboarding::class.java))
@@ -261,17 +235,11 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         }
         val banks = viewModel.banks.collectAsState()
         var isNavigationVisible by rememberSaveable { mutableStateOf(false) }
-        var showImportTrades by rememberSaveable { mutableStateOf(false) }
-        val currencies by currencyViewModel.currencyUnits.collectAsState(emptyList())
-
-        PortfolioSetup(accounts, currencies)
 
         val onAppEvent = object : AppEventHandler {
             override fun invoke(event: AppEvent) {
                 when (event) {
                     AppEvent.CreateAccount -> createAccount()
-
-                    AppEvent.CreatePortfolio -> showPortfolioSetup = true
 
                     is AppEvent.CreateTransaction -> if (preCreateRowCheckForSealed()) {
                         when (event.action) {
@@ -297,10 +265,7 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
                     is AppEvent.ContextMenuItemClicked -> onContextItemClicked(event.itemId)
 
-                    is AppEvent.MenuItemClicked -> when (event.itemId) {
-                        R.id.IMPORT_TRADES_COMMAND -> showImportTrades = true
-                        else -> dispatchCommand(event.itemId, event.tag)
-                    }
+                    is AppEvent.MenuItemClicked -> dispatchCommand(event.itemId, event.tag)
 
                     // The new UI sorts the accounts on its own screen
                     AppEvent.Sort -> Unit
@@ -308,8 +273,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                     is AppEvent.CopyToClipBoard -> copyToClipboard(event.text)
 
                     AppEvent.ToggleNavigation -> isNavigationVisible = !isNavigationVisible
-
-                    is AppEvent.CreateTrade -> createTrade(event.action)
 
                     is AppEvent.ShowUpgrade -> contribFeatureRequested(event.feature)
                 }
@@ -326,72 +289,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                 }
             },
             isNavigationVisible = isNavigationVisible
-        )
-
-        if (showImportTrades) {
-            (currentAccount as? FullAccount)?.let { fullAccount ->
-                ImportTradesDialog(
-                    onDismiss = { showImportTrades = false },
-                    onImport = { intents, onProgress ->
-                        viewModel.saveTrades(fullAccount, intents, onProgress = onProgress)
-                    },
-                    portfolio = fullAccount,
-                    roundingMode = viewModel.getRoundingMode(fullAccount.id)
-                        .collectAsState(RoundingMode.HALF_UP).value,
-                    assets = currencies,
-                    fundingAccounts = accounts
-                        .filter {
-                            !it.isPortfolio &&
-                                it.currencyUnit.code == fullAccount.currencyUnit.code &&
-                                it.id != fullAccount.id
-                        }
-                        .map { it.id to it.labelV2(this@MainActivity) }
-                )
-            }
-        }
-    }
-
-    /** Creating a portfolio, or editing one, see [editAccount] */
-    @Composable
-    private fun PortfolioSetup(accounts: List<FullAccount>, currencies: List<CurrencyUnit>) {
-        if (!showPortfolioSetup && portfolioToEditId == null) return
-        val accountTypes by viewModel.accountTypes.collectAsState(emptyList())
-        val portfolioToEdit = portfolioToEditId?.let { id -> accounts.find { it.id == id } }
-        PortfolioSetupDialog(
-            onDismiss = {
-                showPortfolioSetup = false
-                portfolioToEditId = null
-            },
-            onDeleteAsset = { confirmAccountDelete(it) },
-            onConfirm = { label, currency, color, exchangeRate, dynamicExchangeRates, type ->
-                val editedId = portfolioToEditId
-                if (editedId != null) {
-                    viewModel.updatePortfolio(
-                        editedId,
-                        label,
-                        currency,
-                        color,
-                        exchangeRate,
-                        dynamicExchangeRates,
-                        type
-                    )
-                } else {
-                    viewModel.createPortfolio(
-                        label,
-                        currency,
-                        color,
-                        exchangeRate,
-                        dynamicExchangeRates,
-                        type
-                    )
-                }
-                showPortfolioSetup = false
-                portfolioToEditId = null
-            },
-            availableCurrencies = currencies.filter { it.commodityType == CommodityType.FIAT },
-            availableAccountTypes = accountTypes,
-            homeCurrency = currencyContext.homeCurrencyUnit,
-            initialPortfolio = portfolioToEdit
         )
     }
 
@@ -428,17 +325,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                 bankIcon = bankIcon,
                 adView = { isLoadedState -> adHandler.Banner(isLoadedState) },
                 isNavigationVisible = isNavigationVisible,
-                pageContent = { pageAccount, _ ->
-                    features.portfolio.TradesPage(
-                        portfolioId = pageAccount.id,
-                        onEdit = { startActivity(TradeEditorActivity.edit(this, it)) },
-                        // Trades are usually unreconciled upon creation
-                        onDelete = { delete(listOf(it to CrStatus.UNRECONCILED)) },
-                        contentPadding = PaddingValues(
-                            bottom = dimensionResource(R.dimen.fab_related_bottom_padding)
-                        )
-                    )
-                },
                 transactionList = { pageAccount, search ->
                     // Day groups with the balance at the end of each day only make sense when
                     // sorted by date
@@ -511,16 +397,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
             else -> null
         }
     )
-
-    override fun editTrade(transactionId: Long) {
-        startActivity(TradeEditorActivity.edit(this, transactionId))
-    }
-
-    /** The form of a new trade for [action] in the portfolio shown */
-    private fun createTrade(action: Action) {
-        val portfolio = (currentAccount as? FullAccount)?.takeIf { it.isPortfolio } ?: return
-        startActivity(TradeEditorActivity.newTrade(this, portfolio.id, action))
-    }
 
     // Calls from BaseMyExpenses, which still updates the menu of the old main screen
     override fun invalidateOptionsMenu() {}

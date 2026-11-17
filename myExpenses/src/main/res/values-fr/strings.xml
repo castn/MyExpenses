@@ -922,16 +922,6 @@
     <string name="mark_as_unreconciled">Marquer comme non rapproché</string>
     <string name="sort_direction">Direction de tri</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Afficher le nouveau solde après l\'enregistrement de l\'opération</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Données valides trouvées sur %d ligne.</item>
-        <item quantity="many">Données valides trouvées sur %d lignes.</item>
-        <item quantity="other">Données valides trouvées sur %d lignes.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d ligne n’a pas pu être traitée.</item>
-        <item quantity="many">%d lignes n’ont pas pu être traitées.</item>
-        <item quantity="other">%d lignes n’ont pas pu être traitées.</item>
-    </plurals>
     <string name="category_type_main">Catégorie principale</string>
     <string name="category_type_sub">Sous-catégorie</string>
     <string name="category_description_base">%1$s, niveau %2$d</string>
@@ -988,26 +978,16 @@
     <string name="trade_price">Prix</string>
     <string name="trade_fee">Frais</string>
     <string name="trade_target_asset">Actif</string>
-    <string name="menu_create_portfolio">Nouveau portefeuille</string>
     <string name="asset_type_fiat_plural">Devises</string>
     <string name="asset_type_security">Titre</string>
     <string name="asset_type_security_plural">Titres</string>
     <string name="asset_type_crypto">Crypto</string>
-    <string name="trade_funding_source">Source de financement</string>
-    <string name="trade_funding_portfolio">Liquidités du portefeuille</string>
-    <string name="trade_funding_external_description">Fonds provenant de sources non suivies dans cette application</string>
     <string name="trade_deposit">Dépôt</string>
     <string name="trade_withdraw">Retrait</string>
     <string name="trade_matching_transaction_found">Opération correspondante trouvée dans le compte de financement. Sélectionner pour lier :</string>
     <string name="asset_quantity_at_price">%1$s à %2$s</string>
     <string name="contrib_feature_portfolio_tracking">Suivi de portefeuille</string>
     <string name="premium_nudge_portfolio_message">Vous pouvez gérer un portefeuille gratuitement. Passez à la version supérieure pour gérer plusieurs portefeuilles et débloquer des fonctionnalités avancées (%1$s).</string>
-    <string name="parse_error_at_line">Erreur à la ligne %1$d : %2$s</string>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d ligne fait référence à des actifs inconnus : %2$s.</item>
-        <item quantity="many">%1$d lignes font référence à des actifs inconnus : %2$s.</item>
-        <item quantity="other">%1$d lignes font référence à des actifs inconnus : %2$s.</item>
-    </plurals>
     <string name="rounding">Arrondi</string>
     <string name="trade_transfer">Transfert</string>
     <string name="asset_type_commodity">Matière première</string>

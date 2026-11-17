@@ -911,14 +911,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">Gleichwertige Beträge automatisch aktualisieren, wenn sich die Preise ändern</string>
     <string name="sort_direction">Sortierrichtung</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Neuen Kontostand anzeigen, nachdem die Buchung gespeichert wurde</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Gültige Daten wurden in %d Zeile gefunden.</item>
-        <item quantity="other">Gültige Daten wurden in %d Zeilen gefunden.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d Zeile konnte nicht verarbeitet werden.</item>
-        <item quantity="other">%d Zeilen konnten nicht verarbeitet werden.</item>
-    </plurals>
     <string name="category_type_main">Hauptkategorie</string>
     <string name="category_type_sub">Unterkategorie</string>
     <string name="category_description_base">%1$s, Ebene %2$d</string>
@@ -973,16 +965,12 @@
     <string name="trade_price">Preis</string>
     <string name="trade_fee">Gebühr</string>
     <string name="trade_target_asset">Vermögenswert</string>
-    <string name="menu_create_portfolio">Neues Portfolio</string>
     <string name="asset_type_fiat_plural">Währungen</string>
     <string name="asset_type_security">Wertpapier</string>
     <string name="asset_type_security_plural">Wertpapiere</string>
     <string name="asset_type_crypto">Krypto</string>
     <string name="asset_type_commodity">Rohstoff</string>
     <string name="asset_type_commodity_plural">Rohstoffe</string>
-    <string name="trade_funding_source">Finanzierungsquelle</string>
-    <string name="trade_funding_portfolio">Portfolio-Bargeld</string>
-    <string name="trade_funding_external_description">Mittel aus Quellen, die nicht in dieser App verfolgt werden</string>
     <string name="trade_deposit">Einzahlung</string>
     <string name="trade_withdraw">Auszahlung</string>
     <string name="trade_matching_transaction_found">Passende Buchung im Finanzierungskonto gefunden. Zum Verknüpfen auswählen:</string>
@@ -990,11 +978,6 @@
     <string name="contrib_feature_portfolio_tracking">Portfolio-Tracking</string>
     <string name="premium_nudge_portfolio_message">Sie können ein Portfolio kostenlos verwalten. Holen Sie sich das Upgrade, um mehrere Portfolios zu verwalten und erweiterte Funktionen (%1$s) freizuschalten.</string>
     <string name="rounding">Rundung</string>
-    <string name="parse_error_at_line">Fehler bei Zeile %1$d: %2$s</string>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d Zeile bezieht sich auf unbekannte Vermögenswerte: %2$s.</item>
-        <item quantity="other">%1$d Zeilen beziehen sich auf unbekannte Vermögenswerte: %2$s.</item>
-    </plurals>
     <string name="trade_transfer">Übertrag</string>
     <string name="important_upgrade_information_heading">Wichtige Information</string>
     <string name="search_asset">Suche nach Vermögenswert</string>

@@ -197,9 +197,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
 
     abstract suspend fun accountForNewTransaction(): Optional<FullAccount>?
 
-    /** Opens the trade with this transaction, which belongs to a portfolio */
-    abstract fun editTrade(transactionId: Long)
-
     var selectionState
         get() = viewModel.selectionState.value
         set(value) {
@@ -967,11 +964,8 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                         showSnackBar(R.string.warning_archived_transfer_cannot_be_edited)
                     }
 
-                    transaction.isPortfolio || transaction.transferPeerIsPortfolio == true -> {
-                        editTrade(
-                            transaction.transferPeerParent ?: transaction.id
-                        )
-                    }
+                    // Trades of portfolios are only shown, they are no longer entered in the app
+                    transaction.isPortfolio || transaction.transferPeerIsPortfolio == true -> Unit
 
                     transaction.canBeEdited -> startEdit(editTransactionIntent(transaction.id))
 
@@ -1093,7 +1087,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
             R.id.SEARCH_COMMAND -> hasItems
             R.id.DISTRIBUTION_COMMAND -> sumInfo.value.mappedCategories
             else -> if ((this as? FullAccount)?.isPortfolio == true) when (itemId) {
-                R.id.IMPORT_TRADES_COMMAND, R.id.TUNE_COMMAND -> true
+                R.id.TUNE_COMMAND -> true
                 else -> false
             } else {
                 val isReal = this is FullAccount && !isAggregate
@@ -1106,7 +1100,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                     R.id.ARCHIVE_COMMAND -> isReal && !sealed && hasItems
                     R.id.SEARCH_COMMAND -> hasItems
                     R.id.SHOW_STATUS_HANDLE_COMMAND -> (this as? FullAccount)?.reconciliationAvailable == true
-                    R.id.IMPORT_TRADES_COMMAND -> false
                     else -> true
                 }
             }

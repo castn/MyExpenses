@@ -917,16 +917,6 @@
     <string name="pref_account_list_display_configuration_title">Elenco dei conti</string>
     <string name="account_type_investment">Investimenti</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostra il nuovo saldo dopo che la transazione è stata salvata</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Dati validi trovati sulla %d linea.</item>
-        <item quantity="many">Dati validi trovati sulle righe %d .</item>
-        <item quantity="other">Dati validi trovati sulle righe %d .</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d riga non può essere elaborata.</item>
-        <item quantity="many">%d righe non possono essere elaborate.</item>
-        <item quantity="other">%d righe non possono essere elaborate.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Si sta assegnando una categoria di spesa a una transazione di reddito. Di conseguenza, la transazione ridurrà la somma delle tue spese e per impostazione predefinita verrà mostrata in rosso.</string>
     <string name="warning_income_category_debit">Si sta assegnando una categoria di reddito a una transazione di spesa. Di conseguenza, la transazione ridurrà la somma del tuo reddito e, per impostazione predefinita, verrà mostrata in verde.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Tariffe dinamiche per tutti i conti</string>
@@ -973,16 +963,12 @@
     <string name="trade_price">Prezzo</string>
     <string name="trade_fee">Commissione</string>
     <string name="trade_target_asset">Asset</string>
-    <string name="menu_create_portfolio">Nuovo portafoglio</string>
     <string name="asset_type_fiat_plural">Valute</string>
     <string name="asset_type_security">Titolo</string>
     <string name="asset_type_security_plural">Titoli</string>
     <string name="asset_type_crypto">Cripto</string>
     <string name="asset_type_commodity">Materia prima</string>
     <string name="asset_type_commodity_plural">Materie prime</string>
-    <string name="trade_funding_source">Fonte di finanziamento</string>
-    <string name="trade_funding_portfolio">Contanti del portafoglio</string>
-    <string name="trade_funding_external_description">Fondi da fonti non tracciate in questa app</string>
     <string name="trade_deposit">Deposito</string>
     <string name="trade_withdraw">Prelievo</string>
     <string name="trade_matching_transaction_found">Trovata transazione corrispondente nel conto di finanziamento. Seleziona per collegare:</string>
@@ -990,12 +976,6 @@
     <string name="contrib_feature_portfolio_tracking">Tracciamento del portafoglio</string>
     <string name="premium_nudge_portfolio_message">Puoi gestire un portafoglio gratuitamente. Passa a Premium per gestire più portafogli e sbloccare funzionalità avanzate (%1$s).</string>
     <string name="rounding">Arrotondamento</string>
-    <string name="parse_error_at_line">Errore alla %1$d: %2$s</string>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d riga si riferisce a beni sconosciuti: %2$s.</item>
-        <item quantity="many">%1$d righe si riferiscono a beni sconosciuti: %2$s.</item>
-        <item quantity="other">%1$d righe si riferiscono a beni sconosciuti: %2$s.</item>
-    </plurals>
     <string name="main_navigation">Navigazione principale</string>
     <string name="pref_fab_style_title">Stile pulsante d\'azione fluttuante</string>
     <string name="pref_fab_style_standard_description">Standard (Tocca la freccia per il menu)</string>

@@ -619,14 +619,6 @@ class UpgradeHandlerViewModel(application: Application) :
                     }
                 }
 
-                if (fromVersion < 868) {
-                    val menuContext = MenuItem.MenuContext.V2Transactions
-                    val currentMenu = dataStore.menu(menuContext).first()
-                    if (currentMenu != null && !currentMenu.contains(MenuItem.ImportTrades)) {
-                        dataStore.persistMenu(menuContext, currentMenu + MenuItem.ImportTrades)
-                    }
-                }
-
                 if (fromVersion < 880) {
                     val menuContext = MenuItem.MenuContext.V2Navigation
                     val currentMenu = dataStore.menu(menuContext).first()

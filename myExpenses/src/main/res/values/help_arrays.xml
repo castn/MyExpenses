@@ -3,7 +3,6 @@
 
     <string-array name="MainActivity_accounts_fabactions">
         <item>create_account</item>
-        <item>create_portfolio</item>
     </string-array>
 
     <string-array name="MainActivity_accounts_cabitems">
@@ -56,16 +55,7 @@
         <item>link</item>
     </string-array>
 
-    <string-array name="MainActivity_portfolio_fabactions">
-        <item>trade_buy</item>
-        <item>trade_sell</item>
-        <item>trade_deposit</item>
-        <item>trade_withdraw</item>
-        <item>trade_transfer</item>
-    </string-array>
-
     <string-array name="MainActivity_portfolio_cabitems">
-        <item>edit</item>
         <item>delete</item>
     </string-array>
 

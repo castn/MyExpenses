@@ -168,7 +168,6 @@
     <string name="opening_balance">金額</string>
     <string name="parse_error_file_not_found">未能找到檔案 %1$s</string>
     <string name="parse_error_other_exception">遇到錯誤: %1$s</string>
-    <string name="parse_error_at_line">第 %1$d 行發生錯誤：%2$s</string>
     <string name="password_disabled_reenable">密碼保護已被停用。您可以在設定中重新啟用它。</string>
     <string name="password_lost">忘記密碼</string>
     <string name="password_not_valid">密碼無效。請再試一次！</string>
@@ -803,15 +802,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">當價格變動時自動更新等值金額</string>
     <string name="sort_direction">排序方向</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">儲存交易後顯示新餘額</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="other">在 %d 行中找到有效數據。</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="other">%d 行無法處理。</item>
-    </plurals>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="other">%1$d 行引用了未知的資產：%2$s。</item>
-    </plurals>
     <string name="warning_expense_category_credit">您正將支出類別指派給收入交易。因此，該交易將減少您的支出總額，且預設顯示為紅色。</string>
     <string name="warning_income_category_debit">您正將收入類別指派給支出交易。因此，該交易將減少您的收入總額，且預設顯示為綠色。</string>
     <string name="pref_dynamic_exchange_rates_dynamic">所有帳戶使用動態匯率</string>
@@ -868,16 +858,12 @@
     <string name="trade_additional_costs">附加費用</string>
     <string name="trade_add_cost">附加成本</string>
     <string name="trade_target_asset">資產</string>
-    <string name="menu_create_portfolio">建立投資組合</string>
     <string name="asset_type_fiat_plural">法定貨幣</string>
     <string name="asset_type_security">證券</string>
     <string name="asset_type_security_plural">證券</string>
     <string name="asset_type_crypto">加密貨幣</string>
     <string name="asset_type_commodity">大宗商品</string>
     <string name="asset_type_commodity_plural">大宗商品</string>
-    <string name="trade_funding_source">資金來源</string>
-    <string name="trade_funding_portfolio">投資組合現金</string>
-    <string name="trade_funding_external_description">來自此應用程式未追蹤來源的資金</string>
     <string name="trade_deposit">存款</string>
     <string name="trade_withdraw">提款</string>
     <string name="trade_matching_transaction_found">在資金帳戶中找到符合的交易。選擇以進行連結：</string>

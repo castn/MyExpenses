@@ -996,30 +996,6 @@
     <string name="content_description_clear_party">مسح المجموعة المحددة</string>
     <string name="content_description_browse_device_files">تصفح الملفات على هذا الجهاز</string>
     <string name="content_description_select_recent_file">اختر من الملفات الحديثة</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="zero">تم العثور على بيانات</item>
-        <item quantity="one">تم العثور على بيانات</item>
-        <item quantity="two">تم العثور على بيانات</item>
-        <item quantity="few">تم العثور على بيانات</item>
-        <item quantity="many">تم العثور على بيانات</item>
-        <item quantity="other">تم العثور على بيانات</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="zero">تعذر معالجة أي سطر.</item>
-        <item quantity="one">تعذر معالجة سطر واحد.</item>
-        <item quantity="two">تعذر معالجة سطرين.</item>
-        <item quantity="few">تعذر معالجة %d أسطر.</item>
-        <item quantity="many">تعذر معالجة %d سطراً.</item>
-        <item quantity="other">تعذر معالجة %d سطر.</item>
-    </plurals>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="zero">لا يشير أي سطر إلى أصول مجهولة: %2$s.</item>
-        <item quantity="one">يشير سطر واحد إلى أصول مجهولة: %2$s.</item>
-        <item quantity="two">يشير سطران إلى أصول مجهولة: %2$s.</item>
-        <item quantity="few">تشير %1$d أسطر إلى أصول مجهولة: %2$s.</item>
-        <item quantity="many">يشير %1$d سطراً إلى أصول مجهولة: %2$s.</item>
-        <item quantity="other">يشير %1$d سطر إلى أصول مجهولة: %2$s.</item>
-    </plurals>
     <string name="menu_templates">القوالب</string>
     <string name="pref_ui_start_screen_title">شاشة البداية</string>
     <string name="pref_ui_start_screen_last_visited">آخر شاشة تمت زيارتها</string>
@@ -1029,14 +1005,10 @@
     <string name="trade_price">السعر</string>
     <string name="trade_fee">الرسوم</string>
     <string name="trade_target_asset">الأصل</string>
-    <string name="menu_create_portfolio">محفظة جديدة</string>
     <string name="asset_type_fiat_plural">العملات</string>
     <string name="asset_type_security">ورقة مالية</string>
     <string name="asset_type_security_plural">أوراق مالية</string>
     <string name="asset_type_crypto">كريبتو</string>
-    <string name="trade_funding_source">مصدر التمويل</string>
-    <string name="trade_funding_portfolio">نقد المحفظة</string>
-    <string name="trade_funding_external_description">أموال من مصادر لا يتم تتبعها في هذا التطبيق</string>
     <string name="trade_deposit">إيداع</string>
     <string name="trade_withdraw">سحب</string>
     <string name="trade_matching_transaction_found">تم العثور على معاملة مطابقة في حساب التمويل. اختر للربط:</string>
@@ -1044,7 +1016,6 @@
     <string name="contrib_feature_portfolio_tracking">تتبع المحفظة</string>
     <string name="premium_nudge_portfolio_message">يمكنك إدارة محفظة واحدة مجانًا. قم بالترقية لإدارة محافظ متعددة وإلغاء قفل ميزات متقدمة (بما في ذلك %1$s).</string>
     <string name="rounding">تقريب</string>
-    <string name="parse_error_at_line">خطأ في السطر %1$d: %2$s</string>
     <string name="content_description_show_balance_details">عرض معلومات مفصلة</string>
     <string name="main_navigation">الابحار الرئسى</string>
     <string name="pref_fab_style_title">أسلوب زر الحركة العائمة</string>

@@ -842,16 +842,6 @@
     <string name="balance_sheet_section_liabilities">Obveze</string>
     <string name="balance_sheet_net_worth">Neto vrijednost</string>
     <string name="price_history">Povijest cijene</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Ispravni podaci su pronađeni u %d retku.</item>
-        <item quantity="few">Ispravni podaci su pronađeni u %d retka.</item>
-        <item quantity="other">Ispravni podaci su pronađeni u %d redaka.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d redak nije bilo moguće obraditi.</item>
-        <item quantity="few">%d retka nije bilo moguće obraditi.</item>
-        <item quantity="other">%d redaka nije bilo moguće obraditi.</item>
-    </plurals>
     <string name="recalculate_equivalent_amounts_warning">Ekvivalentni iznosi će se (ponovo) izračunati ako su primjenjivi spremljeni tečajevi dostupni.</string>
     <string name="initial_value">Početna vrijednost</string>
     <string name="current_value">Aktualna vrijednost</string>
@@ -924,14 +914,8 @@
     <string name="trade_additional_costs">Dodatni troškovi</string>
     <string name="contrib_feature_portfolio_tracking">Praćenje portfelja</string>
     <string name="dialog_title_warning_delete_closed_account">Izbrisati zatvoreni račun?</string>
-    <string name="parse_error_at_line">Greška u retku %1$d: %2$s</string>
     <string name="search_asset">Traži imovinu</string>
     <string name="remap_update_value_date">Također aktualiziraj datum vrijednosti</string>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d redak se referira na nepoznate resurse: %2$s.</item>
-        <item quantity="few">%1$d retka se referiraju na nepoznate resurse: %2$s.</item>
-        <item quantity="other">%1$d redaka se referiraju na nepoznate resurse: %2$s.</item>
-    </plurals>
     <string name="trade_buy">Kupi</string>
     <string name="trade_sell">Prodaj</string>
     <string name="trade_transfer">Prijenos</string>
@@ -940,16 +924,12 @@
     <string name="trade_fee">Naknada</string>
     <string name="trade_add_cost">Dodaj trošak</string>
     <string name="trade_target_asset">Imovina</string>
-    <string name="menu_create_portfolio">Novi portfolio</string>
     <string name="asset_type_fiat_plural">Valute</string>
     <string name="asset_type_security">Vrijednosni papir</string>
     <string name="asset_type_security_plural">Vrijednosni papiri</string>
     <string name="asset_type_crypto">Kripto</string>
     <string name="asset_type_commodity">Roba</string>
     <string name="asset_type_commodity_plural">Robe</string>
-    <string name="trade_funding_source">Izvor financiranja</string>
-    <string name="trade_funding_portfolio">Gotovina portfelja</string>
-    <string name="trade_funding_external_description">Sredstva iz izvora koji se ne prate u ovoj aplikaciji</string>
     <string name="trade_deposit">Uplata</string>
     <string name="trade_withdraw">Podizanje</string>
     <string name="trade_matching_transaction_found">Na računu za uplatu je pronađena odgovarajuća transakcija. Odaberi za povezivanje:</string>

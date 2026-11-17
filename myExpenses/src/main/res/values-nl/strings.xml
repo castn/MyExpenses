@@ -821,14 +821,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">Automatisch equivalente bedragen bijwerken wanneer de prijzen veranderen</string>
     <string name="sort_direction">Sorteerrichting</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Toon nieuw saldo nadat de transactie is opgeslagen</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Geldige gegevens gevonden op regel %d.</item>
-        <item quantity="other">Geldige gegevens gevonden op %d regels.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d regel kon niet worden verwerkt.</item>
-        <item quantity="other">%d regels konden niet worden verwerkt.</item>
-    </plurals>
     <string name="pref_account_list_display_configuration_title">Accountlijst</string>
     <string name="account_type_investment">Investeringen</string>
     <string name="warning_expense_category_credit">Je wijst een kostencategorie toe aan een inkomstentransactie. Als gevolg hiervan verlaagt de transactie het totaal van je kosten en wordt deze standaard in het rood weergegeven.</string>

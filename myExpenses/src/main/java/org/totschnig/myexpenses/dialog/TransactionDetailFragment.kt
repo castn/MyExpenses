@@ -78,7 +78,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity
-import org.totschnig.myexpenses.activity.BaseMyExpenses
 import org.totschnig.myexpenses.activity.editTransactionIntent
 import org.totschnig.myexpenses.activity.ViewIntentProvider
 import org.totschnig.myexpenses.compose.ButtonRow
@@ -310,11 +309,11 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                 Text(stringResource(id = android.R.string.ok))
             }
             loadResult.value?.transaction
-                // Splits and transfers are only shown, see [canBeEdited]
+                // Splits, transfers and trades are only shown, see [canBeEdited]
                 ?.takeIf {
                     val isTrade = it.isPortfolio || it.transferPeerIsPortfolio
                     val isOpen = !(it.crStatus == CrStatus.VOID || it.isSealed || it.isArchive)
-                    isOpen && (isTrade || !(it.isSplit || it.isTransfer))
+                    isOpen && !isTrade && !(it.isSplit || it.isTransfer)
                 }
                 ?.let { transaction ->
                     TextButton(onClick = {
@@ -322,12 +321,6 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                             transaction.transferPeerIsArchived -> {
                                 showSnackBar(
                                     R.string.warning_archived_transfer_cannot_be_edited
-                                )
-                            }
-                            transaction.isPortfolio || transaction.transferPeerIsPortfolio -> {
-                                dismiss()
-                                (requireActivity() as? BaseMyExpenses<*>)?.editTrade(
-                                    transaction.transferPeerParent ?: transaction.id
                                 )
                             }
                             else -> {

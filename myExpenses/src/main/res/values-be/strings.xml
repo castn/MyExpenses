@@ -848,18 +848,6 @@
     <string name="budget_import_cannot_be_imported">Наступныя бюджэты адносяцца да рахункаў, якія не сінхранізаваны:</string>
     <string name="account_type_investment">Інвестыцыі</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Паказаць новы баланс пасля захавання транзакцыі</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Дакладныя дадзеныя знойдзены ў радку %d.</item>
-        <item quantity="few">Дакладныя дадзеныя знойдзены ў радках %d.</item>
-        <item quantity="many">Дакладныя дадзеныя знойдзены ў радках %d.</item>
-        <item quantity="other">Дакладныя дадзеныя знойдзены ў радках %d.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d радок не можа быць апрацаваны.</item>
-        <item quantity="few">%d радкі не могуць быць апрацаваны.</item>
-        <item quantity="many">%d радкоў не могуць быць апрацаваны.</item>
-        <item quantity="other">%d радкоў не могуць быць апрацаваны.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Вы прысвойваеце катэгорыю выдаткаў даходнай аперацыі. У выніку транзакцыя паменшыць суму вашых выдаткаў і па змаўчанні будзе адлюстроўвацца чырвоным колерам.</string>
     <string name="warning_income_category_debit">Вы прысвойваеце катэгорыю даходу выдаткавай аперацыі. У выніку транзакцыя паменшыць суму вашага даходу і па змаўчанні будзе адлюстроўвацца зялёным колерам.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Дынамічныя стаўкі для ўсіх рахункаў</string>

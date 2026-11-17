@@ -169,12 +169,6 @@ sealed class MenuItem(
         isEnabledByDefault = false
     )
 
-    data object ImportTrades : MenuItem(
-        R.id.IMPORT_TRADES_COMMAND,
-        R.string.menu_import,
-        R.drawable.ic_menu_download
-    )
-
     data object Restore : MenuItem(
         R.id.RESTORE_COMMAND,
         R.string.pref_restore_title,
@@ -294,8 +288,7 @@ sealed class MenuItem(
                 Reset,
                 Tune,
                 Archive,
-                ShowStatusHandle,
-                ImportTrades,
+                ShowStatusHandle
             )
         }
 

@@ -180,7 +180,6 @@
     <string name="opening_balance">បើក​សមតុល្យ</string>
     <string name="parse_error_file_not_found">មិនអាច​រកឯកសារ %1$s ឃើញទេ</string>
     <string name="parse_error_other_exception">មានកំហុស​កើតឡើង៖ %1$s</string>
-    <string name="parse_error_at_line">កំហុសត្រង់ជួរ %1$d: %2$s</string>
     <string name="password_disabled_reenable">ការការពារពាក្យ​សម្ងាត់ត្រូវ​បានបិទ។ អ្នកអាចបើក​វានៅក្នុងការកំណត់។</string>
     <string name="password_lost">បាត់ពាក្យសម្ងាត់</string>
     <string name="password_not_valid">ពាក្យសម្ងាត់មិនត្រឹមត្រូវ ។ សូមព្យាយាមម្តងទៀត​ !</string>
@@ -813,15 +812,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">ធ្វើបច្ចុប្បន្នភាពចំនួនទឹកប្រាក់ស្មើដោយស្វ័យប្រវត្តិនៅពេលតម្លៃផ្លាស់ប្តូរ</string>
     <string name="sort_direction">ទិសដៅតម្រៀប</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">បង្ហាញសមតុល្យថ្មីបន្ទាប់ពីប្រតិបត្តិការត្រូវបានរក្សាទុក</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="other">រកឃើញទិន្នន័យត្រឹមត្រូវនៅលើជួរ %d។</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="other">ជួរ %d មិនអាចដំណើរការបានទេ។</item>
-    </plurals>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="other">ជួរ %1$d យោងទៅកាន់ទ្រព្យសកម្មដែលមិនស្គាល់៖ %2$s។</item>
-    </plurals>
     <string name="warning_expense_category_credit">អ្នកកំពុងចាត់ចែងចំណាត់ថ្នាក់ចំណាយទៅឱ្យប្រតិបត្តិការចំណូល។ ជាលទ្ធផល ប្រតិបត្តិការនឹងកាត់បន្ថយសរុបនៃចំណាយរបស់អ្នក ហើយតាមលំនាំដើមនឹងត្រូវបង្ហាញជាពណ៌ក្រហម។</string>
     <string name="warning_income_category_debit">អ្នកកំពុងចាត់ចែងចំណាត់ថ្នាក់ចំណូលទៅឱ្យប្រតិបត្តិការចំណាយ។ ជាលទ្ធផល ប្រតិបត្តិការនឹងកាត់បន្ថយសរុបនៃចំណូលរបស់អ្នក ហើយតាមលំនាំដើមនឹងត្រូវបង្ហាញជាពណ៌បៃតង។</string>
     <string name="pref_dynamic_exchange_rates_dynamic">អត្រាថាមវន្តសម្រាប់គណនីទាំងអស់</string>
@@ -878,16 +868,12 @@
     <string name="trade_additional_costs">ចំណាយបន្ថែម</string>
     <string name="trade_add_cost">បន្ថែមចំណាយ</string>
     <string name="trade_target_asset">ទ្រព្យសកម្ម</string>
-    <string name="menu_create_portfolio">ផលប័ត្រថ្មី</string>
     <string name="asset_type_fiat_plural">រូបិយប័ណ្ណ</string>
     <string name="asset_type_security">មូលបត្រ</string>
     <string name="asset_type_security_plural">មូលបត្រ</string>
     <string name="asset_type_crypto">រូបិយប័ណ្ណគ្រីបតូ</string>
     <string name="asset_type_commodity">ទំនិញ</string>
     <string name="asset_type_commodity_plural">ទំនិញ</string>
-    <string name="trade_funding_source">ប្រភពមូលនិធិ</string>
-    <string name="trade_funding_portfolio">សាច់ប្រាក់ផលប័ត្រ</string>
-    <string name="trade_funding_external_description">មូលនិធិពីប្រភពដែលមិនបានតាមដាននៅក្នុងកម្មវិធីនេះ</string>
     <string name="trade_deposit">ប្រាក់បញ្ញើ</string>
     <string name="trade_withdraw">ការដកប្រាក់</string>
     <string name="trade_matching_transaction_found">រកឃើញប្រតិបត្តិការត្រូវគ្នានៅក្នុងគណនីមូលនិធិ។ ជ្រើសរើសដើម្បីភ្ជាប់៖</string>

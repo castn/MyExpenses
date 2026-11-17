@@ -912,14 +912,6 @@
     <string name="account_type_investment">முதலீடுகள்</string>
     <string name="remap_payee_null">தேர்ந்தெடுக்கப்பட்ட அனைத்து பரிவர்த்தனைகளிலிருந்தும் பணம் செலுத்துபவர்/பணம் பெறுபவர் அகற்றப்படுவார்.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">பரிவர்த்தனை சேமிக்கப்பட்ட பிறகு புதிய இருப்பைக் காட்டு</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">%d வரியில் சரியான தரவு கண்டறியப்பட்டது.</item>
-        <item quantity="other">%d வரிகளில் சரியான தரவு கண்டறியப்பட்டது.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d வரியைச் செயலாக்க முடியவில்லை.</item>
-        <item quantity="other">%d வரிகளை செயலாக்க முடியவில்லை.</item>
-    </plurals>
     <string name="warning_expense_category_credit">வருமான பரிவர்த்தனைக்கு செலவு வகையை ஒதுக்குகிறீர்கள். இதன் விளைவாக, பரிவர்த்தனை உங்கள் செலவுகளின் தொகையைக் குறைக்கும், மேலும் இயல்பாக சிவப்பு நிறத்தில் காட்டப்படும்.</string>
     <string name="warning_income_category_debit">செலவு பரிவர்த்தனைக்கு வருமான வகையை ஒதுக்குகிறீர்கள். இதன் விளைவாக, பரிவர்த்தனை உங்கள் வருமானத்தின் தொகையைக் குறைக்கும், மேலும் இயல்பாக பச்சை நிறத்தில் காட்டப்படும்.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">அனைத்து கணக்குகளுக்கும் மாறும் விகிதங்கள்</string>

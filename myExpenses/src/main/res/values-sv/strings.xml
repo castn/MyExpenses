@@ -822,14 +822,6 @@
     <string name="roadmap_intro">%d års omröstning om färdplanen är nu öppen! Rösta för de funktioner och förbättringar som betyder mest för dig.</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Uppdatera automatiskt motsvarande belopp när priserna ändras</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Visa nytt saldo efter att transaktionen sparats</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Giltiga data hittades på %d rad.</item>
-        <item quantity="other">Giltiga data hittade på %d rader.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d rad kunde inte bearbetas.</item>
-        <item quantity="other">%d rader kunde inte bearbetas.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Du tilldelar en utgiftskategori till en inkomsttransaktion. Som en följd minskar transaktionen summan av dina utgifter, och som standard visas den i rött.</string>
     <string name="warning_income_category_debit">Du tilldelar en inkomstkategori till en utgiftstransaktion. Som en följd minskar transaktionen summan av din inkomst, och som standard visas den grönt.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Dynamiska priser för alla konton</string>
@@ -865,7 +857,6 @@
     <string name="trade_buy">Köp</string>
     <string name="trade_sell">Sälj</string>
     <string name="trade_price">Pris</string>
-    <string name="menu_create_portfolio">Ny portfölj</string>
     <string name="asset_type_fiat_plural">Valutor</string>
     <string name="asset_type_commodity">Råvara</string>
     <string name="asset_type_commodity_plural">Råvaror</string>

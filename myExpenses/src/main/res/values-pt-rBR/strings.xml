@@ -923,16 +923,6 @@
     <string name="account_type_investment">Investimentos</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostrar novo saldo após a transação ser salva</string>
     <string name="remap_payee_null">A contraparte será removida de todas as transações selecionadas.</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Dados válidos encontrados em %d linha.</item>
-        <item quantity="many">Dados válidos encontrados em %d de linhas.</item>
-        <item quantity="other">Dados válidos encontrados em %d linhas.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d linha não pôde ser processada.</item>
-        <item quantity="many">Não foi possível processar %d linhas.</item>
-        <item quantity="other">Não foi possível processar %d linhas.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Você está atribuindo uma categoria de despesa a uma transação de receita. Como consequência, a transação reduzirá a soma das suas despesas e, por padrão, será mostrada em vermelho.</string>
     <string name="warning_income_category_debit">Você está atribuindo uma categoria de receita a uma transação de despesa. Como consequência, a transação reduzirá a soma da sua receita e, por padrão, será mostrada em verde.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Taxas dinâmicas para todas as contas</string>
@@ -977,28 +967,18 @@
     <string name="trade_price">Preço</string>
     <string name="trade_fee">Taxa</string>
     <string name="trade_target_asset">Ativo</string>
-    <string name="menu_create_portfolio">Nova carteira</string>
     <string name="asset_type_fiat_plural">Moedas</string>
     <string name="asset_type_security">Título</string>
     <string name="asset_type_security_plural">Títulos</string>
     <string name="asset_type_crypto">Cripto</string>
     <string name="asset_type_commodity">Matéria-prima</string>
     <string name="asset_type_commodity_plural">Matérias-primas</string>
-    <string name="trade_funding_source">Fonte de financiamento</string>
-    <string name="trade_funding_portfolio">Dinheiro da carteira</string>
-    <string name="trade_funding_external_description">Fundos de fontes não rastreadas neste aplicativo</string>
     <string name="trade_deposit">Depósito</string>
     <string name="trade_withdraw">Saque</string>
     <string name="trade_matching_transaction_found">Operação correspondente encontrada na conta de financiamento. Selecione para vincular:</string>
     <string name="asset_quantity_at_price">%1$s a %2$s</string>
     <string name="contrib_feature_portfolio_tracking">Acompanhamento de carteira</string>
     <string name="premium_nudge_portfolio_message">Você pode gerenciar uma carteira gratuitamente. Faça upgrade para gerenciar várias carteiras e desbloquear recursos avançados (%1$s).</string>
-    <string name="parse_error_at_line">Erro na linha %1$d: %2$s</string>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d line se refere a ativos desconhecidos: %2$s.</item>
-        <item quantity="many">%1$d line se refere a ativos desconhecidos: %2$s.</item>
-        <item quantity="other">%1$d line se refere a ativos desconhecidos: %2$s.</item>
-    </plurals>
     <string name="content_description_show_balance_details">Mostrar informações detalhadas</string>
     <string name="main_navigation">Menu principal</string>
     <string name="pref_fab_style_title">Estilo do botão flutuante</string>

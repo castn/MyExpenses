@@ -881,14 +881,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">Αυτόματη ενημέρωση ισοδύναμων ποσών όταν αλλάζουν οι τιμές</string>
     <string name="sort_direction">Κατεύθυνση ταξινόμησης</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Εμφάνιση νέου υπολοίπου μετά την αποθήκευση της συναλλαγής</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Βρέθηκαν έγκυρα δεδομένα στη γραμμή %d.</item>
-        <item quantity="other">Βρέθηκαν έγκυρα δεδομένα στις γραμμές %d.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">Δεν ήταν δυνατή η επεξεργασία της γραμμής %d.</item>
-        <item quantity="other">Δεν ήταν δυνατή η επεξεργασία των γραμμών %d.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Εκχωρείτε μια κατηγορία εξόδων σε μια συναλλαγή εισοδήματος. Κατά συνέπεια, η συναλλαγή θα μειώσει το άθροισμα των εξόδων σας και από προεπιλογή θα εμφανίζεται με κόκκινο χρώμα.</string>
     <string name="warning_income_category_debit">Εκχωρείτε μια κατηγορία εσόδων σε μια συναλλαγή εξόδων. Κατά συνέπεια, η συναλλαγή θα μειώσει το άθροισμα του εισοδήματός σας και από προεπιλογή θα εμφανίζεται με πράσινο χρώμα.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Δυναμικές τιμές για όλους τους λογαριασμούς</string>

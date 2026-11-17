@@ -2,17 +2,14 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
 import android.content.Intent
-import java.math.RoundingMode
 import androidx.annotation.OpenForTesting
 import androidx.annotation.StringRes
-import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import app.cash.copper.flow.observeQuery
 import arrow.core.Tuple4
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,27 +23,20 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.StartScreen
 import org.totschnig.myexpenses.compose.transactions.Action
-import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.setBalanceType
-import org.totschnig.myexpenses.db2.storeExchangeRate
-import org.totschnig.myexpenses.db2.TradeSaver
-import org.totschnig.myexpenses.db2.updateAccount
 import org.totschnig.myexpenses.dialog.MenuItem
 import org.totschnig.myexpenses.model.AccountFlag
 import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.AccountGroupingKey
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.BalanceType
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model.sort.Sort
 import org.totschnig.myexpenses.model.sort.TransactionSort
-import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.EnumPreferenceAccessor
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.PreferenceAccessor
@@ -55,13 +45,9 @@ import org.totschnig.myexpenses.preference.enumValueOrDefault
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.GROUPING_AGGREGATE
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.HOME_AGGREGATE_ID
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.SORT_BY_AGGREGATE
-import org.totschnig.myexpenses.provider.KEY_COLOR
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DATE
-import org.totschnig.myexpenses.provider.KEY_DYNAMIC
-import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_ROWID
-import org.totschnig.myexpenses.provider.PORTFOLIO_CONTAINER
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_URI
 import org.totschnig.myexpenses.provider.mapToListCatching
@@ -71,7 +57,6 @@ import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.fromCursor
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.nest
-import org.totschnig.myexpenses.viewmodel.data.TradeIntent
 import timber.log.Timber
 
 enum class AccountsScreenTab(@param:StringRes val resourceId: Int) {
@@ -87,8 +72,6 @@ open class MainViewModel(
 
     private val _intentEvents = MutableSharedFlow<Intent>(replay = 1)
     val intentEvents = _intentEvents.asSharedFlow()
-
-    private val tradeSaver by lazy { TradeSaver(repository, localizedContext) }
 
     fun handleIntent(intent: Intent) {
         viewModelScope.launch {
@@ -323,17 +306,6 @@ open class MainViewModel(
         }.stateIn(viewModelScope, SharingStarted.whileSubscribedWithTimeout, null)
     }
 
-    val hasPortfolioAccounts: StateFlow<Boolean> by lazy {
-        accountDataV2.map { it?.getOrNull()?.any { it.isPortfolio } == true }
-            .stateIn(viewModelScope, SharingStarted.whileSubscribedWithTimeout, false)
-    }
-
-    val canCreatePortfolio: StateFlow<Boolean> by lazy {
-        hasPortfolioAccounts.map { hasAny ->
-            !hasAny || licenceHandler.hasAccessTo(ContribFeature.PORTFOLIO)
-        }.stateIn(viewModelScope, SharingStarted.whileSubscribedWithTimeout, true)
-    }
-
     val groupingMap: Map<String, PreferenceAccessor<Grouping, String>> = lazyMap {
         EnumPreferenceAccessor(
             dataStore = dataStore,
@@ -408,57 +380,6 @@ open class MainViewModel(
         }
     }
 
-    fun createPortfolio(
-        label: String,
-        currency: String,
-        color: Int,
-        exchangeRate: Double,
-        dynamicExchangeRates: Boolean,
-        type: AccountType,
-    ) {
-        viewModelScope.launch(coroutineDispatcher) {
-            val portfolio = Account(
-                label = label,
-                currency = currency,
-                color = color,
-                type = type,
-                portfolioRole = PORTFOLIO_CONTAINER,
-                dynamicExchangeRates = dynamicExchangeRates,
-                exchangeRate = exchangeRate
-            )
-            val accountId = repository.createAccount(portfolio).id
-            val homeCurrency = currencyContext.homeCurrencyUnit
-            if (currency != homeCurrency.code) {
-                repository.storeExchangeRate(accountId, exchangeRate, currency, homeCurrency.code)
-            }
-            selectAccount(accountId)
-        }
-    }
-
-    fun updatePortfolio(
-        id: Long,
-        label: String,
-        currency: String,
-        color: Int,
-        exchangeRate: Double,
-        dynamicExchangeRates: Boolean,
-        type: AccountType,
-    ) {
-        viewModelScope.launch(coroutineDispatcher) {
-            repository.updateAccount(id) {
-                put(KEY_LABEL, label)
-                put(KEY_CURRENCY, currency)
-                put(KEY_COLOR, color)
-                put(KEY_DYNAMIC, dynamicExchangeRates)
-                put(org.totschnig.myexpenses.provider.KEY_TYPE, type.id)
-            }
-            val homeCurrency = currencyContext.homeCurrencyUnit
-            if (currency != homeCurrency.code && !dynamicExchangeRates) {
-                repository.storeExchangeRate(id, exchangeRate, currency, homeCurrency.code)
-            }
-        }
-    }
-
     private val _startScreen: StartScreen by lazy {
         prefHandler.enumValueOrDefault(PrefKey.UI_START_SCREEN, StartScreen.Accounts)
     }
@@ -487,21 +408,6 @@ open class MainViewModel(
         _currentAccountsTab.value = tab
         // You already have setLastVisited, you can call it here too
         setLastVisited(tab)
-    }
-
-    fun getRoundingMode(accountId: Long): Flow<RoundingMode> = dataStore.data.map {
-        enumValueOrDefault(
-            it[stringPreferencesKey("rounding_mode_$accountId")],
-            RoundingMode.HALF_UP
-        )
-    }
-
-    fun setRoundingMode(accountId: Long, mode: RoundingMode) {
-        viewModelScope.launch {
-            dataStore.edit {
-                it[stringPreferencesKey("rounding_mode_$accountId")] = mode.name
-            }
-        }
     }
 
     fun setLastVisited(accountsScreenTab: AccountsScreenTab) {
@@ -570,14 +476,4 @@ open class MainViewModel(
             MenuItem.getDefaultConfiguration(menuContext),
             MenuItem.mapper
         )
-
-    suspend fun saveTrades(
-        currentAccount: FullAccount,
-        intents: List<TradeIntent>,
-        onProgress: (Int) -> Unit = {},
-    ) {
-        withContext(coroutineDispatcher) {
-            tradeSaver.saveTrades(currentAccount, intents, onProgress)
-        }
-    }
 }

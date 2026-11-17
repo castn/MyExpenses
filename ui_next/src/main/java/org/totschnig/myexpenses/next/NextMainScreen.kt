@@ -106,7 +106,6 @@ fun NextMainScreen(
     bankIcon: (@Composable (Modifier, Long) -> Unit)? = null,
     adView: @Composable (MutableState<Boolean>) -> Unit,
     isNavigationVisible: Boolean,
-    pageContent: @Composable (pageAccount: PageAccount, isCurrent: Boolean) -> Unit,
     transactionList: @Composable (PageAccount, TransactionSearch) -> Unit,
     /** Lists of transactions outside of the accounts, for the pages of the areas */
     fixedTransactions: FixedTransactions,
@@ -312,7 +311,6 @@ fun NextMainScreen(
                                 onAppEvent = onAppEvent,
                                 onPrepareContextMenuItem = onPrepareContextMenuItem,
                                 onPrepareMenuItem = onPrepareMenuItem,
-                                pageContent = pageContent,
                                 transactionList = transactionList
                             )
                         }
@@ -389,7 +387,6 @@ private fun AccountPanes(
     onAppEvent: AppEventHandler,
     onPrepareContextMenuItem: (itemId: Int) -> Boolean,
     onPrepareMenuItem: (itemId: Int) -> Boolean,
-    pageContent: @Composable (pageAccount: PageAccount, isCurrent: Boolean) -> Unit,
     transactionList: @Composable (PageAccount, TransactionSearch) -> Unit
 ) {
     val scope = rememberCoroutineScope()
@@ -456,7 +453,6 @@ private fun AccountPanes(
                         onEvent = onAppEvent,
                         onPrepareContextMenuItem = onPrepareContextMenuItem,
                         onPrepareMenuItem = onPrepareMenuItem,
-                        pageContent = pageContent,
                         transactionList = transactionList,
                         windowInsets = with(customInsets) {
                             if (is2Pane) {

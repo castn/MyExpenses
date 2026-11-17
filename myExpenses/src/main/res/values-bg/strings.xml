@@ -909,14 +909,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">Автоматично обновяване на еквивалентните суми при промяна на цените</string>
     <string name="sort_direction">Посока на сортиране</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Покажи новия баланс след запис на транзакция</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Намерени валидни данни в %d ред.</item>
-        <item quantity="other">Намерени валидни данни в %d реда.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">%d ред не може да бъде обработен.</item>
-        <item quantity="other">%d реда не могат да бъдат обработени.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Назначавате категория за разход на транзакция за приход. Такава транзакция ще намали сумата на разходите Ви и по подразбиране ще бъде в червено.</string>
     <string name="warning_income_category_debit">Назначавате категория за приход на транзакция за разход. Такава транзакция ще намали сумата на приходите Ви и по подразбиране ще бъде в червено.</string>
     <string name="account_type_investment">Инвестиции</string>
@@ -966,14 +958,10 @@
     <string name="pref_content_based_colors_title">Динамичен цвят на сметки</string>
     <string name="pref_content_based_colors_summary">Цветове на темата според цвета на текущата сметка. Изключете, ако текстовете се четат трудно.</string>
     <string name="asset_quantity_at_price">%1$s по %2$s</string>
-    <string name="menu_create_portfolio">Нов портфейл</string>
     <string name="asset_type_fiat_plural">Валути</string>
     <string name="asset_type_security">Обезпечение</string>
     <string name="asset_type_security_plural">Обезпечения</string>
     <string name="asset_type_crypto">Крипто</string>
-    <string name="trade_funding_source">Източник на финансиране</string>
-    <string name="trade_funding_portfolio">В брой от портфейла</string>
-    <string name="trade_funding_external_description">Средства от източници, които не се проследяват в това приложение</string>
     <string name="trade_deposit">Депозит</string>
     <string name="trade_withdraw">Изтеглянe</string>
     <string name="trade_matching_transaction_found">Намерена е съответстваща транзакция в сметката за финансиране. Изберете за свързване:</string>
@@ -985,12 +973,7 @@
     <string name="trade_price">Цена</string>
     <string name="trade_fee">Таксa</string>
     <string name="trade_target_asset">Актив</string>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d линия се отнася за непознат актив: %2$s.</item>
-        <item quantity="other">%1$d линии се отнасят за непознати активи: %2$s.</item>
-    </plurals>
     <string name="rounding">Закръгляне</string>
-    <string name="parse_error_at_line">Грешка в линия %1$d: %2$s</string>
     <string name="asset_type_commodity">Стока</string>
     <string name="asset_type_commodity_plural">Стоки</string>
     <string name="trade_transfer">Прeвод</string>

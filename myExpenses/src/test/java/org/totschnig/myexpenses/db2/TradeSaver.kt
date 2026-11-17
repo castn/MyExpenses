@@ -10,7 +10,6 @@ import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
-import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.PORTFOLIO_ASSET
 import org.totschnig.myexpenses.provider.PORTFOLIO_CASH
@@ -28,9 +27,11 @@ import org.totschnig.myexpenses.viewmodel.data.TransferEditData
 import org.totschnig.myexpenses.viewmodel.data.mapper.TransactionMapper.mapTransaction
 
 /**
- * Writes trades of a portfolio: buys, sells, cash movements and transfers of assets between
- * portfolios. A trade is a split in the portfolio, whose parts move money and quantity to the
- * sub accounts, one per asset and at most one for cash. Missing sub accounts are created.
+ * Writes trades of a portfolio as the removed trade form of the app did, so that the tests can
+ * read and value them as existing installations hold them: buys, sells, cash movements and
+ * transfers of assets between portfolios. A trade is a split in the portfolio, whose parts move
+ * money and quantity to the sub accounts, one per asset and at most one for cash. Missing sub
+ * accounts are created.
  * Runs on the calling thread.
  */
 class TradeSaver(private val repository: Repository, private val localizedContext: Context) {
@@ -39,19 +40,6 @@ class TradeSaver(private val repository: Repository, private val localizedContex
     private val contentResolver get() = repository.contentResolver
 
     private var lastFeeCategories: List<CategoryRef>? = null
-
-    /**
-     * The fee categories of the last saved trade, as remembered across sessions.
-     */
-    fun loadLastFeeCategories(): List<CategoryRef> =
-        prefHandler.getString(PrefKey.LAST_TRADE_FEE_CATEGORIES)
-            ?.takeIf { it.isNotEmpty() }
-            ?.split(",")
-            ?.mapNotNull { it.toLongOrNull() }
-            ?.mapNotNull { catId ->
-                repository.getCategoryPath(catId)?.let { path -> CategoryRef(catId, path) }
-            }
-            ?: emptyList()
 
     /**
      * Saves [intents] in [currentAccount] in one bulk operation and returns the fee categories
@@ -203,11 +191,6 @@ class TradeSaver(private val repository: Repository, private val localizedContex
             )
         }
 
-        val categoryIdsToSave = validCosts.mapNotNull { it.category?.id }
-        prefHandler.putString(
-            PrefKey.LAST_TRADE_FEE_CATEGORIES,
-            categoryIdsToSave.joinToString(",")
-        )
         lastFeeCategories = validCosts.mapNotNull { it.category }
 
         // Parent transaction amount is the sum of all parts in Portfolio currency

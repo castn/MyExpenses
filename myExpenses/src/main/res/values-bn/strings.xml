@@ -973,6 +973,5 @@
     <string name="contrib_feature_portfolio_tracking">পোর্টফোলিও ট্র্যাকিং</string>
     <string name="account_type_investment">বিনিয়োগ</string>
     <string name="dialog_title_warning_delete_closed_account">বন্ধ হিসাব মুছে ফেলবেন?</string>
-    <string name="parse_error_at_line">%1$d লাইনে ত্রুটি: %2$s</string>
     <string name="search_asset">অ্যাসেট অনুসন্ধান করুন</string>
 </resources>

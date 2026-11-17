@@ -889,7 +889,6 @@
     <string name="rounding">Zaokrouhlování</string>
     <string name="important_upgrade_information_heading">Důležité informace</string>
     <string name="account_type_investment">Investice</string>
-    <string name="parse_error_at_line">Chyba na řádku %1$d: %2$s</string>
     <string name="pref_sync_frequency_summary_0">Nastavte na 0, abyste deaktivovali automatickou synchronizaci.</string>
     <string name="buy">Koupit</string>
     <string name="pref_scroll_to_current_date_title">Přesuňte seznam transakcí na aktuální datum</string>
@@ -937,23 +936,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">Automaticky aktualizujte ekvivalentní částky při změně cen</string>
     <string name="sort_direction">Směr řazení</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Zobrazit nový zůstatek po uložení transakce</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Platná data nalezena na %d lince.</item>
-        <item quantity="few">Platná data nalezená na %d řádkech.</item>
-        <item quantity="many">Platná data nalezená na %d řádkech.</item>
-        <item quantity="other">Platná data nalezená na %d řádkech.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="few">Řádky %d se nepodařilo zpracovat.</item>
-        <item quantity="many">Řádky %d se nepodařilo zpracovat.</item>
-        <item quantity="other">Řádky %d se nepodařilo zpracovat.</item>
-    </plurals>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d řádek odkazuje na neznámá aktiva: %2$s.</item>
-        <item quantity="few">%1$d řádky označují neznámá aktiva: %2$s.</item>
-        <item quantity="many">%1$d řádky označují neznámá aktiva: %2$s.</item>
-        <item quantity="other">%1$d řádky označují neznámá aktiva: %2$s.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Přiřazujete kategorii výdajů k transakci s příjmem. V důsledku toho transakce sníží součet vašich výdajů a ve výchozím nastavení bude zobrazena červeně.</string>
     <string name="warning_income_category_debit">Přiřazujete příjmovou kategorii výdajové transakci. V důsledku toho transakce sníží součet vašich příjmů a výchozí hodnota bude zobrazena zeleně.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Dynamické sazby pro všechny účty</string>
@@ -1007,16 +989,12 @@
     <string name="trade_price">Cena</string>
     <string name="trade_fee">Poplatek</string>
     <string name="trade_target_asset">Aktiva</string>
-    <string name="menu_create_portfolio">Nové portfolio</string>
     <string name="asset_type_fiat_plural">Měny</string>
     <string name="asset_type_security">Cenný papír</string>
     <string name="asset_type_security_plural">Cenné papíry</string>
     <string name="asset_type_crypto">Kryptoměna</string>
     <string name="asset_type_commodity">Komodita</string>
     <string name="asset_type_commodity_plural">Komodity</string>
-    <string name="trade_funding_source">Vypořádací účet</string>
-    <string name="trade_funding_portfolio">Hotovost portfolia</string>
-    <string name="trade_funding_external_description">Finanční prostředky ze zdrojů, které tato aplikace nesleduje</string>
     <string name="trade_deposit">Vklad</string>
     <string name="trade_withdraw">Výběr</string>
     <string name="trade_matching_transaction_found">Shodná transakce nalezená na účtu financování. Vyberte pro propojení:</string>

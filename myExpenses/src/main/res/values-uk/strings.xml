@@ -891,7 +891,6 @@
     <string name="rounding">Округлення</string>
     <string name="important_upgrade_information_heading">Важлива інформація</string>
     <string name="account_type_investment">Інвестиції</string>
-    <string name="parse_error_at_line">Помилка на рядку %1$d: %2$s</string>
     <string name="search_asset">Пошук активу</string>
     <string name="remap_payee_null">Контрагента видалено з усіх обраних транзакцій.</string>
     <string name="account_closed">Рахунок закритий</string>
@@ -913,24 +912,6 @@
     </plurals>
     <string name="edit_account_type">Редагувати тип рахунку</string>
     <string name="new_account_type">Новий тип рахунку</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="one">Дійсні дані знайдено в %d рядку.</item>
-        <item quantity="few">Дійсні дані знайдено в %d рядках.</item>
-        <item quantity="many">Дійсні дані знайдено в %d рядках.</item>
-        <item quantity="other">Дійсні дані знайдено в %d рядках.</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="one">Не вдалося обробити %d рядок.</item>
-        <item quantity="few">Не вдалося обробити %d рядки.</item>
-        <item quantity="many">Не вдалося обробити %d рядків.</item>
-        <item quantity="other">Не вдалося обробити %d рядків.</item>
-    </plurals>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="one">%1$d рядок посилається на невідомі активи: %2$s.</item>
-        <item quantity="few">%1$d рядки посилаються на невідомі активи: %2$s.</item>
-        <item quantity="many">%1$d рядків посилаються на невідомі активи: %2$s.</item>
-        <item quantity="other">%1$d рядків посилаються на невідомі активи: %2$s.</item>
-    </plurals>
     <string name="warning_expense_category_credit">Ви призначаєте категорію витрат до транзакції доходу. Як наслідок, транзакція зменшить суму ваших витрат і за замовчуванням буде відображатися червоним кольором.</string>
     <string name="warning_income_category_debit">Ви призначаєте категорію доходу витратній транзакції. Як наслідок, транзакція зменшить суму вашого доходу та за замовчуванням відображатиметься зеленим кольором.</string>
     <string name="menu_account_flags">Прапорці</string>
@@ -977,16 +958,12 @@
     <string name="trade_price">Ціна</string>
     <string name="trade_fee">Комісія</string>
     <string name="trade_target_asset">Актив</string>
-    <string name="menu_create_portfolio">Новий портфель</string>
     <string name="asset_type_fiat_plural">Валюти</string>
     <string name="asset_type_security">Цінний папір</string>
     <string name="asset_type_security_plural">Цінні папери</string>
     <string name="asset_type_crypto">Криптовалюта</string>
     <string name="asset_type_commodity">Сировинний товар</string>
     <string name="asset_type_commodity_plural">Сировинні товари</string>
-    <string name="trade_funding_source">Джерело фінансування</string>
-    <string name="trade_funding_portfolio">Кошти портфеля</string>
-    <string name="trade_funding_external_description">Кошти з джерел, що не відстежуються в цій програмі</string>
     <string name="trade_deposit">Поповнення</string>
     <string name="trade_withdraw">Виведення</string>
     <string name="trade_matching_transaction_found">Знайдено відповідну транзакцію на рахунку фінансування. Виберіть для прив\'язки:</string>

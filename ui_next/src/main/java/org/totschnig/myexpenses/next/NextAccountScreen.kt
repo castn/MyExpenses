@@ -114,8 +114,8 @@ import org.totschnig.myexpenses.viewmodel.data.PageAccount
  * Account page of the new design, showing the transactions of the selected account.
  *
  * Carries over from the old transaction screen the menus, the selection mode,
- * and the FAB for new transactions; for a portfolio it opens the form of a trade. Transactions are shown with
- * [transactionList], the trades of a portfolio with [pageContent].
+ * and the FAB for new transactions. Transactions are shown with [transactionList], for a portfolio
+ * its past trades, which are no longer entered in the app.
  * Unlike the old screen it has no tabs for switching between accounts, that is done in the overview.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -128,7 +128,6 @@ fun NextAccountScreen(
     onEvent: AppEventHandler,
     onPrepareContextMenuItem: (Int) -> Boolean,
     onPrepareMenuItem: (Int) -> Boolean,
-    pageContent: @Composable (PageAccount, Boolean) -> Unit,
     /** The redesigned transaction list for the given account, with the result of [TransactionSearch] above it */
     transactionList: @Composable (PageAccount, TransactionSearch) -> Unit,
     windowInsets: WindowInsets,
@@ -157,8 +156,7 @@ fun NextAccountScreen(
         fractionDigits = currentAccount.currencyUnit.fractionDigits,
         scope = viewModel.viewModelScope
     )
-    // Portfolios have no search, their trades are few
-    val isSearching = search.isActive && !isPortfolio
+    val isSearching = search.isActive
     BackHandler(isSearching && viewModel.selectionState.value.isEmpty()) { search.close() }
 
     // The label of the plus button gives way to the list while it is scrolled down
@@ -217,7 +215,7 @@ fun NextAccountScreen(
                             visibleActionItems = visibleActionItems,
                             onEvent = onEvent,
                             onPrepareMenuItem = onPrepareMenuItem,
-                            onSearch = if (isPortfolio) null else search::open
+                            onSearch = search::open
                         )
                     }
                 }
@@ -226,15 +224,13 @@ fun NextAccountScreen(
         floatingActionButton = {
             if ((currentAccount as? FullAccount)?.sealed == true) {
                 SealedFab()
-            } else {
+            } else if (!isPortfolio) {
                 NewTransactionFab(
                     viewModel = viewModel,
-                    isPortfolio = isPortfolio,
                     transferEnabled = accounts.size > 1,
                     isExtended = isFabExtended,
                     accountColor = Color(currentAccount.color(LocalResources.current)),
-                    onEvent = onEvent,
-                    onTrade = { onEvent(AppEvent.CreateTrade(it)) }
+                    onEvent = onEvent
                 )
             }
         }
@@ -270,14 +266,7 @@ fun NextAccountScreen(
                     .weight(1f)
                     .nestedScroll(fabScroll)
             ) {
-                if (pageAccount.isPortfolio) {
-                    pageContent(
-                        pageAccount,
-                        true
-                    )
-                } else {
-                    transactionList(pageAccount, search)
-                }
+                transactionList(pageAccount, search)
             }
         }
     }
@@ -338,35 +327,20 @@ private fun SealedFab() {
 @Composable
 private fun NewTransactionFab(
     viewModel: MainViewModel,
-    isPortfolio: Boolean,
     transferEnabled: Boolean,
     isExtended: Boolean,
     accountColor: Color,
-    onEvent: AppEventHandler,
-    /** Opens the trade screen for an action of a portfolio */
-    onTrade: (Action) -> Unit
+    onEvent: AppEventHandler
 ) {
     // Transfers and splits are no longer entered by hand, they come from the import
-    val actions = if (isPortfolio) {
-        Action.PORTFOLIO_ACTIONS
-    } else {
-        Action.STANDARD_ACTIONS.filter { it != Action.Transfer && it != Action.Split }
-    }
+    val actions = Action.STANDARD_ACTIONS.filter { it != Action.Transfer && it != Action.Split }
     // A fixed action from the settings is started by a tap, otherwise a tap opens the menu
-    val staticAction = if (isPortfolio) {
-        null
-    } else {
-        viewModel.defaultAction.collectAsState("LastVisited").value
-            .takeIf { it != "LastVisited" }
-            ?.let { enumValueOrDefault(it, Action.Expense) }
-            ?.takeIf { it in actions }
-    }
+    val staticAction = viewModel.defaultAction.collectAsState("LastVisited").value
+        .takeIf { it != "LastVisited" }
+        ?.let { enumValueOrDefault(it, Action.Expense) }
+        ?.takeIf { it in actions }
     fun start(action: Action) {
-        if (action in Action.PORTFOLIO_ACTIONS) {
-            onTrade(action)
-        } else {
-            onEvent(AppEvent.CreateTransaction(action = action, transferEnabled = transferEnabled))
-        }
+        onEvent(AppEvent.CreateTransaction(action = action, transferEnabled = transferEnabled))
     }
     MenuFab(
         label =

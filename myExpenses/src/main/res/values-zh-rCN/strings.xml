@@ -168,7 +168,6 @@
     <string name="opening_balance">起始余额</string>
     <string name="parse_error_file_not_found">未能找到文件 %1$s</string>
     <string name="parse_error_other_exception">遇到错误: %1$s</string>
-    <string name="parse_error_at_line">第 %1$d 行发生错误：%2$s</string>
     <string name="password_disabled_reenable">密码保护已被停用。您可以在设置中重新启用它。</string>
     <string name="password_lost">忘记密码</string>
     <string name="password_not_valid">密码无效。请再试一次!</string>
@@ -803,15 +802,6 @@
     <string name="pref_equivalent_amounts_automatic_update_title">当价格变动时自动更新等值金额</string>
     <string name="sort_direction">排序方向</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">保存交易后显示新余额</string>
-    <plurals name="import_prices_success_message">
-        <item quantity="other">在 %d 行中找到有效数据。</item>
-    </plurals>
-    <plurals name="import_prices_failure_message">
-        <item quantity="other">%d 行无法处理。</item>
-    </plurals>
-    <plurals name="import_trades_missing_assets_message">
-        <item quantity="other">%1$d 行引用了未知的资产：%2$s。</item>
-    </plurals>
     <string name="warning_expense_category_credit">你正将支出类别分配给收入交易。因此，该交易将减少你的支出总额，且默认显示为红色。</string>
     <string name="warning_income_category_debit">你正将收入类别分配给支出交易。因此，该交易将减少你的收入总额，且默认显示为绿色。</string>
     <string name="pref_dynamic_exchange_rates_dynamic">所有账户使用动态汇率</string>
@@ -868,16 +858,12 @@
     <string name="trade_additional_costs">附加费用</string>
     <string name="trade_add_cost">附加成本</string>
     <string name="trade_target_asset">资产</string>
-    <string name="menu_create_portfolio">创建投资组合</string>
     <string name="asset_type_fiat_plural">法定货币</string>
     <string name="asset_type_security">证券</string>
     <string name="asset_type_security_plural">证券</string>
     <string name="asset_type_crypto">加密货币</string>
     <string name="asset_type_commodity">大宗商品</string>
     <string name="asset_type_commodity_plural">大宗商品</string>
-    <string name="trade_funding_source">资金来源</string>
-    <string name="trade_funding_portfolio">投资组合现金</string>
-    <string name="trade_funding_external_description">来自此应用程序未追踪来源的资金</string>
     <string name="trade_deposit">存款</string>
     <string name="trade_withdraw">取款</string>
     <string name="trade_matching_transaction_found">在资金账户中找到匹配的交易。选择以进行关联：</string>
