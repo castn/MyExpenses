@@ -118,7 +118,6 @@
     <ID>LongMethod:ExportTest.kt:ExportTest$private fun insertData1: Account</ID>
     <ID>LongMethod:ExportViewModel.kt:ExportViewModel$fun startExport</ID>
     <ID>LongMethod:HelpDialogFragment.kt:HelpDialogFragment$override fun onCreateDialog: Dialog</ID>
-    <ID>LongMethod:HelpDialogHelper.kt:HelpDialogHelper$fun resolveStringOrArray: CharSequence?</ID>
     <ID>LongMethod:HelpDialogHelperTest.kt:HelpDialogHelperTest$@Test fun testHelpStringResExists</ID>
     <ID>LongMethod:HistoryChart.kt:HistoryChart$override fun onCreateView: View</ID>
     <ID>LongMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
@@ -139,8 +138,6 @@
     <ID>LongMethod:PreferenceUiFragment.kt:PreferenceUiFragment$override fun onCreatePreferences</ID>
     <ID>LongMethod:PreferencesOcrFragment.kt:PreferencesOcrFragment$override fun onCreatePreferences</ID>
     <ID>LongMethod:PriceCalculationViewModel.kt:PriceCalculationViewModel$suspend fun reCalculatePrices</ID>
-    <ID>LongMethod:PriceHistory.kt:PriceHistory$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
-    <ID>LongMethod:PriceHistoryViewModel.kt:PriceHistoryViewModel$fun importPricesFromUri</ID>
     <ID>LongMethod:RepositoryBudget.kt:suspend fun Repository.importBudget: Long</ID>
     <ID>LongMethod:RepositoryBudget.kt:suspend fun Repository.loadBudgetProgress</ID>
     <ID>LongMethod:RepositoryTransaction.kt:@VisibleForTesting @JvmName("createSplitTransactionWithTransfers") fun Repository.createSplitTransaction: RepositoryTransaction</ID>
@@ -203,9 +200,6 @@
     <ID>MagicNumber:CriterionReachedDialogFragment.kt:50</ID>
     <ID>MagicNumber:CsvImportDataFragment.kt:CsvImportDataFragment$8</ID>
     <ID>MagicNumber:CurrencyFormatter.kt:CurrencyFormatter$3</ID>
-    <ID>MagicNumber:DailyExchangeRateDownloadService.kt:DailyExchangeRateDownloadService$6</ID>
-    <ID>MagicNumber:DailyExchangeRateDownloadService.kt:DailyExchangeRateDownloadService.Companion$12</ID>
-    <ID>MagicNumber:DailyExchangeRateDownloadService.kt:DailyExchangeRateDownloadService.Companion$40</ID>
     <ID>MagicNumber:DataModule.kt:DataModule$132</ID>
     <ID>MagicNumber:DataModule.kt:DataModule$133</ID>
     <ID>MagicNumber:DataModule.kt:DataModule$30</ID>
@@ -300,7 +294,6 @@
     <ID>MagicNumber:PreferencesContribFragment.kt:PreferencesContribFragment$5</ID>
     <ID>MagicNumber:PriceCalculationViewModel.kt:PriceCalculationViewModel$3</ID>
     <ID>MagicNumber:PriceCalculationViewModel.kt:PriceCalculationViewModel$4</ID>
-    <ID>MagicNumber:PriceHistory.kt:PriceHistory$3</ID>
     <ID>MagicNumber:Receipts.kt:3</ID>
     <ID>MagicNumber:RepositoryCategory.kt:3</ID>
     <ID>MagicNumber:RepositoryCategory.kt:4</ID>
@@ -420,7 +413,6 @@
     <ID>TooGenericExceptionCaught:BaseAdHandlerImpl.kt:BaseAdHandlerImpl$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BaseTransactionProvider.kt:BaseTransactionProvider$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BaseTransactionProvider.kt:BaseTransactionProvider$e: Throwable</ID>
-    <ID>TooGenericExceptionCaught:BatchPriceDownloadDialogFragment.kt:BatchPriceDownloadDialogFragment$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BroadCastReceiverExt.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:ContentResolvingAndroidViewModel.kt:ContentResolvingAndroidViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CsvImportParseFragment.kt:CsvImportParseFragment$throwable: Throwable</ID>
@@ -428,7 +420,6 @@
     <ID>TooGenericExceptionCaught:CurrencyViewModel.kt:CurrencyViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DateUtils.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:DbUtils.kt:DbUtils$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ExchangeRateService.kt:ExchangeRateService$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ExportViewModel.kt:ExportViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Grouping.kt:Grouping$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$throwable: Exception</ID>
@@ -440,8 +431,6 @@
     <ID>TooGenericExceptionCaught:MyApplication.kt:MyApplication$e: Exception</ID>
     <ID>TooGenericExceptionCaught:OnboardingHostActivity.kt:OnboardingHostActivity$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PartyListViewModel.kt:PartyListViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:PriceHistory.kt:PriceHistory$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:PriceHistoryViewModel.kt:PriceHistoryViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ProtectedCursorLoader.kt:ProtectedCursorLoader$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RepositoryTemplate.kt:RepositoryTemplate$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RepositoryTransaction.kt:e: Exception</ID>
