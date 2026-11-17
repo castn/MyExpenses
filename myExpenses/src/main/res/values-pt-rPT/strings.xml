@@ -141,7 +141,6 @@
     <string name="menu_grouping">Agrupamento</string>
     <string name="menu_help">Ajuda</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Inverter</string>
     <string name="menu_reset">Exportar e redefinir</string>
     <string name="menu_reset_all">Exportar e redefinir tudo</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -462,7 +461,6 @@
     <string name="sync_state_could_not_be_restored">Não foi possível restaurar o estado de sincronização de %d contas.</string>
     <string name="onboarding_ui_title">{app_name} adapta-se às suas preferências</string>
     <string name="onboarding_restore_from_cloud">Restaurar a partir da sincronização na nuvem</string>
-    <string name="pref_category_exchange_rates">Taxas de câmbio</string>
     <!-- Title of a section on the Settings screen where each entry corresponds to a subsection dedicated to one feature (functionality)  -->
     <string name="pref_category_title_features">Características</string>
     <string name="menu_save_and_new_content_description">Salve os dados, deixando o formulário aberto para a criação de uma nova transação com os mesmos dados.</string>
@@ -855,9 +853,6 @@
     <string name="mark_as_unreconciled">Marcar como não reconciliada</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Atualizar quantias equivalentes automaticamente quando os preços mudam</string>
     <string name="sort_direction">Direção da ordenação</string>
-    <string name="batch_download">Descarga em lote</string>
-    <string name="warning_batch_download_quota">A descarga em lote do %s incorre no risco de esgotar o seu limite de uso.</string>
-    <string name="batch_download_result">%d preços foram descarregados e armazenados na base de dados.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostrar novo saldo após a transação ser gravada</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Dados válidos encontrados em %d linha.</item>

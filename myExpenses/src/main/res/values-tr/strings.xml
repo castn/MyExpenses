@@ -149,7 +149,6 @@
     <string name="menu_grouping">Gruplandırma</string>
     <string name="menu_help">Yardım</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Ters Çevir</string>
     <string name="menu_reset">Dışa aktar ve sıfırla</string>
     <string name="menu_reset_all">Tümünü dışa aktar ve sıfırla</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -614,7 +613,6 @@
     <string name="object_sealed">Nesne kapalı bir hesaba atıfta bulunmaktadır.</string>
     <string name="content_description_download_exchange_rate">Döviz kurunu indir</string>
     <string name="exchange_rate_not_supported">Yapılandırılmış döviz kuru sağlayıcısı %1$s: %2$s kurunu sağlamamaktadır. Ayarlarda başka birini seçmeyi deneyebilirsiniz.</string>
-    <string name="pref_category_exchange_rates">Döviz kurları</string>
     <string name="pref_exchange_rate_provider_summary">Döviz kurlarını indirmek için bir sağlayıcı seçin</string>
     <string name="pref_exchange_rate_provider_title">Döviz Kuru Sağlayıcısı</string>
     <string name="pref_exchange_rates_api_key_summary">Lütfen %s üzerinde ücretsiz bir hesap oluşturun ve Uygulama Kimliğinizi (App ID) girin</string>
@@ -943,11 +941,7 @@
     <string name="mark_as_unreconciled">Uzlaşılmadı olarak işaretle</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Fiyatlar değiştiğinde eş değer tutarları otomatik olarak güncelle</string>
     <string name="sort_direction">Sıralama yönü</string>
-    <string name="batch_download">Toplu indirme</string>
-    <string name="warning_batch_download_quota">%s\'den toplu indirme, kullanım sınırınızın tükenmesi riskini doğurur.</string>
-    <string name="batch_download_result">%d fiyat indirildi ve veri tabanına kaydedildi.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">İşlem kaydedildikten sonra yeni bakiyeyi göster</string>
-    <string name="confirm_process_file_message">\'%1$s\' için ‘%2$s’ fiyatlarını içe aktarmak istediğinizden emin misiniz? Yeni fiyatlar var olan eş değer tutarları etkileyebilir.</string>
     <string name="warning_expense_category_credit">Bir gelir işlemine gider kategorisi atıyorsunuz. Sonuç olarak, işlem giderlerinizin toplamını azaltacak ve öntanımlı olarak kırmızı renkte gösterilecektir.</string>
     <string name="warning_income_category_debit">Bir gider işlemine gelir kategorisi atıyorsunuz. Sonuç olarak, işlem gelirinizin toplamını azaltacak ve öntanımlı olarak yeşil renkte gösterilecektir.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Tüm hesaplar için değişken kurlar</string>

@@ -74,8 +74,6 @@
     <string name="preview">"გადახედვა"</string>
     <string name="show_password">"პაროლის გამოჩენა"</string>
     <string name="hide_password">"პაროლის დამალვა"</string>
-    <string name="source">"წყარო"</string>
-    <string name="value">"მნიშვნელობა"</string>
     <string name="done_label">"დასრულდა"</string>
     <string name="action_move_top">"თავში გადატანა"</string>
     <string name="action_move_bottom">"ბოლოში გადატანა"</string>

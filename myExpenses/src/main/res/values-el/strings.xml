@@ -149,7 +149,6 @@
     <string name="menu_grouping">Ομαδοποίηση</string>
     <string name="menu_help">Βοήθεια</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">\"Αντιστροφή\"</string>
     <string name="menu_reset">Εξαγωγή και επαναφορά</string>
     <string name="menu_reset_all">Εξαγωγή και επαναφορά όλων</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -556,7 +555,6 @@
     <string name="translated_by">Μεταφράστηκε από</string>
     <string name="content_description_dates_are_linked">Η ημερομηνία δέσμευσης και η ημερομηνία αξίας ενημερώνονται μαζί</string>
     <string name="content_description_dates_are_not_linked">Η ημερομηνία δέσμευσης και η ημερομηνία αξίας δεν ενημερώνονται μαζί</string>
-    <string name="pref_category_exchange_rates">Συναλλαγματικές ισοτιμίες</string>
     <string name="budget_filter_all_categories">Όλες οι κατηγορίες</string>
     <string name="budget_filter_all_methods">Όλοι οι μέθοδοι</string>
     <string name="budget_filter_all_tags">Όλες οι ετικέτες</string>
@@ -882,9 +880,6 @@
     <string name="mark_as_unreconciled">Σήμανση ως μη διακανονισμένη</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Αυτόματη ενημέρωση ισοδύναμων ποσών όταν αλλάζουν οι τιμές</string>
     <string name="sort_direction">Κατεύθυνση ταξινόμησης</string>
-    <string name="batch_download">Μαζική λήψη</string>
-    <string name="warning_batch_download_quota">Η μαζική λήψη από το %s ενέχει τον κίνδυνο εξάντλησης του ορίου χρήσης σας.</string>
-    <string name="batch_download_result">%d τιμές λήφθηκαν και αποθηκεύτηκαν στη βάση δεδομένων.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Εμφάνιση νέου υπολοίπου μετά την αποθήκευση της συναλλαγής</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Βρέθηκαν έγκυρα δεδομένα στη γραμμή %d.</item>
@@ -894,7 +889,6 @@
         <item quantity="one">Δεν ήταν δυνατή η επεξεργασία της γραμμής %d.</item>
         <item quantity="other">Δεν ήταν δυνατή η επεξεργασία των γραμμών %d.</item>
     </plurals>
-    <string name="confirm_process_file_message">Είστε βέβαιοι ότι θέλετε να εισαγάγετε τιμές για το \'%1$s\' από το \'%2$s\'; Οι νέες τιμές ενδέχεται να επηρεάσουν τα υπάρχοντα ισοδύναμα ποσά.</string>
     <string name="warning_expense_category_credit">Εκχωρείτε μια κατηγορία εξόδων σε μια συναλλαγή εισοδήματος. Κατά συνέπεια, η συναλλαγή θα μειώσει το άθροισμα των εξόδων σας και από προεπιλογή θα εμφανίζεται με κόκκινο χρώμα.</string>
     <string name="warning_income_category_debit">Εκχωρείτε μια κατηγορία εσόδων σε μια συναλλαγή εξόδων. Κατά συνέπεια, η συναλλαγή θα μειώσει το άθροισμα του εισοδήματός σας και από προεπιλογή θα εμφανίζεται με πράσινο χρώμα.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Δυναμικές τιμές για όλους τους λογαριασμούς</string>

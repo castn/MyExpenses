@@ -149,7 +149,6 @@
     <string name="menu_grouping">Gruppierung</string>
     <string name="menu_help">Hilfe</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Umkehren</string>
     <string name="menu_reset">Exportieren und zurücksetzen</string>
     <string name="menu_reset_all">Alle exportieren und zurücksetzen</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -614,7 +613,6 @@
     <string name="object_sealed">Objekt bezieht sich auf ein geschlossenes Konto.</string>
     <string name="content_description_download_exchange_rate">Wechselkurs herunterladen</string>
     <string name="exchange_rate_not_supported">Der konfigurierte Wechselkursanbieter bietet nicht den Kurs %1$s: %2$s an. Sie können versuchen, in den Einstellungen einen anderen auszuwählen.</string>
-    <string name="pref_category_exchange_rates">Wechselkurse</string>
     <string name="pref_exchange_rate_provider_summary">Wählen Sie den Anbieter für Wechselkurse aus</string>
     <string name="pref_exchange_rate_provider_title">Anbieter für Wechselkurse</string>
     <string name="pref_exchange_rates_api_key_summary">Bitte registrieren Sie ein kostenloses Konto bei %s und geben Sie Ihre App-ID an</string>
@@ -911,9 +909,6 @@
     <string name="mark_as_cleared">Als verrechnet markieren</string>
     <string name="mark_as_unreconciled">Als nicht abgestimmt markieren</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Gleichwertige Beträge automatisch aktualisieren, wenn sich die Preise ändern</string>
-    <string name="batch_download_result">%d Preise wurden heruntergeladen und in der Datenbank gespeichert.</string>
-    <string name="warning_batch_download_quota">Beim Batch-Download von %s besteht das Risiko, dass Ihr Nutzungslimit überschritten wird.</string>
-    <string name="batch_download">Batch-Download</string>
     <string name="sort_direction">Sortierrichtung</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Neuen Kontostand anzeigen, nachdem die Buchung gespeichert wurde</string>
     <plurals name="import_prices_success_message">
@@ -924,7 +919,6 @@
         <item quantity="one">%d Zeile konnte nicht verarbeitet werden.</item>
         <item quantity="other">%d Zeilen konnten nicht verarbeitet werden.</item>
     </plurals>
-    <string name="confirm_process_file_message">Sind Sie sicher, dass Sie die Preise für \'%1$s\' von \'%2$s\' importieren möchten? Neue Preise können sich auf bestehende gleichwertige Beträge auswirken.</string>
     <string name="category_type_main">Hauptkategorie</string>
     <string name="category_type_sub">Unterkategorie</string>
     <string name="category_description_base">%1$s, Ebene %2$d</string>

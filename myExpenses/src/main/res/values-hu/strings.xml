@@ -149,7 +149,6 @@
     <string name="menu_grouping">Csoportosítás</string>
     <string name="menu_help">Súgó</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Inverz</string>
     <string name="menu_reset">Export és alap állapotra visszaállítás</string>
     <string name="menu_reset_all">Export és teljes reset</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -616,7 +615,6 @@
     <string name="object_sealed">Az objektum egy lezárt számlára utal.</string>
     <string name="content_description_download_exchange_rate">Árfolyam letöltése</string>
     <string name="exchange_rate_not_supported">A konfigurált árfolyamszolgáltató nem biztosítja a(z) %1$s : %2$s árfolyamot. Megpróbálhat másikat kiválasztani a beállításokban.</string>
-    <string name="pref_category_exchange_rates">Átváltási árfolyamok</string>
     <string name="pref_exchange_rate_provider_summary">Válasszon szolgáltatót az árfolyamok letöltéséhez</string>
     <string name="pref_exchange_rate_provider_title">Árfolyamszolgáltató</string>
     <string name="pref_exchange_rates_api_key_summary">Kérjük, regisztráljon egy ingyenes fiókot az %s webhelyen, és adja meg az alkalmazásazonosítóját</string>
@@ -917,9 +915,6 @@
     <string name="mark_as_unreconciled">Megjelölés nem egyeztetettként</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Automatikusan frissítse az egyenértékű összegeket, amikor az árak változnak</string>
     <string name="sort_direction">Rendezési irány</string>
-    <string name="batch_download">Kötött letöltés</string>
-    <string name="warning_batch_download_quota">A %s -ről való köteses letöltés kockázattal jár, hogy lemerül a használati határ.</string>
-    <string name="batch_download_result">%d árakat letöltötték és tárolták az adatbázisban.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Új egyenleg megjelenítése a tranzakció mentése után</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Érvényes adatok találhatók %d vonalon.</item>
@@ -933,7 +928,6 @@
         <item quantity="one">%1$d sor ismeretlen eszközökre utal: %2$s.</item>
         <item quantity="other">%1$d sorok ismeretlen eszközökre utalnak: %2$s.</item>
     </plurals>
-    <string name="confirm_process_file_message">Biztos vagy benne, hogy \'%1$s\' árakat akarsz importálni a \'%2$s\' alól? Az új árak befolyásolhatják a meglévő egyenértékeket.</string>
     <string name="warning_expense_category_credit">Egy jövedelem-tranzakcióhoz költségkategóriát rendelsz. Ennek következtében a tranzakció csökkenti a kiadásaid összegét, és alapértelmezés szerint pirossal jelenik meg.</string>
     <string name="warning_income_category_debit">Jövedelemkategóriát rendelsz egy kiadási tranzakcióhoz. Ennek következtében a tranzakció csökkenti a jövedelmed összegét, és alapértelmezés szerint zölddel jelenik meg.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Dinamikus kamatok minden számlára</string>

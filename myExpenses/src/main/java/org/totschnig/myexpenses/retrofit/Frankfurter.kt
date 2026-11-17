@@ -20,22 +20,9 @@ interface Frankfurter {
         @Query("base") base: String
     ): Result
 
-    @GET("{startDate}..{endDate}")
-    suspend fun getTimeSeries(
-        @Path("startDate") startDate: LocalDate,
-        @Path("endDate") endDate: LocalDate,
-        @Query("symbols") symbols: String,
-        @Query("base") base: String
-    ): TimeSeriesResult
-
     @Keep
     data class Result(
         val date: LocalDate,
         val rates: Map<String, Double>
-    )
-
-    @Keep
-    data class TimeSeriesResult(
-        val rates: Map<LocalDate, Map<String, Double>>
     )
 }

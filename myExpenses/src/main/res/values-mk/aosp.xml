@@ -68,8 +68,6 @@
     <string name="preview">"Преглед"</string>
     <string name="show_password">"Прикажи лозинка"</string>
     <string name="hide_password">"Сокриј ја лозинката"</string>
-    <string name="source">"Извор"</string>
-    <string name="value">Value"</string>
     <string name="done_label">"Готово"</string>
     <string name="action_move_top">"Премести најгоре"</string>
     <string name="action_move_bottom">"Премести најдолу"</string>

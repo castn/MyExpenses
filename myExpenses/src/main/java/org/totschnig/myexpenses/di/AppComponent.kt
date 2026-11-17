@@ -45,7 +45,6 @@ import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.SecurePreferenceDataStore
 import org.totschnig.myexpenses.provider.BaseTransactionProvider
 import org.totschnig.myexpenses.retrofit.ExchangeRateService
-import org.totschnig.myexpenses.service.DailyExchangeRateDownloadService
 import org.totschnig.myexpenses.sync.BackendService
 import org.totschnig.myexpenses.sync.SyncAdapter
 import org.totschnig.myexpenses.sync.SyncBackendProviderFactory
@@ -70,7 +69,6 @@ import org.totschnig.myexpenses.viewmodel.LicenceValidationViewModel
 import org.totschnig.myexpenses.viewmodel.MainViewModel
 import org.totschnig.myexpenses.viewmodel.MyExpensesViewModel
 import org.totschnig.myexpenses.viewmodel.OcrViewModel
-import org.totschnig.myexpenses.viewmodel.PriceHistoryViewModel
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel
 import org.totschnig.myexpenses.viewmodel.RoadmapViewModel
 import org.totschnig.myexpenses.viewmodel.SettingsViewModel
@@ -277,10 +275,6 @@ interface AppComponent {
     fun inject(archiveDialogFragment: ArchiveDialogFragment)
 
     fun inject(budgetListViewModel: BudgetListViewModel)
-
-    fun inject(dailyExchangeRateService: DailyExchangeRateDownloadService)
-
-    fun inject(priceHistoryViewModel: PriceHistoryViewModel)
 
     fun inject(editActivity: EditActivity)
 

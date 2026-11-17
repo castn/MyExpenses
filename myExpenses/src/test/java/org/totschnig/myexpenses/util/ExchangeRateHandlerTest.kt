@@ -205,38 +205,4 @@ class ExchangeRateHandlerTest : BaseTestWithRepository() {
         pin("USD", SERVICE_DEACTIVATED)
         assertThat(handler().relevantSources("USD")).containsExactly(ExchangeRateApi.Frankfurter)
     }
-
-    // Time series
-
-    @Test
-    fun timeSeriesStoresWhatArrivedAndPassesOnTheFailure() = runBlocking {
-        val failure = IOException("Partly failed")
-        val service = mock<ExchangeRateService> {
-            onBlocking {
-                getTimeSeries(any(), anyOrNull(), any(), any(), any(), any(), any())
-            } doReturn (listOf(past to 1.5, past.plusDays(1) to 1.6) to failure)
-        }
-        val skipped = setOf(past.plusDays(2))
-        val (count, exception) = handler(service).loadTimeSeries(
-            ExchangeRateApi.Frankfurter,
-            past,
-            past.plusDays(2),
-            skipped,
-            "USD",
-            "EUR"
-        )
-        assertThat(count).isEqualTo(2)
-        assertThat(exception).isEqualTo(failure)
-        verify(service).getTimeSeries(
-            source = eq(ExchangeRateApi.Frankfurter),
-            apiKey = isNull(),
-            start = eq(past),
-            end = eq(past.plusDays(2)),
-            base = eq("USD"),
-            symbol = eq("EUR"),
-            except = eq(skipped)
-        )
-        val stored = repository.loadPrice(eur, usd, past.plusDays(1), ExchangeRateApi.Frankfurter)
-        assertThat(stored?.toDouble()).isEqualTo(1.6)
-    }
 }

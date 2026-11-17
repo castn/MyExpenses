@@ -77,7 +77,6 @@ import org.totschnig.myexpenses.compose.OverFlowMenu
 import org.totschnig.myexpenses.compose.TEST_TAG_CAB
 import org.totschnig.myexpenses.compose.TEST_TAG_FAB_TRANSACTIONS
 import org.totschnig.myexpenses.compose.TooltipIconButton
-import org.totschnig.myexpenses.compose.accounts.AccountEventHandler
 import org.totschnig.myexpenses.compose.accounts.AccountIndicator
 import org.totschnig.myexpenses.compose.accounts.AccountSummaryV2
 import org.totschnig.myexpenses.compose.calculateOnColor
@@ -127,7 +126,6 @@ fun NextAccountScreen(
     selectedAccountId: Long,
     visibleActionItems: Int,
     onEvent: AppEventHandler,
-    onAccountEvent: AccountEventHandler,
     onPrepareContextMenuItem: (Int) -> Boolean,
     onPrepareMenuItem: (Int) -> Boolean,
     pageContent: @Composable (PageAccount, Boolean) -> Unit,
@@ -264,7 +262,6 @@ fun NextAccountScreen(
                     } else {
                         { onEvent(AppEvent.MenuItemClicked(R.id.NEW_BALANCE_COMMAND)) }
                     },
-                    onAccountEvent = onAccountEvent,
                     modifier = Modifier.padding(horizontal = 16.dp)
                 )
             }
@@ -529,7 +526,6 @@ private fun BalanceHeader(
     onDisplayBalanceTypeChange: ((BalanceType) -> Unit)?,
     onCopyBalance: (String) -> Unit,
     onSetNewBalance: (() -> Unit)?,
-    onAccountEvent: AccountEventHandler,
     modifier: Modifier = Modifier
 ) {
     var isExpanded by rememberSaveable { mutableStateOf(false) }
@@ -605,7 +601,7 @@ private fun BalanceHeader(
                         )
                     }
                     ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
-                        AccountSummaryV2(account, onDisplayBalanceTypeChange, onAccountEvent)
+                        AccountSummaryV2(account, onDisplayBalanceTypeChange)
                     }
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),

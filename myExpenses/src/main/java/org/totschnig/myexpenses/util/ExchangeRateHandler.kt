@@ -90,35 +90,6 @@ class ExchangeRateHandler(
         }
     }
 
-    suspend fun loadTimeSeries(
-        source: ExchangeRateApi,
-        start: LocalDate,
-        end: LocalDate,
-        except: Set<LocalDate>,
-        other: String,
-        base: String,
-    ): Pair<Int, Exception?> = withContext(Dispatchers.IO) {
-        val (list, exception) = exchangeRateService.getTimeSeries(
-            source = source,
-            apiKey = (source as? ExchangeRateApi.SourceWithApiKey)?.requireApiKey(prefHandler),
-            start = start,
-            end = end,
-            except = except,
-            base = other,
-            symbol = base
-        )
-        list.forEach { (date, rate) ->
-            repository.savePrice(
-                currencyContext[base],
-                currencyContext[other],
-                date,
-                source,
-                BigDecimal.valueOf(rate),
-            )
-        }
-        list.size to exception
-    }
-
 }
 
 fun Throwable.transformForUser(context: Context, other: String, base: String) = when (this) {

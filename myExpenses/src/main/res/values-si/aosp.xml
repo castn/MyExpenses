@@ -120,8 +120,6 @@
     <string name="preview">"පූර්ව දර්ශනය"</string>
     <string name="show_password">"මුරපදය පෙන්වන්න"</string>
     <string name="hide_password">"මුරපදය සඟවන්න"</string>
-    <string name="source">"මූලය"</string>
-    <string name="value">Value"</string>
     <string name="done_label">"අවසන්"</string>
     <string name="action_move_top">"ඉහළට ගෙන යන්න"</string>
     <string name="action_move_bottom">"පහළට ගෙන යන්න"</string>

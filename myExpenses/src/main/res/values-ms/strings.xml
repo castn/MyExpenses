@@ -149,7 +149,6 @@
     <string name="menu_grouping">Pengumpulan</string>
     <string name="menu_help">Bantuan</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Songsang</string>
     <string name="menu_reset">Eksport dan tetap semula</string>
     <string name="menu_reset_all">Eksport dan tetap semula semua</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -587,7 +586,6 @@
     <string name="warning_account_for_transaction_is_closed">Sekurang-kurangnya satu transaksi terpilih tidak boleh disunting:</string>
     <string name="object_sealed">Objek-objek merujuk kepada akaun ditutup.</string>
     <string name="content_description_download_exchange_rate">Muat turun kadar pertukaran</string>
-    <string name="pref_category_exchange_rates">Kadar pertukaran</string>
     <string name="pref_exchange_rate_provider_summary">Pilih penyedia untuk memuat turun kadar pertukaran</string>
     <string name="pref_exchange_rate_provider_title">Penyedia Kadar Pertukaran</string>
     <string name="pref_exchange_rates_api_key_summary">Sila daftar satu akaun percuma pada %s dan sediakan ID Apl anda</string>

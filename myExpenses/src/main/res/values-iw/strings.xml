@@ -149,7 +149,6 @@
     <string name="menu_grouping">קיבוץ לקבוצה</string>
     <string name="menu_help">עזרה</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">הפוך</string>
     <string name="menu_reset">יצא ואפס</string>
     <string name="menu_reset_all">יצא ואפס הכול</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -625,7 +624,6 @@
     <string name="object_sealed">אובייקט מתייחס לחשבון סגור.</string>
     <string name="content_description_download_exchange_rate">עדכן שערי חליפין</string>
     <string name="exchange_rate_not_supported">ספק שער החליפין המוגדר אינו מספק את התעריף %1$s:%2$s. אתה יכול לנסות לבחור אחד אחר בהגדרות.</string>
-    <string name="pref_category_exchange_rates">שערי חליפין</string>
     <string name="pref_exchange_rate_provider_summary">בחר ספק כדי להוריד שערי חליפין</string>
     <string name="pref_exchange_rate_provider_title">בחר לספק להוריד שערי חליפין</string>
     <string name="pref_exchange_rates_api_key_summary">אנא הרשמו לחשבון בחינם ב- %s וספקו את מזהה האפליקציה שלכם</string>

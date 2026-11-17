@@ -149,7 +149,6 @@
     <string name="menu_grouping">குழுக்கள்</string>
     <string name="menu_help">உதவி</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">புரட்டு</string>
     <string name="menu_reset">ஏற்றுமதி செய் மற்றும் நிலை கொணர்</string>
     <string name="menu_reset_all">அனைத்தையும் ஏற்றுமதி செய் மற்றும்  நிலை கொணர்</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -614,7 +613,6 @@
     <string name="object_sealed">பொருள் ஒரு மூடப்பட்ட கணக்கைக் குறிக்கிறது.</string>
     <string name="content_description_download_exchange_rate">மாற்று விகிதத்தைப் பதிவிறக்குக</string>
     <string name="exchange_rate_not_supported">கட்டமைக்கப்பட்ட மாற்று விகித வழங்குநர் \"%1$s : %2$s\" விகிதத்தை வழங்கவில்லை. நீங்கள் அமைப்புகளில் வேறு ஒன்றைத் தேர்ந்தெடுத்து முயற்சி செய்யலாம்.</string>
-    <string name="pref_category_exchange_rates">மாற்று விகிதங்கள்</string>
     <string name="pref_exchange_rate_provider_summary">மாற்று விகிதங்களைப் பதிவிறக்க வழங்குநரைத் தேர்ந்தெடுக்கவும்</string>
     <string name="pref_exchange_rate_provider_title">மாற்று விகித வழங்குநர்</string>
     <string name="pref_exchange_rates_api_key_summary">%s இல் இலவச கணக்கைப் பதிவுசெய்து உங்களுடைய பயன்பாட்டு ஐடியை வழங்கவும்</string>
@@ -895,7 +893,6 @@
     <string name="balance_sheet_section_liabilities">கடன்கள்</string>
     <string name="balance_sheet_net_worth">நிகர மதிப்பு</string>
     <string name="sort_direction">திசையை வரிசைப்படுத்துங்கள்</string>
-    <string name="batch_download_result">%d விலைகள் பதிவிறக்கம் செய்யப்பட்டு தரவுத்தளத்தில் சேமிக்கப்பட்டன.</string>
     <string name="filter_dialog_empty">இதுவரை எந்த அளவுகோல்களும் சேர்க்கப்படவில்லை. உங்கள் வினவலை வரையறுக்கவும், உங்கள் முடிவுகளை செம்மைப்படுத்தவும் மேலே உள்ள பொத்தான்களைத் தட்டவும்.</string>
     <string name="initial_value">தொடக்க மதிப்பு</string>
     <string name="current_value">தற்போதைய மதிப்பு</string>
@@ -911,8 +908,6 @@
     <string name="mark_as_cleared">அழிக்கப்பட்டபடி குறி</string>
     <string name="mark_as_unreconciled">சமரசமற்றதாகக் குறிக்கவும்</string>
     <string name="pref_equivalent_amounts_automatic_update_title">விலைகள் மாறும்போது சமமான தொகைகளை தானாகவே புதுப்பிக்கவும்</string>
-    <string name="batch_download">தொகுதி பதிவிறக்கம்</string>
-    <string name="warning_batch_download_quota">%s இலிருந்து தொகுதி பதிவிறக்கம் உங்கள் பயன்பாட்டு வரம்பைக் குறைக்கும் அபாயத்தை ஏற்படுத்துகிறது.</string>
     <string name="pref_account_list_display_configuration_title">கணக்கு பட்டியல்</string>
     <string name="account_type_investment">முதலீடுகள்</string>
     <string name="remap_payee_null">தேர்ந்தெடுக்கப்பட்ட அனைத்து பரிவர்த்தனைகளிலிருந்தும் பணம் செலுத்துபவர்/பணம் பெறுபவர் அகற்றப்படுவார்.</string>
@@ -925,7 +920,6 @@
         <item quantity="one">%d வரியைச் செயலாக்க முடியவில்லை.</item>
         <item quantity="other">%d வரிகளை செயலாக்க முடியவில்லை.</item>
     </plurals>
-    <string name="confirm_process_file_message">\'%2$s\' இலிருந்து \'%1$s\'க்கான விலைகளை நிச்சயமாக இறக்குமதி செய்ய விரும்புகிறீர்களா? புதிய விலைகள் ஏற்கனவே உள்ள சமமான தொகைகளை பாதிக்கலாம்.</string>
     <string name="warning_expense_category_credit">வருமான பரிவர்த்தனைக்கு செலவு வகையை ஒதுக்குகிறீர்கள். இதன் விளைவாக, பரிவர்த்தனை உங்கள் செலவுகளின் தொகையைக் குறைக்கும், மேலும் இயல்பாக சிவப்பு நிறத்தில் காட்டப்படும்.</string>
     <string name="warning_income_category_debit">செலவு பரிவர்த்தனைக்கு வருமான வகையை ஒதுக்குகிறீர்கள். இதன் விளைவாக, பரிவர்த்தனை உங்கள் வருமானத்தின் தொகையைக் குறைக்கும், மேலும் இயல்பாக பச்சை நிறத்தில் காட்டப்படும்.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">அனைத்து கணக்குகளுக்கும் மாறும் விகிதங்கள்</string>

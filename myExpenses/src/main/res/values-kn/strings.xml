@@ -149,7 +149,6 @@
     <string name="menu_grouping">ಗುಂಪುಗಾರಿಕೆ</string>
     <string name="menu_help">ಸಹಾಯ</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">ತಲೆಕೆಳಗು</string>
     <string name="menu_reset">ರಫ್ತು ಮತ್ತು ಮರುಹೊಂದಿಸಿ</string>
     <string name="menu_reset_all">ಎಲ್ಲವನ್ನೂ ರಫ್ತು ಮಾಡಿ ಮತ್ತು ಮರುಹೊಂದಿಸಿ</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -612,7 +611,6 @@
     <string name="object_sealed">ವಸ್ತು ಮುಚ್ಚಿದ ಖಾತೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ.</string>
     <string name="content_description_download_exchange_rate">ವಿನಿಮಯ ದರವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
     <string name="exchange_rate_not_supported">ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ವಿನಿಮಯ ದರ ಒದಗಿಸುವವರು %1$s: %2$s ದರವನ್ನು ಒದಗಿಸುವುದಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಬೇರೆಯದನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಬಹುದು.</string>
-    <string name="pref_category_exchange_rates">ವಿನಿಮಯ ದರಗಳು</string>
     <string name="pref_exchange_rate_provider_summary">ವಿನಿಮಯ ದರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಒದಗಿಸುವವರನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="pref_exchange_rate_provider_title">ವಿನಿಮಯ ದರ ಒದಗಿಸುವವರು</string>
     <string name="synchronization_select_folder_dialog_title">ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಹೊಸದನ್ನು ರಚಿಸಿ</string>

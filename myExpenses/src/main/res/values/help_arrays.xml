@@ -280,7 +280,6 @@
     <string-array name="menu_dynamic_exchange_rate_help_text">
         <item>dynamic_exchange_rate_help_text_1</item>
         <item>dynamic_exchange_rate_help_text_2</item>
-        <item>dynamic_exchange_rate_help_text_3</item>
     </string-array>
 
     <string-array name="menu_equivalent_amount_help_text">
@@ -291,7 +290,6 @@
     <string-array name="cab_dynamic_exchange_rate_help_text">
         <item>dynamic_exchange_rate_help_text_1</item>
         <item>dynamic_exchange_rate_help_text_2</item>
-        <item>dynamic_exchange_rate_help_text_3</item>
     </string-array>
 
     <string-array name="AccountEdit_formfields">
@@ -396,13 +394,6 @@
     <string-array name="RoadmapVoteActivity_cabitems">
         <item>learn_more</item>
         <item>set_weight</item>
-    </string-array>
-
-    <string-array name="PriceHistory_cabitems">
-        <item>edit</item>
-        <item>add</item>
-        <item>download</item>
-        <item>delete</item>
     </string-array>
 
     <string-array name="HistoryActivity_menuitems">

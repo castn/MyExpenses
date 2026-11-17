@@ -148,7 +148,6 @@
     <string name="menu_grouping">グループ化</string>
     <string name="menu_help">ヘルプ</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">反転</string>
     <string name="menu_reset">エクスポートおよびリセット</string>
     <string name="menu_reset_all">エクスポートおよびすべてリセット</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -602,7 +601,6 @@
     <string name="object_sealed">オブジェクトが閉じた勘定を参照しています。</string>
     <string name="content_description_download_exchange_rate">為替レートをダウンロード</string>
     <string name="exchange_rate_not_supported">設定された為替レートプロバイダーがレートを提供していません %1$s : %2$s。 設定で別のものを選択してみてください。</string>
-    <string name="pref_category_exchange_rates">為替レート</string>
     <string name="pref_exchange_rate_provider_summary">為替レートをダウンロードするプロバイダーを選択</string>
     <string name="pref_exchange_rate_provider_title">為替レートプロバイダー</string>
     <string name="pref_exchange_rates_api_key_summary">%sで無料アカウントを登録して、アプリIDを入力してください</string>

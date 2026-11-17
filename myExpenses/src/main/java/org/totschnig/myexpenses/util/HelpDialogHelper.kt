@@ -15,7 +15,6 @@ import androidx.core.text.bold
 import androidx.core.text.parseAsHtml
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.CommodityType
-import org.totschnig.myexpenses.retrofit.ExchangeRateApi
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
 import org.totschnig.myexpenses.viewmodel.data.IIconInfo
 
@@ -59,24 +58,6 @@ class HelpDialogHelper(val context: Context, val extra: CharSequence? = null) : 
             "help_ManageStaleImages_info" -> getString(
                 R.string.help_ManageStaleImages_info,
                 "Documents/MyExpenses.Attachments.Archive"
-            )
-
-            "help_PriceHistory_info" -> TextUtils.concat(
-                getString(R.string.help_PriceHistory_info),
-                " ",
-                SpannableStringBuilder().apply {
-                    ExchangeRateApi.values.forEach {
-                        bold { append(it.name.first()) }
-                        append(" ")
-                        append(it.name)
-                        append(", ")
-                    }
-                },
-                "<img src=icon:user> ${getString(R.string.help_user_exchange_rate)}, <img src=ic_calculate> ${
-                    getString(
-                        R.string.help_calculated_exchange_rate
-                    )
-                }".parseAsHtml(HtmlCompat.FROM_HTML_MODE_LEGACY, this@HelpDialogHelper)
             )
 
             "menu_NavigationDrawer_show_equivalent_value_help_text" -> TextUtils.concat(
@@ -172,11 +153,6 @@ class HelpDialogHelper(val context: Context, val extra: CharSequence? = null) : 
                 append(toBold(R.string.income))
                 append(": <a href='https://faq.myexpenses.mobi/category-types'>FAQ</a>")
             }
-
-            "dynamic_exchange_rate_help_text_3" -> getString(
-                R.string.dynamic_exchange_rate_help_text_3,
-                context.localizedQuote(getString(R.string.enable_automatic_daily_exchange_rate_download))
-            )
 
 
             "help_ManageCurrencies_title" -> CommodityType.title(resources)

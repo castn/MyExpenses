@@ -148,7 +148,6 @@
     <string name="menu_forward">ទៅមុខ</string>
     <string name="menu_grouping">ដាក់​ជាក្រុម</string>
     <string name="menu_help">ជំនួយ</string>
-    <string name="menu_invert_transfer">ត្រឡប់មកវិញ</string>
     <string name="menu_reset">ការនាំចេញនិងការកំណត់ឡើងវិញ</string>
     <string name="menu_reset_all">ការនាំចេញនិងការកំណត់ឡើងវិញទាំងអស់</string>
     <string name="menu_reset_plan_instance">សារដើម</string>
@@ -575,7 +574,6 @@
     <string name="object_sealed">វត្ថុយោងទៅកាន់គណនីដែលបានបិទ។</string>
     <string name="content_description_download_exchange_rate">ទាញយកអត្រាប្តូរប្រាក់</string>
     <string name="exchange_rate_not_supported">អ្នកផ្តល់អត្រាប្តូរប្រាក់ដែលបានកំណត់រចនាសម្ព័ន្ធមិនផ្តល់អត្រា %1$s : %2$s ទេ។ អ្នកអាចព្យាយាមជ្រើសរើសអ្នកផ្តល់ផ្សេងទៀតក្នុងការកំណត់។</string>
-    <string name="pref_category_exchange_rates">អត្រាប្តូរប្រាក់</string>
     <string name="pref_exchange_rate_provider_summary">ជ្រើសរើសអ្នកផ្តល់សេវាដើម្បីទាញយកអត្រាប្តូរប្រាក់</string>
     <string name="pref_exchange_rate_provider_title">អ្នកផ្តល់អត្រាប្តូរប្រាក់</string>
     <string name="pref_exchange_rates_api_key_summary">សូមចុះឈ្មោះគណនីឥតគិតថ្លៃនៅលើ %s ហើយផ្តល់លេខសម្គាល់កម្មវិធី (App ID) របស់អ្នក</string>
@@ -814,9 +812,6 @@
     <string name="mark_as_unreconciled">គូសចំណាំថាមិនស្រុះស្រួល</string>
     <string name="pref_equivalent_amounts_automatic_update_title">ធ្វើបច្ចុប្បន្នភាពចំនួនទឹកប្រាក់ស្មើដោយស្វ័យប្រវត្តិនៅពេលតម្លៃផ្លាស់ប្តូរ</string>
     <string name="sort_direction">ទិសដៅតម្រៀប</string>
-    <string name="batch_download">ការទាញយកជាក្រុម</string>
-    <string name="warning_batch_download_quota">ការទាញយកជាក្រុមពី %s ប្រឈមនឹងហានិភ័យនៃការប្រើប្រាស់អស់ដែនកំណត់ប្រើប្រាស់របស់អ្នក។</string>
-    <string name="batch_download_result">តម្លៃ %d ត្រូវបានទាញយក និងរក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ។</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">បង្ហាញសមតុល្យថ្មីបន្ទាប់ពីប្រតិបត្តិការត្រូវបានរក្សាទុក</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">រកឃើញទិន្នន័យត្រឹមត្រូវនៅលើជួរ %d។</item>
@@ -827,7 +822,6 @@
     <plurals name="import_trades_missing_assets_message">
         <item quantity="other">ជួរ %1$d យោងទៅកាន់ទ្រព្យសកម្មដែលមិនស្គាល់៖ %2$s។</item>
     </plurals>
-    <string name="confirm_process_file_message">តើអ្នកពិតជាចង់នាំចូលតម្លៃសម្រាប់ \'%1$s\' ពី \'%2$s\' ឬ? តម្លៃថ្មីអាចប៉ះពាល់ដល់ចំនួនទឹកប្រាក់ស្មើដែលមានស្រាប់។</string>
     <string name="warning_expense_category_credit">អ្នកកំពុងចាត់ចែងចំណាត់ថ្នាក់ចំណាយទៅឱ្យប្រតិបត្តិការចំណូល។ ជាលទ្ធផល ប្រតិបត្តិការនឹងកាត់បន្ថយសរុបនៃចំណាយរបស់អ្នក ហើយតាមលំនាំដើមនឹងត្រូវបង្ហាញជាពណ៌ក្រហម។</string>
     <string name="warning_income_category_debit">អ្នកកំពុងចាត់ចែងចំណាត់ថ្នាក់ចំណូលទៅឱ្យប្រតិបត្តិការចំណាយ។ ជាលទ្ធផល ប្រតិបត្តិការនឹងកាត់បន្ថយសរុបនៃចំណូលរបស់អ្នក ហើយតាមលំនាំដើមនឹងត្រូវបង្ហាញជាពណ៌បៃតង។</string>
     <string name="pref_dynamic_exchange_rates_dynamic">អត្រាថាមវន្តសម្រាប់គណនីទាំងអស់</string>

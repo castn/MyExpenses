@@ -149,7 +149,6 @@
     <string name="menu_grouping">Raggruppamento</string>
     <string name="menu_help">Aiuto</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Inverti</string>
     <string name="menu_reset">Esporta e reinizializza</string>
     <string name="menu_reset_all">Esporta e reinizializza tutti</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -618,7 +617,6 @@
     <string name="object_sealed">L\'oggetto fa riferimento ad un account chiuso.</string>
     <string name="content_description_download_exchange_rate">Scarica il tasso di cambio</string>
     <string name="exchange_rate_not_supported">Il fornitore dei tassi di cambio selezionato non fornisce il tasso %1$s: %2$s. Puoi provare a selezionarne uno diverso dalle impostazioni.</string>
-    <string name="pref_category_exchange_rates">Tassi di cambio</string>
     <string name="pref_exchange_rate_provider_summary">Seleziona il fornitore da cui scaricare i tassi di cambio</string>
     <string name="pref_exchange_rate_provider_title">Fornitore dei Tassi di Cambio</string>
     <string name="pref_exchange_rates_api_key_summary">Registra un account gratuito su %s e riporta qui il tuo App ID</string>
@@ -914,9 +912,6 @@
     <string name="balance_sheet_net_worth">Patrimonio netto</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Aggiorna automaticamente gli importi equivalenti quando i prezzi cambiano</string>
     <string name="sort_direction">Direzione di ordinamento</string>
-    <string name="warning_batch_download_quota">Il download in blocco da %s comporta il rischio di esaurire il limite di utilizzo.</string>
-    <string name="batch_download">Download in blocco</string>
-    <string name="batch_download_result">%d prezzi sono stati scaricati e memorizzati nel database.</string>
     <string name="mark_as_cleared">Contrassegna come liquidato</string>
     <string name="mark_as_unreconciled">Contrassegna come non riconciliato</string>
     <string name="pref_account_list_display_configuration_title">Elenco dei conti</string>
@@ -932,7 +927,6 @@
         <item quantity="many">%d righe non possono essere elaborate.</item>
         <item quantity="other">%d righe non possono essere elaborate.</item>
     </plurals>
-    <string name="confirm_process_file_message">Vuoi davvero importare i prezzi per \'%1$s\' da \'%2$s\'? I nuovi prezzi potrebbero influire sugli importi equivalenti esistenti.</string>
     <string name="warning_expense_category_credit">Si sta assegnando una categoria di spesa a una transazione di reddito. Di conseguenza, la transazione ridurrà la somma delle tue spese e per impostazione predefinita verrà mostrata in rosso.</string>
     <string name="warning_income_category_debit">Si sta assegnando una categoria di reddito a una transazione di spesa. Di conseguenza, la transazione ridurrà la somma del tuo reddito e, per impostazione predefinita, verrà mostrata in verde.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Tariffe dinamiche per tutti i conti</string>

@@ -149,7 +149,6 @@
     <string name="menu_grouping">Regroupement</string>
     <string name="menu_help">Aide</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Inverser</string>
     <string name="menu_reset">Exporter et réinitialiser</string>
     <string name="menu_reset_all">Exporter et réinitialiser tous</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -623,7 +622,6 @@
     <string name="object_sealed">L\'objet fait référence à un compte fermé.</string>
     <string name="content_description_download_exchange_rate">Télécharger le taux de change</string>
     <string name="exchange_rate_not_supported">Le fournisseur de taux de change configuré ne fournit pas le taux %1$s : %2$s. Vous pouvez essayer d\'en sélectionner un autre dans les paramètres.</string>
-    <string name="pref_category_exchange_rates">Taux de change</string>
     <string name="pref_exchange_rate_provider_summary">Sélectionner un fournisseur pour télécharger les taux de change</string>
     <string name="pref_exchange_rate_provider_title">Fournisseur de taux de change</string>
     <string name="pref_exchange_rates_api_key_summary">Veuillez créer un compte gratuit sur %s et fournir votre App ID</string>
@@ -923,9 +921,6 @@
     <string name="mark_as_cleared">Pointer</string>
     <string name="mark_as_unreconciled">Marquer comme non rapproché</string>
     <string name="sort_direction">Direction de tri</string>
-    <string name="batch_download">Téléchargement par lots</string>
-    <string name="warning_batch_download_quota">Le téléchargement par lots à partir de %s risque d’épuiser votre limite d’utilisation.</string>
-    <string name="batch_download_result">%d prix ont été téléchargés et stockés dans la base de données.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Afficher le nouveau solde après l\'enregistrement de l\'opération</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Données valides trouvées sur %d ligne.</item>
@@ -937,7 +932,6 @@
         <item quantity="many">%d lignes n’ont pas pu être traitées.</item>
         <item quantity="other">%d lignes n’ont pas pu être traitées.</item>
     </plurals>
-    <string name="confirm_process_file_message">Voulez-vous vraiment importer les prix de « %1$s » depuis « %2$s » ? Les nouveaux prix peuvent affecter les montants équivalents existants.</string>
     <string name="category_type_main">Catégorie principale</string>
     <string name="category_type_sub">Sous-catégorie</string>
     <string name="category_description_base">%1$s, niveau %2$d</string>

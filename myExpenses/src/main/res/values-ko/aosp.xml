@@ -133,8 +133,6 @@
     <string name="preview">"미리보기"</string>
     <string name="show_password">"비밀번호 표시"</string>
     <string name="hide_password">"비밀번호 숨김"</string>
-    <string name="source">"출처"</string>
-    <string name="value">"값"</string>
     <string name="done_label">"완료"</string>
     <string name="action_move_top">"맨 위로 이동"</string>
     <string name="action_move_bottom">"맨 아래로 이동"</string>

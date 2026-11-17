@@ -34,7 +34,6 @@
     <item name="GROUPING_COMMAND" type="id" />
     <item name="HANDLE_RESTORE_ON_INSTALL_COMMAND" type="id" />
     <item name="HELP_COMMAND" type="id" />
-    <item name="INVERT_COMMAND" type="id" />
     <item name="MANAGE_TEMPLATES_COMMAND" type="id" />
     <item name="MORE_ACTIONS_DIALOG" type="id" />
     <item name="MORE_INFO_DIALOG" type="id" />
@@ -213,7 +212,6 @@
     <item name="GROUPING_BUDGETS_ACCOUNT_COMMAND" type="id" />
     <item name="SORT_DEBT_SUM_COMMAND" type="id" />
     <item name="DYNAMIC_EXCHANGE_RATE_COMMAND" type="id" />
-    <item name="SELECT_SOURCE_MENU_ID" type="id" />
     <item name="FRANKFURTER_ID" type="id" />
     <item name="COIN_API_ID" type="id" />
     <item name="OPENEXCHANGERATES_ID" type="id" />
@@ -221,8 +219,6 @@
     <item name="BALANCE_SHEET_COMMAND" type="id" />
     <item name="SORT_ASCENDING_COMMAND" type="id" />
     <item name="SORT_DESCENDING_COMMAND" type="id" />
-    <item name="BATCH_DOWNLOAD_COMMAND" type="id" />
-    <item name="IMPORT_COMMAND_DO" type="id" />
     <item name="MANAGE_ACCOUNT_TYPES_COMMAND" type="id" />
     <item name="CLEANUP_COMMAND" type="id" />
     <item name="CLEANUP_COMMAND_DO" type="id" />

@@ -253,7 +253,6 @@ class HelpDialogFragment : DialogViewBinding<HelpDialogBinding>() {
             "ManageCategories_select_filter_cabitems",
             "MyExpenses_cabitems",
             "RoadmapVoteActivity_cabitems",
-            "PriceHistory_cabitems",
             "MainActivity_accounts_cabitems"
         )
 

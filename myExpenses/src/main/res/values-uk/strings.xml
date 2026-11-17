@@ -147,7 +147,6 @@
     <string name="menu_grouping">Групування</string>
     <string name="menu_help">Допомога</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Інвертувати</string>
     <string name="menu_reset">Експортувати та скинути</string>
     <string name="menu_reset_all">Експортувати та скинути все</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -610,7 +609,6 @@
     <string name="joining_or">або</string>
     <!-- Action of closing an account. A closed account does not allow any modifications on its data. -->
     <string name="menu_close">Закрити</string>
-    <string name="pref_category_exchange_rates">Курси валют</string>
     <string name="pref_exchange_rate_provider_summary">Вибрати постачальника курсів валют для завантаження</string>
     <string name="pref_exchange_rate_provider_title">Постачальник курсів валют</string>
     <string name="pref_exchange_rates_api_key_summary">Будь ласка, зареєструйте безкоштовний обліковий запис у сервісі %s та введіть ваш App ID</string>
@@ -902,9 +900,6 @@
     <string name="mark_as_unreconciled">Позначити як неузгоджену</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Автоматично оновлювати еквівалентні суми у разі зміни цін</string>
     <string name="sort_direction">Напрямок сортування</string>
-    <string name="batch_download">Пакетне завантаження</string>
-    <string name="warning_batch_download_quota">Пакетне завантаження з %s несе ризик вичерпання ліміту використання.</string>
-    <string name="batch_download_result">Завантажено та збережено в базі даних ціни: %d.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Показувати новий баланс після збереження транзакції</string>
     <string name="recalculate_equivalent_amounts_warning">Еквівалентні суми буде оновлено, якщо доступні збережені курси валют.</string>
     <string name="category_type_main">Головна категорія</string>
@@ -936,7 +931,6 @@
         <item quantity="many">%1$d рядків посилаються на невідомі активи: %2$s.</item>
         <item quantity="other">%1$d рядків посилаються на невідомі активи: %2$s.</item>
     </plurals>
-    <string name="confirm_process_file_message">Ви дійсно бажаєте імпортувати ціни для «%1$s» із «%2$s»? Нові ціни можуть вплинути на наявні еквівалентні суми.</string>
     <string name="warning_expense_category_credit">Ви призначаєте категорію витрат до транзакції доходу. Як наслідок, транзакція зменшить суму ваших витрат і за замовчуванням буде відображатися червоним кольором.</string>
     <string name="warning_income_category_debit">Ви призначаєте категорію доходу витратній транзакції. Як наслідок, транзакція зменшить суму вашого доходу та за замовчуванням відображатиметься зеленим кольором.</string>
     <string name="menu_account_flags">Прапорці</string>

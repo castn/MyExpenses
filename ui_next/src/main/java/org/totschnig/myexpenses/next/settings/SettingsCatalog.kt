@@ -8,7 +8,6 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.PrefKey.ACCOUNT_LIST_DISPLAY_CONFIGURATION
 import org.totschnig.myexpenses.preference.PrefKey.APP_DIR
 import org.totschnig.myexpenses.preference.PrefKey.ATTACHMENT_MIME_TYPES
-import org.totschnig.myexpenses.preference.PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD
 import org.totschnig.myexpenses.preference.PrefKey.AUTO_BACKUP
 import org.totschnig.myexpenses.preference.PrefKey.AUTO_BACKUP_CLOUD
 import org.totschnig.myexpenses.preference.PrefKey.AUTO_BACKUP_CLOUD_SETUP
@@ -351,7 +350,6 @@ object SettingsCatalog {
                     add(SettingKind.MULTI_CHOICE, SettingKey.Pref(EXCHANGE_RATE_PROVIDER))
                     text(OPEN_EXCHANGE_RATES_APP_ID)
                     text(COIN_API_API_KEY)
-                    switch(AUTOMATIC_EXCHANGE_RATE_DOWNLOAD)
                     switch(EQUIVALENT_AMOUNTS_AUTOMATIC_UPDATE)
                     add(SettingKind.CHOICE, SettingKey.Plain("dynamic_exchange_rates_default"))
                 }

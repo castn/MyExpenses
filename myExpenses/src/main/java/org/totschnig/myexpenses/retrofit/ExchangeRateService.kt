@@ -36,8 +36,6 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
 
     open val limitToOneRequestPerDay: Boolean = false
 
-    open val hasTimeSeriesRequest: Boolean = true
-
     fun convertError(e: HttpException) = e.response()?.errorBody()?.let { body ->
         extractError(body)?.let { IOException(it) }
     } ?: e
@@ -143,7 +141,6 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
         id = R.id.OPENEXCHANGERATES_ID,
         name = "OPENEXCHANGERATES"
     ) {
-        override val hasTimeSeriesRequest = false
         override fun extractError(body: ResponseBody): String? = extractJsonError(body, "description")
     }
 
@@ -165,58 +162,6 @@ class ExchangeRateService(
     private val openExchangeRates: OpenExchangeRates,
     private val coinApi: CoinApi,
 ) {
-
-    /**
-     * Load the values of 1 unit of each symbol expressed in base
-     */
-    suspend fun getLatest(
-        source: ExchangeRateApi,
-        apiKey: String?,
-        base: String,
-        symbols: List<String>,
-    ): Pair<LocalDate, List<Double>> = try {
-        if (!source.isSupported(base, *symbols.toTypedArray())) {
-            throw UnsupportedOperationException()
-        }
-        val symbolsArg = symbols.joinToString(",")
-        when (source) {
-            ExchangeRateApi.Frankfurter -> {
-                val result = frankfurter.getLatest(symbolsArg, base)
-                result.date to symbols.map { symbol ->
-                    1.0 / (result.rates[symbol]
-                        ?: throw IOException("Unable to retrieve data for $symbol"))
-                }
-            }
-
-            ExchangeRateApi.CoinApi -> {
-                requireNotNull(apiKey)
-                val resultList = coinApi.getAllCurrent(base, symbolsArg, apiKey).rates
-                LocalDate.now() to symbols.map { symbol ->
-                    val result = resultList.find { it.assetIdQuote == symbol }
-                        ?: throw IOException("Unable to retrieve data for $symbol")
-                    //We ignore the time returned as part of the response, since it might relate to a different
-                    //day then the requested one (due to time zone difference)
-                    result.rate
-                }
-            }
-
-            ExchangeRateApi.OpenExchangeRates -> {
-                requireNotNull(apiKey)
-                val result =
-                    openExchangeRates.getLatest("$symbolsArg,$base", apiKey)
-                val baseRate =
-                    result.rates[base] ?: throw IOException("Unable to retrieve data")
-                LocalDate.now() to symbols.map { symbol ->
-                    //We ignore the time returned as part of the response, since it might relate to a different
-                    //day then the requested one (due to time zone difference)
-                    baseRate / (result.rates[symbol]
-                        ?: throw IOException("Unable to retrieve data $symbol"))
-                }
-            }
-        }
-    } catch (e: HttpException) {
-        throw source.convertError(e)
-    }
 
     /**
      * Load the value of 1 unit of base currency expressed in symbol
@@ -274,72 +219,4 @@ class ExchangeRateService(
     } catch (e: HttpException) {
         throw source.convertError(e)
     }
-
-    /**
-     * Load the value of 1 unit of base currency expressed in symbol for each date in the range
-     */
-    suspend fun getTimeSeries(
-        source: ExchangeRateApi,
-        apiKey: String?,
-        start: LocalDate,
-        end: LocalDate,
-        base: String,
-        symbol: String,
-        except: Collection<LocalDate> = emptySet(),
-    ): Pair<List<Pair<LocalDate, Double>>, Exception?> = try {
-        require(start <= end)
-        if (!source.isSupported(symbol, base)) {
-            throw UnsupportedOperationException()
-        }
-        when (source) {
-            ExchangeRateApi.Frankfurter -> {
-                val result: Frankfurter.TimeSeriesResult = frankfurter.getTimeSeries(start, end, symbol, base)
-                result.rates.map { (date, rates) ->
-                    date to (rates[symbol]
-                        ?: throw IOException("Unable to retrieve data for $symbol")
-                    )
-                } to null
-            }
-
-            ExchangeRateApi.OpenExchangeRates -> {
-                requireNotNull(apiKey)
-
-                val result = mutableMapOf<LocalDate, Double>()
-                var exception: Exception? = null
-                getDatesBetween(start, end, except).forEach { date ->
-                    try {
-                        result += getRate(source, apiKey, date, base, symbol)
-                    } catch (e: Exception) {
-                        exception = e
-                        return@forEach
-                    }
-                }
-                result.toList() to exception
-            }
-
-            ExchangeRateApi.CoinApi -> {
-                requireNotNull(apiKey)
-                val timeStart = "${start}T00:00:00"
-                val timeEnd = "${end}T23:59:59"
-                coinApi.getHistory(base, symbol, timeStart, timeEnd, apiKey).map { (date, rate) ->
-                    date.toLocalDate() to rate
-                } to null
-            }
-        }
-    } catch (e: HttpException) {
-        throw source.convertError(e)
-    }
-}
-
-// Helper function to get all dates in a range (inclusive)
-fun getDatesBetween(startDate: LocalDate, endDate: LocalDate, except: Collection<LocalDate>): List<LocalDate> {
-    val dates = mutableListOf<LocalDate>()
-    var currentDate = startDate
-    while (!currentDate.isAfter(endDate)) {
-        if (currentDate !in except) {
-            dates.add(currentDate)
-        }
-        currentDate = currentDate.plusDays(1)
-    }
-    return dates
 }

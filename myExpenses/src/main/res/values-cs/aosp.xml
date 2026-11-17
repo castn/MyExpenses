@@ -140,8 +140,6 @@
     <string name="preview">"Náhled"</string>
     <string name="show_password">"Zobrazovat heslo"</string>
     <string name="hide_password">"Skrýt heslo"</string>
-    <string name="source">"Zdroj"</string>
-    <string name="value">"Hodnota"</string>
     <string name="done_label">"Hotovo"</string>
     <string name="action_move_top">"Přesunout na začátek"</string>
     <string name="action_move_bottom">"Přesunout na konec"</string>

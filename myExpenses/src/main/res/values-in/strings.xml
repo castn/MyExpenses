@@ -218,7 +218,6 @@
     <string name="menu_forward">Maju</string>
     <string name="menu_grouping">Pengelompokan</string>
     <string name="menu_help">Bantuan</string>
-    <string name="menu_invert_transfer">Balikkan</string>
     <string name="menu_reset">Ekspor dan reset</string>
     <string name="menu_reset_all">Ekspor dan reset semua</string>
     <string name="menu_reset_plan_instance">Reset</string>
@@ -609,7 +608,6 @@
     <string name="object_sealed">Objek merujuk ke akun yang ditutup.</string>
     <string name="content_description_download_exchange_rate">Unduh nilai tukar</string>
     <string name="exchange_rate_not_supported">Penyedia nilai tukar yang dikonfigurasi tidak menyediakan kurs %1$s : %2$s. Anda dapat mencoba memilih penyedia lain di pengaturan.</string>
-    <string name="pref_category_exchange_rates">Nilai tukar</string>
     <string name="pref_exchange_rate_provider_summary">Pilih penyedia untuk mengunduh nilai tukar</string>
     <string name="pref_exchange_rate_provider_title">Penyedia Nilai Tukar</string>
     <string name="pref_exchange_rates_api_key_summary">Harap daftarkan akun gratis di %s dan berikan App ID Anda</string>
@@ -796,9 +794,6 @@
     <string name="mark_as_unreconciled">Tandai sebagai belum direkonsiliasi</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Perbarui jumlah setara secara otomatis saat harga berubah</string>
     <string name="sort_direction">Arah pengurutan</string>
-    <string name="batch_download">Unduh massal</string>
-    <string name="warning_batch_download_quota">Unduhan massal dari %s menimbulkan risiko menghabiskan batas penggunaan Anda.</string>
-    <string name="batch_download_result">%d harga berhasil diunduh dan disimpan ke database.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Tampilkan saldo baru setelah transaksi disimpan</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">Data valid ditemukan pada %d baris.</item>
@@ -806,7 +801,6 @@
     <plurals name="import_prices_failure_message">
         <item quantity="other">%d baris tidak dapat diproses.</item>
     </plurals>
-    <string name="confirm_process_file_message">Apakah Anda yakin ingin mengimpor harga untuk \'%1$s\' dari \'%2$s\'? Harga baru dapat memengaruhi jumlah setara yang sudah ada.</string>
     <string name="warning_expense_category_credit">Anda menetapkan kategori pengeluaran ke transaksi pemasukan. Akibatnya, transaksi ini akan mengurangi jumlah pengeluaran Anda, dan secara bawaan akan ditampilkan dalam warna merah.</string>
     <string name="warning_income_category_debit">Anda menetapkan kategori pemasukan ke transaksi pengeluaran. Akibatnya, transaksi ini akan mengurangi jumlah pemasukan Anda, dan secara bawaan akan ditampilkan dalam warna hijau.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Kurs dinamis untuk semua akun</string>

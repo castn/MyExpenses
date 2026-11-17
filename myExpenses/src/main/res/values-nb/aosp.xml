@@ -80,8 +80,6 @@
     <string name="preview">"Forhåndsvisning"</string>
     <string name="show_password">"Vis passord"</string>
     <string name="hide_password">"Skjul passordet"</string>
-    <string name="source">"Kilde"</string>
-    <string name="value">"Verdi"</string>
     <string name="done_label">"Ferdig"</string>
     <string name="action_move_top">"Flytt til toppen"</string>
     <string name="action_move_bottom">"Flytt nederst"</string>

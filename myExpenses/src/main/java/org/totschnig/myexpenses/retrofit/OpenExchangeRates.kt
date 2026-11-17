@@ -20,20 +20,6 @@ interface OpenExchangeRates {
         @Query("app_id") appId: String
     ): Result
 
-    //Not available in free plan
-/*    @GET("api/time-series.json")
-    suspend fun getTimeSeries(
-        @Query("app_id") apiKey: String,
-        @Query("start") startDate: LocalDate,
-        @Query("end") endDate: LocalDate,
-        @Query("symbols") symbols: String
-    ): TimeSeriesResult*/
-
     @Keep
     data class Result(val rates: Map<String, Double>, val timestamp: Long)
-
-/*    @Keep
-    data class TimeSeriesResult(
-        val rates: Map<LocalDate, Map<String, Double>>
-    )*/
 }

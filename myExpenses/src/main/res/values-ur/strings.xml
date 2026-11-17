@@ -128,7 +128,6 @@
     <string name="menu_edit_account">اکاؤنٹ میں ترمیم کریں</string>
     <string name="menu_edit_cat">زمرہ میں ترمیم کریں</string>
     <string name="menu_edit_method">ادائیگی کے طریقہ کار میں ترمیم کریں</string>
-    <string name="menu_invert_transfer">الٹا</string>
     <string name="menu_reset">ایکسپورٹ اور ری سیٹ کریں</string>
     <string name="menu_reset_all">سب کو ایکسپورٹ اور ری سیٹ کریں</string>
     <string name="menu_reset_plan_instance">دوبارہ ترتیب دیں</string>
@@ -443,7 +442,6 @@
     <string name="roadmap_vote">روڈ میپ ووٹ</string>
     <string name="object_sealed">آبجیکٹ سے مراد بند اکاؤنٹ ہے.</string>
     <string name="content_description_download_exchange_rate">تبادلے کی شرح ڈاؤن لوڈ کریں</string>
-    <string name="pref_category_exchange_rates">شرح مبادلہ</string>
     <string name="pref_exchange_rate_provider_summary">ایکسچینج ریٹ ڈاؤن لوڈ کرنے کے لیے فراہم کنندہ کو منتخب کریں</string>
     <string name="pref_exchange_rate_provider_title">ایکسچینج ریٹ فراہم کرنے والا</string>
     <string name="pref_exchange_rates_api_key_summary">براہ کرم %s پر ایک مفت اکاؤنٹ رجسٹر کریں اور اپنی App ID فراہم کریں</string>

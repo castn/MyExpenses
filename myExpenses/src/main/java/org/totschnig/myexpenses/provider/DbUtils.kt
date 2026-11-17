@@ -25,7 +25,6 @@ import org.totschnig.myexpenses.db2.FLAG_TRANSFER
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.service.AutoBackupWorker
-import org.totschnig.myexpenses.service.DailyExchangeRateDownloadService
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import java.io.File
 import java.util.Locale
@@ -34,7 +33,6 @@ object DbUtils {
     fun restore(app: MyApplication, backupFile: File, encrypt: Boolean): Boolean {
         val result = try {
             AutoBackupWorker.cancel(app)
-            DailyExchangeRateDownloadService.cancel(app)
             if (backupFile.exists()) {
                 val client =
                     app.contentResolver.acquireContentProviderClient(TransactionProvider.AUTHORITY)!!
@@ -48,7 +46,6 @@ object DbUtils {
         }
         val prefHandler = app.appComponent.prefHandler()
         AutoBackupWorker.enqueueOrCancel(app, prefHandler)
-        DailyExchangeRateDownloadService.enqueueOrCancel(app, prefHandler)
         return result
     }
 

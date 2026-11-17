@@ -131,7 +131,6 @@
     <string name="menu_grouping">Gruppering</string>
     <string name="menu_help">Hjælp</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Inverter</string>
     <string name="menu_reset">Eksportér og nulstil</string>
     <string name="menu_reset_all">Eksportér og nulstil alt</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -585,7 +584,6 @@
     <string name="unmapped_filter_only_single">\'Ikke tilknyttet\'-filteret kan ikke inkluderes i flervalg</string>
     <string name="pref_ocr_date_formats_title">Datoformater</string>
     <string name="input_label_passphrase">Adgangssætning</string>
-    <string name="pref_category_exchange_rates">Valutakurser</string>
     <string name="budget_filter_all_categories">Alle kategorier</string>
     <string name="button_label_clone_and_remap">Klon og omlæg</string>
     <string name="language_download_requested">Oversættelser til sprog %s er anmodet om fra Play Butik</string>
@@ -847,7 +845,6 @@
     <string name="mark_as_unreconciled">Markér som ikke afstemt</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Opdater automatisk de tilsvarende beløb, når priserne ændres</string>
     <string name="sort_direction">Sorteringsretning</string>
-    <string name="batch_download_result">%d priser blev hentet og gemt i databasen.</string>
     <string name="pref_account_list_display_configuration_title">Kontoliste</string>
     <string name="menu_templates">Skabeloner</string>
     <string name="rounding">Afrunding</string>

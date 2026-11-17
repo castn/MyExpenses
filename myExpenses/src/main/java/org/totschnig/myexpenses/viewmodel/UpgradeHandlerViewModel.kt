@@ -15,6 +15,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.lifecycle.viewModelScope
+import androidx.work.WorkManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -642,6 +643,10 @@ class UpgradeHandlerViewModel(application: Application) :
                 ) {
                     migrationInfos.add(MigrationInfo(2))
                 }
+
+                // The daily download of prices is gone, its periodic work must not stay scheduled
+                val workManager = WorkManager.getInstance(getApplication())
+                workManager.cancelUniqueWork("DailyExchangeRateService")
 
                 prefHandler.putInt(PrefKey.CURRENT_VERSION, toVersion)
                 _upgradeInfo.update {

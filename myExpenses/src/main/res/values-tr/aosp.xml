@@ -136,8 +136,6 @@
     <string name="preview">"Önizle"</string>
     <string name="show_password">"Şifreyi göster"</string>
     <string name="hide_password">"Şifreyi gizle"</string>
-    <string name="source">"Kaynak"</string>
-    <string name="value">"Değer"</string>
     <string name="done_label">"Bitti"</string>
     <string name="action_move_top">"En üste taşı"</string>
     <string name="action_move_bottom">"En alta taşı"</string>

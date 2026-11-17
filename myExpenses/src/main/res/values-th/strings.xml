@@ -132,7 +132,6 @@
     <string name="menu_edit_split_part_transfer">แก้ไขส่วนการแบ่งการโอน</string>
     <string name="menu_grouping">การจัดกลุ่ม</string>
     <string name="menu_help">ช่วยเหลือ</string>
-    <string name="menu_invert_transfer">สลับกลับ</string>
     <string name="menu_edit_transfer">แก้ไขการโอน</string>
     <string name="menu_reset">ส่งออกและรีเซ็ต</string>
     <string name="menu_reset_all">ส่งออกและรีเซ็ตทั้งหมด</string>
@@ -573,7 +572,6 @@
     <string name="content_description_dates_are_linked">วันที่บันทึกและวันที่มูลค่าถูกอัปเดตร่วมกัน</string>
     <string name="roadmap_vote">โหวตแผนงาน</string>
     <string name="pref_exchange_rate_provider_summary">เลือกผู้ให้บริการเพื่อดาวน์โหลดอัตราแลกเปลี่ยน</string>
-    <string name="pref_category_exchange_rates">อัตราแลกเปลี่ยน</string>
     <string name="pref_exchange_rate_provider_title">ผู้ให้บริการอัตราแลกเปลี่ยน</string>
     <string name="synchronization_select_folder_dialog_title">เลือกโฟลเดอร์ที่มีอยู่หรือสร้างใหม่</string>
     <string name="menu_create_budget">งบประมาณใหม่</string>
@@ -635,8 +633,6 @@
     <string name="mark_as_unreconciled">ทำเครื่องหมายว่ายังไม่กระทบยอด</string>
     <string name="pref_equivalent_amounts_automatic_update_title">อัพเดตจำนวนที่เท่ากันอัตโนมัติเมื่อราคาเปลี่ยนแปลง</string>
     <string name="sort_direction">เรียงลำดับ</string>
-    <string name="batch_download">ดาวน์โหลดแบบกลุ่ม</string>
-    <string name="batch_download_result">ดาวน์โหลดและเก็บราคา %d รายการในฐานข้อมูล</string>
     <string name="saving_goal_exceeded">คุณเกินเป้าหมายการออมแล้ว</string>
     <string name="credit_limit_available_credit">เครดิตที่ใช้ได้</string>
     <string name="warning_synced_account_cannot_be_closed">บัญชีที่เชื่อมโยงกับแบ็กเอนด์ซิงโครไนซ์ไม่สามารถปิดได้</string>
@@ -745,7 +741,6 @@
     <string name="overage">เกินกำหนด</string>
     <string name="content_description_equivalent_amount">กำหนดมูลค่าของรายการนี้ในสกุลเงินหลักของคุณ แทนที่จะป้อนจำนวนเงิน คุณยังสามารถป้อนอัตราแลกเปลี่ยนสำหรับการคำนวณได้</string>
     <string name="mark_as_cleared">ทำเครื่องหมายว่าชำระแล้ว</string>
-    <string name="warning_batch_download_quota">การดาวน์โหลดแบบกลุ่มจาก %s เสี่ยงต่อการเกินขีดจำกัดการใช้งานของคุณ</string>
     <string name="warning_nested_archives">ไม่รองรับไฟล์เก็บถาวรที่ซ้อนกัน</string>
     <string name="budget_import_cannot_be_imported">งบประมาณต่อไปนี้อ้างอิงถึงบัญชีที่ไม่ได้ซิงโครไนซ์:</string>
     <string name="default_transfer_category">หมวดหมู่เริ่มต้นสำหรับการโอนเงิน</string>

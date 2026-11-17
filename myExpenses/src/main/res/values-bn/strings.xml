@@ -156,7 +156,6 @@
     <string name="menu_grouping">গ্রুপিং</string>
     <string name="menu_help">হেল্প</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">ইনভার্ট</string>
     <string name="menu_reset">এক্সপোর্ট এবং রিসেট</string>
     <string name="menu_reset_all">এক্সপোর্ট এবং সবকিছু রিসেট</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -637,7 +636,6 @@
     <string name="object_sealed">অবজেক্ট একটি বন্ধ অ্যাকাউন্টকে উল্লেখ করে।</string>
     <string name="content_description_download_exchange_rate">এক্সচেঞ্জ রেট ডাউনলোড করুন</string>
     <string name="exchange_rate_not_supported">কনফিগার করা এক্সচেঞ্জ রেট প্রদানকারী %1$s : %2$s হার সরবরাহ করে না। আপনি সেটিংসে একটি ভিন্ন রেট নির্বাচন করতে পারেন।</string>
-    <string name="pref_category_exchange_rates">এক্সচেঞ্জ রেট</string>
     <string name="pref_exchange_rate_provider_summary">এক্সচেঞ্জ রেট ডাউনলোড করার জন্য প্রদানকারী নির্বাচন করুন</string>
     <string name="pref_exchange_rate_provider_title">এক্সচেঞ্জ রেট প্রদানকারী</string>
     <!-- %s is replaced with exchange rate provider URL (openexchangerates.org or coinapi.io) -->

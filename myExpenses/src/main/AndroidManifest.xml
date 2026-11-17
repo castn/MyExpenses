@@ -317,7 +317,6 @@
             android:taskAffinity=""
             android:theme="@style/Translucent" />
 
-        <activity android:name=".activity.PriceHistory" />
 
         <activity
             android:name=".activity.ManageAccountTypes"

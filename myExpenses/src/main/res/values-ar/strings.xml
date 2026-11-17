@@ -149,7 +149,6 @@
     <string name="menu_grouping">تجميع</string>
     <string name="menu_help">مساعدة</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">عكس</string>
     <string name="menu_reset">تصدير وإعادة تعيين</string>
     <string name="menu_reset_all">تصدير وإعادة تعيين الكل</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -649,7 +648,6 @@
     <string name="object_sealed">يشير العنصر إلى حساب مغلق.</string>
     <string name="content_description_download_exchange_rate">تنزيل سعر الصرف</string>
     <string name="exchange_rate_not_supported">لا يوفر مزود سعر الصرف الذي تم تهيئته السعر %1$s : %2$s. يمكنك محاولة تحديد مزود مختلف في الإعدادات.</string>
-    <string name="pref_category_exchange_rates">أسعار الصرف</string>
     <string name="pref_exchange_rate_provider_summary">حدد مزوداً لتنزيل أسعار الصرف</string>
     <string name="pref_exchange_rate_provider_title">مزود سعر الصرف</string>
     <string name="pref_exchange_rates_api_key_summary">يُرجى تسجيل حساب مجاني على %s وتقديم معرف التطبيق الخاص بك</string>
@@ -953,14 +951,10 @@
     <string name="mark_as_unreconciled">تحديد كغير متطابق</string>
     <string name="pref_equivalent_amounts_automatic_update_title">تحديث تلقائي للمبالغ المكافئة عند تغير الأسعار</string>
     <string name="sort_direction">اتجاه الفرز</string>
-    <string name="batch_download">تحميل مكثف</string>
-    <string name="batch_download_result">تم تنزيل %d الأسعار وتخزينها في قاعدة البيانات.</string>
-    <string name="warning_batch_download_quota">ينطوي التنزيل الدفعي من %s على خطر استنفاد حد الاستخدام الخاص بك.</string>
     <string name="pref_account_list_display_configuration_title">قائمة الحسابات</string>
     <string name="account_type_investment">الاستثمارات</string>
     <string name="remap_payee_null">ستتم إزالة الدافع الدافع / المستفيد من جميع المعاملات المحددة.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">إظهار رصيد جديد بعد حفظ المعاملة</string>
-    <string name="confirm_process_file_message">هل أنت متأكد من أنك تريد استيراد أسعار \"%1$s\" من \"%2$s\"؟ قد تؤثر الأسعار الجديدة على المبالغ المعادلة الحالية.</string>
     <string name="warning_expense_category_credit">أنت تقوم بتعيين فئة مصروفات لحركة دخل. نتيجة لذلك ، ستقلل المعاملة من مجموع نفقاتك ، وستظهر افتراضيا باللون الأحمر.</string>
     <string name="warning_income_category_debit">أنت تقوم بتعيين فئة دخل لحركة مصروفات. نتيجة لذلك ، ستقلل المعاملة من مجموع دخلك ، وستظهر افتراضيا باللون الأخضر.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">الأسعار الديناميكية لجميع الحسابات</string>

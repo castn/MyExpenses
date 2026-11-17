@@ -11,13 +11,6 @@ import java.time.ZonedDateTime
 
 interface CoinApi {
 
-    @GET("v1/exchangerate/{base}?invert=true")
-    suspend fun getAllCurrent(
-        @Path("base") base: String,
-        @Query("filter_asset_id") symbols: String,
-        @Header("X-CoinAPI-Key") apiKey: String
-    ): AllCurrentResult
-
     @GET("v1/exchangerate/{base}/{symbol}")
     suspend fun getExchangeRate(
         @Path("base") base: String,
@@ -26,28 +19,10 @@ interface CoinApi {
         @Header("X-CoinAPI-Key") apiKey: String
     ): ExchangeRateResult
 
-    @GET("v1/exchangerate/{base}/{symbol}/history?period_id=1DAY")
-    suspend fun getHistory(
-        @Path("base") base: String,
-        @Path("symbol") symbol: String,
-        @Query("time_start") start: String,
-        @Query("time_end") end: String,
-        @Header("X-CoinAPI-Key") apiKey: String
-    ): List<HistoryResult>
-
-    @Keep
-    data class AllCurrentResult(val rates: List<ExchangeRateResult>)
-
     @Keep
     data class ExchangeRateResult(
         val time: ZonedDateTime,
         val rate: Double,
         @SerializedName("asset_id_quote") val assetIdQuote: String
-    )
-
-    @Keep
-    data class HistoryResult(
-        @SerializedName("time_period_start") val timePeriodStart: ZonedDateTime,
-        @SerializedName("rate_close") val rateClose: Double
     )
 }

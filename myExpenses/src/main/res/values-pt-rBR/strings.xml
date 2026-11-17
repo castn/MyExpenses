@@ -149,7 +149,6 @@
     <string name="menu_grouping">Agrupamento</string>
     <string name="menu_help">Ajuda</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Inverter</string>
     <string name="menu_reset">Exportar e redefinir</string>
     <string name="menu_reset_all">Exportar e redefinir tudo</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -621,7 +620,6 @@
     <string name="object_sealed">O objeto se refere a uma conta encerrada.</string>
     <string name="content_description_download_exchange_rate">Baixar a taxa de câmbio</string>
     <string name="exchange_rate_not_supported">O provedor de taxa de câmbio configurado não fornece a taxa %1$s: %2$s. Você pode tentar selecionar outro provedor nas configurações.</string>
-    <string name="pref_category_exchange_rates">Taxas de câmbio</string>
     <string name="pref_exchange_rate_provider_summary">Selecione o provedor para obter as taxas de câmbio</string>
     <string name="pref_exchange_rate_provider_title">Provedor de taxa de câmbio</string>
     <string name="pref_exchange_rates_api_key_summary">Por favor, registre uma conta gratuita em %s e forneça o ID do seu aplicativo</string>
@@ -921,9 +919,6 @@
     <string name="mark_as_cleared">Marcar como compensada</string>
     <string name="mark_as_unreconciled">Marcar como não conciliada</string>
     <string name="sort_direction">Direção da ordenação</string>
-    <string name="batch_download">Download em lote</string>
-    <string name="warning_batch_download_quota">O download em lote do %s incorre no risco de esgotar seu limite de uso.</string>
-    <string name="batch_download_result">%d preços foram baixados e armazenados no banco de dados.</string>
     <string name="pref_account_list_display_configuration_title">Lista de contas</string>
     <string name="account_type_investment">Investimentos</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostrar novo saldo após a transação ser salva</string>
@@ -938,7 +933,6 @@
         <item quantity="many">Não foi possível processar %d linhas.</item>
         <item quantity="other">Não foi possível processar %d linhas.</item>
     </plurals>
-    <string name="confirm_process_file_message">Você tem certeza que deseja importar preços de \'%1$s\' de \'%2$s\'? Novos preços podem afetar valores equivalentes existentes.</string>
     <string name="warning_expense_category_credit">Você está atribuindo uma categoria de despesa a uma transação de receita. Como consequência, a transação reduzirá a soma das suas despesas e, por padrão, será mostrada em vermelho.</string>
     <string name="warning_income_category_debit">Você está atribuindo uma categoria de receita a uma transação de despesa. Como consequência, a transação reduzirá a soma da sua receita e, por padrão, será mostrada em verde.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Taxas dinâmicas para todas as contas</string>

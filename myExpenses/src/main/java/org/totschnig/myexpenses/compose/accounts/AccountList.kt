@@ -112,25 +112,8 @@ import kotlin.math.absoluteValue
 
 const val SIGMA = "Σ"
 
-sealed class AccountEvent {
-    data object Edit : AccountEvent()
-    data object Delete : AccountEvent()
-    data class SetFlag(val flagId: Long) : AccountEvent()
-    data object ToggleSealed : AccountEvent()
-    data object ToggleExcludeFromTotals : AccountEvent()
-    data object ToggleDynamicExchangeRate : AccountEvent()
-    data class ViewPriceHistory(val commodity: String) : AccountEvent()
-}
-
-interface AccountEventHandler {
-    operator fun invoke(event: AccountEvent, account: FullAccount)
-}
-
 @Composable
-fun PortfolioInventory(
-    portfolio: FullAccount,
-    onAccountEvent: AccountEventHandler,
-) {
+fun PortfolioInventory(portfolio: FullAccount) {
     val fXFormat = remember { DecimalFormat("#.############") }
     val sortedChildren = remember(portfolio.children) {
         portfolio.children.sortedWith(
@@ -149,20 +132,7 @@ fun PortfolioInventory(
             )
 
             val isAsset = asset.currencyUnit != portfolio.currencyUnit
-            Column(
-                horizontalAlignment = Alignment.End,
-                modifier = Modifier
-                    .conditional(isAsset) {
-                        clickable {
-                            onAccountEvent(
-                                AccountEvent.ViewPriceHistory(
-                                    asset.currencyUnit.code
-                                ),
-                                portfolio
-                            )
-                        }
-                    }
-            ) {
+            Column(horizontalAlignment = Alignment.End) {
                 // Corrected Valuation in Portfolio Currency
                 AmountText(
                     amount = asset.equivalentCurrentBalance,
@@ -278,12 +248,11 @@ fun AccountIndicator(
 fun AccountSummaryV2(
     account: BaseAccount,
     onDisplayBalanceTypeChange: ((BalanceType) -> Unit)? = null,
-    onAccountEvent: AccountEventHandler,
 ) {
 
     when (account) {
         is FullAccount -> if (account.isPortfolio)
-            PortfolioInventory(account, onAccountEvent)
+            PortfolioInventory(account)
         else
             AccountSummaryV2(
                 account,

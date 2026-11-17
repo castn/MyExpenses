@@ -46,9 +46,6 @@ import java.util.Optional
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseMyExpenses
-import org.totschnig.myexpenses.activity.PriceHistory
-import org.totschnig.myexpenses.compose.accounts.AccountEvent
-import org.totschnig.myexpenses.compose.accounts.AccountEventHandler
 import org.totschnig.myexpenses.compose.accounts.PortfolioSetupDialog
 import org.totschnig.myexpenses.compose.main.AppEvent
 import org.totschnig.myexpenses.compose.main.AppEventHandler
@@ -77,8 +74,6 @@ import org.totschnig.myexpenses.next.transactions.TransactionActions
 import org.totschnig.myexpenses.next.transactions.TransactionEditing
 import org.totschnig.myexpenses.next.transactions.toShown
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
-import org.totschnig.myexpenses.provider.KEY_COMMODITY
-import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.util.ads.AdHandlerV2
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
@@ -321,36 +316,10 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
             }
         }
 
-        val onAccountEvent = object : AccountEventHandler {
-            override fun invoke(event: AccountEvent, account: FullAccount) {
-                when (event) {
-                    is AccountEvent.Delete -> confirmAccountDelete(account)
-
-                    is AccountEvent.Edit -> editAccount(account)
-
-                    is AccountEvent.SetFlag -> viewModel.setFlag(account.id, event.flagId)
-
-                    is AccountEvent.ToggleDynamicExchangeRate -> toggleDynamicExchangeRate(account)
-
-                    is AccountEvent.ToggleExcludeFromTotals -> toggleExcludeFromTotals(account)
-
-                    is AccountEvent.ToggleSealed -> toggleAccountSealed(account)
-
-                    is AccountEvent.ViewPriceHistory -> startActivity(
-                        Intent(this@MainActivity, PriceHistory::class.java).apply {
-                            putExtra(KEY_COMMODITY, event.commodity)
-                            putExtra(KEY_CURRENCY, account.currencyUnit.code)
-                        }
-                    )
-                }
-            }
-        }
-
         MainScreen(
             accounts = accounts,
             selectedAccountId = selectedAccountIdFromState,
             onAppEvent = onAppEvent,
-            onAccountEvent = onAccountEvent,
             bankIcon = { modifier, id ->
                 banks.value.find { it.id == id }?.let { bank ->
                     bankingFeature.bankIconRenderer?.invoke(modifier, bank)
@@ -431,7 +400,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         accounts: List<FullAccount>,
         selectedAccountId: Long,
         onAppEvent: AppEventHandler,
-        onAccountEvent: AccountEventHandler,
         bankIcon: @Composable (Modifier, Long) -> Unit,
         isNavigationVisible: Boolean
     ) {
@@ -455,7 +423,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                 accounts = accounts,
                 selectedAccountId = selectedAccountId,
                 onAppEvent = onAppEvent,
-                onAccountEvent = onAccountEvent,
                 onPrepareContextMenuItem = ::isContextMenuItemVisible,
                 onPrepareMenuItem = { itemId -> currentAccount.isMenuItemVisible(itemId) },
                 bankIcon = bankIcon,

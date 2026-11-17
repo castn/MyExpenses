@@ -149,7 +149,6 @@
     <string name="menu_grouping">Seskupování</string>
     <string name="menu_help">Nápověda</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Invertovat</string>
     <string name="menu_reset">Exportovat a resetovat</string>
     <string name="menu_reset_all">Exportovat a obnovit vše</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -632,7 +631,6 @@
     <string name="object_sealed">Předmět se vztahuje k uzavřenému účtu.</string>
     <string name="content_description_download_exchange_rate">Stáhnout směnný kurz</string>
     <string name="exchange_rate_not_supported">Konfigurovaný poskytovatel směnného kurzu neposkytuje kurz %1$s : %2$s. Můžete zkusit vybrat v nastavení jiný.</string>
-    <string name="pref_category_exchange_rates">Směnné kurzy</string>
     <string name="pref_exchange_rate_provider_summary">Vyberte poskytovatele pro stažení směnných kurzů</string>
     <string name="pref_exchange_rate_provider_title">Poskytovatel směnného kurzu</string>
     <string name="pref_exchange_rates_api_key_summary">Zaregistrujte si bezplatný účet služby %s a zadejte své ID aplikace</string>
@@ -938,9 +936,6 @@
     <string name="mark_as_unreconciled">Označit jako neodsouhlasené</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Automaticky aktualizujte ekvivalentní částky při změně cen</string>
     <string name="sort_direction">Směr řazení</string>
-    <string name="batch_download">Hromadné stahování</string>
-    <string name="warning_batch_download_quota">Hromadné stahování z %s nese riziko vyčerpání limitu spotřeby.</string>
-    <string name="batch_download_result">%d ceny byly staženy a uloženy do databáze.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Zobrazit nový zůstatek po uložení transakce</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Platná data nalezena na %d lince.</item>
@@ -959,7 +954,6 @@
         <item quantity="many">%1$d řádky označují neznámá aktiva: %2$s.</item>
         <item quantity="other">%1$d řádky označují neznámá aktiva: %2$s.</item>
     </plurals>
-    <string name="confirm_process_file_message">Jste si jistý, že chcete dovážet ceny za \'%1$s\' z \'%2$s\'? Nové ceny mohou ovlivnit stávající ekvivalentní částky.</string>
     <string name="warning_expense_category_credit">Přiřazujete kategorii výdajů k transakci s příjmem. V důsledku toho transakce sníží součet vašich výdajů a ve výchozím nastavení bude zobrazena červeně.</string>
     <string name="warning_income_category_debit">Přiřazujete příjmovou kategorii výdajové transakci. V důsledku toho transakce sníží součet vašich příjmů a výchozí hodnota bude zobrazena zeleně.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Dynamické sazby pro všechny účty</string>

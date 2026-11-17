@@ -79,8 +79,6 @@
     <string name="preview">"Pratinjau"</string>
     <string name="show_password">Tampilkan kata sandi</string>
     <string name="hide_password">Sembunyikan kata sandi</string>
-    <string name="source">"Sumber"</string>
-    <string name="value">"Nilai"</string>
     <string name="done_label">"Selesai"</string>
     <string name="action_move_top">Pindah ke paling atas</string>
     <string name="action_move_bottom">Pindah ke paling bawah</string>

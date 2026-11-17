@@ -168,14 +168,8 @@
     <string name="cab_MyExpenses_filter_help_text">Aynı özelliklere sahip muameleleri arayın.</string>
     <string name="menu_archive_help_text">Bir tarih aralığı seçtikten sonra, bu döneme ait tüm muameleler bir özet arşiv muamelesi içinde toplanacaktır. Bu, muamele listesini temizleyecektir, ancak arşivdeki muameleler hala incelenebilir ve gerekirse tekrar arşivden çıkarılabilir.</string>
     <string name="menu_ManageBudgets_grouping_help_text">Bütçe listesi, hesap veya bütçe türüne göre gruplandırılabilir.</string>
-    <string name="help_PriceHistory_info">Döviz hesapları değişken döviz kurlarını kullanacak şekilde yapılandırılabilir. Her gün için kendi para biriminize göre belirli bir kur indirebilir veya girebilirsiniz. Bu ekranda, en eski işlem tarihine kadar her gün için belirli bir para birimine ait kaydedilmiş kurlar listelenir. Kurun kaynağı şu şekilde belirtilir:</string>
-    <string name="cab_PriceHistory_download_help_text">Yapılandırılan sağlayıcıdan belirli bir tarih için fiyatı indirin. Bazı sağlayıcılar, hafta sonları veya resmi tatiller gibi her tarih için fiyat sağlamaz ve bunun yerine daha önceki bir fiyatı verir.</string>
-    <string name="cab_PriceHistory_add_help_text">Belirtilen tarih için kuru elle girin. Kullanıcı tarafından girilen kur, indirilen kurlardan önceliklidir.</string>
     <string name="dynamic_exchange_rate_help_text_1">Yabancı para hesabı değişken döviz kurlarını kullanacak şekilde yapılandırılmışsa, her işlem için belirli bir eşdeğer tutar belirleyebilirsiniz.</string>
     <string name="dynamic_exchange_rate_help_text_2">Değişken döviz kuru ile açılan bir döviz hesabının güncel değeri, en son döviz kuru üzerinden hesaplanır.</string>
-    <string name="dynamic_exchange_rate_help_text_3">%s seçeneği, tüm hesaplarınızın güncel net değerini takip etmenizi sağlar.</string>
-    <string name="help_user_exchange_rate">Bu kur, bir işlemin eşdeğer tutarını düzenlerken kullanıcı tarafından girildi.</string>
-    <string name="help_calculated_exchange_rate">Bu kur, ana para birimi yeniden yapılandırıldığında var olan kurlardan otomatik olarak hesaplandı.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_intro">Bu seçenek işaretlendiğinde, her bir yabancı para birimi hesabının ana para biriminizdeki toplam tutara nasıl katkıda bulunduğunu görebilirsiniz. Bir hesap değişken döviz kurlarını kullanmıyorsa, değeri hesabın özelliklerinde belirlenen kur üzerinden hesaplanır. Aksi takdirde:</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_1"><b>Başlangıç değeri</b>, hesabın özelliklerinde belirlenen kura göre hesaplanır.</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_2"><b>Gelir ve gider tutarları</b>, her işlem için belirtilen eşdeğer tutarlar kullanılarak hesaplanır.</string>

@@ -63,8 +63,6 @@
     <string name="preview">"Прикажи"</string>
     <string name="show_password">"Прикажи лозинку"</string>
     <string name="hide_password">"Сакриј лозинку"</string>
-    <string name="source">Source"</string>
-    <string name="value">"Вредност"</string>
     <string name="done_label">"Готово"</string>
     <string name="action_move_top">"Премести на врх"</string>
     <string name="action_move_bottom">"Премести на дно"</string>

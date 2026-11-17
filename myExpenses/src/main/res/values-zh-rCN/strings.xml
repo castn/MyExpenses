@@ -136,7 +136,6 @@
     <string name="menu_forward">时间向后(未来)</string>
     <string name="menu_grouping">分组</string>
     <string name="menu_help">帮助</string>
-    <string name="menu_invert_transfer">倒置</string>
     <string name="menu_reset">导出和重置</string>
     <string name="menu_reset_all">导出和重置所有</string>
     <string name="menu_reset_plan_instance">重置</string>
@@ -564,7 +563,6 @@
     <string name="object_sealed">对象是指已关闭的账户。</string>
     <string name="content_description_download_exchange_rate">下载汇率</string>
     <string name="exchange_rate_not_supported">配置的汇率提供程序不提供汇率%1$s：%2$s。您可以尝试在设置中选择其他提供程序。</string>
-    <string name="pref_category_exchange_rates">汇率</string>
     <string name="pref_exchange_rate_provider_summary">选择提供者以下载汇率</string>
     <string name="pref_exchange_rate_provider_title">汇率提供者</string>
     <string name="pref_exchange_rates_api_key_summary">请在 %s 注册免费帐号后，在此输入注册后的 App ID</string>
@@ -804,9 +802,6 @@
     <string name="mark_as_unreconciled">标记为未对账</string>
     <string name="pref_equivalent_amounts_automatic_update_title">当价格变动时自动更新等值金额</string>
     <string name="sort_direction">排序方向</string>
-    <string name="batch_download">批量下载</string>
-    <string name="warning_batch_download_quota">从 %s 批量下载可能会消耗你的使用配额。</string>
-    <string name="batch_download_result">已下载 %d 个价格并保存至数据库。</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">保存交易后显示新余额</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">在 %d 行中找到有效数据。</item>
@@ -817,7 +812,6 @@
     <plurals name="import_trades_missing_assets_message">
         <item quantity="other">%1$d 行引用了未知的资产：%2$s。</item>
     </plurals>
-    <string name="confirm_process_file_message">确定要从“%2$s”导入“%1$s”的价格？新价格可能会影响现有的等值金额。</string>
     <string name="warning_expense_category_credit">你正将支出类别分配给收入交易。因此，该交易将减少你的支出总额，且默认显示为红色。</string>
     <string name="warning_income_category_debit">你正将收入类别分配给支出交易。因此，该交易将减少你的收入总额，且默认显示为绿色。</string>
     <string name="pref_dynamic_exchange_rates_dynamic">所有账户使用动态汇率</string>

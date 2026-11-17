@@ -65,7 +65,6 @@ import org.totschnig.myexpenses.activity.HELP_VARIANT_PORTFOLIO
 import org.totschnig.myexpenses.activity.HELP_VARIANT_TRANSACTIONS
 import org.totschnig.myexpenses.activity.StartScreen
 import org.totschnig.myexpenses.compose.LocalCurrencyFormatter
-import org.totschnig.myexpenses.compose.accounts.AccountEventHandler
 import org.totschnig.myexpenses.compose.conditional
 import org.totschnig.myexpenses.compose.isTablet
 import org.totschnig.myexpenses.compose.main.AppEvent
@@ -102,7 +101,6 @@ fun NextMainScreen(
     accounts: List<FullAccount>,
     selectedAccountId: Long,
     onAppEvent: AppEventHandler,
-    onAccountEvent: AccountEventHandler,
     onPrepareContextMenuItem: (itemId: Int) -> Boolean,
     onPrepareMenuItem: (itemId: Int) -> Boolean,
     bankIcon: (@Composable (Modifier, Long) -> Unit)? = null,
@@ -312,7 +310,6 @@ fun NextMainScreen(
                                 navigation = navigation,
                                 bankIcon = bankIcon,
                                 onAppEvent = onAppEvent,
-                                onAccountEvent = onAccountEvent,
                                 onPrepareContextMenuItem = onPrepareContextMenuItem,
                                 onPrepareMenuItem = onPrepareMenuItem,
                                 pageContent = pageContent,
@@ -390,7 +387,6 @@ private fun AccountPanes(
     navigation: NextNavigation,
     bankIcon: (@Composable (Modifier, Long) -> Unit)?,
     onAppEvent: AppEventHandler,
-    onAccountEvent: AccountEventHandler,
     onPrepareContextMenuItem: (itemId: Int) -> Boolean,
     onPrepareMenuItem: (itemId: Int) -> Boolean,
     pageContent: @Composable (pageAccount: PageAccount, isCurrent: Boolean) -> Unit,
@@ -458,7 +454,6 @@ private fun AccountPanes(
                             fontScale = fontScale
                         ),
                         onEvent = onAppEvent,
-                        onAccountEvent = onAccountEvent,
                         onPrepareContextMenuItem = onPrepareContextMenuItem,
                         onPrepareMenuItem = onPrepareMenuItem,
                         pageContent = pageContent,

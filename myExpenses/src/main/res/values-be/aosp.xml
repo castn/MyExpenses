@@ -124,8 +124,6 @@
     <string name="disabled">"Выключана"</string>
     <string name="show_password">"Паказваць пароль"</string>
     <string name="hide_password">"Схаваць пароль"</string>
-    <string name="source">"Крыніца"</string>
-    <string name="value">"Значэнне"</string>
     <string name="done_label">"Гатова"</string>
     <string name="action_move_top">"Перамясціць уверх"</string>
     <string name="action_move_bottom">"Перамясціць уніз"</string>

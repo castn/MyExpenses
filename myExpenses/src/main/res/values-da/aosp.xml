@@ -138,8 +138,6 @@
     <string name="preview">"Vis eks."</string>
     <string name="show_password">"Vis adgangskode"</string>
     <string name="hide_password">"Skjul adgangskoden"</string>
-    <string name="source">"Kilde"</string>
-    <string name="value">"Værdi"</string>
     <string name="done_label">"Udfør"</string>
     <string name="action_move_top">"Flyt til toppen"</string>
     <string name="action_move_bottom">"Flyt til bunden"</string>

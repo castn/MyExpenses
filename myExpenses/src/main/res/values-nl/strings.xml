@@ -263,7 +263,6 @@
     <string name="save_transaction_error">Kon geen nieuwe transactie van sjabloon opslaan.</string>
     <string name="warning_delete_account">Rekening \"%1$s\" wordt verwijderd met al zijn transacties.</string>
     <string name="pref_news_title">Nieuws</string>
-    <string name="menu_invert_transfer">Omkeren</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_off">Wachtwoord is vereist.</string>
     <string name="pm_type_neutral">Neutraal</string>
     <string name="pref_protection_enable_data_entry_from_widget_title">Gegevensinvoer via widgets en sneltoetsen</string>
@@ -593,7 +592,6 @@
     <string name="gdpr_consent_button_no">Betaal voor de advertentievrije versie</string>
     <string name="warning_synced_account_cannot_be_closed">Een rekening dat is gekoppeld aan een synchronisatie-backend kan niet worden gesloten</string>
     <string name="translated_by">Vertaald door</string>
-    <string name="pref_category_exchange_rates">Wisselkoersen</string>
     <string name="menu_create_budget">Nieuw budget</string>
     <string name="menu_budget_allocated_only">Toon alleen categorieën met toewijzing</string>
     <string name="budget_filter_all_methods">Alle methodes</string>
@@ -821,9 +819,6 @@
     <string name="mark_as_cleared">Markeren als bevestigd</string>
     <string name="mark_as_unreconciled">Markeren als niet afgestemd</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Automatisch equivalente bedragen bijwerken wanneer de prijzen veranderen</string>
-    <string name="batch_download">Batch-download</string>
-    <string name="warning_batch_download_quota">Bij batch-downloads van %s bestaat het risico dat je gebruikslimiet wordt overschreden.</string>
-    <string name="batch_download_result">%d prijzen werden gedownload en opgeslagen in de database.</string>
     <string name="sort_direction">Sorteerrichting</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Toon nieuw saldo nadat de transactie is opgeslagen</string>
     <plurals name="import_prices_success_message">
@@ -834,7 +829,6 @@
         <item quantity="one">%d regel kon niet worden verwerkt.</item>
         <item quantity="other">%d regels konden niet worden verwerkt.</item>
     </plurals>
-    <string name="confirm_process_file_message">Weet je zeker dat je de prijzen voor \'%1$s\' wilt importeren uit \'%2$s\'? Nieuwe prijzen kunnen van invloed zijn op bestaande equivalente bedragen.</string>
     <string name="pref_account_list_display_configuration_title">Accountlijst</string>
     <string name="account_type_investment">Investeringen</string>
     <string name="warning_expense_category_credit">Je wijst een kostencategorie toe aan een inkomstentransactie. Als gevolg hiervan verlaagt de transactie het totaal van je kosten en wordt deze standaard in het rood weergegeven.</string>

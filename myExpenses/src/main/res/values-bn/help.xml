@@ -177,14 +177,8 @@
     <string name="fab_trade_withdraw_help_text">আপনার পোর্টফোলিও ব্যালেন্স থেকে ক্যাশ তুলে নিন।</string>
     <string name="fab_trade_transfer_help_text">পোর্টফোলিওগুলির মধ্যে সম্পদ ট্রান্সফার করুন।</string>
     <string name="menu_ManageBudgets_grouping_help_text">বাজেটের তালিকাটি হিসাব অনুযায়ী অথবা বাজেটের ধরন অনুযায়ী গ্রূপ করা যেতে পারে।</string>
-    <string name="help_PriceHistory_info">বৈদেশিক মুদ্রার হিসাবগুলি গতিশীল এক্সচেঞ্জ রেট (dynamic exchange rates) ব্যবহার করার জন্য কনফিগার করা যেতে পারে। প্রতিদিনের জন্য আপনি আপনার হোম কারেন্সির সাপেক্ষে নির্দিষ্ট রেট ডাউনলোড বা এন্ট্রি করতে পারেন। এই স্ক্রিনটি প্রাচীনতম লেনদেনের তারিখ পর্যন্ত প্রতিদিনের জন্য একটি নির্দিষ্ট মুদ্রার সংরক্ষিত রেটগুলির তালিকা দেখায়। রেটের উৎস নিচে অনুযায়ী নির্দেশিত হয়:</string>
-    <string name="cab_PriceHistory_download_help_text">কনফিগার করা প্রোভাইডার থেকে নির্দিষ্ট তারিখের রেট ডাউনলোড করুন। কিছু প্রোভাইডার প্রতিটি তারিখের জন্য রেট দেয় না, যেমন উইকএন্ড বা সরকারি ছুটির দিনে, এবং পরিবর্তে আগের কোনো দিনের রেট প্রদান করে।</string>
-    <string name="cab_PriceHistory_add_help_text">নির্দিষ্ট তারিখের জন্য রেট ম্যানুয়ালি এন্ট্রি করুন। ব্যবহারকারী কর্তৃক প্রদত্ত রেটটি ডাউনলোড করা রেটগুলির চেয়ে অগ্রাধিকার পায়।</string>
     <string name="dynamic_exchange_rate_help_text_1">যদি কোনো বৈদেশিক মুদ্রার হিসাব গতিশীল এক্সচেঞ্জ রেট (dynamic exchange rates) ব্যবহার করার জন্য কনফিগার করা থাকে, তবে আপনি প্রতিটি লেনদেনের জন্য একটি নির্দিষ্ট সমতুল্য পরিমাণ সেট করতে পারেন।</string>
     <string name="dynamic_exchange_rate_help_text_2">কোনো লেনদেন তৈরি বা সম্পাদনা করার সময়, আপনি স্বয়ংক্রিয়ভাবে হিসাব করা সমতুল্য পরিমাণ ওভাররাইড করতে পারেন।</string>
-    <string name="dynamic_exchange_rate_help_text_3">%s বিকল্পটি আপনাকে আপনার সমস্ত হিসাবের আপ-টু-ডেট নেট ওয়ার্থ (net worth) ট্র্যাক করতে দেয়।</string>
-    <string name="help_user_exchange_rate">একটি লেনদেনের সমতুল্য পরিমাণ সম্পাদনা করার সময় এই রেটটি ব্যবহারকারী দ্বারা প্রদান করা হয়েছে।</string>
-    <string name="help_calculated_exchange_rate">যখন হোম কারেন্সি রিকনফিগার করা হয়েছিল, তখন বিদ্যমান রেটগুলি থেকে এই রেটটি স্বয়ংক্রিয়ভাবে হিসাব করা হয়েছে।</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_intro">এই বিকল্পটি চেক করা থাকলে, আপনি দেখতে পাবেন কীভাবে প্রতিটি বৈদেশিক মুদ্রার হিসাব আপনার হোম কারেন্সির গ্র্যান্ড মোট অঙ্কে অবদান রাখে। যদি কোনো হিসাব গতিশীল এক্সচেঞ্জ রেট (dynamic exchange rates) ব্যবহার না করে, তবে এর মান হিসাবটির প্রপার্টিতে সেট করা রেটের উপর ভিত্তি করে গণনা করা হয়। অন্যথায়:</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_1">হিসাবটির প্রপার্টিতে সেট করা রেটের উপর ভিত্তি করে <b>প্রাথমিক মান (initial value)</b> তৈরি হয়।</string>
     <string name="menu_NavigationDrawer_show_equivalent_value_help_text_dynamic_2"><b>আয় এবং ব্যয়ের যোগফল (Income and expense sums)</b> প্রতিটি লেনদেনের জন্য নির্দিষ্ট করা সমতুল্য পরিমাণ ব্যবহার করে হিসাব করা হয়।</string>

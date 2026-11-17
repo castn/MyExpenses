@@ -137,8 +137,6 @@
     <string name="preview">"Aurreikusi"</string>
     <string name="show_password">"Erakutsi pasahitza"</string>
     <string name="hide_password">"Ezkutatu pasahitza"</string>
-    <string name="source">"Iturburua"</string>
-    <string name="value">"Balioa"</string>
     <string name="done_label">"Eginda"</string>
     <string name="action_move_top">"Eraman goraino"</string>
     <string name="action_move_bottom">"Eraman beheraino"</string>

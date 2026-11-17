@@ -149,7 +149,6 @@
     <string name="menu_grouping">Группировка</string>
     <string name="menu_help">Помощь</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Инвертировать</string>
     <string name="menu_reset">Экспорт и сброс</string>
     <string name="menu_reset_all">Экспортировать и сбросить все</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -630,7 +629,6 @@
     <string name="object_sealed">Объект относится к закрытому счету.</string>
     <string name="content_description_download_exchange_rate">Загрузить курс обмена</string>
     <string name="exchange_rate_not_supported">Сконфигурированный поставщик обменного курса не предоставляет курс %1$s: %2$s. Вы можете попробовать выбрать другой в настройках.</string>
-    <string name="pref_category_exchange_rates">Курсы валют</string>
     <string name="pref_exchange_rate_provider_summary">Выбрать поставщика курсов валют для загрузки</string>
     <string name="pref_exchange_rate_provider_title">Поставщик курсов валют</string>
     <string name="pref_exchange_rates_api_key_summary">Пожалуйста зарегистрируйте бесплатный аккаунт в сервисе %s и введите ваш App ID</string>
@@ -906,11 +904,7 @@
     <string name="mark_as_cleared">Отметить как очищенное</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Автоматически обновлять эквивалентные суммы при изменении цен</string>
     <string name="sort_direction">Направление сортировки</string>
-    <string name="batch_download">Пакетная загрузка</string>
-    <string name="batch_download_result">В базу данных было загружено и сохранено %d цен.</string>
-    <string name="warning_batch_download_quota">Пакетная загрузка с %s может привести к истощению вашего лимита использования.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Отображение нового баланса после сохранения транзакции</string>
-    <string name="confirm_process_file_message">Вы уверены, что хотите импортировать цены для \'%1$s\' из \'%2$s\'? Новые цены могут повлиять на существующие эквивалентные суммы.</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Найдены достоверные данные в %d строке.</item>
         <item quantity="few">Найдены достоверные данные в %d строках.</item>

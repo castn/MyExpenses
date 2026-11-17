@@ -85,16 +85,7 @@
             android:key="@string/pref_coin_api_api_key_key"
             android:title="CoinApi API Key"
             my:isPreferenceVisible="false" />
-        <SwitchPreferenceCompat
-            android:defaultValue="false"
-            android:key="@string/pref_automatic_exchange_rate_download_key"
-            android:title="@string/enable_automatic_daily_exchange_rate_download"
-            my:allowDividerAbove="true"
-            my:singleLineTitle="false" />
     </PreferenceCategory>
-    <PreferenceCategory
-        android:key="@string/pref_category_prices_key"
-        android:title="@string/price_history" />
     <SwitchPreferenceCompat
         android:defaultValue="true"
         android:key="@string/pref_equivalent_amounts_automatic_update_key"

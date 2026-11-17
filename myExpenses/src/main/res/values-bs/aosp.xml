@@ -66,8 +66,6 @@
     <string name="disabled">"Onemogućeno"</string>
     <string name="show_password">"Prikaži lozinku"</string>
     <string name="hide_password">"Sakrij lozinku"</string>
-    <string name="source">"Izvor"</string>
-    <string name="value">"Vrijednost"</string>
     <string name="done_label">"Gotovo"</string>
     <string name="action_move_top">"Pomjeri na vrh"</string>
     <string name="action_move_bottom">"Pomjeri na dno"</string>

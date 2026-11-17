@@ -128,7 +128,6 @@
     <string name="menu_grouping">Grupiranje</string>
     <string name="menu_help">Pomoć</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Preokreni smjer</string>
     <string name="menu_reset">Izvezi i obnovi</string>
     <string name="menu_reset_all">Izvezi i obnovi sve</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -608,7 +607,6 @@
     <string name="pref_exchange_rates_api_key_summary">Registriraj besplatni račun na %s i navedi tvoj ID programa</string>
     <string name="pref_exchange_rate_provider_title">Pružatelj tečajeva</string>
     <string name="pref_exchange_rate_provider_summary">Odaberi uslugu za preuzimanje tečajeva</string>
-    <string name="pref_category_exchange_rates">Tečajevi</string>
     <string name="exchange_rate_not_supported">Konfigurirana usluga tečajeva ne daje tečaj %1$s : %2$s. U postavkama možeš pokušati odabrati jednu drugu uslugu.</string>
     <string name="content_description_download_exchange_rate">Preuzmi tečaj</string>
     <string name="object_sealed">Predmet se odnosi na zatvoreni račun.</string>
@@ -867,11 +865,7 @@
     <string name="mark_as_unreconciled">Označi kao neusklađeno</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Automatski aktualiziraj ekvivalentne iznose kada se cijene promijene</string>
     <string name="sort_direction">Smjer razvrstavanja</string>
-    <string name="batch_download">Skupno preuzimanje</string>
-    <string name="warning_batch_download_quota">Skupno preuzimanje s %s može dovesti do prekoračenja tvoje kvote korištenja.</string>
-    <string name="batch_download_result">%d cijene su preuzete i spremljene u bazu podataka.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Prikaži novi saldo nakon što se transakcija spremi</string>
-    <string name="confirm_process_file_message">Stvarno želiš uvesti cijene za „%1$s” od „%2$s”? Nove cijene mogu utjecati na postojeće ekvivalentne iznose.</string>
     <string name="account_type_investment">Investicije</string>
     <string name="pref_account_list_display_configuration_title">Popis računa</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Dinamički tečajevi za sve račune</string>

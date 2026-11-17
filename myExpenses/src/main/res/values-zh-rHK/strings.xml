@@ -136,7 +136,6 @@
     <string name="menu_forward">下一步</string>
     <string name="menu_grouping">分組</string>
     <string name="menu_help">幫助</string>
-    <string name="menu_invert_transfer">插入</string>
     <string name="menu_reset">匯出和重設</string>
     <string name="menu_reset_all">匯出和重設所有</string>
     <string name="menu_reset_plan_instance">重設</string>
@@ -564,7 +563,6 @@
     <string name="object_sealed">对象是指已关闭的账户。</string>
     <string name="content_description_download_exchange_rate">下载汇率</string>
     <string name="exchange_rate_not_supported">配置的汇率提供程序不提供汇率%1$s：%2$s。您可以尝试在设置中选择其他提供程序。</string>
-    <string name="pref_category_exchange_rates">匯率</string>
     <string name="pref_exchange_rate_provider_summary">選擇匯率資料的提供者</string>
     <string name="pref_exchange_rate_provider_title">匯率提供</string>
     <string name="pref_exchange_rates_api_key_summary">請在 %s 註冊帳號後，把 App ID 填到這邊</string>
@@ -804,9 +802,6 @@
     <string name="mark_as_unreconciled">標記為未對帳</string>
     <string name="pref_equivalent_amounts_automatic_update_title">當價格變動時自動更新等值金額</string>
     <string name="sort_direction">排序方向</string>
-    <string name="batch_download">批次下載</string>
-    <string name="warning_batch_download_quota">從 %s 批次下載可能會消耗您的使用配額。</string>
-    <string name="batch_download_result">已下載 %d 個價格並儲存至數據庫。</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">儲存交易後顯示新餘額</string>
     <plurals name="import_prices_success_message">
         <item quantity="other">在 %d 行中找到有效數據。</item>
@@ -817,7 +812,6 @@
     <plurals name="import_trades_missing_assets_message">
         <item quantity="other">%1$d 行引用了未知的資產：%2$s。</item>
     </plurals>
-    <string name="confirm_process_file_message">確定要從「%2$s」匯入「%1$s」的價格？新價格可能會影響現有的等值金額。</string>
     <string name="warning_expense_category_credit">您正將支出類別指派給收入交易。因此，該交易將減少您的支出總額，且預設顯示為紅色。</string>
     <string name="warning_income_category_debit">您正將收入類別指派給支出交易。因此，該交易將減少您的收入總額，且預設顯示為綠色。</string>
     <string name="pref_dynamic_exchange_rates_dynamic">所有帳戶使用動態匯率</string>

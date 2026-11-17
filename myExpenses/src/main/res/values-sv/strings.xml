@@ -116,7 +116,6 @@
     <string name="sum_transfer">Överföringar</string>
     <string name="restore_db_success">Databasen har återställts från säkerhetskopia.</string>
     <string name="password_lost">Glömt lösenordet</string>
-    <string name="menu_invert_transfer">Invertera</string>
     <string name="pref_manage_parties_title">Parter</string>
     <string name="pref_app_dir_title">Mapp för säkerhetskopior och exporteringar</string>
     <string name="pref_shortcut_summary">Lägg till genvägen till Hemskärmen.</string>
@@ -661,7 +660,6 @@
     <string name="content_description_download_exchange_rate">Ladda ner växelkurs</string>
     <string name="clear_all_filters">Rensa alla filter</string>
     <string name="exchange_rate_not_supported">Den konfigurerade växelkurs-leverantören tillhandahåller inte priset %1$s : %2$s. Du kan försöka välja en annan i inställningarna.</string>
-    <string name="pref_category_exchange_rates">Växelkurser</string>
     <string name="pref_exchange_rate_provider_summary">Välj leverantör för att ladda ner växelkurser</string>
     <string name="pref_exchange_rate_provider_title">Leverantör av växelkurs</string>
     <string name="pref_exchange_rates_api_key_summary">Vänligen registrera ett gratis konto på %s och ange ditt app-ID</string>
@@ -823,9 +821,6 @@
     <string name="mark_as_unreconciled">Markera som ej avstämd</string>
     <string name="roadmap_intro">%d års omröstning om färdplanen är nu öppen! Rösta för de funktioner och förbättringar som betyder mest för dig.</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Uppdatera automatiskt motsvarande belopp när priserna ändras</string>
-    <string name="batch_download">Flerfils nedladdning</string>
-    <string name="warning_batch_download_quota">Batchnedladdning från %s innebär risken att din användningsgräns töms.</string>
-    <string name="batch_download_result">%d priser laddades ned och lagrades i databasen.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Visa nytt saldo efter att transaktionen sparats</string>
     <plurals name="import_prices_success_message">
         <item quantity="one">Giltiga data hittades på %d rad.</item>
@@ -835,7 +830,6 @@
         <item quantity="one">%d rad kunde inte bearbetas.</item>
         <item quantity="other">%d rader kunde inte bearbetas.</item>
     </plurals>
-    <string name="confirm_process_file_message">Är du säker på att du vill importera priser för \'%1$s\' från \'%2$s\'? Nya priser kan påverka befintliga ekvivalenta belopp.</string>
     <string name="warning_expense_category_credit">Du tilldelar en utgiftskategori till en inkomsttransaktion. Som en följd minskar transaktionen summan av dina utgifter, och som standard visas den i rött.</string>
     <string name="warning_income_category_debit">Du tilldelar en inkomstkategori till en utgiftstransaktion. Som en följd minskar transaktionen summan av din inkomst, och som standard visas den grönt.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Dynamiska priser för alla konton</string>

@@ -34,7 +34,6 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.service.AutoBackupWorker
-import org.totschnig.myexpenses.service.DailyExchangeRateDownloadService
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.util.config.Configurator.Configuration.USE_SET_DECOR_PADDING_WORKAROUND
 import org.totschnig.myexpenses.util.config.get
@@ -255,11 +254,6 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
                 contentResolver.notifyChange(TRANSACTIONS_URI, null, false)
                 contentResolver.notifyChange(ACCOUNTS_URI, null, false)
             }
-
-            getKey(PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD) -> DailyExchangeRateDownloadService.enqueueOrCancel(
-                this,
-                prefHandler
-            )
         }
     }
 
@@ -309,11 +303,6 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
         when (feature) {
             ContribFeature.CSV_IMPORT -> {
                 startActivity(Intent(this, CsvImportActivity::class.java))
-            }
-
-            ContribFeature.AUTOMATIC_FX_DOWNLOAD -> {
-                twoPanePreference.getDetailFragment<PreferenceDataFragment>()
-                    ?.activateAutomaticDownload()
             }
 
             else -> super.contribFeatureCalled(feature, tag)

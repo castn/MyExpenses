@@ -149,7 +149,6 @@
     <string name="menu_grouping">Agrupamiento</string>
     <string name="menu_help">Ayuda</string>
     <!-- This command inverts the direction of a transfer -->
-    <string name="menu_invert_transfer">Invertir</string>
     <string name="menu_reset">Exportar y reiniciar</string>
     <string name="menu_reset_all">Exportar y reiniciar todo</string>
     <!-- Resetting a plan instance means deleting a transaction that has been created for this instances, or removing the cancel flag -->
@@ -621,7 +620,6 @@
     <string name="object_sealed">El objeto hace referencia a una cuenta cerrada.</string>
     <string name="content_description_download_exchange_rate">Descargar tipo de cambio</string>
     <string name="exchange_rate_not_supported">El proveedor de tipo de cambio configurado no ofrece cambio para %1$s:%2$s. Pruebe a seleccionar otro diferente desde configuración.</string>
-    <string name="pref_category_exchange_rates">Tasas de cambio</string>
     <string name="pref_exchange_rate_provider_summary">Seleccionar proveedor para descargar tipo de cambio</string>
     <string name="pref_exchange_rate_provider_title">Proveedor de tipo de cambio</string>
     <string name="pref_exchange_rates_api_key_summary">Por favor, ingrese en una cuenta gratuita en %s e introduzca su App ID</string>
@@ -919,10 +917,7 @@
     <string name="balance_sheet_net_worth">Patrimonio neto</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Actualizar automáticamente los importes equivalentes cuando cambian los precios</string>
     <string name="sort_direction">Dirección de ordenación</string>
-    <string name="batch_download">Descarga por lotes</string>
-    <string name="warning_batch_download_quota">La descarga por lotes desde %s implica el riesgo de agotar su límite de uso.</string>
     <string name="mark_as_unreconciled">Marcar como no reconciliado</string>
-    <string name="batch_download_result">%d precios se descargaron y almacenaron en la base de datos.</string>
     <string name="mark_as_cleared">Marcar como despejado</string>
     <string name="category_type_main">Categoría principal</string>
     <string name="category_type_sub">Subcategoría</string>
@@ -944,7 +939,6 @@
         <item quantity="many">%d líneas no se pudieron procesar.</item>
         <item quantity="other">%d líneas no se pudieron procesar.</item>
     </plurals>
-    <string name="confirm_process_file_message">¿Está seguro de que desea importar precios para \'%1$s\' desde \'%2$s\'? Los nuevos precios pueden afectar a los importes equivalentes existentes.</string>
     <string name="warning_expense_category_credit">Estás asignando una categoría de gasto a una transacción de ingresos. Como consecuencia, la transacción reducirá la suma de tus gastos y, por defecto, se mostrará en rojo.</string>
     <string name="warning_income_category_debit">Está asignando una categoría de ingresos a una transacción de gastos. Como consecuencia, la transacción reducirá la suma de sus ingresos y, por defecto, se mostrará en verde.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Tarifas dinámicas para todas las cuentas</string>

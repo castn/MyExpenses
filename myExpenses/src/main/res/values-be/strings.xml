@@ -62,7 +62,6 @@
     <string name="warning_restore">База дадзеных і налады будуць адноўлены з файла \"%1$s\". Бягучыя дадзеныя будуць выдалены.</string>
     <string name="calendar_permission_required"><i>{app_name}</i> патрабуе доступу да вашага календара, каб ствараць планы на будучыя і перыядычныя транзакцыі.</string>
     <string name="content_description_calculator">Калькулятар</string>
-    <string name="menu_invert_transfer">Інвертаваць</string>
     <string name="grouping_year">Год</string>
     <string name="dialog_balance_delete">Выдаліць узгодненыя транзакцыі</string>
     <string name="search_transfer">Пошук перакладу</string>
@@ -551,7 +550,6 @@
     <string name="budget_exceeded_error_1_2">Увесь ваш бюджэт быў размеркаваны на іншыя катэгорыі.</string>
     <string name="budget_exceeded_error_2">Павялічце запланаваную суму або выдаліце грошы з іншых катэгорый.</string>
     <string name="menu_reopen">Пераадкрыць</string>
-    <string name="pref_category_exchange_rates">Абменныя курсы</string>
     <string name="menu_budget_allocated_only">Паказаць толькі катэгорыі з размеркаваннем</string>
     <string name="budget_filter_all_categories">Усе катэгорыі</string>
     <string name="budget_filter_all_parties">Усе ўдзельнікі</string>
@@ -789,8 +787,6 @@
     <string name="mark_as_cleared">Пазначыць як ачышчанае</string>
     <string name="sort_direction">Кірунак сартавання</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Аўтаматычна абнаўляць эквівалентныя сумы пры змене цэн</string>
-    <string name="batch_download">Пакетная загрузка</string>
-    <string name="warning_batch_download_quota">Пакетная загрузка з %s рызыкуе вычарпаць ліміт выкарыстання.</string>
     <string name="warning_backend_deactivated">Бэкенд не гатовы да сінхранізацыі.</string>
     <string name="button_activate_again">Актываваць зноў</string>
     <string name="saving_goal_reached">Вы дасягнулі сваёй мэты эканоміі.</string>
@@ -833,7 +829,6 @@
     <string name="warning_empty_archive">У выбраным дыяпазоне дат няма транзакцый.</string>
     <string name="mark_as_unreconciled">Пазначыць як неўзгодненае</string>
     <string name="recalculate_equivalent_amounts_warning">Эквівалентныя сумы будуць (пера)разлічаны, калі будуць даступныя адпаведныя захаваныя абменныя курсы.</string>
-    <string name="batch_download_result">Кошты %d былі спампаваныя і захаваныя ў базе дадзеных.</string>
     <string name="account_closed">Акаўнт закрыт</string>
     <string name="show_duplicates">Паказаць дублікаты</string>
     <string name="pref_unmapped_transaction_as_transfer_title">Непрывязаныя транзакцыі</string>
@@ -865,7 +860,6 @@
         <item quantity="many">%d радкоў не могуць быць апрацаваны.</item>
         <item quantity="other">%d радкоў не могуць быць апрацаваны.</item>
     </plurals>
-    <string name="confirm_process_file_message">Вы ўпэўненыя, што хочаце імпартаваць цэны для \'%1$s\' з \'%2$s\'? Новыя цэны могуць паўплываць на існуючыя эквівалентныя сумы.</string>
     <string name="warning_expense_category_credit">Вы прысвойваеце катэгорыю выдаткаў даходнай аперацыі. У выніку транзакцыя паменшыць суму вашых выдаткаў і па змаўчанні будзе адлюстроўвацца чырвоным колерам.</string>
     <string name="warning_income_category_debit">Вы прысвойваеце катэгорыю даходу выдаткавай аперацыі. У выніку транзакцыя паменшыць суму вашага даходу і па змаўчанні будзе адлюстроўвацца зялёным колерам.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Дынамічныя стаўкі для ўсіх рахункаў</string>

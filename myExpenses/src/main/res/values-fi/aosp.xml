@@ -78,8 +78,6 @@
     <string name="preview">"Esikatselu"</string>
     <string name="show_password">"Näytä salasana"</string>
     <string name="hide_password">"Piilota salasana"</string>
-    <string name="source">"Lähde"</string>
-    <string name="value">"Arvo"</string>
     <string name="done_label">"Valmis"</string>
     <string name="action_move_top">"Siirrä ylimmäksi"</string>
     <string name="action_move_bottom">"Siirrä viimeiseksi"</string>
