@@ -37,7 +37,6 @@
     <ID>CyclomaticComplexMethod:Grouping.kt:Grouping$fun getDisplayTitle: String</ID>
     <ID>CyclomaticComplexMethod:HelpDialogFragment.kt:HelpDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>CyclomaticComplexMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
-    <ID>CyclomaticComplexMethod:ImportTradesParser.kt:ImportTradesParser$suspend fun parse: ImportTradesParseResult</ID>
     <ID>CyclomaticComplexMethod:ImportUtils.kt:ImportUtils$private fun reduceTransfers: List&lt;ImportTransaction&gt;</ID>
     <ID>CyclomaticComplexMethod:ManageBudgets.kt:ManageBudgets$@OptIn(ExperimentalMaterial3Api::class) public override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:ManageCategories.kt:ManageCategories$override fun onCreate</ID>
@@ -123,7 +122,6 @@
     <ID>LongMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
     <ID>LongMethod:ImportDataViewModelTest.kt:ImportDataViewModelTest$@Test fun insertSplitTransaction</ID>
     <ID>LongMethod:ImportDataViewModelTest.kt:ImportDataViewModelTest$@Test fun insertTransfer</ID>
-    <ID>LongMethod:ImportTradesParser.kt:ImportTradesParser$suspend fun parse: ImportTradesParseResult</ID>
     <ID>LongMethod:ManageBudgets.kt:ManageBudgets$@OptIn(ExperimentalMaterial3Api::class) public override fun onCreate</ID>
     <ID>LongMethod:ManageCategories.kt:ManageCategories$override fun onCreate</ID>
     <ID>LongMethod:ManageCategories.kt:ManageCategories$private fun observeDeleteResult</ID>
@@ -164,7 +162,6 @@
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitRemoveTransferPart</ID>
     <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
-    <ID>LoopWithTooManyJumpStatements:ImportTradesParser.kt:ImportTradesParser$while</ID>
     <ID>LoopWithTooManyJumpStatements:SyncAdapter.kt:SyncAdapter$do</ID>
     <ID>LoopWithTooManyJumpStatements:TransactionList.kt:while</ID>
     <ID>MagicNumber:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$10</ID>
@@ -352,7 +349,6 @@
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$797</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$803</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$840</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$868</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$880</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$888</ID>
     <ID>MagicNumber:VersionInfo.kt:VersionInfo$740</ID>
@@ -391,7 +387,6 @@
     <ID>ReturnCount:Grouping.kt:Grouping$fun getDisplayTitle: String</ID>
     <ID>ReturnCount:HelpDialogFragment.kt:HelpDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>ReturnCount:HistoryChart.kt:HistoryChart$@Deprecated("Deprecated in Java") override fun onOptionsItemSelected: Boolean</ID>
-    <ID>ReturnCount:ImportTradesParser.kt:ImportTradesParser$private fun CSVRecord.getSafe: String?</ID>
     <ID>ReturnCount:ImportUtils.kt:ImportUtils$@JvmStatic fun parseDate: Date</ID>
     <ID>ReturnCount:ManageSyncBackends.kt:ManageSyncBackends$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:MoreUiUtils.kt:fun resolveThemeColor: Int</ID>
@@ -424,7 +419,6 @@
     <ID>TooGenericExceptionCaught:Grouping.kt:Grouping$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$throwable: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$throwable: Throwable</ID>
-    <ID>TooGenericExceptionCaught:ImportTradesParser.kt:ImportTradesParser$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportUtils.kt:ImportUtils$e: IndexOutOfBoundsException</ID>
     <ID>TooGenericExceptionCaught:ManageCategoriesViewModel.kt:ManageCategoriesViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:MoreDbUtils.kt:e: Exception</ID>
