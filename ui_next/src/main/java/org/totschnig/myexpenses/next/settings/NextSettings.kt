@@ -109,7 +109,6 @@ class NextSettings : ProtectedFragmentActivity() {
 
     private var hasStaleImages by mutableStateOf(false)
     private var isDataCorrupted by mutableStateOf(false)
-    private var isPrivacyOptionsRequired by mutableStateOf(false)
 
     private val categoryViewModel: ManageCategoriesViewModel by viewModels()
 
@@ -205,11 +204,6 @@ class NextSettings : ProtectedFragmentActivity() {
 
                 PrefKey.DEBUG_REPAIR_987 -> isDataCorrupted
 
-                PrefKey.NO_ADS -> !adHandlerFactory.isAdDisabled
-
-                PrefKey.PERSONALIZED_AD_CONSENT ->
-                    !adHandlerFactory.isAdDisabled && isPrivacyOptionsRequired
-
                 PrefKey.FEATURE_UNINSTALL_FEATURES, PrefKey.FEATURE_UNINSTALL_LANGUAGES ->
                     featureManager.allowsUninstall()
 
@@ -266,13 +260,6 @@ class NextSettings : ProtectedFragmentActivity() {
                         supportFragmentManager,
                         "SELECT_DEFAULT"
                     )
-
-                prefKey == PrefKey.NO_ADS -> contribFeatureRequested(ContribFeature.AD_FREE)
-
-                prefKey == PrefKey.PERSONALIZED_AD_CONSENT -> checkGdprConsent(true)
-
-                entry.legacy == LegacyScreen.CONTRIB && !licenceHandler.hasAnyLicence ->
-                    dispatchCommand(R.id.CONTRIB_INFO_COMMAND, null)
 
                 else -> openLegacy(entry.legacy)
             }
@@ -479,9 +466,6 @@ class NextSettings : ProtectedFragmentActivity() {
         // What the old screens show only in some cases
         settingsViewModel.dataCorrupted().observe(this) { isDataCorrupted = it > 0 }
         settingsViewModel.appData.observe(this) { appFiles = it }
-        lifecycleScope.launch {
-            isPrivacyOptionsRequired = adHandlerFactory.isPrivacyOptionsRequired(this@NextSettings)
-        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 settingsViewModel.hasStaleImages.collect { hasStaleImages = it }

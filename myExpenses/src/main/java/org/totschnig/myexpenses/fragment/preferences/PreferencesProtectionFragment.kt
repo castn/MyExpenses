@@ -10,13 +10,9 @@ import android.text.style.ForegroundColorSpan
 import android.view.View
 import androidx.annotation.Keep
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
-import com.google.android.material.color.MaterialColors
-import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
@@ -61,16 +57,6 @@ class PreferencesProtectionFragment : BasePreferenceFragment() {
         requirePreference<PreferenceCategory>(PrefKey.CATEGORY_PRIVACY).isVisible =
             DistributionHelper.distribution.supportsTrackingAndCrashReporting
 
-        with(requirePreference<PreferenceCategory>(PrefKey.CATEGORY_ADS)) {
-            if (adHandlerFactory.isAdDisabled)  {
-                isVisible = false
-            } else {
-                lifecycleScope.launch {
-                    requirePreference<Preference>(PrefKey.PERSONALIZED_AD_CONSENT).isVisible =
-                        adHandlerFactory.isPrivacyOptionsRequired(requireActivity())
-                }
-            }
-        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -122,14 +108,6 @@ class PreferencesProtectionFragment : BasePreferenceFragment() {
 
     override fun onPreferenceTreeClick(preference: Preference) = when {
         super.onPreferenceTreeClick(preference) -> true
-        matches(preference, PrefKey.PERSONALIZED_AD_CONSENT) -> {
-            preferenceActivity.checkGdprConsent(true)
-            true
-        }
-        matches(preference, PrefKey.NO_ADS) -> {
-            preferenceActivity.contribFeatureRequested(ContribFeature.AD_FREE)
-            true
-        }
 
         else -> false
     }

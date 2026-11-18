@@ -67,8 +67,6 @@ import org.totschnig.myexpenses.next.transactions.TransactionEditing
 import org.totschnig.myexpenses.next.transactions.toShown
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.KEY_DATE
-import org.totschnig.myexpenses.util.ads.AdHandlerV2
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import org.totschnig.myexpenses.viewmodel.MainViewModel
 import org.totschnig.myexpenses.viewmodel.SumInfo
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
@@ -88,8 +86,6 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
  * - navigation to screens of the new UI ([NextRouter])
  */
 class MainActivity : BaseMyExpenses<MainViewModel>() {
-
-    private lateinit var adHandler: AdHandlerV2
 
     /** Actions on transactions shown outside of the list of an account, e.g. those of a contract */
     private val transactionEvents = object : TransactionEventHandler {
@@ -128,21 +124,9 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         viewModel.selectionState.value = emptyList()
     }
 
-    private val shouldShowAds
-        get() = !adHandlerFactory.isAdDisabled && adHandlerFactory.isInitialized
-
-    private fun maybeRequestNewInterstitial() {
-        if (shouldShowAds) {
-            runCatching { adHandler.maybeRequestNewInterstitial(this) }.onFailure { report(it) }
-        }
-    }
-
     override fun onEditTransactionResult(isOk: Boolean) {
         if (isOk) {
-            val adHandled = shouldShowAds && adHandler.onEditTransactionResult(this)
-            if (!adHandled) {
-                reviewManager.onEditTransactionResult(this)
-            }
+            reviewManager.onEditTransactionResult(this)
         }
     }
 
@@ -160,9 +144,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
             finish()
             return
         }
-
-        adHandler = adHandlerFactory.createV2()
-        maybeRequestNewInterstitial()
 
         // Automatic decisions for new transactions, while the app is shown, see NextData
         lifecycleScope.launch {
@@ -323,7 +304,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                 onPrepareContextMenuItem = ::isContextMenuItemVisible,
                 onPrepareMenuItem = { itemId -> currentAccount.isMenuItemVisible(itemId) },
                 bankIcon = bankIcon,
-                adView = { isLoadedState -> adHandler.Banner(isLoadedState) },
                 isNavigationVisible = isNavigationVisible,
                 transactionList = { pageAccount, search ->
                     // Day groups with the balance at the end of each day only make sense when

@@ -138,7 +138,6 @@ import org.totschnig.myexpenses.util.NotificationBuilderWrapper
 import org.totschnig.myexpenses.util.PermissionHelper
 import org.totschnig.myexpenses.util.PermissionHelper.PermissionGroup
 import org.totschnig.myexpenses.util.PictureDirHelper
-import org.totschnig.myexpenses.util.ads.AdHandlerFactory
 import org.totschnig.myexpenses.util.config.Configurator
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
@@ -348,9 +347,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
 
     @Inject
     lateinit var featureManager: FeatureManager
-
-    @Inject
-    lateinit var adHandlerFactory: AdHandlerFactory
 
     @Inject
     lateinit var currencyContext: CurrencyContext
@@ -1369,14 +1365,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
                 .pos(getString(R.string.button_activate_again))
                 .extra(bundle)
                 .show(this, DIALOG_INACTIVE_BACKEND)
-        }
-    }
-
-    open fun checkGdprConsent(forceShow: Boolean) {
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                adHandlerFactory.gdprConsent(this@BaseActivity, forceShow)
-            }
         }
     }
 

@@ -64,7 +64,6 @@ import org.totschnig.myexpenses.preference.PrefKey.MANAGE_SYNC_BACKENDS
 import org.totschnig.myexpenses.preference.PrefKey.MLKIT_SCRIPT
 import org.totschnig.myexpenses.preference.PrefKey.MORE_INFO_DIALOG
 import org.totschnig.myexpenses.preference.PrefKey.NEWS
-import org.totschnig.myexpenses.preference.PrefKey.NO_ADS
 import org.totschnig.myexpenses.preference.PrefKey.OCR
 import org.totschnig.myexpenses.preference.PrefKey.OCR_DATE_FORMATS
 import org.totschnig.myexpenses.preference.PrefKey.OCR_ENGINE
@@ -76,7 +75,6 @@ import org.totschnig.myexpenses.preference.PrefKey.OPTIMIZE_PICTURE_FORMAT
 import org.totschnig.myexpenses.preference.PrefKey.OPTIMIZE_PICTURE_MAX_SIZE
 import org.totschnig.myexpenses.preference.PrefKey.OPTIMIZE_PICTURE_QUALITY
 import org.totschnig.myexpenses.preference.PrefKey.PERFORM_SHARE
-import org.totschnig.myexpenses.preference.PrefKey.PERSONALIZED_AD_CONSENT
 import org.totschnig.myexpenses.preference.PrefKey.PROTECTION_ALLOW_SCREENSHOT
 import org.totschnig.myexpenses.preference.PrefKey.PROTECTION_DELAY_SECONDS
 import org.totschnig.myexpenses.preference.PrefKey.PROTECTION_DEVICE_LOCK_SCREEN
@@ -442,8 +440,6 @@ object SettingsCatalog {
                     switch(TRACKING)
                     switch(CRASHREPORT_ENABLED)
                     text(CRASHREPORT_USEREMAIL)
-                    action(PERSONALIZED_AD_CONSENT)
-                    action(NO_ADS)
                 }
             }
         }

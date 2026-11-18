@@ -35,7 +35,6 @@ import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaf
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -104,7 +103,6 @@ fun NextMainScreen(
     onPrepareContextMenuItem: (itemId: Int) -> Boolean,
     onPrepareMenuItem: (itemId: Int) -> Boolean,
     bankIcon: (@Composable (Modifier, Long) -> Unit)? = null,
-    adView: @Composable (MutableState<Boolean>) -> Unit,
     isNavigationVisible: Boolean,
     transactionList: @Composable (PageAccount, TransactionSearch) -> Unit,
     /** Lists of transactions outside of the accounts, for the pages of the areas */
@@ -221,8 +219,6 @@ fun NextMainScreen(
         if (key != NextKey.Overview) backStack.add(key)
     }
 
-    val isAdLoaded = remember { mutableStateOf(false) }
-
     fun MenuItem.onMenuItemClicked() {
         // An area that opens the page of the command itself
         if (features.any { it.onMenuCommand(id, navigation) }) return
@@ -259,16 +255,8 @@ fun NextMainScreen(
     val badges = features.filter { it.tab != null && it.hasNews() }.mapNotNull { it.tab }.toSet()
     val shell = NextShell(navigation, fixedTransactions, transactionDetails, onInsightSettings)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            // Each page draws its background behind the status bar and keeps only its content
-            // clear of it, unless an ad takes the top
-            .conditional(isAdLoaded.value) {
-                windowInsetsPadding(WindowInsets.statusBars)
-            }
-    ) {
-        adView(isAdLoaded)
+    // Each page draws its background behind the status bar and keeps only its content clear of it
+    Column(modifier = Modifier.fillMaxSize()) {
         Row(Modifier.weight(1f)) {
             // In wide windows, e.g. tablets and phones in landscape, the tabs are in a rail at the
             // start instead of the bar at the bottom

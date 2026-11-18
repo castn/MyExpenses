@@ -76,7 +76,6 @@
     <string name="pref_debug_logging_share_key">debug_logging_share</string>
     <string name="pref_sync_notification_key">sync_notification</string>
     <string name="pref_category_privacy_key">category_privacy</string>
-    <string name="pref_category_ads_key">category_ads</string>
     <string name="pref_debug_show_ads_key">debug_show_ads</string>
     <string name="pref_protection_device_lock_screen_key">protection_device_lock_screen</string>
     <string name="pref_crashreport_enabled_key">crashreport_enabled</string>
@@ -86,8 +85,6 @@
     <string name="pref_transaction_time_key">transaction_time</string>
     <string name="pref_value_date_key">value_date</string>
     <string name="pref_date_screen_key">date_screen</string>
-    <string name="pref_ad_consent_key">ad_consent</string>
-    <string name="pref_no_ads_key">no_ads</string>
     <string name="pref_sync_wifi_only_key">sync_wifi_only</string>
     <string name="pref_scroll_to_current_date_key">scroll_to_current_date_v2</string>
     <string name="pref_security_export_password_key">security_export_password</string>
