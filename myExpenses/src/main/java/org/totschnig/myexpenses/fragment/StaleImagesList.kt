@@ -35,8 +35,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.loader.app.LoaderManager
 import androidx.loader.content.CursorLoader
 import androidx.loader.content.Loader
-import com.evernote.android.state.State
-import com.evernote.android.state.StateSaver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -67,8 +65,6 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
     lateinit var viewIntentProvider: ViewIntentProvider
 
     private var attachmentInfoMap: Map<Uri, AttachmentInfo>? = null
-
-    @State
     var selectedItemIds: LongArray? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -84,12 +80,14 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
                 }
             }
         }
-        StateSaver.restoreInstanceState(this, savedInstanceState)
+        savedInstanceState?.let { state ->
+            selectedItemIds = state.getLongArray(STATE_SELECTED_ITEM_IDS)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        StateSaver.saveInstanceState(this, outState)
+        outState.putLongArray(STATE_SELECTED_ITEM_IDS, selectedItemIds)
      }
 
     override fun onDestroyView() {
@@ -230,3 +228,5 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
         inflater.inflate(R.menu.stale_images_context, menu)
     }
 }
+
+private const val STATE_SELECTED_ITEM_IDS = "selectedItemIds"

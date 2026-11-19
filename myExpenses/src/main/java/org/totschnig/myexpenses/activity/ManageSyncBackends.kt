@@ -8,7 +8,6 @@ import android.widget.ExpandableListView.ExpandableListContextMenuInfo
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import arrow.core.flatMap
-import com.evernote.android.state.State
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.SetupSyncDialogFragment
@@ -55,7 +54,16 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
         }
     }
 
-    @State
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putBoolean(STATE_INCOMING_ACCOUNT_DELETED, incomingAccountDeleted)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        incomingAccountDeleted = state.getBoolean(STATE_INCOMING_ACCOUNT_DELETED)
+    }
+
     var incomingAccountDeleted = false
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -235,6 +243,8 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
                                     account.label
                                 )
                             )
+
+private const val STATE_INCOMING_ACCOUNT_DELETED = "incomingAccountDeleted"
                         }
                     }
                 }

@@ -7,7 +7,6 @@ import android.widget.AdapterView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.viewpager2.widget.ViewPager2
-import com.evernote.android.state.State
 import org.apache.commons.csv.CSVRecord
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.Repository
@@ -31,10 +30,16 @@ import javax.inject.Inject
 
 class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
 
-    @State
-    var mUsageRecorded = false
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putBoolean(STATE_IDLE, idle)
+    }
 
-    @State
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        idle = state.getBoolean(STATE_IDLE)
+    }
+
     var idle = true
 
     @Inject
@@ -222,6 +227,8 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
 
     val dateFormat: ImportDateFormat
         get() {
+
+private const val STATE_IDLE = "idle"
             return parseFragment!!.dateFormat
         }
 

@@ -6,7 +6,6 @@ import android.os.Bundle
 import androidx.lifecycle.ViewModelProvider
 import com.dropbox.core.DbxRequestConfig
 import com.dropbox.core.android.Auth
-import com.evernote.android.state.State
 import org.totschnig.myexpenses.activity.AbstractSyncSetup
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.dropbox.sync.KEY_DBX_CREDENTIAL
@@ -21,8 +20,17 @@ const val ACTION_RE_AUTHENTICATE = "RE_AUTHENTICATE"
 class DropboxSetup : AbstractSyncSetup<DropboxSetupViewModel>() {
     private var oauthStartPending: Boolean = false
 
-    @State
     var credentialSerialized: String = ""
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putString(STATE_CREDENTIAL, credentialSerialized)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        credentialSerialized = state.getString(STATE_CREDENTIAL) ?: ""
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,3 +80,5 @@ class DropboxSetup : AbstractSyncSetup<DropboxSetupViewModel>() {
 
     override fun handleException(exception: Exception) = false
 }
+
+private const val STATE_CREDENTIAL = "credentialSerialized"

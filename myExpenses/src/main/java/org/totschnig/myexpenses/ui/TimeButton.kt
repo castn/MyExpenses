@@ -1,8 +1,9 @@
 package org.totschnig.myexpenses.ui
 
 import android.content.Context
+import android.os.Bundle
 import android.util.AttributeSet
-import com.evernote.android.state.State
+import androidx.core.os.BundleCompat
 import com.google.android.material.timepicker.MaterialTimePicker
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefKey
@@ -16,11 +17,18 @@ class TimeButton @JvmOverloads constructor(
 ) : ButtonWithDialog<MaterialTimePicker>(context, attrs, defStyleAttr) {
 
     @JvmField
-    @State
     var time: LocalTime
 
     init {
         time = LocalTime.now()
+    }
+
+    override fun saveState(state: Bundle) {
+        state.putSerializable(STATE_TIME, time)
+    }
+
+    override fun restoreState(state: Bundle) {
+        BundleCompat.getSerializable(state, STATE_TIME, LocalTime::class.java)?.let { time = it }
     }
 
     private val timeFormatter: DateTimeFormatter by lazy { context.timeFormatter }
@@ -52,3 +60,4 @@ class TimeButton @JvmOverloads constructor(
         }
     }
 }
+private const val STATE_TIME = "time"

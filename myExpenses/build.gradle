@@ -15,7 +15,6 @@ plugins {
     id 'com.google.devtools.ksp'
     id 'org.jetbrains.kotlin.plugin.compose'
     id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'com.android.legacy-kapt'
 }
 
 def getPropertyIfDefined(property, defaultValue) {
@@ -156,8 +155,6 @@ dependencies {
 
     ksp libs.dagger.compiler
     implementation libs.dagger
-    implementation libs.android.state
-    kapt libs.android.state.processor
     api libs.gson
 
     implementation project(':PlayLicensingOrig')

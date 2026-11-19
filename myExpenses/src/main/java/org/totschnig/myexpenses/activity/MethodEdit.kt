@@ -23,7 +23,6 @@ import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.evernote.android.state.State
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
@@ -36,6 +35,7 @@ import org.totschnig.myexpenses.model.PreDefinedPaymentMethod
 import org.totschnig.myexpenses.model2.PaymentMethod
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.ui.SpinnerHelper
+import org.totschnig.myexpenses.util.enumValueOrNull
 import org.totschnig.myexpenses.viewmodel.MethodViewModel
 import org.totschnig.myexpenses.viewmodel.data.IIconInfo
 
@@ -50,11 +50,21 @@ class MethodEdit : EditActivity(), CompoundButton.OnCheckedChangeListener, OnIco
     private val rowId: Long
         get() = intent.extras?.getLong(KEY_ROWID) ?: 0
 
-    @State
     var preDefined: PreDefinedPaymentMethod? = null
 
-    @State
     var icon: String? = null
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putString(STATE_PRE_DEFINED, preDefined?.name)
+        outState.putString(STATE_ICON, icon)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        preDefined = enumValueOrNull<PreDefinedPaymentMethod>(state.getString(STATE_PRE_DEFINED))
+        icon = state.getString(STATE_ICON)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -205,3 +215,6 @@ class MethodEdit : EditActivity(), CompoundButton.OnCheckedChangeListener, OnIco
         configureIcon()
     }
 }
+
+private const val STATE_PRE_DEFINED = "preDefined"
+private const val STATE_ICON = "icon"

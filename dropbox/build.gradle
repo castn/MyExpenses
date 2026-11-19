@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.library'
-    id 'com.android.legacy-kapt'
 }
 
 android {
@@ -21,8 +20,6 @@ android {
 dependencies {
     implementation project(":myExpenses")
     implementation libs.jackson.core
-    implementation libs.android.state
-    kapt libs.android.state.processor
 
     implementation libs.dropbox.core.sdk
     implementation libs.dropbox.android.sdk

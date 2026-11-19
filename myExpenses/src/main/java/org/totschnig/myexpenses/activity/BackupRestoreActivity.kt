@@ -20,7 +20,6 @@ import android.os.Bundle
 import android.text.TextUtils
 import androidx.activity.viewModels
 import androidx.core.os.BundleCompat
-import com.evernote.android.state.State
 import com.google.android.material.snackbar.Snackbar
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.form.Input
@@ -46,8 +45,17 @@ class BackupRestoreActivity : RestoreActivity(), ConfirmationDialogListener,
     OnDialogResultListener {
     private val backupViewModel: BackupViewModel by viewModels()
 
-    @State
     var taskResult = RESULT_OK
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putInt(STATE_TASK_RESULT, taskResult)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        taskResult = state.getInt(STATE_TASK_RESULT)
+    }
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requireApplication().appComponent.inject(backupViewModel)
@@ -351,3 +359,5 @@ class BackupRestoreActivity : RestoreActivity(), ConfirmationDialogListener,
         const val EXTRA_LENIENT_MODE = "LENIENT_MODE"
     }
 }
+
+private const val STATE_TASK_RESULT = "taskResult"

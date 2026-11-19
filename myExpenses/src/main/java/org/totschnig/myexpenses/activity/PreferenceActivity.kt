@@ -12,9 +12,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
-import com.evernote.android.state.State
-import com.google.android.material.snackbar.Snackbar
-import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.SortUtilityDialogFragment
@@ -50,11 +47,20 @@ import org.totschnig.myexpenses.widget.TemplateWidget
 import org.totschnig.myexpenses.widget.WIDGET_CONTEXT_CHANGED
 import org.totschnig.myexpenses.widget.updateWidgets
 import timber.log.Timber
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putInt(STATE_RESULT_CODE, resultCode)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        resultCode = state.getInt(STATE_RESULT_CODE)
+    }
+
 
 class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
     SortUtilityDialogFragment.OnConfirmListener {
 
-    @State
     var resultCode: Int = RESULT_OK
 
     val viewModel: SettingsViewModel?
@@ -304,6 +310,8 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
             ContribFeature.CSV_IMPORT -> {
                 startActivity(Intent(this, CsvImportActivity::class.java))
             }
+
+private const val STATE_RESULT_CODE = "resultCode"
 
             else -> super.contribFeatureCalled(feature, tag)
         }

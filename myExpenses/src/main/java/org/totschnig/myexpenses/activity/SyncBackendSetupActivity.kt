@@ -9,7 +9,6 @@ import android.view.Menu
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.app.NotificationManagerCompat
-import com.evernote.android.state.State
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.form.Input
 import eltos.simpledialogfragment.form.SimpleFormDialog
@@ -32,8 +31,17 @@ abstract class SyncBackendSetupActivity : RestoreActivity(),
     protected val syncViewModel: SyncViewModel by viewModels()
     private var isResumed = false
 
-    @State
     var selectedFactoryId = 0
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putInt(STATE_SELECTED_FACTORY_ID, selectedFactoryId)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        selectedFactoryId = state.getInt(STATE_SELECTED_FACTORY_ID)
+    }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -246,5 +254,7 @@ abstract class SyncBackendSetupActivity : RestoreActivity(),
     companion object {
         private const val DIALOG_TAG_PASSWORD = "password"
         const val REQUEST_CODE_RESOLUTION = 1
+
+private const val STATE_SELECTED_FACTORY_ID = "selectedFactoryId"
     }
 }

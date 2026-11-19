@@ -20,8 +20,6 @@ import android.widget.ExpandableListView.getPackedPositionType
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import com.evernote.android.state.State
-import com.evernote.android.state.StateSaver
 import com.google.android.material.snackbar.Snackbar
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -66,8 +64,6 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
 
     @Inject
     lateinit var currencyContext: CurrencyContext
-
-    @State
     var resolutionPendingForGroup = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,7 +73,9 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
         setHasOptionsMenu(true)
         viewModel = ViewModelProvider(this)[modelClass]
         appComponent.inject(viewModel)
-        StateSaver.restoreInstanceState(this, savedInstanceState)
+        savedInstanceState?.let { state ->
+            resolutionPendingForGroup = state.getInt(STATE_RESOLUTION_PENDING_FOR_GROUP, -1)
+        }
     }
 
     override fun onResume() {
@@ -306,7 +304,7 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        StateSaver.saveInstanceState(this, outState)
+        outState.putInt(STATE_RESOLUTION_PENDING_FOR_GROUP, resolutionPendingForGroup)
     }
 
     fun getAccountForSync(packedPosition: Long): Account? {
@@ -335,6 +333,8 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
     }
 
     @Deprecated("Deprecated in Java")
+
+private const val STATE_RESOLUTION_PENDING_FOR_GROUP = "resolutionPendingForGroup"
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQUEST_CODE_RESOLUTION && resultCode == RESULT_OK) {

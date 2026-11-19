@@ -4,7 +4,6 @@ import android.accounts.AccountManager
 import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.ViewModelProvider
-import com.evernote.android.state.State
 import com.microsoft.identity.client.AcquireTokenParameters
 import com.microsoft.identity.client.AuthenticationCallback
 import com.microsoft.identity.client.IAuthenticationResult
@@ -24,8 +23,17 @@ import timber.log.Timber
 class OneDriveSetup : AbstractSyncSetup<OneDriveSetupViewModel>() {
     private lateinit var mMultipleAccountApp: IMultipleAccountPublicClientApplication
 
-    @State
     var account: String? = null
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putString(STATE_ACCOUNT, account)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        account = state.getString(STATE_ACCOUNT)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,3 +98,5 @@ class OneDriveSetup : AbstractSyncSetup<OneDriveSetupViewModel>() {
         })
     }
 }
+
+private const val STATE_ACCOUNT = "account"

@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.library'
-    id 'com.android.legacy-kapt'
 }
 android {
     compileSdk project.compileSdkVersion
@@ -26,8 +25,6 @@ dependencies {
     coreLibraryDesugaring libs.android.desugar
     implementation project(":myExpenses")
     implementation libs.jackson.core
-    implementation libs.android.state
-    kapt libs.android.state.processor
 
     implementation('com.github.mtotschnig:microsoft-authentication-library-for-android:ee8eeef079') {
         exclude group: 'com.microsoft.device.display'

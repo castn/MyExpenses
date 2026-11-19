@@ -2,10 +2,11 @@ package org.totschnig.myexpenses.ui
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.os.Bundle
 import android.util.AttributeSet
 import android.view.MotionEvent
+import androidx.core.os.BundleCompat
 import androidx.core.widget.TextViewCompat
-import com.evernote.android.state.State
 import com.google.android.material.datepicker.MaterialDatePicker
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.injector
@@ -33,9 +34,16 @@ class DateButton @JvmOverloads constructor(
     private var lastTouchDownX: Float? = null
     private val marginTouchWidth = UiUtils.dp2Px(36F, resources)
 
-    @State
     @JvmField
     var date: LocalDate = LocalDate.now()
+
+    override fun saveState(state: Bundle) {
+        state.putSerializable(STATE_DATE, date)
+    }
+
+    override fun restoreState(state: Bundle) {
+        BundleCompat.getSerializable(state, STATE_DATE, LocalDate::class.java)?.let { date = it }
+    }
 
     private val formatter: DateTimeFormatter = getDateTimeFormatter(context, shortYear = true)
 
@@ -136,3 +144,4 @@ class DateButton @JvmOverloads constructor(
         setCompoundDrawables(null, null, null, null)
     }
 }
+private const val STATE_DATE = "date"

@@ -20,7 +20,6 @@ import android.text.TextWatcher
 import android.view.MenuItem
 import android.view.View
 import androidx.activity.OnBackPressedCallback
-import com.evernote.android.state.State
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.injector
@@ -38,13 +37,23 @@ abstract class EditActivity : ProtectedFragmentActivity(), TextWatcher, ButtonWi
     ExchangeRateEdit.Host {
     protected var isSaving = false
 
-    @State
     var isDirty = false
 
     private lateinit var onBackPressedCallback: OnBackPressedCallback
 
-    @State
     var newInstance = true
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putBoolean(STATE_IS_DIRTY, isDirty)
+        outState.putBoolean(STATE_NEW_INSTANCE, newInstance)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        isDirty = state.getBoolean(STATE_IS_DIRTY)
+        newInstance = state.getBoolean(STATE_NEW_INSTANCE)
+    }
 
     @Inject
     lateinit var exchangeRateHandler: ExchangeRateHandler
@@ -171,3 +180,6 @@ abstract class EditActivity : ProtectedFragmentActivity(), TextWatcher, ButtonWi
         }
     )
 }
+
+private const val STATE_IS_DIRTY = "isDirty"
+private const val STATE_NEW_INSTANCE = "newInstance"

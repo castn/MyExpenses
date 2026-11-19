@@ -1,14 +1,14 @@
 package org.totschnig.myexpenses.ui
 
 import android.content.Context
+import android.os.Bundle
 import android.os.Parcelable
 import android.text.InputFilter.LengthFilter
 import android.text.InputType
 import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatEditText
+import androidx.core.os.BundleCompat
 import arrow.core.flatMap
-import com.evernote.android.state.State
-import com.evernote.android.state.StateSaver
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
@@ -26,7 +26,6 @@ class AmountEditText(
 
     private val decimalSeparator: Char = Utils.getDefaultDecimalSeparator()
 
-    @State
     var fractionDigits = -1
         set(value) {
             if (field != value) {
@@ -62,12 +61,19 @@ class AmountEditText(
         }
     private var numberFormat = DecimalFormat()
 
-    override fun onSaveInstanceState(): Parcelable {
-        return StateSaver.saveInstanceState(this, super.onSaveInstanceState())
+    override fun onSaveInstanceState(): Parcelable = Bundle().apply {
+        putParcelable(STATE_SUPER, super.onSaveInstanceState())
+        putInt(STATE_FRACTION_DIGITS, fractionDigits)
     }
 
     override fun onRestoreInstanceState(state: Parcelable) {
-        super.onRestoreInstanceState(StateSaver.restoreInstanceState(this, state))
+        val bundle = state as? Bundle
+        super.onRestoreInstanceState(
+            bundle?.let {
+                BundleCompat.getParcelable(it, STATE_SUPER, Parcelable::class.java)
+            } ?: state
+        )
+        bundle?.let { fractionDigits = it.getInt(STATE_FRACTION_DIGITS, -1) }
     }
 
     fun setAmount(amount: BigDecimal) {
@@ -114,3 +120,6 @@ class AmountEditText(
         )
     }
 }
+
+private const val STATE_SUPER = "superState"
+private const val STATE_FRACTION_DIGITS = "fractionDigits"

@@ -15,7 +15,6 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.evernote.android.state.State
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
@@ -59,8 +58,17 @@ class BudgetEdit : EditActivity(), AdapterView.OnItemSelectedListener,
 
     val filterRequestKey = "confirmFilterBudget"
 
-    @State
     var accountId: Long = 0
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putLong(STATE_ACCOUNT_ID, accountId)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        accountId = state.getLong(STATE_ACCOUNT_ID)
+    }
 
     private val allFilterChips: Array<ScrollingChip>
         get() = with(binding) {
@@ -392,3 +400,5 @@ fun DatePicker.initWith(date: LocalDate, listener: DatePicker.OnDateChangedListe
 }
 
 fun DatePicker.getDate(): LocalDate = LocalDate.of(year, month + 1, dayOfMonth)
+
+private const val STATE_ACCOUNT_ID = "accountId"

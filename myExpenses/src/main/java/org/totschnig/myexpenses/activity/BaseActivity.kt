@@ -62,8 +62,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.evernote.android.state.State
-import com.evernote.android.state.StateSaver
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.DynamicColorsOptions
 import com.google.android.material.color.HarmonizedColors
@@ -324,10 +322,8 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
         downloadPending = null
     }
 
-    @State
     var downloadPending: String? = null
 
-    @State
     var color = 0
 
     @Inject
@@ -416,7 +412,7 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
             inject(baseViewModel)
         }
 
-        StateSaver.restoreInstanceState(this, savedInstanceState)
+        savedInstanceState?.let { restoreState(it) }
         DynamicColors.applyToActivityIfAvailable(
             this,
             DynamicColorsOptions.Builder().apply {
@@ -522,7 +518,22 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        StateSaver.saveInstanceState(this, outState)
+        saveState(outState)
+    }
+
+    /**
+     * Keeps what this screen has to know again after Android recreated it, e.g. after rotation or
+     * when the process was ended; subclasses add theirs and call super
+     */
+    protected open fun saveState(outState: Bundle) {
+        outState.putString(STATE_DOWNLOAD_PENDING, downloadPending)
+        outState.putInt(STATE_COLOR, color)
+    }
+
+    /** Reads back what [saveState] kept, early in onCreate */
+    protected open fun restoreState(state: Bundle) {
+        downloadPending = state.getString(STATE_DOWNLOAD_PENDING)
+        color = state.getInt(STATE_COLOR)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
@@ -1582,6 +1593,8 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
                     navigationBarsInsets.right,
                     if (drawToBottomEdge) navigationBarsInsets.bottom else 0
                 )
+        private const val STATE_DOWNLOAD_PENDING = "downloadPending"
+        private const val STATE_COLOR = "color"
             )
 
             // --- Return the modified insets ---

@@ -12,8 +12,6 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceGroupAdapter
 import androidx.preference.PreferenceScreen
 import androidx.preference.PreferenceViewHolder
-import com.evernote.android.state.State
-import com.evernote.android.state.StateSaver
 import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
@@ -52,8 +50,6 @@ class MainPreferenceFragment : BasePreferenceFragment(),
                 }
             }
         }
-
-    @State
     var highlightedKey: String? = null
 
     fun onLoadPreference(key: String) {
@@ -70,8 +66,8 @@ class MainPreferenceFragment : BasePreferenceFragment(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        savedInstanceState?.let {
-            StateSaver.restoreInstanceState(this, it)
+        savedInstanceState?.let { state ->
+            highlightedKey = state.getString(STATE_HIGHLIGHTED_KEY)
         }
         viewModel.appDirInfo.observe(this) { result ->
             val pref = requirePreference<Preference>(PrefKey.APP_DIR)
@@ -95,7 +91,7 @@ class MainPreferenceFragment : BasePreferenceFragment(),
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        StateSaver.saveInstanceState(this, outState)
+        outState.putString(STATE_HIGHLIGHTED_KEY, highlightedKey)
     }
 
     override val preferencesResId = R.xml.preference_headers
@@ -253,6 +249,8 @@ class MainPreferenceFragment : BasePreferenceFragment(),
     private fun pickAppDir(appDirInfo: SettingsViewModel.AppDirInfo?) {
         try {
             pickFolder.launch(appDirInfo?.documentFile?.uri)
+
+private const val STATE_HIGHLIGHTED_KEY = "highlightedKey"
         } catch (_: ActivityNotFoundException) {
             preferenceActivity.showSnackBar(
                 "Could not open directory picker. This feature may not be supported on your device.",

@@ -31,7 +31,6 @@ dropbox = "8.0.2"
 easypermissionsKtx = "7ab6997271"
 emailIntentBuilder = "2.0.0"
 espressoVersion = "3.7.0"
-evernote = "1.4.1"
 composeBom = "2026.09.00"
 
 dagger = "2.60.1"
@@ -112,8 +111,6 @@ acra-dialog = { module = "ch.acra:acra-dialog", version.ref = "acraVersion" }
 acra-mail = { module = "ch.acra:acra-mail", version.ref = "acraVersion" }
 android-database-sqlcipher = { module = "net.zetetic:sqlcipher-android", version.ref = "sqlcipher" }
 android-image-cropper = { module = "com.github.mtotschnig:Android-Image-Cropper", version.ref = "androidImageCropper" }
-android-state = { module = "com.evernote:android-state", version.ref = "evernote" }
-android-state-processor = { module = "com.evernote:android-state-processor", version.ref = "evernote" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompatVersion" }
@@ -259,5 +256,4 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-legacy-kapt = { id = "com.android.legacy-kapt", version.ref = "androidGradlePlugin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }

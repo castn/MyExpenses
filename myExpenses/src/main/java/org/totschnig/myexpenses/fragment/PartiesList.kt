@@ -35,8 +35,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.evernote.android.state.State
-import com.evernote.android.state.StateSaver
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener.BUTTON_POSITIVE
 import kotlinx.coroutines.launch
@@ -306,8 +304,6 @@ class PartiesList : Fragment(), OnDialogResultListener {
 
     // This property is only valid between onCreateView and onDestroyView.
     private val binding get() = _binding!!
-
-    @State
     var mergeMode: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -328,7 +324,11 @@ class PartiesList : Fragment(), OnDialogResultListener {
             resetAdapter()
         }
 
-        StateSaver.restoreInstanceState(this, savedInstanceState)
+        savedInstanceState?.let { state ->
+
+            mergeMode = state.getBoolean(STATE_MERGE_MODE)
+
+        }
     }
 
     override fun onDestroyView() {
@@ -344,7 +344,7 @@ class PartiesList : Fragment(), OnDialogResultListener {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        StateSaver.saveInstanceState(this, outState)
+        outState.putBoolean(STATE_MERGE_MODE, mergeMode)
         adapter.onSaveInstanceState(outState)
     }
 
@@ -563,3 +563,5 @@ class PartiesList : Fragment(), OnDialogResultListener {
         viewModel.cleanup()
     }
 }
+
+private const val STATE_MERGE_MODE = "mergeMode"

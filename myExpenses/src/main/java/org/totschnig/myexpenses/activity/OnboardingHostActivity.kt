@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
-import com.evernote.android.state.State
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment
@@ -34,8 +33,17 @@ abstract class OnboardingHostActivity : SyncBackendSetupActivity() {
             }
         }
 
-    @State
     var accountName: String? = null
+
+    override fun saveState(outState: Bundle) {
+        super.saveState(outState)
+        outState.putString(STATE_ACCOUNT_NAME, accountName)
+    }
+
+    override fun restoreState(state: Bundle) {
+        super.restoreState(state)
+        accountName = state.getString(STATE_ACCOUNT_NAME)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -141,3 +149,5 @@ abstract class OnboardingHostActivity : SyncBackendSetupActivity() {
         }
     }
 }
+
+private const val STATE_ACCOUNT_NAME = "accountName"
