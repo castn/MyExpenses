@@ -158,10 +158,10 @@
         </activity>
         <activity
             android:name=".activity.DistributionActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".activity.BackupRestoreActivity"
-            android:exported="true"
+            android:exported="false"
             android:theme="@style/Translucent">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -283,13 +283,6 @@
             android:name=".service.SyncNotificationDismissHandler"
             android:process=":sync" />
 
-        <activity
-            android:name=".activity.SimpleToastActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-            </intent-filter>
-        </activity>
         <activity android:name=".activity.SimpleImageActivity" />
         <activity
             android:name=".activity.BudgetActivity"
