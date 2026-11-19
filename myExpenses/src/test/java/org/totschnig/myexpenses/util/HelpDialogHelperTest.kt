@@ -26,7 +26,6 @@ import org.totschnig.myexpenses.activity.ManageSyncBackends
 import org.totschnig.myexpenses.activity.ManageTags
 import org.totschnig.myexpenses.activity.MethodEdit
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
-import org.totschnig.myexpenses.activity.RoadmapVoteActivity
 
 @RunWith(ParameterizedRobolectricTestRunner::class)
 class HelpDialogHelperTest(private val activity: Class<out ProtectedFragmentActivity>) :
@@ -50,8 +49,7 @@ class HelpDialogHelperTest(private val activity: Class<out ProtectedFragmentActi
             arrayOf(ManageStaleImages::class.java),
             arrayOf(ManageSyncBackends::class.java),
             arrayOf(ManageTags::class.java),
-            arrayOf(MethodEdit::class.java),
-            arrayOf(RoadmapVoteActivity::class.java)
+            arrayOf(MethodEdit::class.java)
         )
     }
 

@@ -88,7 +88,6 @@ import org.totschnig.myexpenses.preference.PrefKey.PURGE_BACKUP_KEEP
 import org.totschnig.myexpenses.preference.PrefKey.PURGE_BACKUP_REQUIRE_CONFIRMATION
 import org.totschnig.myexpenses.preference.PrefKey.RATE
 import org.totschnig.myexpenses.preference.PrefKey.RESTORE
-import org.totschnig.myexpenses.preference.PrefKey.ROADMAP_VOTE
 import org.totschnig.myexpenses.preference.PrefKey.SCROLL_TO_CURRENT_DATE
 import org.totschnig.myexpenses.preference.PrefKey.SECURITY_QUESTION
 import org.totschnig.myexpenses.preference.PrefKey.SEND_FEEDBACK
@@ -476,12 +475,6 @@ object SettingsCatalog {
             on(LegacyScreen.FEEDBACK) {
                 action(SEND_FEEDBACK)
                 action(RATE)
-                action(ROADMAP_VOTE)
-            }
-        }
-        group(SettingsGroup.PREMIUM) {
-            on(LegacyScreen.CONTRIB) {
-                action(CONTRIB_PURCHASE)
             }
         }
         group(SettingsGroup.SHARE) {
