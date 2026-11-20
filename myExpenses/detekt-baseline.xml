@@ -4,18 +4,14 @@
   <CurrentIssues>
     <ID>ComplexCondition:AmountEdit.kt:input.all { it.isDigit() || it == decimalSeparator || (it == '-' &amp;&amp; allowNegative) } &amp;&amp; decimalSeparatorCount &lt;= (if (fractionDigits == 0) 0 else 1) &amp;&amp; (decimalSeparatorCount == 0 || input.substringAfter(decimalSeparator).length &lt;= fractionDigits) &amp;&amp; input.lastIndexOf('-') &lt;= 0</ID>
     <ID>ComplexCondition:BackupSourcesDialogFragment.kt:BackupSourcesDialogFragment$typeParts[0] == "application" &amp;&amp; ((typeParts[1] == "zip") || (typeParts[1]) == "octet-stream") &amp;&amp; (extension == "" || extension == "zip" || extension == "enc")</ID>
-    <ID>ComplexCondition:BaseAdHandlerImpl.kt:BaseAdHandlerImpl$(prefHandler.getBoolean(PrefKey.DEBUG_ADS, false) || ( System.currentTimeMillis() - prefHandler.getLong( PrefKey.INTERSTITIAL_LAST_SHOWN, 0 ) &gt; DateUtils.MINUTE_IN_MILLIS * 10 &amp;&amp; prefHandler.getInt( PrefKey.ENTRIES_CREATED_SINCE_LAST_INTERSTITIAL, 0 ) &gt; INTERSTITIAL_MIN_INTERVAL )) &amp;&amp; !shouldHideAd</ID>
-    <ID>ComplexCondition:DeepLinkActivity.kt:DeepLinkActivity$existingKey == "" || existingKey == key &amp;&amp; existingEmail == email || !licenceHandler.isContribEnabled</ID>
     <ID>ComplexCondition:ExchangeRateEdit.kt:ExchangeRateEdit$amount1 != null &amp;&amp; amount2 != null &amp;&amp; amount1.compareTo(nullValue) != 0 &amp;&amp; amount2.compareTo( nullValue ) != 0</ID>
     <ID>ComplexCondition:FormAccentUtil.kt:view is ViewGroup &amp;&amp; view !is Spinner &amp;&amp; ( !view.isFocusable || view.descendantFocusability == ViewGroup.FOCUS_AFTER_DESCENDANTS )</ID>
-    <ID>ComplexCondition:RestoreViewModel.kt:RestoreViewModel$key != prefHandler.getKey(PrefKey.NEW_LICENCE) &amp;&amp; key != prefHandler.getKey( PrefKey.LICENCE_EMAIL ) &amp;&amp; !key.startsWith("acra") &amp;&amp; key != prefHandler.getKey(PrefKey.FIRST_INSTALL_VERSION)</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(label != null || categoryInfo != null) &amp;&amp; (merged.label != null || merged.categoryInfo != null) &amp;&amp; ( merged.label != label || merged.categoryInfo != categoryInfo )</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(pictureUri != null || attachments != null) &amp;&amp; ( merged.pictureUri != null || merged.attachments != null ) &amp;&amp; ( merged.pictureUri != pictureUri || merged.attachments != attachments )</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; ( merged.tags != tags || merged.tagsV2 != tagsV2 )</ID>
     <ID>ComplexCondition:TransactionList.kt:( sortDirection == SortDirection.ASC &amp;&amp; comparisonResult &gt; 0 ) || sortDirection == SortDirection.DESC &amp;&amp; comparisonResult &lt; 0</ID>
     <ID>CyclomaticComplexMethod:AbstractExporter.kt:AbstractExporter$@Throws(IOException::class) open fun export: Result&lt;DocumentFile&gt;</ID>
     <ID>CyclomaticComplexMethod:BackupRestoreActivity.kt:BackupRestoreActivity$public override fun onCreate</ID>
-    <ID>CyclomaticComplexMethod:BaseActivity.kt:BaseActivity$@CallSuper override fun dispatchCommand: Boolean</ID>
     <ID>CyclomaticComplexMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onCreate</ID>
@@ -27,10 +23,8 @@
     <ID>CyclomaticComplexMethod:BudgetWidget.kt:BudgetWidget$override suspend fun updateWidgetDo</ID>
     <ID>CyclomaticComplexMethod:CSVParser.kt:CSVParser$fun parse</ID>
     <ID>CyclomaticComplexMethod:ConfirmationDialogFragment.kt:ConfirmationDialogFragment$override fun onCreateDialog: Dialog</ID>
-    <ID>CyclomaticComplexMethod:ContribDialogFragment.kt:ContribDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>CyclomaticComplexMethod:CsvExporter.kt:CsvExporter$override fun TransactionDTO.marshall</ID>
     <ID>CyclomaticComplexMethod:DbConstants.kt:fun buildTransactionGroupCte: String</ID>
-    <ID>CyclomaticComplexMethod:DeepLinkActivity.kt:DeepLinkActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:ExportDialogFragment.kt:ExportDialogFragment$override fun onClick</ID>
     <ID>CyclomaticComplexMethod:ExportDialogFragment.kt:ExportDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>CyclomaticComplexMethod:ExportViewModel.kt:ExportViewModel$fun startExport</ID>
@@ -47,7 +41,6 @@
     <ID>CyclomaticComplexMethod:RepositoryTransaction.kt:fun Repository.loadTrades: List&lt;Trade&gt;</ID>
     <ID>CyclomaticComplexMethod:RepositoryTransaction.kt:fun Repository.updateDualSplitTransaction: Array&lt;ContentProviderResult&gt;</ID>
     <ID>CyclomaticComplexMethod:RestoreViewModel.kt:RestoreViewModel$fun startRestore</ID>
-    <ID>CyclomaticComplexMethod:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun dispatchCommand: Boolean</ID>
     <ID>CyclomaticComplexMethod:SyncAdapter.kt:SyncAdapter$@SuppressLint("MissingPermission") override fun onPerformSync</ID>
     <ID>CyclomaticComplexMethod:SyncDelegate.kt:SyncDelegate$private fun TransactionChange.nullifyIfNeeded: TransactionChange</ID>
     <ID>CyclomaticComplexMethod:SyncDelegate.kt:SyncDelegate$private fun mergeUpdate: TransactionChange</ID>
@@ -60,12 +53,12 @@
     <ID>CyclomaticComplexMethod:TransactionPagingSource.kt:TransactionPagingSource$@SuppressLint("InlinedApi") override suspend fun load: LoadResult&lt;Int, Transaction2&gt;</ID>
     <ID>CyclomaticComplexMethod:TransactionRenderer.kt:ItemRenderer$fun Transaction2.buildPrimaryInfo</ID>
     <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
-    <ID>LargeClass:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostContribIFaceOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
-    <ID>LargeClass:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : LaunchActivityHost</ID>
+    <ID>LargeClass:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
+    <ID>LargeClass:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : ProtectedFragmentActivityHost</ID>
     <ID>LargeClass:BaseTransactionDatabase.kt:BaseTransactionDatabase : Callback</ID>
     <ID>LargeClass:BaseTransactionProvider.kt:BaseTransactionProvider : ContentProvider</ID>
     <ID>LargeClass:ExportTest.kt:ExportTest : BaseTestWithRepository</ID>
-    <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
+    <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivity</ID>
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
     <ID>LongMethod:AbstractExporter.kt:AbstractExporter$@Throws(IOException::class) open fun export: Result&lt;DocumentFile&gt;</ID>
     <ID>LongMethod:AbstractExporter.kt:AbstractExporter$fun Cursor.toDTO: TransactionDTO</ID>
@@ -77,7 +70,6 @@
     <ID>LongMethod:BaseActivity.kt:BaseActivity$@CallSuper override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$open fun handleRootWindowInsets</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
-    <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun contribFeatureCalled</ID>
     <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onCreate</ID>
     <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onPositive</ID>
@@ -104,7 +96,6 @@
     <ID>LongMethod:ChangeLogGenerator.kt:ChangeLogGenerator$@Test fun generateChangeLogYaml</ID>
     <ID>LongMethod:ConfirmationDialogFragment.kt:ConfirmationDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$override fun onActionItemClicked: Boolean</ID>
-    <ID>LongMethod:ContribDialogFragment.kt:ContribDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:CsvExporter.kt:CsvExporter$override fun TransactionDTO.marshall</ID>
     <ID>LongMethod:CsvImportParseFragment.kt:CsvImportParseFragment$override fun onCreateView: View</ID>
     <ID>LongMethod:DbConstants.kt:fun accountQueryCTE: String</ID>
@@ -145,7 +136,6 @@
     <ID>LongMethod:RepositoryTransaction.kt:fun Repository.updateSplitTransaction: Array&lt;ContentProviderResult&gt;</ID>
     <ID>LongMethod:RepositoryTransaction.kt:fun addOps</ID>
     <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$fun startRestore</ID>
-    <ID>LongMethod:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:SyncAdapter.kt:SyncAdapter$@SuppressLint("MissingPermission") override fun onPerformSync</ID>
     <ID>LongMethod:SyncAdapter.kt:SyncAdapter$@Throws(RemoteException::class) private fun getLocalChanges: List&lt;TransactionChange&gt;</ID>
     <ID>LongMethod:SyncBackendList.kt:SyncBackendList$override fun onContextItemSelected: Boolean</ID>
@@ -173,7 +163,6 @@
     <ID>MagicNumber:BalanceSheet.kt:0.75f</ID>
     <ID>MagicNumber:BalanceSheet.kt:0.95f</ID>
     <ID>MagicNumber:BalanceSheet.kt:1000</ID>
-    <ID>MagicNumber:BaseAdHandlerImpl.kt:BaseAdHandlerImpl$10</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$3</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$5</ID>
     <ID>MagicNumber:BaseTransactionProvider.kt:BaseTransactionProvider$3</ID>
@@ -229,32 +218,6 @@
     <ID>MagicNumber:ImportUtils.kt:ImportUtils$29</ID>
     <ID>MagicNumber:ImportUtils.kt:ImportUtils$3</ID>
     <ID>MagicNumber:ImportUtils.kt:ImportUtils$8</ID>
-    <ID>MagicNumber:LaunchActivity.kt:LaunchActivity$7</ID>
-    <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$100</ID>
-    <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$1000</ID>
-    <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$3</ID>
-    <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$500</ID>
-    <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$760</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$104</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$124</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$13</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$25</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$3</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$32</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$38</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$4</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$45</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$49</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$52</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$56</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$59</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$64</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$65</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$92</ID>
-    <ID>MagicNumber:LicenceModule.kt:LicenceModule$97</ID>
-    <ID>MagicNumber:LicenceValidationViewModel.kt:LicenceValidationViewModel$404</ID>
-    <ID>MagicNumber:LicenceValidationViewModel.kt:LicenceValidationViewModel$452</ID>
-    <ID>MagicNumber:LicenceValidationViewModel.kt:LicenceValidationViewModel$453</ID>
     <ID>MagicNumber:MenuUtils.kt:18f</ID>
     <ID>MagicNumber:MenuUtils.kt:21f</ID>
     <ID>MagicNumber:MenuUtils.kt:24f</ID>
@@ -272,23 +235,9 @@
     <ID>MagicNumber:MyApplication.kt:MyApplication$1000000</ID>
     <ID>MagicNumber:NetworkUtils.kt:3</ID>
     <ID>MagicNumber:OnboardingHostActivity.kt:OnboardingHostActivity$4</ID>
-    <ID>MagicNumber:Package.kt:AddOnPackage$590</ID>
-    <ID>MagicNumber:Package.kt:Package.Contrib$1540</ID>
-    <ID>MagicNumber:Package.kt:Package.Extended$1990</ID>
-    <ID>MagicNumber:Package.kt:Package.Upgrade$760</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage$12</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Amazon$900</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_1$100</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_12$1085</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_12$12</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_24$1919</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_24$24</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_6$6</ID>
-    <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_6$659</ID>
     <ID>MagicNumber:PieChart.kt:0.1f</ID>
     <ID>MagicNumber:PreferenceUiFragment.kt:PreferenceUiFragment$31</ID>
     <ID>MagicNumber:PreferenceUiFragment.kt:PreferenceUiFragment$7</ID>
-    <ID>MagicNumber:PreferencesContribFragment.kt:PreferencesContribFragment$5</ID>
     <ID>MagicNumber:PriceCalculationViewModel.kt:PriceCalculationViewModel$3</ID>
     <ID>MagicNumber:PriceCalculationViewModel.kt:PriceCalculationViewModel$4</ID>
     <ID>MagicNumber:Receipts.kt:3</ID>
@@ -299,8 +248,6 @@
     <ID>MagicNumber:RepositoryPaymentMethod.kt:4</ID>
     <ID>MagicNumber:RepositoryReceipts.kt:3</ID>
     <ID>MagicNumber:RepositoryReceipts.kt:4</ID>
-    <ID>MagicNumber:RoadmapRepository.kt:RoadmapRepository$452</ID>
-    <ID>MagicNumber:RoadmapRepository.kt:RoadmapRepository$453</ID>
     <ID>MagicNumber:SecurePreferenceDataStore.kt:SecurePreferenceDataStore$12</ID>
     <ID>MagicNumber:SettingsViewModel.kt:SettingsViewModel$3</ID>
     <ID>MagicNumber:SetupSyncDialogFragment.kt:SetupSyncDialogFragment$15</ID>
@@ -365,11 +312,9 @@
     <ID>NestedBlockDepth:CSVParser.kt:CSVParser$fun parse</ID>
     <ID>NestedBlockDepth:CsvImportDataFragment.kt:CsvImportDataFragment$@Deprecated("Deprecated in Java") override fun onOptionsItemSelected: Boolean</ID>
     <ID>NestedBlockDepth:CsvImportDataFragment.kt:CsvImportDataFragment$fun setHeader</ID>
-    <ID>NestedBlockDepth:DeepLinkActivity.kt:DeepLinkActivity$override fun onCreate</ID>
     <ID>NestedBlockDepth:HelpDialogFragment.kt:HelpDialogFragment$@Throws(Resources.NotFoundException::class) private fun handleMenuItems</ID>
     <ID>NestedBlockDepth:HelpDialogHelper.kt:HelpDialogHelper$override fun getDrawable</ID>
     <ID>NestedBlockDepth:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
-    <ID>NestedBlockDepth:LaunchActivity.kt:LaunchActivity$override fun onPostCreate</ID>
     <ID>NestedBlockDepth:MoreDbUtils.kt:fun insertUuidsForDefaultCategories</ID>
     <ID>NestedBlockDepth:MoreDbUtils.kt:private fun setupCategoriesInternal: Pair&lt;Int, Int&gt;</ID>
     <ID>NestedBlockDepth:NewDialogUtils.kt:fun ContentResolver.getDisplayName: String</ID>
@@ -391,8 +336,6 @@
     <ID>ReturnCount:ManageSyncBackends.kt:ManageSyncBackends$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:MoreUiUtils.kt:fun resolveThemeColor: Int</ID>
     <ID>ReturnCount:PermissionHelper.kt:PermissionHelper$@JvmStatic fun canReadUri: Boolean</ID>
-    <ID>ReturnCount:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun onContextItemSelected: Boolean</ID>
-    <ID>ReturnCount:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun onResult: Boolean</ID>
     <ID>ReturnCount:SyncBackendList.kt:SyncBackendList$override fun onContextItemSelected: Boolean</ID>
     <ID>ReturnCount:SyncDelegate.kt:SyncDelegate$private fun mergeUpdate: TransactionChange</ID>
     <ID>ThrowsCount:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$@Throws(Exception::class) override suspend fun setUp</ID>
@@ -405,7 +348,6 @@
     <ID>TooGenericExceptionCaught:BackupUtils.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:BackupUtils.kt:e: Throwable</ID>
     <ID>TooGenericExceptionCaught:BaseActivity.kt:BaseActivity$e: RuntimeException</ID>
-    <ID>TooGenericExceptionCaught:BaseAdHandlerImpl.kt:BaseAdHandlerImpl$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BaseTransactionProvider.kt:BaseTransactionProvider$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BaseTransactionProvider.kt:BaseTransactionProvider$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:BroadCastReceiverExt.kt:e: Exception</ID>
@@ -429,7 +371,6 @@
     <ID>TooGenericExceptionCaught:RepositoryTemplate.kt:RepositoryTemplate$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RepositoryTransaction.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:RestoreViewModel.kt:RestoreViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:RoadmapRepository.kt:RoadmapRepository$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SafePreference.kt:SafePreference$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ShortcutHelper.kt:ShortcutHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:StaleImagesViewModel.kt:StaleImagesViewModel$e: Exception</ID>
@@ -442,10 +383,9 @@
     <ID>TooManyFunctions:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider&lt;Res&gt; : SyncBackendProviderResourceStorage</ID>
     <ID>TooManyFunctions:AmountInput.kt:AmountInput : ConstraintLayout</ID>
     <ID>TooManyFunctions:AppComponent.kt:AppComponent</ID>
-    <ID>TooManyFunctions:AppComponent.kt:AppComponent$Builder</ID>
     <ID>TooManyFunctions:AppDirHelper.kt:AppDirHelper</ID>
-    <ID>TooManyFunctions:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostContribIFaceOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
-    <ID>TooManyFunctions:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : LaunchActivityHost</ID>
+    <ID>TooManyFunctions:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
+    <ID>TooManyFunctions:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : ProtectedFragmentActivityHost</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:BaseTransactionDatabase : Callback</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:org.totschnig.myexpenses.provider.BaseTransactionDatabase.kt</ID>
     <ID>TooManyFunctions:BaseTransactionProvider.kt:BaseTransactionProvider : ContentProvider</ID>
@@ -465,9 +405,8 @@
     <ID>TooManyFunctions:HelpDialogHelper.kt:HelpDialogHelper : ImageGetter</ID>
     <ID>TooManyFunctions:ImportAccount.kt:ImportTransaction$Builder</ID>
     <ID>TooManyFunctions:ImportUtils.kt:ImportUtils</ID>
-    <ID>TooManyFunctions:LicenceHandler.kt:LicenceHandler</ID>
     <ID>TooManyFunctions:MainViewModel.kt:MainViewModel : MyExpensesViewModel</ID>
-    <ID>TooManyFunctions:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
+    <ID>TooManyFunctions:ManageCategories.kt:ManageCategories : ProtectedFragmentActivity</ID>
     <ID>TooManyFunctions:ManageCategoriesViewModel.kt:ManageCategoriesViewModel : CategoryViewModel</ID>
     <ID>TooManyFunctions:MoreDbUtils.kt:org.totschnig.myexpenses.provider.MoreDbUtils.kt</ID>
     <ID>TooManyFunctions:MoreUiUtils.kt:org.totschnig.myexpenses.util.ui.MoreUiUtils.kt</ID>
@@ -485,7 +424,6 @@
     <ID>TooManyFunctions:RepositoryTemplate.kt:org.totschnig.myexpenses.db2.RepositoryTemplate.kt</ID>
     <ID>TooManyFunctions:RepositoryTransaction.kt:org.totschnig.myexpenses.db2.RepositoryTransaction.kt</ID>
     <ID>TooManyFunctions:ResourceStorage.kt:ResourceStorage&lt;Res&gt;</ID>
-    <ID>TooManyFunctions:RoadmapRepository.kt:RoadmapRepository</ID>
     <ID>TooManyFunctions:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
     <ID>TooManyFunctions:SyncBackendAdapter.kt:SyncBackendAdapter : BaseExpandableListAdapter</ID>
     <ID>TooManyFunctions:SyncBackendProvider.kt:SyncBackendProvider</ID>
