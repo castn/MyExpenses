@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.annotation.Keep
 import androidx.preference.Preference
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefKey
 
 @Keep
@@ -37,7 +36,7 @@ class PreferencesIOFragment: BasePreferenceIOBRFragment() {
 
     override fun onPreferenceTreeClick(preference: Preference) = when {
         super.onPreferenceTreeClick(preference) -> true
-        handleContrib(PrefKey.IMPORT_CSV, ContribFeature.CSV_IMPORT, preference) -> true
+        handleCsvImport(preference) -> true
         else -> false
     }
 }

@@ -9,7 +9,6 @@
     <string name="saving">"Zapisuję…"</string>
     <string name="default_action">"Domyślne działanie"</string>
     <string name="full_name">"Nazwa"</string>
-    <string name="postal_country">"Kraj"</string>
     <string name="toast_text_copied">"Tekst skopiowany"</string>
     <string name="copy_text">"Kopiuj do schowka"</string>
     <string name="style">"Wygląd"</string>
@@ -58,7 +57,6 @@
     <string name="screen_lock">"Blokada ekranu"</string>
     <string name="screenshot">"Zrzuty ekranu"</string>
     <string name="menu_add">"Dodaj"</string>
-    <string name="about_ads">"Reklamy"</string>
     <string name="menu_merge">Scal</string>
     <string name="checkbox_is_default">"Domyślna"</string>
     <string name="action_download">"Pobierz"</string>

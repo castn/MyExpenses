@@ -85,7 +85,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.activity.ContribInfoDialogActivity.Companion.getIntentFor
 import org.totschnig.myexpenses.databinding.ActivityWithFragmentBinding
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_COMMAND_NEGATIVE
@@ -111,8 +110,6 @@ import org.totschnig.myexpenses.feature.OcrResultFlat
 import org.totschnig.myexpenses.feature.Payee
 import org.totschnig.myexpenses.feature.values
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.myApplication
 import org.totschnig.myexpenses.preference.PrefHandler
@@ -142,7 +139,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.repor
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.getVersionInfo
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.marketSelfUri
 import org.totschnig.myexpenses.util.getLocale
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.tracking.Tracker
 import org.totschnig.myexpenses.util.ui.UiUtils
@@ -161,7 +157,7 @@ import javax.inject.Inject
 import kotlin.math.sign
 
 abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.MessageDialogListener,
-    ConfirmationDialogListener, EasyPermissions.PermissionCallbacks, AmountInput.Host, ContribIFace,
+    ConfirmationDialogListener, EasyPermissions.PermissionCallbacks, AmountInput.Host,
     OnDialogResultListener, OnSharedPreferenceChangeListener, OcrHost {
     private var snackBar: Snackbar? = null
     private var pwDialog: AlertDialog? = null
@@ -301,17 +297,21 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
         }
     }
 
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
-        when (feature) {
-            ContribFeature.BANKING -> {
-                if (featureViewModel.isFeatureAvailable(this, Feature.FINTS)) {
-                    startBanking()
-                } else {
-                    featureViewModel.requestFeature(this, Feature.FINTS)
-                }
-            }
+    /** Scans a receipt, after loading the OCR feature if needed */
+    fun startScan() {
+        if (featureViewModel.isFeatureAvailable(this, Feature.OCR)) {
+            startMediaChooserDo("SCAN")
+        } else {
+            featureViewModel.requestFeature(this, Feature.OCR)
+        }
+    }
 
-            else -> {}
+    /** Opens the bank connections, after loading the FinTS feature if needed */
+    fun openBanking() {
+        if (featureViewModel.isFeatureAvailable(this, Feature.FINTS)) {
+            startBanking()
+        } else {
+            featureViewModel.requestFeature(this, Feature.FINTS)
         }
     }
 
@@ -337,9 +337,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
 
     @Inject
     lateinit var crashHandler: CrashHandler
-
-    @Inject
-    lateinit var licenceHandler: LicenceHandler
 
     @Inject
     lateinit var featureManager: FeatureManager
@@ -483,7 +480,7 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
             }
         })
         super.onCreate(savedInstanceState)
-        tracker.init(this, licenceHandler.licenceStatus)
+        tracker.init(this)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 baseViewModel.shareResult.collect { result ->
@@ -820,17 +817,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
             }
 
             R.id.FEEDBACK_COMMAND -> {
-                val licenceStatus = licenceHandler.licenceStatus
-                val licenceInfo = buildString {
-                    if (licenceStatus != null) {
-                        append(licenceStatus.name)
-                    }
-                    licenceHandler.purchaseExtraInfo.takeIf { !TextUtils.isEmpty(it) }?.let {
-                        append(" ($it)")
-                    }
-                }.takeIf { it.isNotEmpty() }?.let {
-                    "LICENCE: $it\n"
-                }
                 val crashHandlerInfo = crashHandler.getInfo()?.let {
                     "${it.first.uppercase(Locale.ROOT)}: ${it.second}\n"
                 }
@@ -848,16 +834,10 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
                         BRAND:${Build.BRAND}
                         MODEL:${Build.MODEL}
                         CONFIGURATION:${ConfigurationHelper.configToJson(resources.configuration)}
-                        ${licenceInfo ?: ""}
                         ${crashHandlerInfo ?: ""}
 
                     """.trimIndent()
                 )
-                true
-            }
-
-            R.id.CONTRIB_INFO_COMMAND -> {
-                showContribDialog(null, null)
                 true
             }
 
@@ -1144,20 +1124,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
             floatingActionButton.isEnabled = true
         }
         EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this)
-    }
-
-    open fun contribFeatureRequested(feature: ContribFeature, tag: ContribPayload? = null) {
-        if (licenceHandler.hasAccessTo(feature)) {
-            (this as ContribIFace).contribFeatureCalled(feature, tag)
-        } else {
-            showContribDialog(feature, tag)
-        }
-    }
-
-    open fun showContribDialog(feature: ContribFeature? = null, tag: ContribPayload? = null) {
-        startActivityForResult(getIntentFor(this, feature).apply {
-            putExtra(ContribInfoDialogActivity.KEY_TAG, tag)
-        }, CONTRIB_REQUEST)
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -1458,12 +1424,7 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
         }
     }
 
-    fun recordUsage(f: ContribFeature) {
-        licenceHandler.recordUsage(f)
-    }
-
     open fun startEditFromOcrResult(result: OcrResultFlat?, scanUri: Uri) {
-        recordUsage(ContribFeature.OCR)
         lifecycleScope.launch {
             getEditIntent()?.apply {
                 putExtra(KEY_OCR_RESULT, result)
@@ -1593,8 +1554,6 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
                     navigationBarsInsets.right,
                     if (drawToBottomEdge) navigationBarsInsets.bottom else 0
                 )
-        private const val STATE_DOWNLOAD_PENDING = "downloadPending"
-        private const val STATE_COLOR = "color"
             )
 
             // --- Return the modified insets ---
@@ -1634,5 +1593,7 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
         const val RESULT_INVALIDATE_OPTIONS_MENU = RESULT_FIRST_USER + 2
         const val KEY_IS_MANUAL_RECREATE = "IS_MANUAL_RECREATE"
         const val DIALOG_TAG_OCR_DISAMBIGUATE = "DISAMBIGUATE"
+        private const val STATE_DOWNLOAD_PENDING = "downloadPending"
+        private const val STATE_COLOR = "color"
     }
 }

@@ -51,8 +51,6 @@ import org.totschnig.myexpenses.compose.transactions.TransactionEvent
 import org.totschnig.myexpenses.compose.transactions.TransactionEventHandler
 import org.totschnig.myexpenses.designsystem.ActionChipRow
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.next.core.model.transactions.ShownTransaction
 import org.totschnig.myexpenses.next.onboarding.NextOnboarding
@@ -224,7 +222,7 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
                     is AppEvent.CreateTransaction -> if (preCreateRowCheckForSealed()) {
                         when (event.action) {
-                            Action.Scan -> contribFeatureRequested(ContribFeature.OCR)
+                            Action.Scan -> startScan()
 
                             // The new editor in the account shown or the one used last, see getEditIntent; its
                             // result calls onTransactionSaved. Transfers and splits are not offered.
@@ -254,8 +252,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                     is AppEvent.CopyToClipBoard -> copyToClipboard(event.text)
 
                     AppEvent.ToggleNavigation -> isNavigationVisible = !isNavigationVisible
-
-                    is AppEvent.ShowUpgrade -> contribFeatureRequested(event.feature)
                 }
             }
         }
@@ -388,15 +384,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
     override fun onTransactionSaved(transactionId: Long) {
         features.all.forEach { it.onTransactionSaved(transactionId) }
-    }
-
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
-        if (features.all.none {
-                it.onContribFeatureCalled(feature, tag)
-            }
-        ) {
-            super.contribFeatureCalled(feature, tag)
-        }
     }
 
     /** A new template from [transaction] in the form of the templates, see [TemplatesActivity] */

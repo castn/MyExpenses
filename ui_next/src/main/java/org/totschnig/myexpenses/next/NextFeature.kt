@@ -5,8 +5,6 @@ import androidx.compose.runtime.ProvidedValue
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.next.core.model.transactions.ShownTransaction
 import org.totschnig.myexpenses.next.core.ui.merchants.PayeeImage
 import org.totschnig.myexpenses.next.core.ui.transactions.FixedTransactions
@@ -80,12 +78,6 @@ interface NextFeature {
 
     /** After a transaction was saved, e.g. to show a hint */
     fun onTransactionSaved(transactionId: Long) {}
-
-    /**
-     * The user may now use [feature] of the licence, which the area asked for with [tag], see
-     * `contribFeatureRequested`. True if it was the request of the area.
-     */
-    fun onContribFeatureCalled(feature: ContribFeature, tag: ContribPayload?): Boolean = false
 }
 
 /** What features may do with the pages of the new UI */

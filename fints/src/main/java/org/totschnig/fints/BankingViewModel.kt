@@ -58,7 +58,6 @@ import org.totschnig.myexpenses.db2.saveTransactionAttributes
 import org.totschnig.myexpenses.db2.updateAccount
 import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.model.AccountType
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model2.Bank
 import org.totschnig.myexpenses.provider.KEY_ACCOUNT_TYPE_LABEL
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
@@ -759,7 +758,6 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                 }
             }
             if (successCount > 0) TransactionImports.notifyImported()
-            licenceHandler.recordUsage(ContribFeature.BANKING)
             _workState.value = WorkState.Success(
                 getQuantityString(R.plurals.accounts_imported, successCount, successCount)
             )

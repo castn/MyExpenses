@@ -30,7 +30,6 @@ import org.totschnig.myexpenses.activity.ManageMethods
 import org.totschnig.myexpenses.activity.ManageSyncBackends
 import org.totschnig.myexpenses.activity.PreferenceActivity
 import org.totschnig.myexpenses.model.CommodityType
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.testutils.BaseUiTest
 import org.totschnig.myexpenses.testutils.TestShard5
 import org.totschnig.myexpenses.testutils.childAtPosition
@@ -81,7 +80,6 @@ class SettingsTest : BaseUiTest<PreferenceActivity>() {
     @Test
     fun importCsv() {
         navigateTo(withText(ioTitle), withText(getString(R.string.pref_import_title, "CSV")))
-        handleContribDialog(ContribFeature.CSV_IMPORT)
         intended(CsvImportActivity::class)
     }
 

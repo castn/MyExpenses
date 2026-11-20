@@ -15,13 +15,11 @@
  -->
 <resources>
     <item name="BACKUP_COMMAND" type="id" />
-    <item name="CONTRIB_INFO_COMMAND" type="id" />
     <item name="CONTRIB_INFO_DIALOG" type="id" />
     <item name="CONTRIB_BUY_COMMAND" type="id" />
     <item name="CREATE_COMMAND" type="id" />
     <item name="CREATE_PART_COMMAND" type="id" />
     <item name="CREATE_SUB_COMMAND" type="id" />
-    <item name="CREATE_SUB_COMMAND_DO" type="id" />
     <item name="CREATE_ACCOUNT_COMMAND" type="id" />
     <item name="CREATE_ACCOUNT_FOR_TRANSFER_COMMAND" type="id" />
     <item name="CREATE_TEMPLATE_COMMAND" type="id" />
@@ -49,7 +47,6 @@
     <item name="WEB_COMMAND" type="id" />
     <item name="ROADMAP_RESULT_COMMAND" type="id" />
     <item name="ROADMAP_CLEAR_COMMAND" type="id" />
-    <item name="ROADMAP_CLEAR_COMMAND_DO" type="id" />
     <item name="CREATE_INSTANCE_EDIT_COMMAND" type="id" />
     <item name="CREATE_INSTANCE_SAVE_COMMAND" type="id" />
     <item name="CREATE_PLAN_INSTANCE_EDIT_COMMAND" type="id" />
@@ -127,7 +124,6 @@
     <item name="SYNC_BACKEND_DRIVE" type="id" />
     <item name="SYNC_BACKEND_DROPBOX" type="id" />
     <item name="SYNC_BACKEND_ONEDRIVE" type="id" />
-    <item name="REMOVE_LICENCE_COMMAND" type="id" />
     <item name="SORT_MENU" type="id" />
     <item name="SORT_BY_DATE_ASCENDING_COMMAND" type="id" />
     <item name="SORT_BY_DATE_DESCENDING_COMMAND" type="id" />
@@ -135,7 +131,6 @@
     <item name="SORT_BY_AMOUNT_DESCENDING_COMMAND" type="id" />
     <item name="ROADMAP_DETAILS_COMMAND" type="id" />
     <item name="ROADMAP_ISSUE_VOTE_COMMAND" type="id" />
-    <item name="ROADMAP_SUBMIT_VOTE" type="id" />
     <item name="HISTORY_COMMAND" type="id" />
     <item name="TOGGLE_BALANCE_COMMAND" type="id" />
     <item name="TOGGLE_INCLUDE_TRANSFERS_COMMAND" type="id" />

@@ -25,14 +25,8 @@
     <string name="app_name">Les meves despeses</string>
     <string name="backup_success">La base de dades i les preferències s\'han desat a \"%1$s\".</string>
     <string name="category">Categoria</string>
-    <string name="contrib_feature_accounts_unlimited_label">Nombre il·limitat de comptes</string>
-    <string name="contrib_feature_plans_unlimited_label">Nombre de planificacions il·limitat</string>
-    <string name="contrib_feature_print_label">Exporta la llista de transaccions en PDF</string>
     <string name="contrib_feature_csv_import_label">Importació CSV</string>
-    <string name="contrib_key">Clau del Contribuïdor</string>
-    <string name="extended_key">Clau estesa</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Requereix %1$s.</string>
     <string name="currency">Moneda</string>
     <string name="current_balance">Saldo actual</string>
     <string name="date">Data</string>
@@ -81,16 +75,12 @@
     <string name="import_select_transactions">Transaccions</string>
     <string name="income">ingrés</string>
     <string name="label">Etiqueta</string>
-    <string name="licence_validation_failure">No es pot validar la clau de llicència.</string>
-    <string name="licence_validation_success">La clau de llicència s\'ha validat:</string>
-    <string name="licence_validation_premium">S\'han afegit les característiques Premium.</string>
     <string name="menu_aggregates">Total</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Torna</string>
     <string name="menu_backup">Còpia de seguretat</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Clona</string>
-    <string name="menu_contrib">Contribuïu</string>
     <string name="menu_create_account">Nou compte</string>
     <string name="menu_create_instance_edit">Aplica i modifica</string>
     <string name="menu_create_instance_save">Aplica i desa</string>
@@ -175,7 +165,6 @@
     <string name="pref_category_title_manage">Personalitza</string>
     <string name="pref_category_title_more_information">Més informació</string>
     <string name="pref_category_title_ui">Interfície d\'usuari</string>
-    <string name="pref_enter_licence_title">Entreu la clau</string>
     <string name="pref_export_format_title">Format de les dades</string>
     <string name="pref_import_from_grisbi_title">Importeu de Grisbi</string>
     <string name="pref_manage_accounts_title">Comptes</string>
@@ -231,7 +220,6 @@
     <string name="sum_expenses">Despeses</string>
     <string name="sum_income">Ingressos</string>
     <string name="sum_transfer">Transferèncias</string>
-    <string name="thank_you">Gràcies pel vostre suport!</string>
     <string name="time">Hora</string>
     <string name="title">Títol</string>
     <string name="total_cleared">Total eliminat</string>
@@ -258,8 +246,6 @@
     <string name="preferences_week_start_day_title">La setmana comença el</string>
     <string name="content_description_calculator">Calculadora</string>
     <string name="template">Plantilla</string>
-    <string name="contrib_feature_synchronization_label">Sincronització del núvol</string>
-    <string name="professional_key">Clau professional</string>
     <!-- Action of closing an account. A closed account does not allow any modifications on its data. -->
     <string name="menu_close">Tanca</string>
     <string name="translated_by">Traducció de </string>
@@ -276,31 +262,18 @@
     <string name="pref_news_title">Notícies</string>
     <string name="title_scan_receipt_feature">Escaneja el rebut</string>
     <string name="contrib_feature_attach_picture_label">Adjuntar imatge a la transacció</string>
-    <string name="contrib_feature_distribution_label">Gràfic de sectors (Distribuïts per categories)</string>
-    <string name="contrib_feature_split_template_label">Número il·limitat de plantilles dividides</string>
     <string name="account_types">Tipus de comptes</string>
-    <string name="contrib_feature_ad_free_label">Sense anuncis</string>
-    <string name="contrib_feature_pro_support_label"><b>Suport per correu</b> amb resposta garantit de 2 dies laborals</string>
     <string name="synchronization_none">Sense sincronització</string>
     <string name="ui_refinement">Interfície d\'usuari millorada</string>
     <string name="synchronization">Sincronització</string>
     <string name="menu_budget">Pressupostar</string>
     <string name="dialog_title_purge_backups">Elimina les còpies de seguretat antigues</string>
-    <string name="all_extended_key_features">Totes les funcions de Clau Ampliada</string>
-    <string name="all_contrib_key_features">Totes les funcions de Clau Contrib</string>
     <string name="pref_ui_home_screen_shortcuts">Dreceres a la pantalla d\'inici</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Múltiples comptes trobats a l\'arxiu %s.</string>
-    <string name="contrib_feature_roadmap_voting_label">Votació correcta a <b> fulla de ruta per al desenvolupament </b></string>
-    <string name="contrib_feature_history_label">Gràfica històrica</string>
-    <string name="licence_status_free">Gratuït</string>
     <string name="number_format_illegal">Format de nombre il·legal</string>
     <string name="no_accounts">Sense comptes.</string>
     <string name="payer_or_payee">Contrapart</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_off">Cal contrasenya.</string>
-    <string name="dialog_title_warning_delete_account">Eliminar compte?</string>
     <string name="dialog_command_disabled_insert_transfer">Les transaccions requereixen un segon compte.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">L\'estat actual de la vostra llicència (%1$s) permet crear 1 plantilla dividida.</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">Amb la vostra llicència actual (%1$s), aquest diàleg es mostrarà a cada ús.</string>
     <string name="dialog_remind_rate_1_suggest_improvement">Siusplau, preneu-vos un segon per enviar-nos suggeriments de millora.</string>
     <string name="pref_protection_enable_data_entry_from_widget_title">Entrada de dades des de widget o drecera</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_on">Autoritzar sense contrasenya.</string>
@@ -311,18 +284,14 @@
     <string name="image_capture_not_installed">No hi ha cap aplicació per fotografiar disponible.</string>
     <string name="pref_app_dir_title">Carpeta per còpia de seguretat i exportar</string>
     <string name="pref_auto_fill_summary">Omplir amb dades de l\'última transacció del mateix beneficiari/pagador</string>
-    <string name="pref_contrib_purchase_title_upgrade">Millorar clau</string>
     <string name="pref_import_summary">Importar transaccions, categories o parts des de l\'arxiu %s</string>
     <string name="pref_import_title">Importar %s</string>
     <string name="pref_manage_sync_backends_summary">Afegiu un servei per a la sincronització del compte (%s).</string>
     <string name="restore_backup_file_not_found">L\'arxiu %1$s no s\'ha trobat a l\'arxiu \"%2$s\"</string>
-    <string name="contrib_feature_category_tree_label">Jerarquia de categories molt profunda</string>
     <string name="default_account_name">Llibre de Pressupost</string>
     <string name="dialog_confirm_discard_changes">Invalidar canvis\?</string>
     <string name="dialog_contrib_reminder_remove_limitation">Elimina aquesta limitació i tingues accés a més funcions millorant <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_2">Siusplau contribuïu millorant <i>{app_name}</i> i obtingueu accés sense límits a les següents funcions:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">L\'estat de la vostra llicència (%2$s) us permet crear %1$d comptes.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">L\'estat de la vostra llicència (%2$s) us permet crear %1$d terminis.</string>
     <string name="dialog_title_warning_delete_category">Elminar categoria\?</string>
     <plurals name="not_deletable_mapped_transactions">
         <item quantity="one">L\'objecte seleccionat està atribuït a una opració, per tant no es pot suprimir.</item>
@@ -336,7 +305,6 @@
     <string name="export_handle_deleted_create_helper">Crea transacció d\'ajuda</string>
     <string name="export_handle_deleted_update_balance">Actualitza saldo inicial</string>
     <string name="dialog_confirm_sync_link_remote">Les dades locals d\'aquest compte s\'eliminaran.</string>
-    <string name="progress_removing_licence">Suprimint llicència</string>
     <string name="validation_error_number_out_of_range" tools:ignore="PluralsCandidate">Definiu un nombre entre %1$d i %2$d</string>
     <string name="warning_change_fraction_digits_checkbox_label">Actualitza quantitats a la base de dades</string>
     <string name="warning_widget_disabled">Cal activar aquest widget a la configuració de l\'aplicació.</string>
@@ -357,14 +325,11 @@
     <string name="sync_io_error_cannot_connect">Impossible connectar amb la sincronització a sistema de servei.</string>
     <string name="synchronization_end_success_none">No hi ha canvis per sincronitzar.</string>
     <string name="contributed_by">Contribució de %s</string>
-    <string name="button_validate">Valida</string>
     <string name="menu_history">Històric</string>
     <plurals name="warning_delete_transaction">
         <item quantity="one">La transacció seleccionada s\'eliminarà.</item>
         <item quantity="other">%1$d transaccions seleccionades s\'eliminaran.</item>
     </plurals>
-    <string name="progress_validating_licence">Validant llicència</string>
-    <string name="licence_validation_error_expired">Llicència caducada</string>
     <string name="before">abans de %s</string>
     <string name="exchange_rate">Tipus de canvi</string>
     <string name="search_transfer">Cerca per transferència</string>
@@ -376,7 +341,6 @@
         <item quantity="other">%d objectes s\'han eliminat amb èxit.</item>
     </plurals>
     <string name="select_payee">Trieu un pagador/beneficiari</string>
-    <string name="warning_delete_account">El compte \"%1$s\" s\'eliminarà, així com totes les seves transaccions.</string>
     <string name="warning_delete_category_with_budget">Per com a mínim una de les categories seleccionades, hi ha afectacions pressupostàries, que també s\'eliminaran.</string>
     <string name="warning_delete_reconciled">La supressió de transaccions concialiades produirà que els vostres registres difereixin de l\'extracte bancari.</string>
     <string name="warning_password_protected">L\'aplicació està protegida amb contrasenya.</string>
@@ -398,7 +362,6 @@
     <string name="dialog_title_select_target">Seleccioneu destí</string>
     <string name="button_request_calendar_access" tools:ignore="UnusedResources">Autoritzar accés</string>
     <string name="dialog_confirm_sync_remove_backend">El servei remot %s s\'eliminirà. Això no afectarà les dades emmagatzemades de manera loca o remota, però l\'estat de sincronització es perdrà.</string>
-    <string name="warning_trial_limit_reached">El període de prova per la funció %s ha finalitzat.</string>
     <string name="warning_synchronization_folder_usage">Aquesta carpeta s\'empra per sincronitzar dades entre instal·lacions de {app_name} a múltiples dispositius.Siusplau no modifiqui cap contingut manualment.</string>
     <string name="pref_tracking_summary">Permeti\'ns recollir dades anònimes sobre els patrons d\'ús que ens ajudin a millorar.</string>
     <string name="pref_tracking_title">Recopilació d\'ús de dades</string>
@@ -408,10 +371,6 @@
     <string name="onboarding_ui_title">{app_name} s\'adapta a les vostres preferències</string>
     <string name="pref_sync_notification_summary">Notifica el progrés de sincronització</string>
     <string name="pref_debug_logging_summary">Escriu informació de depuració al registre del sistema</string>
-    <string name="eu_vat_info">Per residents a l\'Unió Europea, els preus apareixen sense IVA.</string>
-    <string name="extend_until">Prolongui fins a %1$s per %2$s</string>
-    <string name="licence_key">Clau de llicència</string>
-    <string name="valid_until">Fins a %s</string>
     <string name="feature_deprecated">Descartat</string>
     <string name="menu_original_amount">Quantitat original</string>
     <string name="menu_equivalent_amount">Quantitat equivalent</string>
@@ -457,13 +416,9 @@
     <string name="sync_success_reset_account_data">Les dades remotes del compte %s s\'han eliminat.</string>
     <string name="sync_io_exception_setup_remote_account">Error mentre es configurava el compte remot.</string>
     <string name="synchronization_start">Iniciant sincronització pel compte %s.</string>
-    <string name="licence_removal_success">La clau de llicència s\'ha alliberat d\'aquest dispositiu correctament.</string>
-    <string name="n_months">%d mesos</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Canviar a subscripció anual</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Recuperant dades del sistema de servei remot. Això pot trigar una estona.</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Canviar s subscripció mensual</string>
-    <string name="extend_validity">Prolongar validesa</string>
-    <string name="donate_button_invoice">Factura</string>
     <string name="sync_login_again">Siusplau, iniciï sessió de nou.</string>
     <string name="menu_history_show_balance">Mostra balanç</string>
     <string name="menu_history_transfers">Inclou transferències</string>
@@ -488,7 +443,6 @@
     <string name="transaction_deleted">Transacció eliminada</string>
     <string name="comparison_operator_lesser_than">menor que</string>
     <string name="comparison_operator_date_before">abans</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Compra fallida o cancel·lada.</string>
     <string name="pref_manage_stale_images_title">Magatzem d\'imatges</string>
     <string name="pref_manage_stale_images_summary">Gestiona imatges sobrants de transaccions eleminades</string>
     <string name="dialog_export_applied_to_filter">Només les transaccions que coincideixen amb el filtre actual es tenen en compte.</string>
@@ -496,7 +450,6 @@
     <string name="pref_custom_decimal_format_summary">Si no us satisfà el format per defecte de la llengua, el podeu adaptar. Deixi en blanc per restaurar el format per defecte.</string>
     <string name="calendar_permission_required"><i>{app_name}</i> necessita permís per accedir al vostre calendari per tal de crear-hi projectes en un futur o bé transaccions recurrents.</string>
     <string name="preferences_month_start_date_title">El mes comença en</string>
-    <string name="paypal_callback_info">La vostra transacció s\'ha completat, un rebut de la vostra compra s\'ha enviat al vostre correu electrònic. Pots entrar al compte a www.paypal.com per veure més detalls de la transacció.</string>
     <string name="crash_dialog_text">Un error inesperat s\'ha produït fent que l\'aplicació s\'aturi. Siusplau ajudi\'ns a solucionar-ho enviant-nos les dades de l\'error, si ho vol fer toqui OK.</string>
     <string name="dialog_confirm_sync_unlink">Si desemparella aquest compte de %s, la sincronització es perd. Emparellar de nou més tard requereix executar una sincronització completa.</string>
     <string name="dialog_sync_link">Un compte amb l\'UUID %s existeix simultàniament a la base de dades locals i al servidor remot. Quan les uneixi ha de decidir si vol o bé pujar les dades locals al servidor remot o bé descarregar les dades del servidor remot a la base de dades local.</string>
@@ -515,9 +468,6 @@
     <string name="sync_state_could_not_be_restored">L\'estat de sincronització no s\'ha restaurat per %d comptes.</string>
     <string name="warning_ungroup_split_transactions">La transacció dividida triada es desagruparà, les seves parts es convertiran en transaccions normals.</string>
     <string name="menu_create_template_for_split">Nova plantilla dividida</string>
-    <string name="extended_upgrade_goodie_github">%d mesos adicionals garantits per usuaris que ja tenen una Llicència Extesa</string>
-    <string name="licence_validation_error_device_limit_exceeded">Límit del dispositiu superat. Siusplau elmini llicència d\'un altre dispositiu.</string>
-    <string name="licence_removal_information">Si no ha de menester les funcions Premium en aquest dispositiu, pot eliminar la clau de llicència. Això allibera la clau d\'activació per un altre dispositiu. La clau pot ser activada en fins a %d dispositius.</string>
     <string name="sync_auth_exception">Autorització fallada.</string>
     <string name="pref_protection_device_lock_screen_title">Bloqueig de pantalla</string>
     <string name="pref_warning_only_one_protection">Abans d\'emprar la protecció per %1$s, ha de desactivar la protecció per %2$s.</string>
@@ -541,16 +491,12 @@
     <string name="pref_transaction_time_summary">Permet establir hora exacta de la transacció.</string>
     <string name="pref_value_date_summary">Permet establir data de valor a més de data de reserva. L\'hora de la transacció romandrà oculta. Aquesta configuració no es s\'aplica a comptes d\'efectiu.</string>
     <string name="value_date">Data valor</string>
-    <string name="licence_expires_n_days">La vostra clau professional expirarà d\'aquí a %d dies.</string>
-    <string name="gdpr_consent_button_no">Pagar la versió lliure d\'anuncis</string>
     <string name="dialog_title_edit_budget">Edita el pressupost</string>
     <string name="budget_table_header_allocated">Assignat</string>
     <string name="budget_table_header_spent">Gastat</string>
     <string name="split_transaction_not_possible">Només transacció amb el mateix compte, beneficiari i estat poden agrupar-se en una transacció dividida.</string>
     <string name="split_transaction_group_success">%1$d transaccions han estat agrupades en una transacció dividida amb èxit.</string>
     <string name="sort_order">Ordre de classificació</string>
-    <string name="licence_expires_today">La vostra clau professional expira avui.</string>
-    <string name="licence_expired_yesterday">La vostra clau professional va expirar ahir.</string>
     <string name="synchronization_postponed">Sincronització posposada.</string>
     <string name="saving_goal">Objectiu d\'estalvi</string>
     <string name="credit_limit">Límit de crèdit</string>
@@ -559,13 +505,10 @@
     <string name="sub_budget_exceeded_error_1_1">Tot excepte %s de la quantitat assignada a la categoria principal ha estat assignat a altres subcategories.</string>
     <string name="split_transaction_one_success">Transacció convertida a transacció dividida amb èxit.</string>
     <string name="booking_date">Data de reserva</string>
-    <string name="licence_expires_tomorrow">La vostra clau professional expirarà demà.</string>
     <string name="goal_or_limit">Objectiu / Límit</string>
     <string name="budget_allocated_amount">Quantitat restant</string>
     <string name="budget_exceeded_error_1_2">Tot el seu pressupost ha estat assignat a altres categories.</string>
     <string name="budget_under_allocated_error">%s ha estat assignat a altres categories. Fora que retiri diners de les mateixes, ha de pressupostar aquella quantitat.</string>
-    <string name="licence_has_expired_n_days">La vostra clau professiona va expirar fa %d dies.</string>
-    <string name="roadmap_vote">Votar full de ruta</string>
     <string name="warning_account_for_transaction_is_closed">Com a mínim una de les següents transaccions no pot ser editada:</string>
     <string name="backup_wrong_password">La còpia de seguretat sembla encriptada amb una contrasenya diferent.</string>
     <string name="pref_exchange_rates_api_key_summary">Siusplau registri un compte gratuït a %s i proveeixi la seva App ID</string>
@@ -601,7 +544,6 @@
     <string name="sync_backend_is_not_encrypted">El sistema de servei remot no està encriptat.</string>
     <string name="button_label_no_encryption">Sense encriptar</string>
     <string name="joining_or">o</string>
-    <string name="warning_synced_account_cannot_be_closed">Un compte vinculat a la sincronització al sistema de servei no es pot tancar</string>
     <string name="content_description_dates_are_linked">La data de reserva i la data valor s\'actualitzen conjuntament</string>
     <string name="content_description_dates_are_not_linked">La data de reserva i la data valor no s\'actualitzen conjuntament</string>
     <string name="menu_create_budget">Nou pressupost</string>
@@ -627,11 +569,8 @@
     <string name="warning_delete_budget">El pressupost \"%1$s\" s\'eliminarà.</string>
     <string name="menu_reconfigure">Reconfigurar</string>
     <string name="add_shortcut">Afegeix drecera</string>
-    <string name="dialog_contrib_trial_info">L\'estat actual de la llicència (%1$s) us permet provar %2$s durant %3$d dies (fins %4$s).</string>
     <string name="one_time_payment">Pagament únic</string>
     <string name="search_account">Cerca un compte</string>
-    <string name="dialog_contrib_trial_info_play">Finalitzada la prova gratuïta, no es convertirà en una subscripció.</string>
-    <string name="dialog_contrib_subscription_info_play">Aquesta subscripció té efectes immediats, es factura mensualment o anual, pot ser cancel·lada en qualsevol moment.</string>
     <string name="remap_empty_list">No s\'ha trobat cap element, que es pugui assignar a totes les operacions seleccionades.</string>
     <string name="content_description_remove_icon">Suprimeix la icona</string>
     <string name="budget_deleted">Pressupost suprimit</string>
@@ -675,7 +614,6 @@
     <string name="rollover_edit_invalid">La suma de les extensions transferides a una categoria, les extensions transferides a les subcategories no poden excedir la resta.</string>
     <string name="encrypt_database">Encripta la base de dades</string>
     <string name="maximum_size">Mida màxima</string>
-    <string name="request_for_invoice">Sol·licitud de factura</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_off">es comptabilitzen com a despesa / ingrés</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_on">es comptabilitza com a transferència</string>
     <string name="pref_transaction_amount_color_source_title">Colors per quantitats</string>
@@ -712,7 +650,6 @@
     <string name="dialog_multi_tag_replace">Substitueix les etiquetes existents per etiquetes noves</string>
     <string name="pref_criterion_futur_title">Criteri per a futures transaccions</string>
     <string name="pref_feature_uninstall_title">Sol·licita la desinstal·lació de característiques i idiomes</string>
-    <string name="select_package">Seleccioneu un paquet de llicència.</string>
     <string name="pref_tesseract_language_title">Idioma per al Tesseract</string>
     <string name="warning_balance_account_delete">Si continueu, totes les operacions conciliades d\'aquest compte s\'eliminaran de la base de dades i no podreu restaurar-les.</string>
     <string name="confirmation_load_template_discard_data">Es descartaran les dades de formulari existents.</string>
@@ -755,7 +692,6 @@
     <string name="active_tags">Etiquetes actives</string>
     <string name="debt">Deute</string>
     <string name="select_all_list_too_large">L\'ordre %s no està disponible perquè la llista només està parcialment carregada. Utilitzeu la funcionalitat Cerca per a reduir la mida de la llista.</string>
-    <string name="github_sponsors"><![CDATA[Les claus de llicència també es proporcionen a <a href=%s>Github Sponsors</a>.]]></string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> necessita permís per enviar-vos notificacions, quan es publiquin transaccions futures.</string>
     <string name="notifications_permission_required_sync">En concedir el permís per a enviar notificacions, podeu controlar el progrés de les operacions de sincronització.</string>
     <string name="debt_installment_receive">Rebo una quota de %s.</string>
@@ -773,7 +709,6 @@
     <string name="pref_unmapped_transaction_as_transfer_title">Operacions no assignades</string>
     <string name="warning_delete_default_transfer_category">La categoria %s està configurada com a categoria de transferència predeterminada i no s\'hauria d\'eliminar.</string>
     <string name="remap_date">En totes les operacions seleccionades, la data s\'establirà a %s.</string>
-    <string name="roadmap_intro">El vot sobre el full de ruta %d ja està obert! Vota les característiques i millores que més t\'estimes.</string>
     <string name="subcategories_merged_recursively">Si alguna de les categories fusionades té subcategories amb la mateixa etiqueta, aquestes es fusionaran primer, recursivament.</string>
     <string name="pref_csv_export_category_separator_summary">Separador entre nivells de jerarquia de categories</string>
     <string name="pref_manage_tags_summary">Afegiu, editeu o elimineu etiquetes.</string>

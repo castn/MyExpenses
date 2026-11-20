@@ -21,7 +21,6 @@ import org.totschnig.myexpenses.activity.BackupRestoreActivity
 import org.totschnig.myexpenses.activity.OnboardingHostActivity
 import org.totschnig.myexpenses.designsystem.PickDialog
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.next.NextFeatures
 import org.totschnig.myexpenses.next.NextTheme
@@ -203,7 +202,7 @@ class NextOnboarding : OnboardingHostActivity() {
                         SyncTarget(service.label, isSetUp = false) { startSetup(service.id) }
                     }
 
-            StartChoice.BANK -> contribFeatureCalled(ContribFeature.BANKING, null)
+            StartChoice.BANK -> openBanking()
         }
     }
 

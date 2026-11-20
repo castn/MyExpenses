@@ -22,9 +22,6 @@ import org.totschnig.myexpenses.activity.TemplateScreens
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.dialog.ArchiveDialogFragment
 import org.totschnig.myexpenses.dialog.BaseDialogFragment
-import org.totschnig.myexpenses.dialog.ContribDialogFragment
-import org.totschnig.myexpenses.dialog.DonateDialogFragment
-import org.totschnig.myexpenses.dialog.ExtendProLicenceDialogFragment
 import org.totschnig.myexpenses.dialog.RemindRateDialogFragment
 import org.totschnig.myexpenses.dialog.TransactionDetailFragment
 import org.totschnig.myexpenses.dialog.TransactionListComposeDialogFragment
@@ -39,7 +36,6 @@ import org.totschnig.myexpenses.fragment.HistoryChart
 import org.totschnig.myexpenses.fragment.StaleImagesList
 import org.totschnig.myexpenses.fragment.SyncBackendList
 import org.totschnig.myexpenses.fragment.preferences.BasePreferenceFragment
-import org.totschnig.myexpenses.fragment.preferences.PreferencesContribFragment
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.SecurePreferenceDataStore
@@ -52,7 +48,6 @@ import org.totschnig.myexpenses.util.ExchangeRateHandler
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.config.Configurator
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.tracking.Tracker
 import org.totschnig.myexpenses.viewmodel.BaseFunctionalityViewModel
 import org.totschnig.myexpenses.viewmodel.BaseViewModel
@@ -64,7 +59,6 @@ import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
 import org.totschnig.myexpenses.viewmodel.DistributionViewModel
 import org.totschnig.myexpenses.viewmodel.ExportViewModel
 import org.totschnig.myexpenses.viewmodel.FeatureViewModel
-import org.totschnig.myexpenses.viewmodel.LicenceValidationViewModel
 import org.totschnig.myexpenses.viewmodel.MainViewModel
 import org.totschnig.myexpenses.viewmodel.MyExpensesViewModel
 import org.totschnig.myexpenses.viewmodel.OcrViewModel
@@ -84,7 +78,6 @@ import javax.inject.Singleton
         AppModule::class,
         UiModule::class,
         NetworkModule::class,
-        LicenceModule::class,
         DataModule::class,
         CoroutineModule::class,
         ViewModelModule::class,
@@ -99,8 +92,6 @@ interface AppComponent {
     interface Builder {
         @BindsInstance
         fun applicationContext(applicationContext: MyApplication): Builder
-
-        fun licenceModule(licenceModule: LicenceModule): Builder
 
         fun coroutineModule(coroutineModule: CoroutineModule): Builder
 
@@ -132,8 +123,6 @@ interface AppComponent {
     @VisibleForTesting
     @Named(DATABASE_NAME)
     fun databaseNameProvider(): (Boolean) -> String
-
-    fun licenceHandler(): LicenceHandler
 
     @Named(USER_COUNTRY)
     fun userCountry(): String
@@ -196,8 +185,6 @@ interface AppComponent {
 
     fun inject(historyChart: HistoryChart)
 
-    fun inject(donateDialogFragment: DonateDialogFragment)
-
     fun inject(syncBackendList: SyncBackendList)
 
     fun inject(transactionProvider: BaseTransactionProvider)
@@ -228,8 +215,6 @@ interface AppComponent {
 
     fun inject(basePreferenceFragment: BasePreferenceFragment)
 
-    fun inject(extendProLicenceDialogFragment: ExtendProLicenceDialogFragment)
-
     fun inject(versionDialogFragment: VersionDialogFragment)
 
     fun inject(baseActivity: BaseActivity)
@@ -250,8 +235,6 @@ interface AppComponent {
 
     fun inject(distributionViewModel: BudgetViewModel2)
 
-    fun inject(licenceValidationViewModel: LicenceValidationViewModel)
-
     fun inject(baseFunctionalityViewModel: BaseFunctionalityViewModel)
 
     fun inject(syncAdapter: SyncAdapter)
@@ -261,8 +244,6 @@ interface AppComponent {
     fun inject(restoreViewModel: RestoreViewModel)
 
     fun inject(csvImportActivity: CsvImportActivity)
-
-    fun inject(preferencesContribFragment: PreferencesContribFragment)
 
     fun inject(archiveDialogFragment: ArchiveDialogFragment)
 

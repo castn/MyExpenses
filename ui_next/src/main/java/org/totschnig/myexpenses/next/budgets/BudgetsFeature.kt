@@ -12,8 +12,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.next.BehindStatusBar
 import org.totschnig.myexpenses.next.NextData
 import org.totschnig.myexpenses.next.NextFeature
@@ -95,23 +93,9 @@ class BudgetsFeature(private val activity: BaseActivity, private val data: NextD
                     onBack = { shell.navigation.close(key) },
                     onConsent = { data.ledgerSource.setConsent(true) },
                     openPot = key.openPot,
-                    addPot = key.addPot,
-                    requestNewPot = {
-                        // Pots are part of the budget feature, so the same licence applies
-                        activity.contribFeatureRequested(
-                            ContribFeature.BUDGET,
-                            ContribPayload.NewPot
-                        )
-                    }
+                    addPot = key.addPot
                 )
             }
         }
-    }
-
-    override fun onContribFeatureCalled(feature: ContribFeature, tag: ContribPayload?): Boolean {
-        if (feature != ContribFeature.BUDGET || tag != ContribPayload.NewPot) return false
-        activity.recordUsage(feature)
-        viewModel.grantNewPot()
-        return true
     }
 }

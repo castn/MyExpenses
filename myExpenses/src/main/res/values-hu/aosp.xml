@@ -9,7 +9,6 @@
     <string name="saving">"Mentés…"</string>
     <string name="default_action">"Alapértelmezett művelet"</string>
     <string name="full_name">"Név"</string>
-    <string name="postal_country">"Ország"</string>
     <string name="toast_text_copied">"Másolt szöveg"</string>
     <string name="copy_text">"Másolás vágólapra"</string>
     <string name="style">"Stílus"</string>
@@ -57,7 +56,6 @@
     <string name="screen_lock">"Képernyőzár"</string>
     <string name="screenshot">"Képernyőkép"</string>
     <string name="menu_add">"Hozzáadás"</string>
-    <string name="about_ads">"Hirdetések"</string>
     <string name="menu_merge">Egyesítés</string>
     <string name="checkbox_is_default">"Alapértelmezett"</string>
     <string name="action_download">"Letöltés"</string>

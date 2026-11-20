@@ -117,7 +117,6 @@
     <string name="default_action">Tindakan bawaan</string>
     <string name="add_file_attachment">Lampirkan file</string>
     <string name="full_name">Nama</string>
-    <string name="postal_country">Negara</string>
     <string name="toast_text_copied">Teks disalin</string>
     <string name="copy_text">Salin ke papan klip</string>
     <string name="menu_export">Ekspor</string>
@@ -144,7 +143,6 @@
     <string name="nickname">Nama panggilan</string>
     <string name="screenshot">Tangkapan layar</string>
     <string name="menu_add">Tambahkan</string>
-    <string name="about_ads">Iklan</string>
     <string name="menu_merge">Gabungkan</string>
     <string name="buttons">Tombol</string>
     <string name="count">Jumlah</string>

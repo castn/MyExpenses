@@ -11,7 +11,6 @@ import org.totschnig.myexpenses.di.UiModule
 import org.totschnig.myexpenses.model.DatabaseCurrencyContext
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.testutils.Fixture
-import org.totschnig.myexpenses.testutils.MockLicenceModule
 import org.totschnig.myexpenses.testutils.TestCoroutineModule
 import org.totschnig.myexpenses.testutils.TestDataModule
 import org.totschnig.myexpenses.testutils.TestFeatureModule
@@ -65,7 +64,6 @@ class TestApp : MyApplication() {
             override fun provideDiscoveryHelper(prefHandler: PrefHandler) =
                 IDiscoveryHelper.NO_OP
         })
-        .licenceModule(MockLicenceModule(clock))
         .applicationContext(this)
         .appmodule(object : AppModule() {
             override fun provideCurrencyContext(

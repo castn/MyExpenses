@@ -9,7 +9,6 @@
     <string name="saving">"Gemmer…"</string>
     <string name="default_action">"Standardhandling"</string>
     <string name="full_name">"Navn"</string>
-    <string name="postal_country">"Land"</string>
     <string name="toast_text_copied">"Kopieret tekst"</string>
     <string name="copy_text">"Kopier til udklipsholder"</string>
     <string name="style">"Urtype"</string>
@@ -56,7 +55,6 @@
     <string name="screen_lock">"Skærmlås"</string>
     <string name="screenshot">"Skærmbillede"</string>
     <string name="menu_add">"Tilføj"</string>
-    <string name="about_ads">"Annoncer"</string>
     <string name="menu_merge">Flet</string>
     <string name="checkbox_is_default">"Standard"</string>
     <string name="action_download">"Download"</string>

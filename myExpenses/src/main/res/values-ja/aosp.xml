@@ -9,7 +9,6 @@
     <string name="saving">"保存中…"</string>
     <string name="default_action">"既定の動作"</string>
     <string name="full_name">"名前"</string>
-    <string name="postal_country">"国"</string>
     <string name="toast_text_copied">"テキストをコピーしました"</string>
     <string name="copy_text">"クリップボードにコピー"</string>
     <string name="style">"スタイル"</string>
@@ -55,7 +54,6 @@
     <string name="screen_lock">"画面ロック"</string>
     <string name="screenshot">"スクリーンショット"</string>
     <string name="menu_add">"追加"</string>
-    <string name="about_ads">"広告"</string>
     <string name="menu_merge">統合</string>
     <string name="checkbox_is_default">"デフォルト"</string>
     <string name="action_download">"ダウンロード"</string>

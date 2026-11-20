@@ -19,7 +19,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.PopupWindow
 import android.widget.ScrollView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.appcompat.app.AppCompatDelegate
@@ -43,7 +42,6 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.AccountType
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
@@ -57,7 +55,6 @@ import org.totschnig.myexpenses.util.readPrimaryTextColor
 import org.totschnig.myexpenses.util.ui.UiUtils.DateMode
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.Companion.lazyMap
 import org.totschnig.myexpenses.viewmodel.data.AttachmentInfo
-import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import java.text.SimpleDateFormat
 import java.time.format.DateTimeFormatter
@@ -194,16 +191,6 @@ fun dateTimeFormatterLegacy(account: PageAccount, prefHandler: PrefHandler, cont
         Grouping.YEAR -> Utils.localizedYearLessDateFormat(context) to 3f
         Grouping.NONE -> Utils.ensureDateFormatWithShortYear(context) to 4.6f
     }
-
-fun Spinner.checkNewAccountLimitation(prefHandler: PrefHandler, context: Context) {
-    if (selectedItemId == 0L && !prefHandler.getBoolean(PrefKey.NEW_ACCOUNT_ENABLED, true)) {
-        (selectedView as? TextView)?.let {
-            it.error = ""
-            it.setTextColor(Color.RED)
-            it.text = ContribFeature.ACCOUNTS_UNLIMITED.buildTrialString(context)
-        }
-    }
-}
 
 fun FloatingActionButton.setBackgroundTintList(color: Int) {
     backgroundTintList = ColorStateList.valueOf(color)

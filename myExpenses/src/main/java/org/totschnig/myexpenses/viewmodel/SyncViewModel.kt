@@ -94,7 +94,6 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             account.currency,
             homeCurrency.code
         )
-        licenceHandler.updateNewAccountEnabled()
     }
 
     fun getReconfigurationData(syncAccount: String) = Bundle().apply {

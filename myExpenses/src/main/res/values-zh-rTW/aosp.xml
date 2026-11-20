@@ -8,7 +8,6 @@
     <string name="saving">"儲存中…"</string>
     <string name="default_action">"預設動作"</string>
     <string name="full_name">"姓名"</string>
-    <string name="postal_country">"國家/地區"</string>
     <string name="toast_text_copied">"文字已複製"</string>
     <string name="copy_text">"複製到剪貼簿"</string>
     <string name="style">"樣式"</string>
@@ -54,7 +53,6 @@
     <string name="screen_lock">"螢幕鎖定"</string>
     <string name="screenshot">"螢幕擷取畫面"</string>
     <string name="menu_add">"新增"</string>
-    <string name="about_ads">"廣告"</string>
     <string name="menu_merge">合併</string>
     <string name="checkbox_is_default">"預設"</string>
     <string name="action_download">"下載"</string>

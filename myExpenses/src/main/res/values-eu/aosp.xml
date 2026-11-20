@@ -10,7 +10,6 @@
     <string name="saving">"Gordetzen…"</string>
     <string name="default_action">"Ekintza lehenetsia"</string>
     <string name="full_name">"Izena"</string>
-    <string name="postal_country">"Herrialdea"</string>
     <string name="toast_text_copied">"Testua kopiatu da"</string>
     <string name="copy_text">"Kopiatu arbelean"</string>
     <string name="style">"Estiloa"</string>
@@ -56,7 +55,6 @@
     <string name="security_settings_title">"Segurtasuna"</string>
     <string name="screen_lock">"Pantailaren blokeoa"</string>
     <string name="menu_add">"Gehitu"</string>
-    <string name="about_ads">"Iragarkiak"</string>
     <string name="menu_merge">Bateratu</string>
     <string name="checkbox_is_default">"Lehenetsia"</string>
     <string name="action_download">"Deskargatu"</string>

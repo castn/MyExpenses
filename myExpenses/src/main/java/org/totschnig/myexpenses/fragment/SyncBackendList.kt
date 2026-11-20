@@ -33,14 +33,12 @@ import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.DialogUtils
 import org.totschnig.myexpenses.dialog.MessageDialogFragment
 import org.totschnig.myexpenses.feature.Feature
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.sync.BackendService
 import org.totschnig.myexpenses.sync.SyncBackendProvider
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.AbstractSyncBackendViewModel
 import javax.inject.Inject
@@ -58,9 +56,6 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
 
     @Inject
     lateinit var modelClass: Class<out AbstractSyncBackendViewModel>
-
-    @Inject
-    lateinit var licenceHandler: LicenceHandler
 
     @Inject
     lateinit var currencyContext: CurrencyContext
@@ -114,37 +109,32 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
         val packedPosition = (menuInfo as ExpandableListContextMenuInfo).packedPosition
         val commandId: Int
         val titleId: Int
-        val isSyncAvailable = licenceHandler.hasTrialAccessTo(ContribFeature.SYNCHRONIZATION)
         if (getPackedPositionType(packedPosition) == PACKED_POSITION_TYPE_CHILD) {
-            if (isSyncAvailable) {
-                when (syncBackendAdapter.getSyncState(packedPosition)) {
-                    SyncBackendAdapter.SyncState.SYNCED_TO_THIS -> {
-                        commandId = R.id.SYNC_UNLINK_COMMAND
-                        titleId = R.string.menu_sync_unlink
-                    }
-                    SyncBackendAdapter.SyncState.UNSYNCED -> {
-                        commandId = R.id.SYNC_LINK_COMMAND
-                        titleId = R.string.menu_sync_link
-                    }
-                    SyncBackendAdapter.SyncState.SYNCED_TO_OTHER -> {
-                        commandId = R.id.SYNCED_TO_OTHER_COMMAND
-                        titleId = R.string.menu_sync_link
-                    }
-                    SyncBackendAdapter.SyncState.UNKNOWN -> {
-                        commandId = R.id.SYNC_DOWNLOAD_COMMAND
-                        titleId = R.string.menu_sync_download
-                    }
-                    else -> {
-                        commandId = 0
-                        titleId = 0
-                    }
+            when (syncBackendAdapter.getSyncState(packedPosition)) {
+                SyncBackendAdapter.SyncState.SYNCED_TO_THIS -> {
+                    commandId = R.id.SYNC_UNLINK_COMMAND
+                    titleId = R.string.menu_sync_unlink
                 }
-                if (commandId != 0) menu.add(Menu.NONE, commandId, 0, titleId)
+                SyncBackendAdapter.SyncState.UNSYNCED -> {
+                    commandId = R.id.SYNC_LINK_COMMAND
+                    titleId = R.string.menu_sync_link
+                }
+                SyncBackendAdapter.SyncState.SYNCED_TO_OTHER -> {
+                    commandId = R.id.SYNCED_TO_OTHER_COMMAND
+                    titleId = R.string.menu_sync_link
+                }
+                SyncBackendAdapter.SyncState.UNKNOWN -> {
+                    commandId = R.id.SYNC_DOWNLOAD_COMMAND
+                    titleId = R.string.menu_sync_download
+                }
+                else -> {
+                    commandId = 0
+                    titleId = 0
+                }
             }
+            if (commandId != 0) menu.add(Menu.NONE, commandId, 0, titleId)
         } else {
-            if (isSyncAvailable) {
-                menu.add(Menu.NONE, R.id.SYNC_COMMAND, 0, R.string.menu_sync_now)
-            }
+            menu.add(Menu.NONE, R.id.SYNC_COMMAND, 0, R.string.menu_sync_now)
             menu.add(Menu.NONE, R.id.SYNC_REMOVE_BACKEND_COMMAND, 0, R.string.remove)
             if (syncBackendAdapter.isEncrypted(packedPosition)) {
                 menu.add(Menu.NONE, R.id.SHOW_PASSWORD_COMMAND, 0, R.string.input_label_passphrase)
@@ -333,8 +323,6 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
     }
 
     @Deprecated("Deprecated in Java")
-
-private const val STATE_RESOLUTION_PENDING_FOR_GROUP = "resolutionPendingForGroup"
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQUEST_CODE_RESOLUTION && resultCode == RESULT_OK) {
@@ -345,3 +333,5 @@ private const val STATE_RESOLUTION_PENDING_FOR_GROUP = "resolutionPendingForGrou
         }
     }
 }
+
+private const val STATE_RESOLUTION_PENDING_FOR_GROUP = "resolutionPendingForGroup"

@@ -108,35 +108,6 @@
                 android:resource="@xml/shortcuts" />
         </activity>
         <activity
-            android:name=".activity.DeepLinkActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:theme="@style/Translucent">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="www.myexpenses.mobi"
-                    android:path="/callback2.html"
-                    android:scheme="org.totschnig.myexpenses" />
-            </intent-filter>
-            <intent-filter
-                android:autoVerify="true"
-                tools:ignore="UnusedAttribute">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="https" />
-                <data android:host="www.myexpenses.mobi" />
-                <data android:path="/callback2.html" />
-            </intent-filter>
-        </activity>
-        <activity
             android:name=".activity.AccountEdit"
             android:theme="@style/EditDialog" />
         <activity
@@ -161,7 +132,7 @@
             android:exported="false" />
         <activity
             android:name=".activity.BackupRestoreActivity"
-            android:exported="false"
+            android:exported="true"
             android:theme="@style/Translucent">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -206,7 +177,7 @@
             android:theme="@style/EditDialog" />
         <activity
             android:name=".activity.OcrLauncher"
-            android:exported="true"
+            android:exported="false"
             android:theme="@style/Translucent" />
         <activity
             android:name=".activity.ManageMethods"
@@ -215,14 +186,6 @@
         <activity
             android:name=".activity.CalculatorInput"
             android:theme="@style/Calculator" />
-        <activity
-            android:name=".activity.ContribInfoDialogActivity"
-            android:exported="true"
-            android:theme="@style/Translucent">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-            </intent-filter>
-        </activity>
         <activity
             android:name=".activity.ManageCurrencies"
             android:exported="false"

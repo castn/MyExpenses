@@ -23,7 +23,6 @@ import org.totschnig.myexpenses.preference.PrefKey.CATEGORY_IO
 import org.totschnig.myexpenses.preference.PrefKey.CATEGORY_SECURITY
 import org.totschnig.myexpenses.preference.PrefKey.COIN_API_API_KEY
 import org.totschnig.myexpenses.preference.PrefKey.CONTENT_BASED_COLORS
-import org.totschnig.myexpenses.preference.PrefKey.CONTRIB_PURCHASE
 import org.totschnig.myexpenses.preference.PrefKey.COPY_ATTACHMENT
 import org.totschnig.myexpenses.preference.PrefKey.CRASHREPORT_ENABLED
 import org.totschnig.myexpenses.preference.PrefKey.CRASHREPORT_USEREMAIL
@@ -133,7 +132,6 @@ enum class SettingsGroup(val section: Section) {
     ADVANCED(Section.SETTINGS),
     HELP(Section.PROJECT),
     FEEDBACK(Section.PROJECT),
-    PREMIUM(Section.PROJECT),
     SHARE(Section.PROJECT),
     ABOUT(Section.PROJECT);
 
@@ -232,7 +230,6 @@ enum class LegacyScreen(val xml: Int, val header: SettingKey?) {
     OCR(R.xml.preferences_ocr, SettingKey.Plain("ocr")),
     SYNC(R.xml.preferences_sync, SettingKey.Plain("sync")),
     ATTACH_PICTURE(R.xml.preferences_attach_picture, SettingKey.Plain("attach_picture")),
-    CONTRIB(0, SettingKey.Pref(CONTRIB_PURCHASE)),
     PROTECTION(R.xml.preferences_protection, SettingKey.Pref(CATEGORY_SECURITY)),
     FEEDBACK(R.xml.preferences_feedback, SettingKey.Plain("feedback")),
     ADVANCED(R.xml.preferences_advanced, SettingKey.Plain("advanced"))

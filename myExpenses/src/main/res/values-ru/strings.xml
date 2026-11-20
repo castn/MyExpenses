@@ -27,22 +27,9 @@
     <string name="app_name">Мои расходы</string>
     <string name="backup_success">БД и настройки успешно сохранены в \"%1$s\".</string>
     <string name="category">Категория</string>
-    <string name="contrib_feature_ad_free_label">Без рекламы</string>
-    <string name="contrib_feature_accounts_unlimited_label">Неограниченное количество счетов</string>
     <string name="contrib_feature_attach_picture_label">Присоединение изображения к операции</string>
-    <string name="contrib_feature_distribution_label">Круговая диаграмма (по категориям)</string>
-    <string name="contrib_feature_plans_unlimited_label">Неограниченное количество планов</string>
-    <string name="contrib_feature_print_label">Экспорт списка операций в PDF</string>
     <string name="contrib_feature_csv_import_label">Импорт данных в формате CSV</string>
-    <string name="contrib_feature_split_template_label">Неограниченное число шаблонов разделенных операций</string>
-    <string name="contrib_feature_pro_support_label" tools:ignore="UnusedResources"><b>E-mail поддержка</b> с обязательным ответом в течении 2 рабочих дней</string>
-    <string name="contrib_feature_roadmap_voting_label" tools:ignore="UnusedResources">Право голоса на <b>дорожной карте разработки</b></string>
-    <string name="contrib_feature_history_label" tools:ignore="UnusedResources">История</string>
-    <string name="licence_status_free">Бесплатный</string>
-    <string name="contrib_key">Contrib-ключ</string>
-    <string name="extended_key">Расширенный ключ</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Требуется %1$s.</string>
     <string name="currency">Валюта</string>
     <string name="current_balance">Текущий баланс</string>
     <string name="date">Дата</string>
@@ -59,9 +46,6 @@
     <string name="dialog_contrib_reminder_remove_limitation">Снимите это ограничение, а также получите больше возможностей расширив <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> с открытым исходным кодом.</string>
     <string name="dialog_contrib_text_2">Пожалуйста, внесите вклад расширив <i>{app_name}</i> и получите неограниченный доступ к следующим возможностях:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Ваш текущий лицензионный статус (%2$s) позволяет Вам создать %1$d счетов.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Ваш текущий лицензионный статус (%2$s) позволяет создавать %1$d планов.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Ваш текущий лицензионный статус (%1$s) позволяет Вам создать 1 расщепленный шаблон.</string>
     <string name="dialog_export_delete">Удалить экспортированные операции</string>
     <string name="dialog_export_not_yet_exported">Экспортировать еще не экспортированные операции</string>
     <string name="dialog_password_activate_protection">Включить защиту паролем</string>
@@ -79,7 +63,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">Баланс %1$s</string>
     <string name="dialog_title_contrib_feature">Премиум функция</string>
-    <string name="dialog_title_warning_delete_account">Удалить счёт\?</string>
     <string name="dialog_title_warning_delete_category">Удалить категорию?</string>
     <string name="dialog_title_warning_delete_template">Удалить шаблон?</string>
     <string name="dialog_title_warning_delete_transaction">Удалить операцию?</string>
@@ -103,9 +86,6 @@
     <string name="import_select_transactions">Операция</string>
     <string name="income">Прибыль</string>
     <string name="label">Метка</string>
-    <string name="licence_validation_failure">Не удалось проверить лицензионный ключ.</string>
-    <string name="licence_validation_success">Лицензионный ключ успешно проверен: </string>
-    <string name="licence_validation_premium">Премиум функции были разблокированы.</string>
     <string name="menu_aggregates">Итого</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Назад</string>
@@ -114,7 +94,6 @@
     <string name="menu_balance">Остаток на счету</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Дублировать</string>
-    <string name="menu_contrib">Внести вклад</string>
     <string name="menu_create_account">Новый счёт</string>
     <string name="menu_create_instance_edit">Применить и редактировать</string>
     <string name="menu_create_instance_save">Применить и сохранить</string>
@@ -218,8 +197,6 @@
     <string name="pref_category_title_manage">Управление</string>
     <string name="pref_category_title_more_information">Дополнительная информация</string>
     <string name="pref_category_title_ui">Пользовательский интерфейс</string>
-    <string name="pref_contrib_purchase_title_upgrade">Повысить уровень ключа</string>
-    <string name="pref_enter_licence_title">Ввести ключ</string>
     <string name="pref_export_format_title">Формат даты</string>
     <string name="pref_import_from_grisbi_title">Ипортировать из Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -263,7 +240,6 @@
     <string name="pref_visit_website_summary">Список изменений и ЧаВО</string>
     <string name="pref_visit_website_title">Посетить веб-сайт</string>
     <string name="progress_dialog_deleting">Удалить объекты</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Найдено несколько счетов в %s-файле.</string>
     <string name="reference_number">Номер ссылки</string>
     <string name="restore_db_failure">Восстановление БД не удалось.</string>
     <string name="restore_db_success">БД восстановлена из резервной копии.</string>
@@ -297,7 +273,6 @@
     <string name="sum_transfer">Переводы</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">Просмотрите {app_name}, персональный финансовый менеджер для {platform}, на {website}</string>
-    <string name="thank_you">Спасибо вам за вашу поддержку!</string>
     <string name="time">Время</string>
     <string name="title">Название</string>
     <string name="total_cleared">Сумма подтвержденных операций</string>
@@ -312,7 +287,6 @@
     <string name="unsplit_amount_greater_than_zero">Некоторая часть всё ещё осталась неразделённой.</string>
     <string name="warning_backup">БД и настройки будут сохранены в \"%1$s\".</string>
     <string name="continue_confirmation">Вы хотите продолжить?</string>
-    <string name="warning_delete_account">Счет \"%1$s\" будет удален со всеми операциями.</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">В одной выбранной категории есть подкатегории, которые также будут удалены.</item>
         <item quantity="few">В %1$d выбранных категориях есть подкатегории, которые также будут удалены.</item>
@@ -389,7 +363,6 @@
     <string name="comparison_operator_date_before">до</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">после</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Покупка была прервана или отменена.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d счетов с валютой %2$s было обновлено.</string>
     <string name="import_source_file">Файл</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -439,7 +412,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">Эта разделенная транзакция не может быть перемещена на счет %1$s, поскольку есть части перевода, которые ссылаются на этот счет.</string>
     <string name="content_description_calculator_delete_button">Удалить последнее число</string>
-    <string name="paypal_callback_info">Ваша операция была завершена; квитанция об оплате была направлена на Ваш e-mail. Вы можете увидеть детали этой транзакции в своей учетной записи на www.paypal.com</string>
     <string name="search_transfer">Поиск перевода</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
     <string name="crash_dialog_title">{app_name} аварийно завершен</string>
@@ -462,16 +434,12 @@
     <string name="dialog_confirm_sync_remove_backend">Удаленный сервер %s будет удален. Это не повлияет на данные, хранящиеся локально или удаленно, но состояние синхронизации потеряется.</string>
     <string name="dialog_confirm_sync_link_local">Удаленные данные для этого счета будут удалены. Убедитесь, что другие устройства не связаны с ним.</string>
     <string name="dialog_confirm_sync_link_remote">Локальные данные для этого счета будут удалены.</string>
-    <string name="warning_trial_limit_reached">Пробный период функции %s завершился.</string>
     <string name="warning_synchronization_folder_usage">Эта папка используется для синхронизации данных между установками {app_name} на разных устройствах. Пожалуйста, не изменяйте его содержимое вручную.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Каталог, который вы выбрали, соответствует одному счету существующего сервера. Вам нужно выбрать родительскую папку, чтобы использовать этот сервер.</string>
     <string name="link_account_failure_2">Счёт с таким же uuid уже существует на удаленном сервере.</string>
     <string name="link_account_failure_3">Этот конфликт может быть решен вручную из контекстного меню записи.</string>
     <string name="progress_dialog_checking_sync_backend">Проверка сервера</string>
     <string name="template">Шаблон</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">Облачная синхронизация</string>
-    <string name="all_contrib_key_features">Все возможности Contrib-ключа</string>
-    <string name="all_extended_key_features">Все возможности Extended-ключа</string>
     <string name="pref_backup_cloud_summary">В дополнение к локальному хранению на устройстве, файл резервной копии может быть скопирован на удаленный сервер.</string>
     <string name="auto_backup_cloud_success">Файл резервной копии %1$s был успешно сохранен на сервере %2$s.</string>
     <string name="number_of_fraction_digits">Число дробных знаков</string>
@@ -499,26 +467,10 @@
     <string name="pref_sync_notification_summary">Уведомить о состоянии синхронизации</string>
     <string name="pref_debug_logging_summary">Записывать отладочную информацию в системный лог</string>
     <string name="menu_create_template_for_split">Новый разделенный шаблон</string>
-    <string name="progress_validating_licence">Проверить лицензию</string>
-    <string name="licence_validation_error_expired">Лицензия истекла</string>
-    <string name="licence_validation_error_device_limit_exceeded">Превышен лимит устройств. Пожалуйста, отключите лицензию на одном из устройств.</string>
-    <string name="button_validate">Проверить</string>
-    <string name="licence_key">Лицензионный ключ</string>
-    <string name="licence_removal_information">Если Вам более не требуется премиальные функции на этом устройстве, Вы можете деактивировать ключ. Это позволит активировать его повторно на другом устройстве. Ключ может быть активирован на максимум %d устройствах.</string>
-    <string name="progress_removing_licence">Отключение лицензии</string>
-    <string name="licence_removal_success">Лицензионный ключ был успешно отключен от этого устройства.</string>
-    <string name="professional_key">Professional-ключ</string>
-    <string name="n_months">%d месяцев</string>
-    <string name="eu_vat_info">Для резидентов Европейского союза цены указаны без НДС.</string>
-    <string name="valid_until">До %s</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">Продлите до %1$s за %2$s</string>
-    <string name="extended_upgrade_goodie_github">Было предоставлено %d месяцев пользователям с действующей Расширенной лицензией</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Переход на ежегодную подписку</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Переход на ежемесячную подписку</string>
-    <string name="extend_validity">Продлить действительность</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Получение данных с удаленного сервера. Это может занять некоторое время.</string>
-    <string name="donate_button_invoice">Счёт-фактура</string>
     <string name="sync_auth_exception">Авторизация провалена.</string>
     <string name="sync_login_again">Пожалуйста, представьтесь повторно.</string>
     <plurals name="delete_success">
@@ -557,12 +509,6 @@
     <string name="booking_date">Дата бронирования</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">Дата стоимости </string>
-    <string name="licence_expires_n_days">Срок действия вашего профессионального ключа истекает через %d дней.</string>
-    <string name="licence_expires_tomorrow">Ваш профессиональный ключ истекает завтра.</string>
-    <string name="licence_expires_today">Ваш тариф \"профессиональный\" заканчивается сегодня.</string>
-    <string name="licence_expired_yesterday">Ваш тариф \"профессиональный\" закончился вчера.</string>
-    <string name="licence_has_expired_n_days">Срок действия вашего профессионального ключа истек %d дней назад.</string>
-    <string name="gdpr_consent_button_no">Оплатить за версию без рекламы</string>
     <string name="sort_order">Направление сортировки</string>
     <string name="navigation_drawer_accounts_title">Управление счетами</string>
     <string name="pref_sync_wifi_only_summary">Синхронизировать только по Wi-Fi</string>
@@ -620,11 +566,9 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Открыть вновь </string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="warning_synced_account_cannot_be_closed">Счёт, связанный с сервером синхронизации, не может быть закрыт</string>
     <string name="translated_by">Перевод</string>
     <string name="content_description_dates_are_linked">Дата бронирования и дата стоимости обновятся вместе</string>
     <string name="content_description_dates_are_not_linked">Дата бронирования и дата стоимости не обновятся вместе</string>
-    <string name="roadmap_vote">Дорожная карта и голосование</string>
     <string name="warning_account_for_transaction_is_closed">По крайней мере, одна из выбранных транзакций не может быть отредактирована:</string>
     <string name="object_sealed">Объект относится к закрытому счету.</string>
     <string name="content_description_download_exchange_rate">Загрузить курс обмена</string>
@@ -709,7 +653,6 @@
     <string name="template_default_action_without_amount_hint">Шаблон без суммы должен быть сохранен с действием по умолчанию \'Редактировать\'</string>
     <string name="confirmation_load_template_discard_data">Существующие данные формы будут удалены.</string>
     <string name="warning_balance_account_delete">Если вы продолжите, все согласованные операции этого счета будут удалены из базы данных, и вы не сможете их восстановить.</string>
-    <string name="select_package">Пожалуйста, выберите пакет лицензий.</string>
     <string name="scan_result_no_payee">Получатель платежа не найден</string>
     <string name="scan_result_no_date">Дата не найдена</string>
     <string name="scan_result_multiple_candidates_dialog_title">Найдено несколько кандидатов. Пожалуйста, выберите:</string>
@@ -743,7 +686,6 @@
     <string name="debt_owes_me">%s должен мне</string>
     <string name="ui_refinement">Усовершенствование пользовательского интерфейса</string>
     <string name="backup_save_to_sync_backend">Сохранить в %s</string>
-    <string name="request_for_invoice">Запрос счета-фактуры</string>
     <string name="active_tags">Активные теги</string>
     <string name="account_widget_configuration_sum">Тип отображаемой суммы</string>
     <string name="account_deleted">Счет удален</string>
@@ -760,12 +702,7 @@
     <string name="setup_completed">Настройка завершена</string>
     <string name="icons_for_categories">Иконки для категорий</string>
     <string name="add_shortcut">Добавить ярлык</string>
-    <string name="dialog_contrib_trial_info">Ваш текущий статус лицензии (%1$s) позволяет вам попробовать %2$s в течение %3$d дней (до %4$s).</string>
     <string name="one_time_payment">Единовременный платеж</string>
-    <string name="dialog_contrib_trial_info_play">Эта бесплатная пробная версия никогда не преобразуется в какой-либо тип подписки.</string>
-    <string name="dialog_contrib_subscription_info_play">Эта подписка вступает в силу немедленно, оплачивается ежемесячно или ежегодно и может быть отменена в любое время.</string>
-    <string name="contrib_feature_category_tree_label">Иерархия категорий произвольной глубины</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">С вашим текущим статусом лицензии (%1$s), это диалоговое окно будет появляться при каждом использовании.</string>
     <string name="budget_deleted">Бюджет удален</string>
     <string name="search_account">Поиск счета</string>
     <string name="purge_backups">Будут удалены следующие устаревшие файлы резервных копий:</string>
@@ -782,7 +719,6 @@
     <string name="debt_installment_receive">Я получаю очередной платеж в размере %s.</string>
     <string name="pref_copy_attachments_summary_on">Файлы скопированы в папку приложения.</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_on">учитываются как перевод</string>
-    <string name="github_sponsors"><![CDATA[Лицензионные ключи также предоставляются <a href="%s">спонсорам Github</a>.]]></string>
     <string name="notifications_permission_required_sync">Разрешив отправку уведомлений, вы сможете наблюдать за прогрессом синхронизации.</string>
     <string name="debt_balance_they_owe">%1$s теперь имеет долг в размере %2$s.</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_off">учитываются как расход / доход</string>
@@ -810,7 +746,6 @@
     <string name="content_description_attachment">Приложение</string>
     <string name="database_is_encrypted">База данных зашифрована.</string>
     <string name="debt_paid_off_other">%s полностью рассчитался с долгом.</string>
-    <string name="buy">Купить</string>
     <string name="debt_lend_additional">Я предоставляю в долг %s.</string>
     <string name="debt_paid_off_self">Я полностью рассчитался с долгом.</string>
     <string name="pref_csv_export_split_categories_summary">Использовать отдельные столбцы для каждого уровня иерархии категорий</string>
@@ -857,7 +792,6 @@
     <string name="warning_delete_archive">Все транзакции, содержащиеся в этом архиве (%d), будут удалены.</string>
     <string name="menu_transform_to_transfer">Преобразовать в перевод</string>
     <string name="subcategories_merged_recursively">Если в объединяемых категориях есть подкатегории с одинаковым названием, они будут сначала объединены рекурсивно.</string>
-    <string name="roadmap_intro">Открыто голосование по дорожной карте %d года! Выберите те функции и улучшения, которые для вас наиболее важны.</string>
     <string name="warning_nested_archives">Вложенные архивы не поддерживаются.</string>
     <string name="button_activate_again">Включить снова</string>
     <string name="credit_limit_reached">Вы достигли своего кредитного лимита.</string>
@@ -891,7 +825,6 @@
     <string name="progress_recalculating">Перерасчет</string>
     <string name="equivalent_amount_plural">Эквивалентные суммы</string>
     <string name="recalculate_equivalent_amounts_warning">Эквивалентные суммы будут (пере)рассчитаны, если доступны соответствующие сохраненные курсы обмена.</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Автоматическая ежедневная загрузка курса обмена</string>
     <string name="price_history">История курсов</string>
     <string name="complex_search">Сложный поиск</string>
     <string name="quick_search">Быстрый поиск</string>
@@ -974,7 +907,6 @@
     <string name="trade_withdraw">Вывод средств</string>
     <string name="trade_matching_transaction_found">В счете финансирования найдена соответствующая транзакция. Выберите, чтобы связать:</string>
     <string name="contrib_feature_portfolio_tracking">Отслеживание портфеля</string>
-    <string name="premium_nudge_portfolio_message">Вы можете бесплатно управлять одним портфелем. Перейдите на Premium, чтобы управлять несколькими портфелями и разблокировать расширенные функции (%1$s).</string>
     <string name="rounding">Округление</string>
     <string name="trade_transfer">Перевод</string>
     <string name="important_upgrade_information_heading">Важная информация</string>

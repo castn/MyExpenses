@@ -8,7 +8,6 @@
     <string name="saving">"جارٍ الحفظ…"</string>
     <string name="default_action">"إجراء افتراضي"</string>
     <string name="full_name">"الاسم"</string>
-    <string name="postal_country">"البلد"</string>
     <string name="toast_text_copied">"تم نسخ النص"</string>
     <string name="copy_text">"نسخ إلى الحافظة"</string>
     <string name="style">"النمط"</string>
@@ -59,7 +58,6 @@
     <string name="screen_lock">"قفل الشاشة"</string>
     <string name="screenshot">"لقطة شاشة"</string>
     <string name="menu_add">"إضافة"</string>
-    <string name="about_ads">"الإعلانات"</string>
     <string name="menu_merge">دمج</string>
     <string name="checkbox_is_default">"تلقائي"</string>
     <string name="action_download">"تنزيل"</string>

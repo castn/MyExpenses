@@ -36,9 +36,6 @@
     <string name="pref_auto_backup_cloud_setup_key">auto_backup_cloud_setup</string>
     <string name="pref_restore_key">restore</string>
     <string name="pref_backup_key">backup</string>
-    <string name="pref_contrib_purchase_key">contrib_purchase</string>
-    <string name="pref_enter_licence_key">pref_enter_licence_key</string>
-    <string name="pref_new_licence_key">pref_new_licence_key</string>
     <string name="pref_protection_password_key">perform_protection</string>
     <string name="pref_set_password_key">password</string>
     <string name="pref_security_question_key">security_question</string>
@@ -175,7 +172,6 @@
         <item>unemployment by Aneeque Ahmed</item>
     </string-array>
 
-    <string name="donate_button_paypal">Paypal</string>
 
     <!-- User retrieving MyExpenses from a repository should not hit this message,
      so we leave it without localization -->
@@ -196,11 +192,7 @@
     <string name="calculator_operator_multiply">×</string>
     <string name="calculator_operator_divide">÷</string>
 
-    <string name="contrib_feature_split_transaction_label" tools:ignore="UnusedResources">@string/split_transaction</string>
-    <string name="contrib_feature_budget_label" tools:ignore="UnusedResources">@string/menu_budget</string>
-    <string name="contrib_feature_ocr_label" tools:ignore="UnusedResources">@string/title_scan_receipt_feature</string>
     <string name="drive_backend_upgrade" tools:ignore="UnusedResources">Since 2.8.0, My Expenses supports synchronization with Drive folders from multiple Google accounts. Please select the Google account from which your existing Drive backends were created.</string>
-    <string name="licence_validation_upgrade_needed" tools:ignore="UnusedResources">Please upgrade My Expenses Contrib to version 1.5.</string>
 
     <string name="menu_vote" tools:ignore="UnusedResources">\?/10</string>
     <string name="menu_refresh">Refresh</string>
@@ -214,18 +206,8 @@
     <string name="menu_rollover" tools:ignore="UnusedResources">@string/budget_table_header_rollover</string>
     <string name="menu_sort" tools:ignore="UnusedResources">@string/display_options_sort_list_by</string>
     <string name="menu_archive" tools:ignore="UnusedResources">@string/action_archive</string>
-    <string name="roadmap_loading">Loading issues …</string>
-    <string name="roadmap_submitting">Submitting vote …</string>
     <string name="db_error_cursor_null">Cursor is null</string>
     <string name="db_error_cursor_empty">Cursor is empty</string>
-    <!--<string name="roadmap_particpate">Participate</string>-->
-    <string name="roadmap_update_confirmation">Your vote will be updated</string>
-    <string name="roadmap_email_rationale">In order to guarantee fair participation, we require validation of your vote by email.</string>
-    <string name="roadmap_vote_success">Your vote has been recorded. An email with a link for validation has been sent to you.</string>
-    <string name="roadmap_vote_outdated">Your vote cannot be recorded, because your locally cached issue list is outdated. Please select Refresh from the menu and submit your vote again.</string>
-    <string name="roadmap_vote_validation_failure">Your vote was not recorded, because your professional licence status could not be validated. Please try again later, or contact support@myexpenses.mobi.</string>
-    <string name="roadmap_consent_checkbox">Consent to be contacted for sharing ideas on how issues you voted for should be implemented</string>
-    <string name="reminder_vote_update" tools:ignore="UnusedResources">The list of issues on the roadmap might have changed since you last voted. You might want to update your vote.</string>
     <!-- During onboarding, user can select to restore data from synchronized account-specific data . This is the title for the tab where the accounts are listed -->
     <string name="onboarding_restore_from_cloud_sync_accounts">@string/pref_manage_accounts_title</string>
     <string name="pref_criterion_future_key">criterion_future</string>

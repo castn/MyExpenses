@@ -9,7 +9,6 @@
     <string name="saving">"S\'està desant…"</string>
     <string name="default_action">"Acció predeterminada"</string>
     <string name="full_name">"Nom"</string>
-    <string name="postal_country">"País"</string>
     <string name="toast_text_copied">"Text copiat"</string>
     <string name="copy_text">"Copia al porta-retalls"</string>
     <string name="style">"Estil"</string>
@@ -56,7 +55,6 @@
     <string name="screen_lock">"Bloqueig de pantalla"</string>
     <string name="screenshot">"Captura de pantalla"</string>
     <string name="menu_add">"Afegeix"</string>
-    <string name="about_ads">"Anuncis"</string>
     <string name="menu_merge">Combina</string>
     <string name="checkbox_is_default">"Predeterminat"</string>
     <string name="action_download">"Baixa"</string>

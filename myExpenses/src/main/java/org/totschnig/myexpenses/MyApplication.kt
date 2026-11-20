@@ -53,7 +53,6 @@ import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.NotificationBuilderWrapper
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.log.TagFilterFileLoggingTree
 import org.totschnig.myexpenses.util.ui.setNightMode
 import org.totschnig.myexpenses.widget.EXTRA_START_FROM_WIDGET_DATA_ENTRY
@@ -67,9 +66,6 @@ import javax.inject.Inject
 
 open class MyApplication : Application(), SharedPreferences.OnSharedPreferenceChangeListener {
     lateinit var appComponent: AppComponent
-
-    @Inject
-    lateinit var licenceHandler: LicenceHandler
 
     @Inject
     lateinit var crashHandler: CrashHandler
@@ -138,7 +134,6 @@ open class MyApplication : Application(), SharedPreferences.OnSharedPreferenceCh
             settings.registerOnSharedPreferenceChangeListener(this)
             register(this)
         }
-        licenceHandler.init()
         currencyContext.preload()
         NotificationBuilderWrapper.createChannels(this)
         if (BuildConfig.DEBUG) {
@@ -195,7 +190,6 @@ open class MyApplication : Application(), SharedPreferences.OnSharedPreferenceCh
                     Timber.plant(Timber.DebugTree())
                     try {
                         plantTree(SyncAdapter.TAG)
-                        plantTree(LicenceHandler.TAG)
                         plantTree(BaseTransactionProvider.TAG)
                         plantTree(OcrFeature.TAG)
                         plantTree(BankingFeature.TAG)

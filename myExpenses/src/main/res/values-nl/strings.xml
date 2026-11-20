@@ -26,12 +26,7 @@
     <string name="app_name">Mijn Uitgaven</string>
     <string name="backup_success">Database en voorkeuren succesvol geschreven naar \"%1$s\".</string>
     <string name="category">Categorie</string>
-    <string name="contrib_feature_ad_free_label">Geen advertenties</string>
-    <string name="contrib_feature_accounts_unlimited_label">Onbeperkt aantal rekeningen</string>
     <string name="contrib_feature_attach_picture_label">Voeg afbeelding toe aan transactie</string>
-    <string name="contrib_feature_distribution_label">Cirkeldiagram (Verdeling per categorie)</string>
-    <string name="contrib_feature_plans_unlimited_label">Onbeperkt aantal abonnementen</string>
-    <string name="contrib_feature_print_label">Exporteer de transactielijst naar PDF</string>
     <string name="contrib_feature_csv_import_label">CSV importeren</string>
     <string name="income">Inkomsten</string>
     <string name="pm_creditcard">Kredietkaart</string>
@@ -39,15 +34,8 @@
     <string name="split_transaction">Transactie splitsen</string>
     <string name="sum_income">Inkomsten</string>
     <string name="new_version">Nieuwe versie</string>
-    <string name="contrib_feature_split_template_label" tools:ignore="UnusedResources">Onbeperkt aantal gesplitste sjablonen</string>
     <string name="account_type_liability">Overige Schulden</string>
     <string name="date_format">Datumindeling</string>
-    <string name="contrib_key">Bijdragen Sleutel</string>
-    <string name="extended_key">Uitgebreide Sleutel</string>
-    <string name="contrib_feature_pro_support_label" tools:ignore="UnusedResources"><b>E-mailondersteuning</b> met gegarandeerd antwoord binnen twee werkdagen</string>
-    <string name="contrib_feature_roadmap_voting_label" tools:ignore="UnusedResources">Stemrecht op <b>ontwikkelingsroutekaart</b></string>
-    <string name="contrib_feature_history_label" tools:ignore="UnusedResources">Geschiedenis grafiek</string>
-    <string name="licence_status_free">Gratis</string>
     <string name="date_format_illegal">Illegale datumindeling</string>
     <string name="decimal_separator">Decimaal scheidingsteken</string>
     <string name="default_account_name">Begrotingsboek</string>
@@ -60,9 +48,6 @@
     <string name="dialog_title_warning_delete_category">Categorie verwijderen\?</string>
     <string name="menu_balance">Saldo rekening</string>
     <string name="label">Tag</string>
-    <string name="licence_validation_failure">Kan licentiesleutel niet valideren.</string>
-    <string name="licence_validation_success">Licentiesleutel succesvol gevalideerd:</string>
-    <string name="licence_validation_premium">Premium functies zijn ontgrendeld.</string>
     <string name="menu_aggregates">Totaal</string>
     <string name="menu_create_main_cat">Nieuwe hoofdcategorie</string>
     <string name="dialog_command_disabled_balance">Geen goedgekeurde transacties die moeten worden verwerkt.</string>
@@ -76,13 +61,10 @@
     <string name="expense">Onkosten</string>
     <string name="menu_back">Terug</string>
     <string name="menu_backup">Back-up</string>
-    <string name="menu_contrib">Draag bij</string>
     <string name="menu_clone_transaction">Kloon</string>
     <string name="menu_create_instance_edit">Toepassen en bewerken</string>
     <string name="menu_create_instance_save">Toepassen en opslaan</string>
     <string name="menu_create_account">Nieuwe rekening</string>
-    <string name="contrib_feature_category_tree_label">Willekeurig diepe categoriehiërarchie</string>
-    <string name="contrib_key_requires">Vereist %1$s.</string>
     <string name="currency">Valuta</string>
     <string name="current_balance">Huidig saldo</string>
     <string name="date">Datum</string>
@@ -90,9 +72,6 @@
     <string name="dialog_balance_delete">Verwerkte transacties verwijderen</string>
     <string name="dialog_contrib_reminder_remove_limitation">Verwijder deze beperking en krijg toegang tot meer functies door <i>{app_name}</i> te upgraden.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> wordt open source aangeboden.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Met je huidige licentiestatus (%2$s) kun je %1$d plannen maken.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Met je huidige licentiestatus (%1$s) kun je 1 gesplitst sjabloon maken.</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">Met je huidige licentiestatus (%1$s) wordt deze dialoog bij elk gebruik weergegeven.</string>
     <string name="dialog_export_delete">Verwijder geëxporteerde transacties</string>
     <string name="dialog_password_activate_protection">Activeer wachtwoordbeveiliging</string>
     <string name="dialog_password_change_password">Wijzig wachtwoord</string>
@@ -113,9 +92,7 @@
     <string name="grouping_day">Dag</string>
     <string name="help_heading_whats_new">Wat is nieuw</string>
     <string name="import_select_transactions">Transacties</string>
-    <string name="dialog_title_warning_delete_account">Rekening verwijderen?</string>
     <string name="dialog_contrib_text_2">Draag bij door <i>{app_name}</i> te upgraden en krijg onbeperkte toegang tot de volgende functies:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Met je huidige licentiestatus (%2$s) kun je %1$d rekeningen aanmaken.</string>
     <string name="dialog_export_not_yet_exported">Exporteer alleen transacties die nog niet zijn geëxporteerd</string>
     <string name="dialog_remind_rate_1_suggest_improvement">Neem even de tijd om ons je suggesties voor verbeteringen te sturen.</string>
     <string name="grouping_last_week">Vorige week</string>
@@ -140,7 +117,6 @@
     <string name="pref_manage_sync_backends_summary">Voeg backends toe voor het synchroniseren van rekeningen (%s).</string>
     <string name="pref_perform_share_title">Deel exports en back-ups</string>
     <string name="pref_security_question_summary">Hiermee kun je de app ontgrendelen als je het wachtwoord bent vergeten.</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Meerdere rekeningen gevonden in %s-bestand.</string>
     <string name="pref_ui_theme_title">Thema</string>
     <plurals name="save_transaction_from_template_success">
         <item quantity="one">Nieuwe transactie succesvol opgeslagen vanuit sjabloon.</item>
@@ -244,7 +220,6 @@
     <string name="subcategory">Subcategorie</string>
     <string name="sum_expenses">Uitgaven</string>
     <string name="sum_transfer">Overschrijvingen</string>
-    <string name="thank_you">Bedankt voor uw steun!</string>
     <string name="transfer">Overdracht</string>
     <string name="transfer_from_account">Van</string>
     <string name="transfer_to_account">Aan</string>
@@ -261,7 +236,6 @@
     <string name="warning_reset_account_matched">Als je doorgaat, worden transacties die overeenkomen met het huidige filter uit de database verwijderd en kunnen ze niet worden hersteld.</string>
     <string name="validation_error_number_out_of_range" tools:ignore="PluralsCandidate">Stel een getal in tussen %1$d en %2$d</string>
     <string name="save_transaction_error">Kon geen nieuwe transactie van sjabloon opslaan.</string>
-    <string name="warning_delete_account">Rekening \"%1$s\" wordt verwijderd met al zijn transacties.</string>
     <string name="pref_news_title">Nieuws</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_off">Wachtwoord is vereist.</string>
     <string name="pm_type_neutral">Neutraal</string>
@@ -283,8 +257,6 @@
     <string name="pref_category_title_manage">Beheren</string>
     <string name="pref_category_title_more_information">Meer informatie</string>
     <string name="pref_category_title_ui">Gebruikersinterface</string>
-    <string name="pref_contrib_purchase_title_upgrade">Upgradesleutel</string>
-    <string name="pref_enter_licence_title">Voer sleutel in</string>
     <string name="pref_export_format_title">Data formaat</string>
     <string name="pref_import_from_grisbi_title">Importeren uit Grisbi</string>
     <string name="pref_restore_summary">Selecteer een back-up om de database en voorkeuren te herstellen.</string>
@@ -349,7 +321,6 @@
     <string name="sync_io_exception_locking">Externe backend is vergrendeld of kan niet worden vergrendeld.</string>
     <string name="synchronization_end_success">%1$d wijzigingen op afstand zijn weggeschreven naar de lokale database. %2$d lokale wijzigingen zijn weggeschreven naar de externe backend.</string>
     <string name="menu_create_template_for_split">Nieuw gesplitst sjabloon</string>
-    <string name="licence_removal_information">Indien je geen premium functionaliteit meer nodig heeft op dit apparaat, kun je de licentiesleutel verwijderen. Hierdoor wordt de sleutel vrijgemaakt voor activering op nog een ander apparaat. De sleutel kan op maximaal %d apparaten worden geactiveerd.</string>
     <string name="warning_ungroup_split_transactions">De geselecteerde gesplitste transacties worden gedegroepeerd, d.w.z. hun gesplitste delen worden normale transacties.</string>
     <string name="search_date">Zoek op datum</string>
     <string name="before">voor %s</string>
@@ -376,16 +347,11 @@
     <string name="dialog_confirm_sync_link_local">Externe gegevens voor deze rekening worden verwijderd. Zorg ervoor dat er geen andere apparaten aan gekoppeld zijn.</string>
     <string name="link_account_failure_2">Er bestaat al een rekening met dezelfde uuid op de externe backend.</string>
     <string name="template">Sjabloon</string>
-    <string name="all_extended_key_features">Alle functies van Extended Key</string>
     <string name="pref_backup_cloud_summary">Naast lokale opslag op het apparaat kan het back-upbestand worden gekopieerd naar een externe backend.</string>
     <string name="sync_io_error_cannot_connect">Kan geen verbinding maken met synchronisatie-backend.</string>
     <string name="pref_webdav_timeout_title">WebDAV-time-out (in seconden)</string>
     <string name="onboarding_ui_title">{app_name} past zich aan je voorkeur aan</string>
     <string name="onboarding_restore_from_cloud">Herstel vanuit cloudsynchronisatie</string>
-    <string name="progress_validating_licence">Licentie valideren</string>
-    <string name="button_validate">Valideren</string>
-    <string name="progress_removing_licence">Verwijderen van licentie</string>
-    <string name="professional_key">Professionele Sleutel</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Overstappen naar een jaarabonnement</string>
     <string name="pref_protection_device_lock_screen_title">Vergrendelscherm van apparaat</string>
     <string name="menu_history_show_balance">Toon balans</string>
@@ -397,8 +363,6 @@
     <string name="ungroup_split_transaction_success">Gesplitste transactie is succesvol gedegroepeerd.</string>
     <string name="split_transaction_one_success">Transactie succesvol getransformeerd naar split.</string>
     <string name="split_transaction_group_success">%1$d transacties zijn met succes gegroepeerd in één gesplitste transactie.</string>
-    <string name="licence_expires_n_days">Je professionele sleutel verloopt over %d dagen.</string>
-    <string name="licence_expired_yesterday">Je professionele sleutel is gisteren verlopen.</string>
     <string name="navigation_drawer_accounts_title">Rekeningen beheren</string>
     <string name="pref_translation_title">Vertaling</string>
     <string name="goal_or_limit">Doel/ Limiet</string>
@@ -421,7 +385,6 @@
     <string name="menu_reopen">Heropenen</string>
     <string name="content_description_dates_are_linked">Boekingsdatum en valutadatum worden samen bijgewerkt</string>
     <string name="content_description_dates_are_not_linked">Boekingsdatum en valutadatum worden niet samen bijgewerkt</string>
-    <string name="roadmap_vote">Routekaart Stemming</string>
     <string name="warning_account_for_transaction_is_closed">Minstens één van de geselecteerde transacties kan niet worden bewerkt:</string>
     <string name="object_sealed">Object verwijst naar een afgesloten rekening.</string>
     <string name="pref_exchange_rate_provider_summary">Selecteer provider om wisselkoersen te downloaden</string>
@@ -469,7 +432,6 @@
     <string name="dialog_confirm_sync_remove_backend">Externe backend %s wordt verwijderd. Dit heeft geen invloed op gegevens die lokaal of op afstand zijn opgeslagen, maar de synchronisatiestatus gaat verloren.</string>
     <string name="pref_debug_logging_summary">Schrijf foutopsporingsinformatie in het systeemlogboek</string>
     <string name="menu_history_transfers">Inclusief transfers</string>
-    <string name="licence_expires_today">Je professionele sleutel verloopt vandaag.</string>
     <string name="no_budgets">Bepaal je eerste budget door op de knop + te tikken.</string>
     <string name="menu_remap">Opnieuw toewijzen</string>
     <string name="dialog_multi_tag_append">Voeg nieuwe tags toe aan bestaande tags</string>
@@ -478,7 +440,6 @@
     <string name="new_balance">Nieuwe balans</string>
     <string name="setup_completed">Installatie voltooid</string>
     <string name="sync_io_exception_unlocking">Fout bij het verwijderen van de vergrendeling van de externe backend.</string>
-    <string name="valid_until">Tot %s</string>
     <string name="history_chart_in_label">Omzet</string>
     <string name="booking_date">Boekingsdatum</string>
     <string name="synchronization_postponed">Synchronisatie is uitgesteld.</string>
@@ -496,14 +457,11 @@
     <string name="scan_result_no_amount">Geen bedrag gevonden</string>
     <string name="pref_tesseract_language_title">Taal voor Tesseract</string>
     <string name="account_widget_configuration_sum">Type getoonde som</string>
-    <string name="request_for_invoice">Verzoek om factuur</string>
     <string name="pref_acra_user_email">E-mailadres van gebruiker moet worden opgenomen in crashrapport</string>
     <string name="debts">Schulden</string>
     <string name="pref_mlkit_script_title">Script voor MlKit</string>
     <string name="warning_party_delete_debt">Bij het verwijderen van deze partij worden ook de schulden die voor deze partij zijn gedefinieerd, verwijderd.</string>
-    <string name="paypal_callback_info">Je transactie is voltooid en er is een ontvangstbewijs voor je aankoop naar je gemaild. Je kunt inloggen op je rekening op www.paypal.com om de details van deze transactie te bekijken.</string>
     <string name="search_amount">Zoek op bedrag</string>
-    <string name="donate_button_invoice">Factuur</string>
     <string name="pref_sync_changes_immediately_summary">Schrijf lokale wijzigingen onmiddellijk naar de backend</string>
     <string name="credit_limit">Kredietlimiet</string>
     <string name="sub_budget_exceeded_error_1_2">Het volledige bedrag dat is toegewezen aan de hoofdcategorie is toegewezen aan andere subcategorieën.</string>
@@ -539,7 +497,6 @@
     <string name="comparison_operator_lesser_than">minder dan</string>
     <string name="comparison_operator_between">tussen</string>
     <string name="comparison_operator_date_before">voor</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Aankoop mislukt of geannuleerd.</string>
     <string name="pref_manage_stale_images_summary">Beheer foto\'s die zijn overgebleven van verwijderde transacties</string>
     <string name="transaction_deleted">Transactie is verwijderd</string>
     <string name="account_deleted">Rekening is verwijderd</string>
@@ -563,10 +520,7 @@
     <string name="crash_dialog_title">{app_name} is gecrasht</string>
     <string name="crash_dialog_text">Er is een onverwachte fout opgetreden waardoor de toepassing moest stoppen. Help ons dit op te lossen door ons foutgegevens te sturen. Je hoeft alleen maar op OK te klikken.</string>
     <string name="menu_sync_download">Downloaden en synchroniseren</string>
-    <string name="warning_trial_limit_reached">De proefperiode voor het testen van functie %s is afgelopen.</string>
     <string name="progress_dialog_checking_sync_backend">Backend verifiëren</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">Cloudsynchronisatie</string>
-    <string name="all_contrib_key_features">Alle functies van Contribute Key</string>
     <string name="number_of_fraction_digits">Aantal breukcijfers</string>
     <string name="sync_database_error">Er is een databasefout opgetreden tijdens de synchronisatie.</string>
     <string name="sync_error_will_try_again_later">Zal het later opnieuw proberen.</string>
@@ -575,8 +529,6 @@
     <string name="sync_io_exception_setup_remote_account">Fout bij het instellen van een externe rekening.</string>
     <string name="sync_io_exception_syncing">Fout bij het synchroniseren van wijzigingen met de server.</string>
     <string name="synchronization_start">Synchronisatie starten voor rekening %s.</string>
-    <string name="licence_validation_error_device_limit_exceeded">Apparaatlimiet overschreden. Verwijder de licentie van een ander apparaat.</string>
-    <string name="licence_removal_success">Licentiesleutel is met succes vrijgegeven van dit apparaat.</string>
     <string name="sync_auth_exception">Autorisatie mislukt.</string>
     <string name="sync_login_again">Meld je alstublieft opnieuw aan.</string>
     <plurals name="delete_success">
@@ -587,10 +539,6 @@
     <string name="grand_total">Eindtotaal</string>
     <string name="menu_equivalent_amount">Gelijkwaardig bedrag</string>
     <string name="menu_original_amount">Oorspronkelijk bedrag</string>
-    <string name="licence_expires_tomorrow">Je professionele sleutel verloopt morgen.</string>
-    <string name="licence_has_expired_n_days">Je professionele sleutel is %d dagen geleden verlopen.</string>
-    <string name="gdpr_consent_button_no">Betaal voor de advertentievrije versie</string>
-    <string name="warning_synced_account_cannot_be_closed">Een rekening dat is gekoppeld aan een synchronisatie-backend kan niet worden gesloten</string>
     <string name="translated_by">Vertaald door</string>
     <string name="menu_create_budget">Nieuw budget</string>
     <string name="menu_budget_allocated_only">Toon alleen categorieën met toewijzing</string>
@@ -629,7 +577,6 @@
     <string name="pref_tracking_title">Verzameling van gebruiksgegevens</string>
     <string name="unmapped">Niet toegewezen</string>
     <string name="warning_change_fraction_digits_checkbox_label">Bedragen in database bijwerken</string>
-    <string name="n_months">%d maanden</string>
     <string name="title_scan_receipt_feature">Scan ontvangstbewijs</string>
     <string name="ocr_download_info">Tekstherkenning wordt geleverd door een externe applicatie.</string>
     <string name="download_completed">Downloaden (%s) is voltooid.</string>
@@ -647,7 +594,6 @@
     <string name="contributed_by">Bijgedragen door %s</string>
     <string name="pref_sync_notification_summary">Informeren over synchronisatievoortgang</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Overstappen naar een maandabonnement</string>
-    <string name="extend_validity">Geldigheid verlengen</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Gegevens ophalen uit een externe backend. Dit kan enige tijd duren.</string>
     <string name="pref_transaction_time_summary">Toestaan om de exacte transactietijd in te stellen.</string>
     <string name="pref_value_date_summary">Toestaan om valutadatum in te stellen naast de boekingsdatum. De transactietijd wordt verborgen. Deze instelling wordt niet toegepast op geldrekeningen.</string>
@@ -669,14 +615,11 @@
     <string name="pref_planner_manual_time_noon">12 uur (middag)</string>
     <string name="feature_downloaded">Functie %s is geïnstalleerd.</string>
     <string name="scan_result_multiple_candidates_dialog_title">Meerdere kandidaten gevonden. Selecteer:</string>
-    <string name="select_package">Selecteer een licentiepakket.</string>
     <string name="bug_fixes" tools:ignore="UnusedResources">Foutoplossingen</string>
     <string name="performance_enhancement" tools:ignore="UnusedResources">Prestatieverbetering</string>
     <string name="debt_owes_me">%s is mij schuldig</string>
     <string name="debt_I_owe">Ik ben %s verschuldigd</string>
     <string name="pref_purge_backup_require_confirmation_summary">Toon bevestigingsprompt voordat bestanden worden opgeschoond</string>
-    <string name="licence_validation_error_expired">Licentie verlopen</string>
-    <string name="licence_key">Licentiesleutel</string>
     <string name="dialog_title_new_currency">Nieuwe munteenheid</string>
     <string name="currency_code_already_definded">Valutacode is al gedefinieerd.</string>
     <string name="remap_category">Alle geselecteerde transacties worden toegewezen aan categorie %s.</string>
@@ -696,9 +639,6 @@
         <item quantity="one">%1$d categorie is bijgewerkt met een icoon.</item>
         <item quantity="other">%1$d categorieën zijn bijgewerkt met iconen.</item>
     </plurals>
-    <string name="extended_upgrade_goodie_github">Extra %d maanden worden eenmalig toegekend aan gebruikers die al in het bezit zijn van de Uitgebreide Licentie</string>
-    <string name="eu_vat_info">Voor inwoners van de Europese Unie zijn de getoonde prijzen exclusief btw.</string>
-    <string name="extend_until">Verlengen tot %1$s voor %2$s</string>
     <string name="input_label_passphrase">Wachtwoordzin</string>
     <string name="icons_for_categories">Iconen voor categorieën</string>
     <plurals name="purge_backup_failure">
@@ -710,10 +650,7 @@
     <string name="encrypt_database">Database versleutelen</string>
     <string name="add_shortcut">Voeg snelkoppeling toe</string>
     <string name="one_time_payment">Eenmalige betaling</string>
-    <string name="dialog_contrib_trial_info_play">Deze gratis proefperiode wordt nooit omgezet naar welk type abonnement dan ook.</string>
-    <string name="dialog_contrib_subscription_info_play">Dit abonnement gaat onmiddellijk in, wordt maandelijks of jaarlijks gefactureerd en kan op elk moment worden opgezegd.</string>
     <string name="pref_unmapped_transaction_as_transfer_title">Niet-toegewezen transacties</string>
-    <string name="github_sponsors"><![CDATA[Licentiesleutels worden ook verstrekt aan <a href="%s">Github Sponsors</a>.]]></string>
     <string name="select_template">Selecteer sjabloon</string>
     <string name="remove_from_group">Verwijderen uit groep</string>
     <string name="menu_aggregate_neutral_categories">Verzamel neutrale categorieën</string>
@@ -730,7 +667,6 @@
     <string name="pref_copy_attachments_summary_on">Bestanden worden gekopieerd naar de toepassingsmap.</string>
     <string name="attachments">Bijlagen</string>
     <string name="budget_widget_configuration">Selecteer budget</string>
-    <string name="dialog_contrib_trial_info" tools:ignore="PluralsCandidate">Met je huidige licentiestatus (%1$s) kun je %2$s gedurende %3$d dagen uitproberen (tot %4$s).</string>
     <string name="maximum_size">Maximumgrootte</string>
     <string name="budget_table_header_overspent">Te veel uitgegeven</string>
     <string name="pref_copy_attachments_title">Kopieer bijlagen naar toepassingsmap</string>
@@ -762,7 +698,6 @@
     <string name="menu_transform_to_transfer">Converteren naar overdracht</string>
     <string name="warning_transform_to_transfer">De geselecteerde transactie wordt vervangen door een overdracht van %1$s naar %2$s.</string>
     <string name="remap_date">Bij alle geselecteerde transacties wordt de datum ingesteld op %s.</string>
-    <string name="roadmap_intro">De stemming over de routekaart %d is nu geopend! Stem op de functies en verbeteringen die jij het belangrijkst vindt.</string>
     <string name="merge_categories_dialog_title">Categorieën Samenvoegen</string>
     <string name="archive">Archief</string>
     <string name="subcategories_merged_recursively">Als een van de samengevoegde categorieën subcategorieën met hetzelfde label heeft, worden deze eerst recursief samengevoegd.</string>
@@ -783,7 +718,6 @@
     <string name="warning_archive_inconsistent_state">De transacties in het geselecteerde datumbereik hebben inconsistente statussen (%s).</string>
     <string name="warning_delete_archive">Alle transacties in dit archief (%d) worden verwijderd.</string>
     <string name="warning_empty_archive">Er zijn geen transacties in het geselecteerde datumbereik.</string>
-    <string name="buy">Kopen</string>
     <string name="pref_scroll_to_current_date_app_launch">alleen wanneer de app start</string>
     <string name="not_enough_data">Niet genoeg gegevens</string>
     <string name="pref_scroll_to_current_date_title">Blader met de transactielijst naar de huidige datum</string>
@@ -806,7 +740,6 @@
     <string name="initial_value">Beginwaarde</string>
     <string name="current_value">Huidige waarde</string>
     <string name="total_value">Totale waarde</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Automatische download van de dagelijkse wisselkoers</string>
     <string name="price_history">Prijs geschiedenis</string>
     <string name="dynamic_exchange_rate">Dynamische wisselkoers</string>
     <string name="progress_recalculating">Herberekenen</string>

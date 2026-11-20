@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="warning_account_for_transaction_is_closed">ఎంచుకున్న లావాదేవీలలో కనీసం ఒకదాన్ని సవరించలేము:</string>
-    <string name="roadmap_vote">రోడ్‌మ్యాప్ ఓటు</string>
     <string name="content_description_dates_are_not_linked">బుకింగ్ తేదీ మరియు విలువ తేదీ కలిసి నవీకరించబడవు</string>
     <string name="content_description_dates_are_linked">బుకింగ్ తేదీ మరియు విలువ తేదీ కలిసి నవీకరించబడతాయి</string>
     <string name="translated_by">అనువాదించినవారు</string>
-    <string name="warning_synced_account_cannot_be_closed">సమకాలీకరణ బ్యాకెండ్‌తో అనుసంధానించబడిన ఖాతా మూసివేయబడదు</string>
     <string name="menu_reopen">తిరిగి తెరవండి</string>
     <string name="menu_close">దగ్గరగా</string>
     <string name="joining_or">లేదా</string>
@@ -40,12 +38,6 @@
     <string name="pref_sync_wifi_only_summary">Wi-Fi లో ఉన్నప్పుడు మాత్రమే సమకాలీకరించండి</string>
     <string name="navigation_drawer_accounts_title">ఖాతాలను నిర్వహించండి</string>
     <string name="sort_order">క్రమాన్ని క్రమబద్ధీకరించు</string>
-    <string name="gdpr_consent_button_no">ప్రకటన రహిత సంస్కరణ కోసం చెల్లించండి</string>
-    <string name="licence_has_expired_n_days">మీ ప్రొఫెషనల్ కీ %d రోజుల క్రితం గడువు ముగిసింది.</string>
-    <string name="licence_expired_yesterday">మీ ప్రొఫెషనల్ కీ నిన్న గడువు ముగిసింది.</string>
-    <string name="licence_expires_today">మీ ప్రొఫెషనల్ కీ ఈ రోజు ముగుస్తుంది.</string>
-    <string name="licence_expires_tomorrow">మీ ప్రొఫెషనల్ కీ రేపు ముగుస్తుంది.</string>
-    <string name="licence_expires_n_days">మీ ప్రొఫెషనల్ కీ %d రోజులలో ముగుస్తుంది.</string>
     <string name="value_date">విలువ తేదీ</string>
     <string name="booking_date">బుకింగ్ తేదీ</string>
     <string name="pref_value_date_summary">బుకింగ్ తేదీకి అదనంగా విలువ తేదీని సెట్ చేయడానికి అనుమతించండి. లావాదేవీ సమయం దాచబడుతుంది. ఈ సెట్టింగ్ నగదు ఖాతాలకు వర్తించదు.</string>
@@ -77,26 +69,10 @@
     </plurals>
     <string name="sync_auth_exception">ప్రామాణీకరణ విఫలమైంది.</string>
     <string name="sync_login_again">దయచేసి మళ్ళీ లాగిన్ అవ్వండి.</string>
-    <string name="donate_button_invoice">ఇన్వాయిస్</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">రిమోట్ బ్యాకెండ్ నుండి డేటాను పొందడం. దీనికి కొంత సమయం పడుతుంది.</string>
-    <string name="extend_validity">చెల్లుబాటును విస్తరించండి</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">నెలవారీ సభ్యత్వానికి మారండి</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">వార్షిక సభ్యత్వానికి మారండి</string>
-    <string name="extended_upgrade_goodie_github">ఇప్పటికే విస్తరించిన లైసెన్స్ కలిగి ఉన్న వినియోగదారులకు అదనపు %d నెలలు ఒకసారి మంజూరు చేయబడతాయి</string>
     <string name="export_sdcard_failure">\"%%1$s%1$s1$s\" ఫైల్‌కు ఎగుమతి విఫలమైంది:%2$s</string>
-    <string name="extend_until">%2$s కోసం %1$s వరకు విస్తరించండి</string>
-    <string name="valid_until">%s వరకు</string>
-    <string name="n_months">%d నెలలు</string>
-    <string name="eu_vat_info">ప్రదర్శించబడే యూరోపియన్ యూనియన్ ధరల నివాసితులకు వ్యాట్ లేదు.</string>
-    <string name="professional_key">ప్రొఫెషనల్ కీ</string>
-    <string name="licence_removal_success">ఈ పరికరం నుండి లైసెన్స్ కీ విజయవంతంగా విడుదల చేయబడింది.</string>
-    <string name="progress_removing_licence">లైసెన్స్ తొలగిస్తోంది</string>
-    <string name="licence_removal_information">మీకు ఇకపై ఈ పరికరంలో ప్రీమియం కార్యాచరణ అవసరం లేకపోతే, మీరు లైసెన్స్ కీని తీసివేయవచ్చు. ఇది మరొక పరికరంలో సక్రియం చేయడానికి కీని విముక్తి చేస్తుంది. కీని %d పరికరాల్లో సక్రియం చేయవచ్చు.</string>
-    <string name="licence_key">లైసెన్స్ కీ</string>
-    <string name="button_validate">ధృవీకరించండి</string>
-    <string name="licence_validation_error_device_limit_exceeded">పరికర పరిమితి మించిపోయింది. దయచేసి మరొక పరికరం నుండి లైసెన్స్‌ను తొలగించండి.</string>
-    <string name="licence_validation_error_expired">లైసెన్స్ గడువు ముగిసింది</string>
-    <string name="progress_validating_licence">లైసెన్స్ ధృవీకరిస్తోంది</string>
     <string name="menu_create_template_for_split">క్రొత్త స్ప్లిట్ టెంప్లేట్</string>
     <string name="pref_debug_logging_summary">సిస్టమ్ లాగ్‌లో డీబగ్గింగ్ సమాచారాన్ని వ్రాయండి</string>
     <string name="pref_sync_notification_summary">సమకాలీకరణ పురోగతి గురించి తెలియజేయండి</string>
@@ -124,16 +100,12 @@
     <string name="number_of_fraction_digits">భిన్న అంకెలు సంఖ్య</string>
     <string name="auto_backup_cloud_success">%1$s బ్యాకప్ ఫైల్ విజయవంతంగా బ్యాకెండ్ %2$s లో నిల్వ చేయబడింది.</string>
     <string name="pref_backup_cloud_summary">పరికరంలో స్థానిక నిల్వతో పాటు, బ్యాకప్ ఫైల్‌ను రిమోట్ బ్యాకెండ్‌కు కాపీ చేయవచ్చు.</string>
-    <string name="all_extended_key_features">విస్తరించిన కీ యొక్క అన్ని లక్షణాలు</string>
-    <string name="all_contrib_key_features">కాంట్రిబ్ కీ యొక్క అన్ని లక్షణాలు</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">క్లౌడ్ సమకాలీకరణ</string>
     <string name="template">టెంప్లేట్</string>
     <string name="progress_dialog_checking_sync_backend">బ్యాకెండ్‌ను ధృవీకరిస్తోంది</string>
     <string name="link_account_failure_3">ఎంట్రీ యొక్క సందర్భ మెను నుండి సంఘర్షణ మానవీయంగా పరిష్కరించబడుతుంది.</string>
     <string name="link_account_failure_2">రిమోట్ బ్యాకెండ్‌లో ఇప్పటికే అదే uuid ఉన్న ఖాతా ఉంది.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">మీరు ఎంచుకున్న ఫోల్డర్ ఇప్పటికే ఉన్న బ్యాకెండ్ యొక్క ఒక ఖాతాకు అనుగుణంగా ఉంటుంది. ఈ బ్యాకెండ్‌ను తిరిగి ఉపయోగించడానికి మీరు దాని మాతృ ఫోల్డర్‌ను ఎంచుకోవాలి.</string>
     <string name="warning_synchronization_folder_usage">వివిధ పరికరాల్లో {app_name} యొక్క సంస్థాపనల మధ్య డేటాను సమకాలీకరించడానికి ఈ ఫోల్డర్ ఉపయోగించబడుతుంది. దయచేసి దానిలోని ఏ విషయాలను మానవీయంగా సవరించవద్దు.</string>
-    <string name="warning_trial_limit_reached">ఫీచర్ %s ను పరీక్షించడానికి ట్రయల్ వ్యవధి ముగిసింది.</string>
     <string name="dialog_confirm_sync_link_remote">ఈ ఖాతా కోసం స్థానిక డేటా తొలగించబడుతుంది.</string>
     <string name="dialog_confirm_sync_link_local">ఈ ఖాతా కోసం రిమోట్ డేటా తొలగించబడుతుంది. ఇతర పరికరాలు దీనికి లింక్ చేయబడలేదని నిర్ధారించుకోండి.</string>
     <string name="dialog_confirm_sync_remove_backend">రిమోట్ బ్యాకెండ్ %s తీసివేయబడుతుంది. ఇది స్థానికంగా లేదా రిమోట్‌గా నిల్వ చేసిన డేటాను ప్రభావితం చేయదు, కానీ సమకాలీకరణ స్థితి కోల్పోతుంది.</string>
@@ -155,7 +127,6 @@
     <string name="crash_dialog_text">అప్లికేషన్‌ను ఆపడానికి బలవంతంగా error హించని లోపం సంభవించింది. దయచేసి మాకు దోష డేటాను పంపడం ద్వారా దీన్ని పరిష్కరించడంలో మాకు సహాయపడండి, మీరు చేయాల్సిందల్లా సరే క్లిక్ చేయండి.</string>
     <string name="crash_dialog_title">{app_name} క్రాష్ అయ్యింది</string>
     <string name="search_transfer">బదిలీ కోసం శోధించండి</string>
-    <string name="paypal_callback_info">మీ లావాదేవీ పూర్తయింది మరియు మీ కొనుగోలు కోసం రశీదు మీకు ఇమెయిల్ చేయబడింది. ఈ లావాదేవీ వివరాలను చూడటానికి మీరు www.paypal.com లోని మీ ఖాతాలోకి లాగిన్ అవ్వవచ్చు.</string>
     <string name="content_description_calculator_delete_button">చివరి అంకెను తొలగించండి</string>
     <string name="warning_cannot_move_split_transaction">ఈ విభజన లావాదేవీని %1$s ఖాతాకు తరలించలేము ఎందుకంటే ఈ ఖాతాను సూచించే బదిలీ భాగాలు ఉన్నాయి.</string>
     <string name="content_description_calculator">కాలిక్యులేటర్</string>
@@ -187,7 +158,6 @@
     <string name="pref_csv_import_delimiter">డీలిమిటర్</string>
     <string name="import_source_file">ఫైల్</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%2$s కరెన్సీ ఉన్న%1$d ఖాతాలు నవీకరించబడ్డాయి.</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">కొనుగోలు విఫలమైంది లేదా రద్దు చేయబడింది.</string>
     <string name="comparison_operator_date_after">తరువాత</string>
     <string name="comparison_operator_date_before">ముందు</string>
     <string name="comparison_operator_between">మధ్య</string>
@@ -250,7 +220,6 @@
         <item quantity="one">ఎంచుకున్న ఒక వర్గంలో ఉపవర్గాలు ఉన్నాయి, అవి కూడా తొలగించబడతాయి.</item>
         <item quantity="other">%1$d ఎంచుకున్న వర్గాలకు ఉపవర్గాలు ఉన్నాయి, అవి కూడా తొలగించబడతాయి.</item>
     </plurals>
-    <string name="warning_delete_account">ఖాతా \"%1$s\" దాని అన్ని లావాదేవీలతో తొలగించబడుతుంది.</string>
     <string name="continue_confirmation">మీరు కొనసాగించాలనుకుంటున్నారా\?</string>
     <string name="warning_backup">డేటాబేస్ మరియు ప్రాధాన్యతలు \"%1$s\" కు సేవ్ చేయబడతాయి.</string>
     <string name="unsplit_amount_greater_than_zero">ఇంకా కొంత మొత్తం విడదీయబడలేదు.</string>
@@ -264,7 +233,6 @@
     <string name="total_cleared">మొత్తం క్లియర్ చేయబడింది</string>
     <string name="title">శీర్షిక</string>
     <string name="time">సమయం</string>
-    <string name="thank_you">మీ మద్దతుకు ధన్యవాదాలు!</string>
     <string name="tell_a_friend_message">{website} నుండి {platform} కోసం వ్యక్తిగత ఫైనాన్స్ మేనేజర్ {app_name} ని చూడండి</string>
     <string name="sum_transfer">బదిలీలు</string>
     <string name="sum_income">ఆదాయం</string>
@@ -307,7 +275,6 @@
     <string name="restore_db_success">డేటాబేస్ బ్యాకప్ నుండి పునరుద్ధరించబడింది.</string>
     <string name="restore_db_failure">డేటాబేస్ పునరుద్ధరణ విఫలమైంది.</string>
     <string name="reference_number">సూచన సంఖ్య</string>
-    <string name="qif_parse_failure_found_multiple_accounts">%s ఫైల్‌లో బహుళ ఖాతాలు కనుగొనబడ్డాయి.</string>
     <string name="progress_dialog_deleting">వస్తువులను తొలగిస్తోంది</string>
     <string name="pref_visit_website_title">వెబ్‌సైట్‌ను సందర్శించండి</string>
     <string name="pref_visit_website_summary">చేంజ్లాగ్ మరియు తరచుగా అడిగే ప్రశ్నలు</string>
@@ -346,8 +313,6 @@
     <string name="pref_import_summary">%s ఫైల్ నుండి లావాదేవీలు, వర్గాలు మరియు పార్టీలను దిగుమతి చేయండి</string>
     <string name="pref_import_from_grisbi_title">గ్రిస్బీ నుండి దిగుమతి</string>
     <string name="pref_export_format_title">డేటా ఫార్మాట్</string>
-    <string name="pref_enter_licence_title">కీని నమోదు చేయండి</string>
-    <string name="pref_contrib_purchase_title_upgrade">కీని అప్‌గ్రేడ్ చేయండి</string>
     <string name="pref_category_title_ui">వినియోగ మార్గము</string>
     <string name="pref_category_title_more_information">మరింత సమాచారం</string>
     <string name="pref_category_title_manage">నిర్వహించడానికి</string>
@@ -375,15 +340,11 @@
     <string name="password_lost">పాస్వర్డ్ కోల్పోయింది</string>
     <string name="password_disabled_reenable">పాస్వర్డ్ రక్షణ నిలిపివేయబడింది. మీరు దీన్ని సెట్టింగులలో తిరిగి ప్రారంభించవచ్చు.</string>
     <string name="parse_error_other_exception">లోపం సంభవించింది: %1$s</string>
-    <string name="menu_contrib">సహకరించండి</string>
     <string name="menu_clone_transaction">క్లోన్</string>
     <string name="menu_balance">ఖాతా బ్యాలెన్స్</string>
     <string name="menu_backup">బ్యాకప్</string>
     <string name="menu_back">తిరిగి</string>
     <string name="menu_aggregates">మొత్తం</string>
-    <string name="licence_validation_premium">ప్రీమియం లక్షణాలు అన్‌లాక్ చేయబడ్డాయి.</string>
-    <string name="licence_validation_success">లైసెన్స్ కీ విజయవంతంగా ధృవీకరించబడింది:</string>
-    <string name="licence_validation_failure">లైసెన్స్ కీని ధృవీకరించడం సాధ్యం కాలేదు.</string>
     <string name="label">లేబుల్</string>
     <string name="income">ఆదాయం</string>
     <string name="import_select_transactions">లావాదేవీలు</string>
@@ -402,7 +363,6 @@
     <string name="dialog_title_warning_delete_transaction">లావాదేవీని తొలగించాలా\?</string>
     <string name="dialog_title_warning_delete_template">టెంప్లేట్‌ను తొలగించాలా\?</string>
     <string name="dialog_title_warning_delete_category">వర్గాన్ని తొలగించాలా\?</string>
-    <string name="dialog_title_warning_delete_account">ఖాతాను తొలగించాలా\?</string>
     <string name="dialog_title_contrib_feature">ప్రీమియం ఫీచర్</string>
     <string name="dialog_title_balance_account">బ్యాలెన్స్ %1$s</string>
     <string name="dialog_security_question">ప్రశ్న</string>
@@ -419,9 +379,6 @@
     <string name="dialog_password_activate_protection">ಪಾಸ್ವರ್ಡ್ ರಕ್ಷಣೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
     <string name="dialog_export_not_yet_exported">ಇನ್ನೂ ರಫ್ತು ಮಾಡದ ವ್ಯವಹಾರಗಳನ್ನು ಮಾತ್ರ ರಫ್ತು ಮಾಡಿ</string>
     <string name="dialog_export_delete">ರಫ್ತು ಮಾಡಿದ ವ್ಯವಹಾರಗಳನ್ನು ಅಳಿಸಿ</string>
-    <string name="dialog_contrib_usage_limit_split_templates">ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಪರವಾನಗಿ ಸ್ಥಿತಿ (%1$s) 1 ವಿಭಜಿತ ಟೆಂಪ್ಲೇಟ್ ರಚಿಸಲು ನಿಮಗೆ ಅನುಮತಿಸುತ್ತದೆ.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಪರವಾನಗಿ ಸ್ಥಿತಿ (%2$s) %1$d ಯೋಜನೆಗಳನ್ನು ರಚಿಸಲು ನಿಮಗೆ ಅನುಮತಿಸುತ್ತದೆ.</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಪರವಾನಗಿ ಸ್ಥಿತಿ (%2$s) %1$d ಖಾತೆಗಳನ್ನು ರಚಿಸಲು ನಿಮಗೆ ಅನುಮತಿಸುತ್ತದೆ.</string>
     <string name="dialog_contrib_text_2">దయచేసి <i> {app_name} </i> అప్‌గ్రేడ్ చేయడం ద్వారా సహకరించండి మరియు ఈ క్రింది లక్షణాలకు అనియంత్రిత ప్రాప్యతను పొందండి:</string>
     <string name="dialog_contrib_text_1"><i> {app_name} </i> ఓపెన్ సోర్స్ అందించబడుతుంది.</string>
     <string name="dialog_contrib_reminder_remove_limitation"><i> {app_name} </i> ని అప్‌గ్రేడ్ చేయడం ద్వారా ఈ పరిమితిని తొలగించి మరిన్ని ఫీచర్‌లను యాక్సెస్ చేయండి.</string>
@@ -438,14 +395,6 @@
     <string name="date">తేదీ</string>
     <string name="current_balance">ప్రస్తుత నిల్వ</string>
     <string name="currency">కరెన్సీ</string>
-    <string name="contrib_key_requires">%1$s అవసరం.</string>
-    <string name="extended_key">విస్తరించిన కీ</string>
-    <string name="contrib_key">కంట్రిబ్యూట్ కీ</string>
-    <string name="licence_status_free">ఉచితం</string>
-    <string name="contrib_feature_history_label" tools:ignore="UnusedResources">చరిత్ర చార్ట్</string>
-    <string name="contrib_feature_roadmap_voting_label" tools:ignore="UnusedResources"><b> అభివృద్ధి రోడ్‌మ్యాప్ </b></string>
-    <string name="contrib_feature_pro_support_label" tools:ignore="UnusedResources"><b> ఇమెయిల్ మద్దతు </b> 2 పనిదినాలలో హామీ ప్రతిస్పందనతో</string>
-    <string name="contrib_feature_split_template_label" tools:ignore="UnusedResources">స్ప్లిట్ టెంప్లేట్ల అపరిమిత సంఖ్య</string>
     <string name="contrib_feature_csv_import_label" tools:ignore="UnusedResources">CSV దిగుమతి</string>
     <string name="export_to_format">%s కి ఎగుమతి చేయండి</string>
     <string name="io_error_unable_to_create_file">%2$s ఫోల్డర్‌లో %1$s ఫైల్‌ను సృష్టించడం సాధ్యం కాలేదు</string>
@@ -461,12 +410,7 @@
     <string name="transaction_deleted">లావాదేవీ తొలగించబడింది</string>
     <string name="pref_manage_stale_images_summary">తొలగించిన లావాదేవీల నుండి మిగిలి ఉన్న చిత్రాలను నిర్వహించండి</string>
     <string name="pref_manage_stale_images_title">పాత చిత్రాలు</string>
-    <string name="contrib_feature_print_label" tools:ignore="UnusedResources">లావాదేవీల జాబితాను PDF కి ఎగుమతి చేయండి</string>
-    <string name="contrib_feature_plans_unlimited_label" tools:ignore="UnusedResources">అపరిమిత సంఖ్యలో ప్రణాళికలు</string>
-    <string name="contrib_feature_distribution_label" tools:ignore="UnusedResources">పై చార్ట్ (వర్గానికి పంపిణీ)</string>
     <string name="contrib_feature_attach_picture_label" tools:ignore="UnusedResources">లావాదేవీకి చిత్రాన్ని అటాచ్ చేయండి</string>
-    <string name="contrib_feature_accounts_unlimited_label" tools:ignore="UnusedResources">అపరిమిత సంఖ్యలో ఖాతాలు</string>
-    <string name="contrib_feature_ad_free_label" tools:ignore="UnusedResources">ప్రకటనలు లేవు</string>
     <string name="category">వర్గం</string>
     <string name="backup_success">డేటాబేస్ మరియు ప్రాధాన్యతలు విజయవంతంగా \"%1$s\" కు వ్రాయబడ్డాయి.</string>
     <string name="app_name">నా ఖర్చులు</string>
@@ -547,7 +491,6 @@
     <string name="menu_create_instance_save">వర్తించండి మరియు సేవ్ చేయండి</string>
     <string name="menu_create_instance_edit">వర్తించు మరియు సవరించండి</string>
     <string name="menu_create_account">కొత్త ఖాతా</string>
-    <string name="request_for_invoice">ఇన్వాయిస్ కోసం అభ్యర్థన</string>
     <string name="active_tags">సక్రియ ట్యాగ్‌లు</string>
     <string name="merge_parties_select">విలీనం చేసిన పార్టీ పేరును ఎంచుకోండి</string>
     <string name="account_widget_configuration">ఖాతా విడ్జెట్ కాన్ఫిగరేషన్</string>
@@ -568,7 +511,6 @@
     <string name="template_default_action_without_amount_hint">మొత్తం లేకుండా మూస డిఫాల్ట్ చర్య \'సవరించు\' తో సేవ్ చేయాలి</string>
     <string name="confirmation_load_template_discard_data">ఇప్పటికే ఉన్న ఫారమ్ డేటా విస్మరించబడుతుంది.</string>
     <string name="warning_balance_account_delete">మీరు కొనసాగితే, ఈ ఖాతా యొక్క అన్ని రాజీ లావాదేవీలు డేటాబేస్ నుండి తొలగించబడతాయి మరియు మీరు వాటిని పునరుద్ధరించలేరు.</string>
-    <string name="select_package">దయచేసి లైసెన్స్ ప్యాకేజీని ఎంచుకోండి.</string>
     <string name="pref_feature_uninstall_summary">ప్లే స్టోర్ చివరికి ఆ మాడ్యూళ్ళను నేపథ్యంలో తొలగించడానికి ప్రయత్నిస్తుంది.</string>
     <string name="pref_feature_uninstall_title">లక్షణాలు మరియు భాషల తొలగింపును అభ్యర్థించండి</string>
     <string name="scan_result_no_payee">చెల్లింపుదారుడు కనుగొనబడలేదు</string>
@@ -662,8 +604,6 @@
         <item quantity="one">ఒక వర్గం చిహ్నంతో నవీకరించబడింది.</item>
         <item quantity="other">%1$d వర్గాలు చిహ్నాలతో నవీకరించబడ్డాయి.</item>
     </plurals>
-    <string name="contrib_feature_category_tree_label" tools:ignore="UnusedResources">వర్గం చెట్టు</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">మీ ప్రస్తుత లైసెన్స్ స్థితి (%1$s)తో, ఈ డైలాగ్ ప్రతి వినియోగంపై ప్రదర్శించబడుతుంది.</string>
     <string name="setup_completed">సెటప్ పూర్తయింది</string>
     <string name="dialog_title_purge_backups">పాత బ్యాకప్‌లను ప్రక్షాళన చేయండి</string>
     <plurals name="purge_backup_success">

@@ -25,13 +25,8 @@
     <string name="app_name">මාගේ වියදම්</string>
     <string name="backup_success">දත්ත සමූහය සහ අභිමත සාර්ථකව \"%1$s\" ට ලියන ලදි.</string>
     <string name="category">ප්‍රවර්ගය</string>
-    <string name="contrib_feature_accounts_unlimited_label" tools:ignore="UnusedResources">සීමා රහිත ගිණුම් ගණනක්</string>
-    <string name="contrib_feature_plans_unlimited_label" tools:ignore="UnusedResources">සීමා රහිත සැලසුම් ගණනක්</string>
     <string name="contrib_feature_csv_import_label" tools:ignore="UnusedResources">අ.වි.අ. (CSV) ආයාත කරන්න</string>
-    <string name="contrib_key">සහදායක යතුර</string>
-    <string name="extended_key">දීර්ඝ කළ යතුර</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">%1$s අවශ්‍යය යි</string>
     <string name="currency">මුදල් </string>
     <string name="current_balance">දැනට පවතින ශේෂය </string>
     <string name="date">දිනය </string>
@@ -70,16 +65,12 @@
     <string name="import_select_transactions">ගනුදෙනු </string>
     <string name="income">ආදායම</string>
     <string name="label">ලේබලය </string>
-    <string name="licence_validation_failure">අවසර යතුර වලංගු කිරීමට නොහැකියි </string>
-    <string name="licence_validation_success">බලපත්‍ර යතුර සාර්ථක ලෙස වලංගු කළේය. </string>
-    <string name="licence_validation_premium">උසස් දීමනා ලබා දී තිබේ.</string>
     <string name="menu_aggregates">මුළු එකතුව </string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">පිටුපස </string>
     <string name="menu_backup">උපස්ථ </string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">ක්ලෝනය</string>
-    <string name="menu_contrib">දායක වීම </string>
     <string name="menu_create_account">නව ගිණුම </string>
     <string name="menu_create_instance_edit">ඉල්ලුම් කිරම සහ සංස්කරණය </string>
     <string name="menu_create_instance_save">ඉල්ලුම් කිරම සහ සුරැකීම </string>
@@ -170,7 +161,6 @@
     <string name="pref_category_title_manage">කලමනාකරණය </string>
     <string name="pref_category_title_more_information">තවත් විස්තර</string>
     <string name="pref_category_title_ui">පාවිච්චි කරන්නාගේ අතුරු මුහුණත </string>
-    <string name="pref_enter_licence_title">යතුර ඇතුළු කරන්න </string>
     <string name="pref_export_format_title">දත්ත ආකෘතිය</string>
     <string name="pref_import_from_grisbi_title">ග්රිස්බි වලින් අපනයනය කරන්න </string>
     <!-- %s is replaced with QIF or CSV -->
@@ -212,7 +202,6 @@
     <string name="pref_visit_website_summary">වෙනස්වන ලොගය සහ නිතරම අසන ප්‍රශ්න </string>
     <string name="pref_visit_website_title">වෙබ් අඩවිය සදහා පිවිසෙන්න </string>
     <string name="progress_dialog_deleting">අවයව මකාදැමීම </string>
-    <string name="qif_parse_failure_found_multiple_accounts">%s ලිපිගොනුවෙන් බහු ගිණුම් සමු විය </string>
     <string name="reference_number">යොමු අංකය </string>
     <string name="restore_db_failure">දත්ත ගබඩාව නැවත පිහිටුවීම අසාර්කයි </string>
     <string name="restore_db_success">දත්ත ගබඩාව උපස්ථය උපයෝගී කරගෙන  නැවත පිහිටුවන ලදී </string>
@@ -240,7 +229,6 @@
     <string name="sum_expenses">වියදම් </string>
     <string name="sum_income">ආදායම</string>
     <string name="sum_transfer">මාරු කිරීම් </string>
-    <string name="thank_you">ඔබගේ සහයෝගයට ස්තුතියි!</string>
     <string name="time">කාලය </string>
     <string name="title">මාතෘකාව </string>
     <string name="transaction">ගනුදෙනුව </string>
@@ -253,7 +241,6 @@
     <string name="unsplit_amount_greater_than_zero">එහි තවමත් නොබෙදූ අගයෙන් කොටසක් ඇත </string>
     <string name="warning_backup">දත්ත ගබඩාව සහ මනාප \"%1$s\" තුලට සුරැකි.</string>
     <string name="continue_confirmation"> ඔබට ඉදිරයට යාමට අවශ්‍යද?</string>
-    <string name="warning_delete_account">\"%1$s\" ගිණුම එහි ගනුදෙනු සමග මකා දමයි </string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">තෝරාගත් ප්‍රබෙධයහි අනු ප්‍රබෙධද මකා දැමෙයි </item>
         <item quantity="other">තෝරාගත් %1$d ප්‍රබෙධයන්හි අනු ප්‍රබෙධද මකා දැමෙයි </item>
@@ -289,8 +276,6 @@
     <string name="preferences_week_start_day_title">සතිය ආරම්භ වන්නේ</string>
     <string name="content_description_calculator">ගණකයන්ත්‍රය</string>
     <string name="template">අච්චුව </string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">වලාකුළු සමමුහුර්තකරණය</string>
-    <string name="professional_key">වෘත්තීය යතුර</string>
     <string name="translated_by">පරිවර්තනය</string>
     <!-- Title of a section on the Settings screen where each entry corresponds to a subsection dedicated to one feature (functionality)  -->
     <string name="pref_category_title_features">ලක්ෂණ</string>

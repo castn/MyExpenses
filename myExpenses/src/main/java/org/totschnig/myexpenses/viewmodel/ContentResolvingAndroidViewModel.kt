@@ -43,7 +43,6 @@ import org.totschnig.myexpenses.db2.loadAccountFlow
 import org.totschnig.myexpenses.db2.loadAggregateAccountFlow
 import org.totschnig.myexpenses.db2.loadAggregateAccountFlowV2
 import org.totschnig.myexpenses.db2.saveParty
-import org.totschnig.myexpenses.db2.updateNewSplitTemplateEnabled
 import org.totschnig.myexpenses.db2.updateTransferPeersForTransactionDelete
 import org.totschnig.myexpenses.dialog.select.SelectFromMappedTableDialogFragment.Companion.accountSelection
 import org.totschnig.myexpenses.dialog.select.SelectFromMappedTableDialogFragment.Companion.accountSelectionArgs
@@ -95,7 +94,6 @@ import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.util.joinArrays
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.viewmodel.ExportViewModel.Companion.EXPORT_HANDLE_DELETED_CREATE_HELPER
 import org.totschnig.myexpenses.viewmodel.ExportViewModel.Companion.EXPORT_HANDLE_DELETED_UPDATE_BALANCE
 import org.totschnig.myexpenses.viewmodel.data.AccountMinimal
@@ -123,9 +121,6 @@ open class ContentResolvingAndroidViewModel(application: Application) :
 
     @Inject
     lateinit var dataStore: DataStore<Preferences>
-
-    @Inject
-    lateinit var licenceHandler: LicenceHandler
 
     val collate: String
         get() = prefHandler.collate
@@ -243,7 +238,6 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                     failure++
                 }
             }
-            repository.updateNewSplitTemplateEnabled(licenceHandler)
             emit(DeleteState.DeleteComplete(success, failure))
         }
 
@@ -312,7 +306,6 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                     failures.add(e)
                 }
             }
-            licenceHandler.updateNewAccountEnabled()
             if (failures.isEmpty())
                 ResultUnit
             else

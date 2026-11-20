@@ -27,22 +27,9 @@
     <string name="app_name">Мої Витрати</string>
     <string name="backup_success">Бази даних та налаштування успішно записані на \"%1$s\".</string>
     <string name="category">Категорія</string>
-    <string name="contrib_feature_ad_free_label">Без реклами</string>
-    <string name="contrib_feature_accounts_unlimited_label">Необмежена кількість рахунків</string>
     <string name="contrib_feature_attach_picture_label">Прикріпити зображення до транзакції</string>
-    <string name="contrib_feature_distribution_label">Секторна діаграма (розподіл за категоріями)</string>
-    <string name="contrib_feature_plans_unlimited_label">Необмежена кількість планів</string>
-    <string name="contrib_feature_print_label">Експорт транзакцій в PDF</string>
     <string name="contrib_feature_csv_import_label">Імпортування CSV</string>
-    <string name="contrib_feature_split_template_label">Необмежена кількість шаблонів розділення</string>
-    <string name="contrib_feature_pro_support_label"><b>Сервіс підтримки</b> через електронну пошту з гарантованою відповіддю протягом 2 робочих днів</string>
-    <string name="contrib_feature_roadmap_voting_label">Можливість голосувати <b>в плані розвитку програми</b></string>
-    <string name="contrib_feature_history_label">Історія</string>
-    <string name="licence_status_free">Безкоштовна версія</string>
-    <string name="contrib_key">Платна версія</string>
-    <string name="extended_key">Розширена платна версія</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Потрібна %1$s.</string>
     <string name="currency">Валюта</string>
     <string name="current_balance">Поточний баланс</string>
     <string name="date">Дата</string>
@@ -59,9 +46,6 @@
     <string name="dialog_contrib_reminder_remove_limitation">Усуньте це обмеження та отримайте доступ до додаткових функцій, модернізувавши <i>{app_name}</i> до преміум-версії.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> надається з відкритим програмним кодом.</string>
     <string name="dialog_contrib_text_2">Будь ласка, підтримайте проект, модернізувавши <i>{app_name}</i>, та отримайте необмежений доступ до таких функцій:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Ваш поточний статус ліцензії (%2$s) дозволяє створювати %1$d рахунки.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Ваш поточний статус ліцензії (%2$s) дозволяє створювати %1$d плани.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Ваша поточна ліцензія (%1$s) дозволяє створювати 1 шаблон розділення.</string>
     <string name="dialog_export_delete">Видалити експортовані транзакції</string>
     <string name="dialog_export_not_yet_exported">Експортувати ще неекспортовані транзакції</string>
     <string name="dialog_password_activate_protection">Активувати захист паролем</string>
@@ -101,9 +85,6 @@
     <string name="import_select_transactions">Транзакції</string>
     <string name="income">Дохід</string>
     <string name="label">Помітка</string>
-    <string name="licence_validation_failure">Не вдається перевірити ліцензійний ключ.</string>
-    <string name="licence_validation_success">Ліцензійний ключ успішно підтверджено:</string>
-    <string name="licence_validation_premium">Преміум-функції розблоковано.</string>
     <string name="menu_aggregates">Усього</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Назад</string>
@@ -112,7 +93,6 @@
     <string name="menu_balance">Звірити рахунок</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Клонувати</string>
-    <string name="menu_contrib">Зробити внесок</string>
     <string name="menu_create_account">Новий рахунок</string>
     <string name="menu_create_instance_edit">Застосувати та редагувати</string>
     <string name="menu_create_instance_save">Застосувати і зберегти</string>
@@ -215,8 +195,6 @@
     <string name="pref_category_title_manage">Керувати</string>
     <string name="pref_category_title_more_information">Додаткові відомості</string>
     <string name="pref_category_title_ui">Користувацький інтерфейс</string>
-    <string name="pref_contrib_purchase_title_upgrade">Підвищити рівень ключа</string>
-    <string name="pref_enter_licence_title">Введіть ключ</string>
     <string name="pref_export_format_title">Формат даних</string>
     <string name="pref_import_from_grisbi_title">Імпортувати з Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -260,7 +238,6 @@
     <string name="pref_visit_website_summary">Історія змін та поширені запитання</string>
     <string name="pref_visit_website_title">Відвідати вебсайт</string>
     <string name="progress_dialog_deleting">Видалення об\'єктів</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Знайдено декілька рахунків у файлі %s.</string>
     <string name="reference_number">Номер посилання</string>
     <string name="restore_db_failure">Не вдалося відновити базу даних.</string>
     <string name="restore_db_success">База даних відновлена з резервної копії.</string>
@@ -293,7 +270,6 @@
     <string name="sum_transfer">Перекази</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">{app_name}, Персональний Фінансовий Менеджер для платформи {platform}, {website}</string>
-    <string name="thank_you">Дякуємо за Вашу підтримку!</string>
     <string name="time">Час</string>
     <string name="title">Назва</string>
     <string name="total_cleared">Сума підтверджених транзакцій</string>
@@ -308,7 +284,6 @@
     <string name="unsplit_amount_greater_than_zero">Частина суми все ще не розділена.</string>
     <string name="warning_backup">Базу даних та налаштування буде збережено в \"%1$s\".</string>
     <string name="continue_confirmation">Бажаєте продовжити?</string>
-    <string name="warning_delete_account">Рахунок \"%1$s\" буде видалено разом з усіма його транзакціями.</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">%1$d вибрана категорія має підкатегорії, які також буде видалено.</item>
         <item quantity="few">%1$d вибрані категорії мають підкатегорії, які також буде видалено.</item>
@@ -383,7 +358,6 @@
     <string name="comparison_operator_date_before">раніше</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">після</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Покупка не вдалася або була скасована.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">Було оновлено %1$d рахунків з валютою %2$s.</string>
     <string name="import_source_file">Файл</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -433,7 +407,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">Ця розділена транзакція не може бути переміщена до рахунку %1$s, оскільки є частини переказу, які стосуються поточного рахунку.</string>
     <string name="content_description_calculator_delete_button">Видалити останню цифру</string>
-    <string name="paypal_callback_info">Ваша транзакція була успішно завершена, а квитанція про вашу покупку була надіслана вам електронною поштою. Ви можете увійти до свого облікового запису на сайті www.paypal.com, щоб переглянути деталі цієї покупки.</string>
     <string name="search_transfer">Шукати переказ</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
     <string name="crash_dialog_title">{app_name} завершилась аварійно</string>
@@ -456,16 +429,12 @@
     <string name="dialog_confirm_sync_remove_backend">Віддалений сервер %s буде видалено. Це не вплине на дані, що зберігаються локально або віддалено, але стан синхронізації втратиться.</string>
     <string name="dialog_confirm_sync_link_local">Віддалені дані для цього рахунку буде видалено. Переконайтеся, що з ним не пов\'язані інші пристрої.</string>
     <string name="dialog_confirm_sync_link_remote">Локальні дані для цього рахунку буде видалено.</string>
-    <string name="warning_trial_limit_reached">Випробувальний період для користування функцією %s закінчився.</string>
     <string name="warning_synchronization_folder_usage">Ця тека використовується для синхронізації даних між інсталяціями {app_name} на різних пристроях. Будь ласка, не змінюйте її вміст самостійно.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Вибрана тека відповідає одному рахунку існуючого сервера. Щоб ще раз використати цей сервер, вам потрібно вибрати батьківську теку.</string>
     <string name="link_account_failure_2">Рахунок з таким самим uuid вже існує на віддаленому сервері.</string>
     <string name="link_account_failure_3">Конфлікт можна вирішити вручну з контекстного меню запису.</string>
     <string name="progress_dialog_checking_sync_backend">Перевірка сервера</string>
     <string name="template">Шаблон</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">Хмарна синхронізація</string>
-    <string name="all_contrib_key_features">Всі можливості платної версії</string>
-    <string name="all_extended_key_features">Всі можливості розширеної версії</string>
     <string name="pref_backup_cloud_summary">На додаток до локального збереження на пристрої, файл резервної копії може бути скопійований на віддалений сервер.</string>
     <string name="auto_backup_cloud_success">Файл резервної копії %1$s було успішно збережено на сервері %2$s.</string>
     <string name="number_of_fraction_digits">Кількість знаків після коми</string>
@@ -493,26 +462,10 @@
     <string name="pref_sync_notification_summary">Повідомляти про хід синхронізації</string>
     <string name="pref_debug_logging_summary">Записувати інформацію налагоджування в системний журнал</string>
     <string name="menu_create_template_for_split">Новий шаблон розділення</string>
-    <string name="progress_validating_licence">Перевірка ліцензії</string>
-    <string name="licence_validation_error_expired">Термін дії ліцензії закінчився</string>
-    <string name="licence_validation_error_device_limit_exceeded">Перевищено ліміт пристроїв. Будь ласка, видаліть ліцензію з іншого пристрою.</string>
-    <string name="button_validate">Перевірити</string>
-    <string name="licence_key">Ліцензійний ключ</string>
-    <string name="licence_removal_information">Якщо вам на цьому пристрої більше не потрібні платні преміум-функції, ви можете видалити ліцензійний ключ. Це звільнить ключ для активації на ще одному пристрої. Ключ може бути активований на %d пристроях.</string>
-    <string name="progress_removing_licence">Деактивація ліцензії</string>
-    <string name="licence_removal_success">Ліцензійний ключ був успішно видалений з цього пристрою.</string>
-    <string name="professional_key">Професійна версія</string>
-    <string name="n_months">%d місяців</string>
-    <string name="eu_vat_info">Для резидентів Європейського Союзу ціни вказано без ПДВ.</string>
-    <string name="valid_until">До %s</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">Продовжити до %1$s для %2$s</string>
-    <string name="extended_upgrade_goodie_github">%d додаткових місяців надається користувачам, що вже мають Розширену ліцензію</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Перейти до щорічної підписки</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Перейти до щомісячної підписки</string>
-    <string name="extend_validity">Подовжити термін дії</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Отримання даних з віддаленого сервера. Це може зайняти деякий час.</string>
-    <string name="donate_button_invoice">Рахунок (інвойс)</string>
     <string name="sync_auth_exception">Помилка авторизації.</string>
     <string name="sync_login_again">Спробуйте знову.</string>
     <plurals name="delete_success">
@@ -551,12 +504,6 @@
     <string name="booking_date">Дата проведення</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">Дата проведення транзакції</string>
-    <string name="licence_expires_n_days">Ваша підписка на Професійну версію закінчиться через %d днів.</string>
-    <string name="licence_expires_tomorrow">Ваша підписка на Професійну версію закінчиться завтра.</string>
-    <string name="licence_expires_today">Ваша підписка на Професійну версію закінчується сьогодні.</string>
-    <string name="licence_expired_yesterday">Ваша підписка на Професійну версію закінчилась вчора.</string>
-    <string name="licence_has_expired_n_days">Ваша підписка на Професійну версію закінчилась %d днів тому.</string>
-    <string name="gdpr_consent_button_no">Сплатити за версію без реклами</string>
     <string name="sort_order">Порядок сортування</string>
     <string name="navigation_drawer_accounts_title">Керувати рахунками</string>
     <string name="pref_sync_wifi_only_summary">Синхронізувати лише під час використання Wi-Fi</string>
@@ -637,7 +584,6 @@
     <string name="exchange_rate_not_supported">Налаштований провайдер не надає курс %1$s: %2$s. Ви можете спробувати вибрати іншого в налаштуваннях.</string>
     <string name="feature_downloaded">Функцію %s встановлено.</string>
     <string name="download_completed">Завантаження (%s) завершено.</string>
-    <string name="dialog_title_warning_delete_account">Видалити рахунок\?</string>
     <string name="budget_filter_all_accounts">Усі рахунки</string>
     <string name="app_restart_required">Нова конфігурація вимагає перезапуску програми, щоб вступити в силу.</string>
     <string name="menu_save_and_new_content_description">Збережіть дані, залиште форму відкритою для створення нової транзакції з тими самими даними.</string>
@@ -667,8 +613,6 @@
     <string name="pref_ocr_date_formats_title">Формати дати</string>
     <string name="pref_ocr_time_formats_title">Формати часу</string>
     <string name="pref_criterion_future_current">Поточний час</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">З вашим поточним статусом ліцензії (%1$s) цей діалог відображатиметься під час кожного використання.</string>
-    <string name="contrib_feature_category_tree_label">Довільна глибока ієрархія категорій</string>
     <string name="dialog_title_warning_delete_category">Видалити категорію\?</string>
     <string name="select_payee">Виберіть контрагента</string>
     <string name="account_deleted">Рахунок видалено</string>
@@ -685,8 +629,6 @@
     <string name="debts">Борги</string>
     <string name="translated_by">Переклали</string>
     <string name="content_description_remove_icon">Видалити піктограму</string>
-    <string name="dialog_contrib_trial_info_play">Ця безкоштовна пробна версія ніколи не буде перетворена на будь-який тип підписки.</string>
-    <string name="dialog_contrib_trial_info">Ваш поточний статус ліцензії (%1$s) дозволяє пробувати %2$s протягом %3$d днів (до %4$s).</string>
     <string name="warning_delete_category_with_budget">Принаймні для однієї обраної категорії є бюджетні призначення, які також будуть видалені.</string>
     <string name="pref_manage_tags_summary">Додати, редагувати, видаляти мітки.</string>
     <string name="remapping_result">Вибрані транзакції були перепризначені.</string>
@@ -699,7 +641,6 @@
     <string name="remap_empty_list">Не знайдено жодного елемента, який можна було б зіставити з усіма вибраними транзакціями.</string>
     <string name="pref_criterion_futur_title">Критерій майбутніх транзакцій</string>
     <string name="pref_sync_changes_immediately_summary">Негайно записати локальні зміни у серверну частину</string>
-    <string name="warning_synced_account_cannot_be_closed">Не можна закрити рахунок, пов\'язаний з модулем синхронізації</string>
     <string name="dialog_multi_tag_append">Додайте нову мітку до існуючих міток</string>
     <string name="budget_date_end_after_start">Дата завершення бюджету має бути після дати його початку.</string>
     <string name="no_budgets">Створіть свій перший бюджет, натиснувши кнопку +.</string>
@@ -714,10 +655,8 @@
     <string name="menu_tag">Мітка</string>
     <string name="search_account">Пошук по рахунку</string>
     <string name="content_description_dates_are_linked">Дата бронювання та дата зарахування коштів на рахунок оновлені разом</string>
-    <string name="select_package">Будь ласка, оберіть пакет ліцензій.</string>
     <string name="dialog_multi_tag_clear">Усі мітки буде вилучено з вибраних транзакцій.</string>
     <string name="content_description_dates_are_not_linked">Дата бронювання та дата зарахування коштів на рахунок не оновлені разом</string>
-    <string name="dialog_contrib_subscription_info_play">Ця підписка набуває чинності негайно, рахунок виставляється щомісяця або щороку та може бути скасований будь-коли.</string>
     <string name="synchronization_select_folder_dialog_title">Виберіть наявну папку або створіть нову</string>
     <string name="menu_budget_allocated_only">Показувати тільки категорії з виділенням</string>
     <string name="remap_method">Усі вибрані транзакції буде зіставлено з методом %s.</string>
@@ -743,7 +682,6 @@
     <string name="warning_link_transfer">Дві вибрані транзакції будуть пов’язані як переказ. Інформацію про контрагента та категорію буде вилучено.</string>
     <string name="account_widget_configuration">Налаштування віджету рахунку</string>
     <string name="budget_widget_configuration">Виберіть бюджет</string>
-    <string name="request_for_invoice">Запит на отримання рахунку-фактури</string>
     <string name="object_sealed_debt">Об\'єкт відноситься до закритого боргу.</string>
     <string name="warning_unencrypted_backup">Хоча ваші дані захищені від несанкціонованого доступу на цьому пристрої, резервні копії створюються без шифрування, якщо ви не налаштуєте %s.</string>
     <string name="pref_purge_backup_keep_title">Максимальна кількість файлів останніх резервних копій для збереження</string>
@@ -799,12 +737,10 @@
     <string name="warning_delete_default_transfer_category">Категорія %s налаштована як категорія передачі за замовчуванням і не повинна видалятися.</string>
     <string name="pref_transaction_amount_color_source_title">Кольори для сум</string>
     <string name="pref_sync_now_all_summary">%s синхронізує всі рахунки для одного сервера</string>
-    <string name="roadmap_vote">Голосування за дорожню карту</string>
     <string name="icons_for_categories">Значки для категорій</string>
     <string name="merge_parties_strategy_group">Дублікати групуються як залежні.</string>
     <string name="widget_title_budget">Мій бюджет</string>
     <string name="merge_parties_strategy_delete">Дублікати видаляються.</string>
-    <string name="roadmap_intro">Голосування за дорожню карту %d року відкрито! Голосуйте за функції та покращення, які для вас найважливіші.</string>
     <string name="menu_unlink_transfer">Від\'єднати переказ</string>
     <string name="warning_unlink_transfer">Вибраний переказ буде від’єднано: його замінять звичайні транзакції в обох рахунках.</string>
     <string name="menu_transform_to_transfer">Перетворити в переказ</string>
@@ -833,7 +769,6 @@
     <string name="pref_csv_export_split_date_time_summary">Використовувати окремі стовпці для дати та часу</string>
     <string name="subcategories_merged_recursively">Якщо будь-яка з об’єднаних категорій має підкатегорії з однаковою міткою, їх буде об’єднано першими, рекурсивно.</string>
     <string name="budget_only_current_period">Використовувати тільки для %s</string>
-    <string name="github_sponsors"><![CDATA[Ліцензійні ключі також надаються <a href="%s">Спонсорам Github</a>.]]></string>
     <string name="image_optimize_quality_summary">Якість 0 означає стиснення до найменшого розміру. 100 означає стиснення до максимальної візуальної якості.</string>
     <string name="database_is_encrypted">База даних зашифрована.</string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> потребує дозволу, щоб надсилати вам сповіщення про майбутні транзакції.</string>
@@ -851,7 +786,6 @@
     <string name="warning_empty_archive">У вибраному діапазоні дат немає транзакцій.</string>
     <string name="warning_archive_inconsistent_state">Транзакції у вибраному діапазоні дат мають суперечливі статуси (%s).</string>
     <string name="pref_scroll_to_current_date_title">Прокрутити список транзакцій до поточної дати</string>
-    <string name="buy">Купити</string>
     <string name="pref_scroll_to_current_date_app_launch">тільки під час запуску програми</string>
     <string name="pref_scroll_to_current_date_account_open">щоразу коли ви перемикаєте рахунки</string>
     <string name="button_activate_again">Активувати знову</string>
@@ -882,7 +816,6 @@
     <string name="current_value">Поточне значення</string>
     <string name="initial_value">Початкове значення</string>
     <string name="total_value">Загальна вартість</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Автоматичне щоденне завантаження курсу валют</string>
     <string name="price_history">Історія цін</string>
     <string name="dynamic_exchange_rate">Динамічний курс валют</string>
     <string name="progress_recalculating">Перерахування</string>
@@ -920,7 +853,6 @@
     <string name="new_account_flag">Новий прапорець</string>
     <string name="flag_favorite">Улюблений</string>
     <string name="select_accounts_for_flag">Оберіть рахунки для прапорця %s</string>
-    <string name="dialog_title_warning_delete_closed_account">Видалити закритий рахунок?</string>
     <string name="flag_unflagged">Без прапорця</string>
     <string name="remap_update_value_date">Також оновлювати дату проведення транзакції</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Динамічні курси для всіх рахунків</string>
@@ -969,7 +901,6 @@
     <string name="trade_matching_transaction_found">Знайдено відповідну транзакцію на рахунку фінансування. Виберіть для прив\'язки:</string>
     <string name="asset_quantity_at_price">%1$s по %2$s</string>
     <string name="contrib_feature_portfolio_tracking">Відстеження портфеля</string>
-    <string name="premium_nudge_portfolio_message">Ви можете керувати одним портфелем безкоштовно. Оновіться, щоб керувати кількома портфелями та отримати доступ до розширених можливостей відстеження (%1$s).</string>
     <string name="help_floating_action_button">Плаваюча кнопка дії</string>
     <string name="pref_tag_style_title">Стиль тегу</string>
     <string name="pref_tag_style_outline">Кольорова рамка</string>

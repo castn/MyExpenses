@@ -9,11 +9,9 @@ import org.totschnig.myexpenses.db2.Repository.Companion.RECORD_SEPARATOR
 import org.totschnig.myexpenses.db2.entities.Template
 import org.totschnig.myexpenses.db2.entities.Template.Action
 import org.totschnig.myexpenses.db2.entities.Transaction
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model.generateUuid
-import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_CATID
@@ -33,13 +31,11 @@ import org.totschnig.myexpenses.provider.KEY_TAGLIST
 import org.totschnig.myexpenses.provider.KEY_TITLE
 import org.totschnig.myexpenses.provider.KEY_TRANSFER_ACCOUNT
 import org.totschnig.myexpenses.provider.KEY_UUID
-import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.TransactionProvider.TEMPLATES_URI
 import org.totschnig.myexpenses.provider.useAndMapToList
 import org.totschnig.myexpenses.util.ExchangeRateHandler
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.viewmodel.AccountSealedException
 import org.totschnig.myexpenses.viewmodel.data.Tag
 import java.lang.UnsupportedOperationException
@@ -437,21 +433,6 @@ fun Repository.templateUsed(templateId: Long) {
         null,
         null
     )
-}
-
-fun Repository.updateNewSplitTemplateEnabled(licenceHandler: LicenceHandler) {
-    var newSplitTemplateEnabled = true
-    if (!licenceHandler.hasAccessTo(ContribFeature.SPLIT_TEMPLATE)) {
-        if (count(
-                TEMPLATES_URI,
-                "$KEY_CATID = $SPLIT_CATID",
-                null
-            ) >= ContribFeature.FREE_SPLIT_TEMPLATES
-        ) {
-            newSplitTemplateEnabled = false
-        }
-    }
-    prefHandler.putBoolean(PrefKey.NEW_SPLIT_TEMPLATE_ENABLED, newSplitTemplateEnabled)
 }
 
 fun Repository.deleteTemplate(id: Long) {

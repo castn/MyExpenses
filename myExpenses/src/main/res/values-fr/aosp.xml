@@ -8,7 +8,6 @@
     <string name="saving">"Enregistrement…"</string>
     <string name="default_action">"Action par défaut"</string>
     <string name="full_name">"Nom"</string>
-    <string name="postal_country">"Pays"</string>
     <string name="toast_text_copied">"Texte copié"</string>
     <string name="copy_text">"Copier dans le presse-papiers"</string>
     <string name="style">"Style"</string>
@@ -56,7 +55,6 @@
     <string name="screen_lock">"Verrouillage de l'écran"</string>
     <string name="screenshot">"Captures d'écran"</string>
     <string name="menu_add">"Ajouter"</string>
-    <string name="about_ads">"Annonces"</string>
     <string name="menu_merge">Fusionner</string>
     <string name="checkbox_is_default">"Par défaut"</string>
     <string name="action_download">"Télécharger"</string>

@@ -5,7 +5,6 @@
     <string name="saving">"Opslaan…"</string>
     <string name="default_action">"Standaardactie"</string>
     <string name="full_name">Naam</string>
-    <string name="postal_country">Land</string>
     <string name="toast_text_copied">"Tekst gekopieerd"</string>
     <string name="copy_text">"Kopiëren naar klembord"</string>
     <string name="style">"Stijl"</string>
@@ -52,7 +51,6 @@
     <string name="screen_lock">"Schermvergrendeling"</string>
     <string name="screenshot">"Screenshot"</string>
     <string name="menu_add">"Toevoegen"</string>
-    <string name="about_ads">"Advertenties"</string>
     <string name="menu_merge">Samenvoegen</string>
     <string name="checkbox_is_default">"Standaard"</string>
     <string name="action_download">"Downloaden"</string>

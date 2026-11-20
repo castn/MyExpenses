@@ -8,7 +8,6 @@
     <string name="saving">"Αποθήκευση…"</string>
     <string name="default_action">"Προεπιλεγμένη ενέργεια"</string>
     <string name="full_name">"Όνομα"</string>
-    <string name="postal_country">"Χώρα"</string>
     <string name="toast_text_copied">"Το κείμενο αντιγράφηκε"</string>
     <string name="copy_text">"Αντιγραφή στο πρόχειρο"</string>
     <string name="style">"Στυλ"</string>
@@ -55,7 +54,6 @@
     <string name="screen_lock">"Κλείδωμα οθόνης"</string>
     <string name="screenshot">"Στιγμιότυπο οθόνης"</string>
     <string name="menu_add">"Προσθήκη"</string>
-    <string name="about_ads">"Διαφημίσεις"</string>
     <string name="menu_merge">Συγχώνευση</string>
     <string name="checkbox_is_default">"Προεπιλογή"</string>
     <string name="action_download">"Λήψη"</string>

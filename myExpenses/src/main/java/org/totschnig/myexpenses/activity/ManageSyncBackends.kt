@@ -12,8 +12,6 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.SetupSyncDialogFragment
 import org.totschnig.myexpenses.fragment.SyncBackendList
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.provider.KEY_UUID
@@ -24,7 +22,7 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.AccountSealedException
 import org.totschnig.myexpenses.viewmodel.SyncViewModel.SyncAccountData
 
-class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
+class ManageSyncBackends : SyncBackendSetupActivity() {
 
     private lateinit var onBackPressedCallback: OnBackPressedCallback
 
@@ -54,6 +52,8 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
         }
     }
 
+    var incomingAccountDeleted = false
+
     override fun saveState(outState: Bundle) {
         super.saveState(outState)
         outState.putBoolean(STATE_INCOMING_ACCOUNT_DELETED, incomingAccountDeleted)
@@ -63,8 +63,6 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
         super.restoreState(state)
         incomingAccountDeleted = state.getBoolean(STATE_INCOMING_ACCOUNT_DELETED)
     }
-
-    var incomingAccountDeleted = false
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setupWithFragment(savedInstanceState == null, false) {
@@ -72,11 +70,6 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
         }
         setupToolbar()
         setTitle(R.string.pref_manage_sync_backends_title)
-        if (savedInstanceState == null) {
-            if (!licenceHandler.hasTrialAccessTo(ContribFeature.SYNCHRONIZATION)) {
-                contribFeatureRequested(ContribFeature.SYNCHRONIZATION)
-            }
-        }
         onBackPressedCallback = object : OnBackPressedCallback(incomingAccountDeleted) {
             override fun handleOnBackPressed() {
                 finishWithIncomingAccountDeleted()
@@ -93,7 +86,7 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (getBackendServiceById(item.itemId) != null) {
-            contribFeatureRequested(ContribFeature.SYNCHRONIZATION, ContribPayload.Synchronization(item.itemId))
+            startSetup(item.itemId)
             return true
         }
         return super.onOptionsItemSelected(item)
@@ -231,35 +224,24 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
 
     override fun onContextItemSelected(item: MenuItem): Boolean {
         if (item.itemId == R.id.SYNC_DOWNLOAD_COMMAND) {
-            if (prefHandler.getBoolean(PrefKey.NEW_ACCOUNT_ENABLED, true)) {
-                listFragment.getAccountForSync(
-                    (item.menuInfo as ExpandableListContextMenuInfo).packedPosition
-                )?.let { account ->
-                    syncViewModel.save(account).observe(this) {
-                        it.onFailure {
-                            showSnackBar(
-                                String.format(
-                                    "There was an error saving account %s",
-                                    account.label
-                                )
+            listFragment.getAccountForSync(
+                (item.menuInfo as ExpandableListContextMenuInfo).packedPosition
+            )?.let { account ->
+                syncViewModel.save(account).observe(this) {
+                    it.onFailure {
+                        showSnackBar(
+                            String.format(
+                                "There was an error saving account %s",
+                                account.label
                             )
-
-private const val STATE_INCOMING_ACCOUNT_DELETED = "incomingAccountDeleted"
-                        }
+                        )
                     }
                 }
-            } else {
-                contribFeatureRequested(ContribFeature.ACCOUNTS_UNLIMITED)
             }
             return true
         }
         return super.onContextItemSelected(item)
     }
-
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
-        val itemId = (tag as? ContribPayload.Synchronization)?.itemId
-        if (itemId != null) {
-            startSetup(itemId)
-        }
-    }
 }
+
+private const val STATE_INCOMING_ACCOUNT_DELETED = "incomingAccountDeleted"

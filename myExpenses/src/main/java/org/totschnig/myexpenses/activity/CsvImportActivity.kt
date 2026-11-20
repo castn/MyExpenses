@@ -18,8 +18,6 @@ import org.totschnig.myexpenses.fragment.CsvImportDataFragment
 import org.totschnig.myexpenses.fragment.CsvImportParseFragment
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.AccountType
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribFeatureNotAvailableException
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.AccountConfiguration
 import org.totschnig.myexpenses.viewmodel.CsvImportViewModel
@@ -30,6 +28,8 @@ import javax.inject.Inject
 
 class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
 
+    var idle = true
+
     override fun saveState(outState: Bundle) {
         super.saveState(outState)
         outState.putBoolean(STATE_IDLE, idle)
@@ -39,8 +39,6 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
         super.restoreState(state)
         idle = state.getBoolean(STATE_IDLE)
     }
-
-    var idle = true
 
     @Inject
     lateinit var repository: Repository
@@ -167,10 +165,6 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
             ).observe(this) { result ->
                 hideProgress()
                 result.onSuccess { resultList ->
-                    if (!mUsageRecorded) {
-                        recordUsage(ContribFeature.CSV_IMPORT)
-                        mUsageRecorded = true
-                    }
                     val msg = StringBuilder()
                     if (discardedRows > 0) {
                         msg.append(" ${getString(R.string.csv_import_records_discarded, discardedRows)}")
@@ -194,9 +188,7 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
                         )
                     )
                 }.onFailure {
-                    if (it !is ContribFeatureNotAvailableException) {
-                        CrashHandler.report(it)
-                    }
+                    CrashHandler.report(it)
                     showSnackBar(it.message ?: it.javaClass.simpleName)
                 }
             }
@@ -227,8 +219,6 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
 
     val dateFormat: ImportDateFormat
         get() {
-
-private const val STATE_IDLE = "idle"
             return parseFragment!!.dateFormat
         }
 
@@ -237,3 +227,5 @@ private const val STATE_IDLE = "idle"
             return parseFragment!!.accountType
         }
 }
+
+private const val STATE_IDLE = "idle"

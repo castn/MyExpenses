@@ -5,12 +5,10 @@ import android.net.Uri
 import android.text.TextUtils
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
-import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.AutoFillInfo
 import org.totschnig.myexpenses.db2.CategoryHelper
 import org.totschnig.myexpenses.db2.RepositoryTransaction
-import org.totschnig.myexpenses.db2.countAccounts
 import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.createParty
 import org.totschnig.myexpenses.db2.createTransaction
@@ -26,8 +24,6 @@ import org.totschnig.myexpenses.export.CategoryInfo
 import org.totschnig.myexpenses.io.ImportUtils.reduceTransfers
 import org.totschnig.myexpenses.io.ImportAccount
 import org.totschnig.myexpenses.io.ImportTransaction
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribFeatureNotAvailableException
 import org.totschnig.myexpenses.model.CrStatus.Companion.fromQifName
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
@@ -63,9 +59,6 @@ abstract class ImportDataViewModel(application: Application) :
     }
 
     fun insertAccounts(accounts: List<ImportAccount>, currencyUnit: CurrencyUnit, uri: Uri): Int {
-        val nrOfAccounts = repository.countAccounts()
-        val hasUnlimitedAccounts = getApplication<MyApplication>().appComponent.licenceHandler()
-            .hasAccessTo(ContribFeature.ACCOUNTS_UNLIMITED)
         var importCount = 0
         for (account: ImportAccount in accounts) {
             val dbAccountId =
@@ -81,23 +74,6 @@ abstract class ImportDataViewModel(application: Application) :
                 } ?: throw IllegalArgumentException("Account type is null")
                 account.toAccount(currencyUnit, accountType).let {
                     importCount++
-                    if (!hasUnlimitedAccounts &&
-                        nrOfAccounts + importCount > ContribFeature.FREE_ACCOUNTS
-                    ) {
-                        throw ContribFeatureNotAvailableException(
-                            localizedContext.getString(
-                                R.string.qif_parse_failure_found_multiple_accounts,
-                                format
-                            ) + " " +
-                                    ContribFeature.ACCOUNTS_UNLIMITED.buildTrialString(
-                                        localizedContext
-                                    ) +
-                                    ContribFeature.ACCOUNTS_UNLIMITED.buildRemoveLimitation(
-                                        localizedContext,
-                                        false
-                                    )
-                        )
-                    }
                     repository.createAccount(
                         if (it.label.isEmpty()) it.copy(label = getDefaultAccountName(uri)) else it
                     )

@@ -24,7 +24,7 @@ import org.totschnig.myexpenses.activity.PreferenceActivity
 import org.totschnig.myexpenses.dialog.HelpDialogFragment
 import org.totschnig.myexpenses.feature.FeatureManager
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
+import org.totschnig.myexpenses.activity.CsvImportActivity
 import org.totschnig.myexpenses.preference.FontSizeDialogFragmentCompat
 import org.totschnig.myexpenses.preference.FontSizeDialogPreference
 import org.totschnig.myexpenses.preference.HeaderPreference
@@ -237,11 +237,19 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
         preferenceActivity.logEvent(Tracker.EVENT_PREFERENCE_CLICK, bundle)
     }
 
-    fun handleContrib(prefKey: PrefKey, feature: ContribFeature, preference: Preference) =
-        if (matches(preference, prefKey)) {
-            preferenceActivity.contribFeatureRequested(feature)
-            true
-        } else false
+    /** Starts the import from a CSV file when [preference] is its entry */
+    fun handleCsvImport(preference: Preference): Boolean {
+        if (!matches(preference, PrefKey.IMPORT_CSV)) return false
+        startActivity(Intent(requireContext(), CsvImportActivity::class.java))
+        return true
+    }
+
+    /** Opens the bank connections when [preference] is their entry */
+    fun handleBanking(preference: Preference): Boolean {
+        if (!matches(preference, PrefKey.BANKING_FINTS)) return false
+        preferenceActivity.openBanking()
+        return true
+    }
 
     val ioTitle: String
         get() = getString(R.string.pref_category_title_import) + " / " + getString(R.string.pref_category_title_export)

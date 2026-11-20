@@ -9,7 +9,6 @@
     <string name="saving">"שומר…"</string>
     <string name="default_action">"פעולת ברירת מחדל"</string>
     <string name="full_name">"שם"</string>
-    <string name="postal_country">"ארץ"</string>
     <string name="toast_text_copied">"טקסט שהועתק"</string>
     <string name="copy_text">"העתקה ללוח"</string>
     <string name="style">"סגנון"</string>
@@ -57,7 +56,6 @@
     <string name="screen_lock">"נעילת מסך"</string>
     <string name="screenshot">"צילום מסך"</string>
     <string name="menu_add">"הוספה"</string>
-    <string name="about_ads">"מודעות"</string>
     <string name="menu_merge">מזג</string>
     <string name="checkbox_is_default">"ברירת מחדל"</string>
     <string name="action_download">"הורד"</string>

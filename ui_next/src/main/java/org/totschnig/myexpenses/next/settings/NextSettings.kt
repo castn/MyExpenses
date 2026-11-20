@@ -50,8 +50,6 @@ import org.totschnig.myexpenses.dialog.MoreInfoDialogFragment
 import org.totschnig.myexpenses.dialog.SelectDefaultTransferCategoryDialogFragment
 import org.totschnig.myexpenses.dialog.SelectDefaultTransferCategoryDialogFragment.Companion.SELECT_CATEGORY_REQUEST
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.next.NextData
 import org.totschnig.myexpenses.next.NextFeatures
 import org.totschnig.myexpenses.next.NextTheme
@@ -231,7 +229,8 @@ class NextSettings : ProtectedFragmentActivity() {
                 // The old screen starts the intent itself, unless it handles the click
                 intent != null -> startActivity(intent)
 
-                prefKey == PrefKey.IMPORT_CSV -> contribFeatureRequested(ContribFeature.CSV_IMPORT)
+                prefKey == PrefKey.IMPORT_CSV ->
+                    startActivity(Intent(this@NextSettings, CsvImportActivity::class.java))
 
                 prefKey == PrefKey.CUSTOMIZE_MENU_V2 -> customizeMenu(specs.title(entry))
 
@@ -534,14 +533,6 @@ class NextSettings : ProtectedFragmentActivity() {
         settingsViewModel.loadAppData()
     }
 
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
-        if (feature == ContribFeature.CSV_IMPORT) {
-            startActivity(Intent(this, CsvImportActivity::class.java))
-        } else {
-            super.contribFeatureCalled(feature, tag)
-        }
-    }
-
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
         super.onSharedPreferenceChanged(sharedPreferences, key)
         preferencesVersion++
@@ -768,7 +759,7 @@ class NextSettings : ProtectedFragmentActivity() {
                 "MORE_INFO"
             )
 
-            PrefKey.BANKING_FINTS -> contribFeatureRequested(ContribFeature.BANKING)
+            PrefKey.BANKING_FINTS -> openBanking()
 
             PrefKey.MANAGE_APP_DIR_FILES -> isAppFilesSheetShown = true
 

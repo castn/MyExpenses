@@ -234,19 +234,16 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                     val edit = application.settings.edit()
                     application.settings.all.forEach {
                         val key = it.key
-                        if (key != prefHandler.getKey(PrefKey.NEW_LICENCE) && key != prefHandler.getKey(
-                                PrefKey.LICENCE_EMAIL
-                            )
-                            && !key.startsWith("acra") && key != prefHandler.getKey(PrefKey.FIRST_INSTALL_VERSION)
-                        ) {
+                        val isKept = key.startsWith("acra") ||
+                            key == prefHandler.getKey(PrefKey.FIRST_INSTALL_VERSION)
+                        if (!isKept) {
                             edit.remove(key)
                         }
                     }
 
                     backupPref.all.forEach {
                         val key = it.key
-                        if (key == prefHandler.getKey(PrefKey.LICENCE_LEGACY) ||
-                            key == prefHandler.getKey(PrefKey.FIRST_INSTALL_VERSION) ||
+                        if (key == prefHandler.getKey(PrefKey.FIRST_INSTALL_VERSION) ||
                             key in WEB_UI_KEYS
                         ) {
                             return@forEach

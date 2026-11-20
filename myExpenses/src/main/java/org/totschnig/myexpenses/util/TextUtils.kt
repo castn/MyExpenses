@@ -10,9 +10,7 @@ import android.text.style.ForegroundColorSpan
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.ConfigurationCompat
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyUnit
-import org.totschnig.myexpenses.util.licence.LicenceStatus
 import java.util.Locale
 
 object TextUtils {
@@ -69,10 +67,6 @@ object TextUtils {
                     ), 0, length, 0
                 )
             }
-
-    fun getContribFeatureLabelsAsList(ctx: Context, type: LicenceStatus) =
-        ContribFeature.entries.filter { feature: ContribFeature -> feature.licenceStatus === type }
-            .map { feature: ContribFeature -> ctx.getText(feature.labelResId) }
 }
 
 fun getDisplayNameForScript(context: Context, script: String) =

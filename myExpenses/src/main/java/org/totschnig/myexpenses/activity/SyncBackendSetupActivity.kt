@@ -15,7 +15,6 @@ import eltos.simpledialogfragment.form.SimpleFormDialog
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.sync.BackendService
 import org.totschnig.myexpenses.sync.BackendService.Companion.allAvailable
 import org.totschnig.myexpenses.sync.GenericAccountService
@@ -32,6 +31,7 @@ abstract class SyncBackendSetupActivity : RestoreActivity(),
     private var isResumed = false
 
     var selectedFactoryId = 0
+
     override fun saveState(outState: Bundle) {
         super.saveState(outState)
         outState.putInt(STATE_SELECTED_FACTORY_ID, selectedFactoryId)
@@ -41,7 +41,6 @@ abstract class SyncBackendSetupActivity : RestoreActivity(),
         super.restoreState(state)
         selectedFactoryId = state.getInt(STATE_SELECTED_FACTORY_ID)
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -171,7 +170,6 @@ abstract class SyncBackendSetupActivity : RestoreActivity(),
         ).observe(this) { result ->
             result.onSuccess {
                 dismissSnackBar()
-                recordUsage(ContribFeature.SYNCHRONIZATION)
                 if ("xiaomi".equals(Build.MANUFACTURER, ignoreCase = true)) {
                     showMessage(
                         "On some Xiaomi devices, synchronization does not work without AutoStart permission. Visit " +
@@ -254,7 +252,7 @@ abstract class SyncBackendSetupActivity : RestoreActivity(),
     companion object {
         private const val DIALOG_TAG_PASSWORD = "password"
         const val REQUEST_CODE_RESOLUTION = 1
-
-private const val STATE_SELECTED_FACTORY_ID = "selectedFactoryId"
     }
 }
+
+private const val STATE_SELECTED_FACTORY_ID = "selectedFactoryId"

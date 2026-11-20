@@ -9,7 +9,6 @@
     <string name="saving">"சேமிக்கிறது…"</string>
     <string name="default_action">"இயல்புநிலை செயல்"</string>
     <string name="full_name">"பெயர்"</string>
-    <string name="postal_country">"நாடு"</string>
     <string name="toast_text_copied">"உரை நகலெடுக்கப்பட்டது"</string>
     <string name="copy_text">"கிளிப்போர்டுக்கு நகலெடு"</string>
     <string name="style">"வகை"</string>
@@ -56,7 +55,6 @@
     <string name="security_settings_title">"பாதுகாப்பு"</string>
     <string name="screen_lock">"திரைப் பூட்டு"</string>
     <string name="menu_add">"சேர்"</string>
-    <string name="about_ads">"விளம்பரங்கள்"</string>
     <string name="menu_merge">இணை</string>
     <string name="checkbox_is_default">"இயல்புநிலை"</string>
     <string name="action_download">"இறக்கு"</string>

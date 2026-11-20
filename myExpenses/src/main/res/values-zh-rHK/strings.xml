@@ -13,24 +13,8 @@
     <string name="app_name">開支助手</string>
     <string name="backup_success">數據庫及喜好設定成功寫入到SD卡 (%1$s)。</string>
     <string name="category">類別</string>
-    <string name="contrib_feature_ad_free_label">無廣告</string>
-    <string name="contrib_feature_accounts_unlimited_label" ns0:ignore="UnusedResources">帳戶數量不限</string>
     <string name="contrib_feature_attach_picture_label" ns0:ignore="UnusedResources">將圖像附加到交易項目</string>
-    <string name="contrib_feature_distribution_label">餅圖（每個類別的分佈）</string>
-    <string name="contrib_feature_plans_unlimited_label" ns0:ignore="UnusedResources">計劃數量不限</string>
-    <string name="contrib_feature_print_label" ns0:ignore="UnusedResources">匯出交易記錄清單成PDF</string>
     <string name="contrib_feature_csv_import_label">CSV 導入</string>
-    <string name="contrib_feature_split_template_label">無限數量的分割模板</string>
-    <string name="contrib_feature_pro_support_label">
-        <b>電子郵件支援</b>，保證在 2 個工作天內回复</string>
-    <string name="contrib_feature_roadmap_voting_label">對<b>開發路線圖</b>投票</string>
-    <string name="contrib_feature_history_label">歷史圖表</string>
-    <string name="contrib_feature_category_tree_label">類別樹</string>
-    <string name="contrib_feature_synchronization_label" ns0:ignore="UnusedResources">云同步</string>
-    <string name="licence_status_free">自由的</string>
-    <string name="contrib_key">貢獻密鑰</string>
-    <string name="extended_key">延伸版金鑰</string>
-    <string name="contrib_key_requires">需要%1$s。</string>
     <string name="currency">貨幣</string>
     <string name="current_balance">當前餘額</string>
     <string name="date">日期</string>
@@ -48,13 +32,6 @@
     <string name="dialog_contrib_text_1">
         <i>{app_name}</i>是開源的。</string>
     <string name="dialog_contrib_text_2">請透過升級 <i>{app_name}</i> 做出貢獻，並獲得對以下功能的無限存取：</string>
-    <string name="dialog_contrib_trial_info" ns0:ignore="PluralsCandidate">您目前的許可證狀態 (%1$s) 允許您嘗試 %2$s %3$d 天（直到 %4$s）。</string>
-    <string name="dialog_contrib_trial_info_play">此免費試用永遠不會轉換為任何類型的訂閱。</string>
-    <string name="dialog_contrib_subscription_info_play">此訂閱立即生效，按月或按年計費，並且可以隨時取消。</string>
-    <string name="dialog_contrib_usage_limit_accounts" ns0:ignore="PluralsCandidate">您目前的授權狀態 (%2$s) 可讓您建立 %1$d 帳戶。</string>
-    <string name="dialog_contrib_usage_limit_plans" ns0:ignore="PluralsCandidate">您目前的許可證狀態 (%2$s) 可讓您建立 %1$d 計畫。</string>
-    <string name="dialog_contrib_usage_limit_split_templates">您目前的許可證狀態 (%1$s) 可讓您建立 1 個分割範本。</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">根據您目前的許可證狀態 (%1$s)，每次使用時都會顯示此對話方塊。</string>
     <string name="dialog_export_delete">刪除已匯出的交易</string>
     <string name="dialog_export_not_yet_exported">只匯出尚未匯出的交易</string>
     <string name="dialog_password_activate_protection">啟用密碼保護</string>
@@ -71,8 +48,6 @@
     <string name="dialog_security_question">問題</string>
     <string name="dialog_title_balance_account">平衡%1$s</string>
     <string name="dialog_title_contrib_feature">高級功能</string>
-    <string name="dialog_title_warning_delete_account">刪除帳號？</string>
-    <string name="dialog_title_warning_delete_closed_account">確定要刪除已關閉的帳戶？</string>
     <string name="dialog_title_warning_delete_category">刪除類別？</string>
     <string name="dialog_title_warning_delete_template">要刪除範本？</string>
     <string name="dialog_title_warning_delete_transaction">刪除交易嗎？</string>
@@ -94,15 +69,11 @@
     <string name="import_select_transactions">交易</string>
     <string name="income">收入</string>
     <string name="label">標籤</string>
-    <string name="licence_validation_failure">無法驗證許可密鑰。</string>
-    <string name="licence_validation_success">許可證密鑰已成功驗證：</string>
-    <string name="licence_validation_premium">高級功能已解鎖。</string>
     <string name="menu_aggregates">總金額</string>
     <string name="menu_back">上一步</string>
     <string name="menu_backup">備份</string>
     <string name="menu_balance">餘額帳戶</string>
     <string name="menu_clone_transaction">複製</string>
-    <string name="menu_contrib">貢獻</string>
     <string name="menu_create_account">新增賬戶</string>
     <string name="menu_create_instance_edit">應用並編輯</string>
     <string name="menu_create_instance_save">應用並保存</string>
@@ -194,8 +165,6 @@
     <string name="pref_category_title_manage">管理</string>
     <string name="pref_category_title_more_information">更多資訊</string>
     <string name="pref_category_title_ui">用戶界面</string>
-    <string name="pref_contrib_purchase_title_upgrade">升級鑰匙</string>
-    <string name="pref_enter_licence_title">輸入鍵</string>
     <string name="pref_export_format_title">日期格式</string>
     <string name="pref_import_from_grisbi_title">由Grisbi匯入</string>
     <string name="pref_import_summary">從 %s 檔案匯入交易、類別和各方</string>
@@ -235,7 +204,6 @@
     <string name="pref_visit_website_summary">活動日誌和常見問題</string>
     <string name="pref_visit_website_title">瀏覽官方網站</string>
     <string name="progress_dialog_deleting">刪除對象</string>
-    <string name="qif_parse_failure_found_multiple_accounts">在 %s 檔案中找到多個帳戶。</string>
     <string name="reference_number">參考編號</string>
     <string name="restore_db_failure">數據庫恢復失敗。</string>
     <string name="restore_db_success">數據庫已從備份恢復過來。</string>
@@ -265,7 +233,6 @@
     <string name="sum_income">收入</string>
     <string name="sum_transfer">轉移</string>
     <string name="tell_a_friend_message">{app_name}, 個人理財工具 {platform}版, {website}</string>
-    <string name="thank_you">感謝你的支持！</string>
     <string name="time">時間</string>
     <string name="title">名稱</string>
     <string name="total_cleared">已清除總數</string>
@@ -279,7 +246,6 @@
     <string name="unsplit_amount_greater_than_zero">還有一些金額未分割。</string>
     <string name="warning_backup">數據庫和喜好設定將被儲存到SD卡 %1$s。</string>
     <string name="continue_confirmation">你要繼續嗎？</string>
-    <string name="warning_delete_account">此帳戶將與它的所有交易將被刪除 (%1$s)。</string>
     <plurals name="warning_delete_main_category">
         <item quantity="other">%1$d 所選類別有子類別，這些子類別也將被刪除。</item>
     </plurals>
@@ -337,7 +303,6 @@
     <string name="comparison_operator_between">之間</string>
     <string name="comparison_operator_date_before">前</string>
     <string name="comparison_operator_date_after">後</string>
-    <string name="premium_failed_or_canceled" ns0:ignore="UnusedResources">購買失敗或取消。</string>
     <string name="change_fraction_digits_result" ns0:ignore="PluralsCandidate">貨幣為 %2$s 的 %1$d 帳戶已更新。</string>
     <string name="import_source_file">文件</string>
     <string name="pref_manage_stale_images_title">陳舊的圖像</string>
@@ -385,7 +350,6 @@
     <string name="content_description_calculator">計算機</string>
     <string name="warning_cannot_move_split_transaction">此拆分交易无法移动到账户%1$s中，因为有部分转账已经引用到此账户。</string>
     <string name="content_description_calculator_delete_button">删除上一个数字</string>
-    <string name="paypal_callback_info">您的交易已经完成，购买收据已经通过电子邮件发送给您。您可以从www.paypal.com登录您的账户以查看该交易的详细信息。</string>
     <string name="search_transfer">搜索转账</string>
     <string name="search_account">搜尋帳號</string>
     <string name="search_asset">搜尋資產</string>
@@ -410,16 +374,12 @@
     <string name="dialog_confirm_sync_remove_backend">远程后端%s将被移除。这不会影响本地或远程存储的数据，但是同步状态会丢失。</string>
     <string name="dialog_confirm_sync_link_local">该账户的远程数据将被删除。请确保没有其他设备与它相链接。</string>
     <string name="dialog_confirm_sync_link_remote">该账户的本地数据将被删除。</string>
-    <string name="warning_trial_limit_reached">%s功能的试用期已经结束。</string>
     <string name="warning_synchronization_folder_usage">{app_name}安装在不同设备上时，两者之间的数据同步在此文件夹里。请不要手动修改其任何内容。</string>
     <string name="warning_synchronization_select_parent" ns0:ignore="UnusedResources">您选择的文件夹对应于现有后端的一个账户。您需要选择其上层文件夹才能重用此后端。</string>
     <string name="link_account_failure_2">具有相同uuid的账户已存在于远程后端上。</string>
     <string name="link_account_failure_3">可以从进入账户列表的快显菜单中手动解决冲突。</string>
     <string name="progress_dialog_checking_sync_backend">验证后端</string>
     <string name="template">範本</string>
-    <string name="all_contrib_key_features">贡献版密钥的所有功能</string>
-    <string name="all_extended_key_features">扩展版密钥的所有功能</string>
-    <string name="buy">購買</string>
     <string name="pref_backup_cloud_summary">除了存储在本地设备之外，备份文件还可以复制到远程后端或云存储。</string>
     <string name="auto_backup_cloud_success">备份文件%1$s已成功存储在后端%2$s上。</string>
     <string name="number_of_fraction_digits">小数位数</string>
@@ -447,25 +407,9 @@
     <string name="pref_sync_notification_summary">通知同步进度</string>
     <string name="pref_debug_logging_summary">将调试信息写入系统日志</string>
     <string name="menu_create_template_for_split">新建拆分款项模板</string>
-    <string name="progress_validating_licence">验证许可证</string>
-    <string name="licence_validation_error_expired">许可证已过期</string>
-    <string name="licence_validation_error_device_limit_exceeded">超出设备限制。请从其他设备上删除许可证。</string>
-    <string name="button_validate">验证</string>
-    <string name="licence_key">许可证密钥</string>
-    <string name="licence_removal_information">如果您不再需要此设备上的高级功能，则可以删除许可证密钥。这样可以释放密钥，以便在另一台设备上激活。该密钥最多可以在%d台设备上激活。</string>
-    <string name="progress_removing_licence">删除许可证</string>
-    <string name="licence_removal_success">许可证密钥已成功地从该设备释放。</string>
-    <string name="professional_key">專業版金鑰</string>
-    <string name="n_months">%d个月</string>
-    <string name="eu_vat_info">对于欧盟的居民，显示的价格不包括增值税。</string>
-    <string name="valid_until">直到%s</string>
-    <string name="extend_until">延长至%1$s只要%2$s</string>
-    <string name="extended_upgrade_goodie_github">已拥有“扩展版许可证”的用户，可享有一次额外的 %d 个月优惠</string>
     <string name="switch_to_yearly" ns0:ignore="UnusedResources">切换至年度订阅</string>
     <string name="switch_to_monthly" ns0:ignore="UnusedResources">切换到每月订阅</string>
-    <string name="extend_validity">延长有效期</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">从远程后端获取数据中。这可能要花点时间。</string>
-    <string name="donate_button_invoice">发票</string>
     <string name="sync_auth_exception">授权失败。</string>
     <string name="sync_login_again">请重新登录。</string>
     <plurals name="delete_success">
@@ -496,12 +440,6 @@
     <string name="pref_value_date_summary">除了\"账面交易日期(booking date)\"外，还可以设置\"生效日期(value date)\"。交易时间将被隐藏。此设置不适用于现金账户。</string>
     <string name="booking_date">账面交易日期(booking date)</string>
     <string name="value_date">生效日期(value date)</string>
-    <string name="licence_expires_n_days">您的\"专业版密钥(Professional Key)\"将在%d天后过期。</string>
-    <string name="licence_expires_tomorrow">您的\"专业版密钥(Professional Key)\"将于明天到期。</string>
-    <string name="licence_expires_today">您的\"专业版密钥(Professional Key)\"今天到期。</string>
-    <string name="licence_expired_yesterday">您的\"专业版密钥(Professional Key)\"已在昨天过期。</string>
-    <string name="licence_has_expired_n_days">您的\"专业版密钥(Professional Key)\"已在%d天前过期。</string>
-    <string name="gdpr_consent_button_no">支付无广告版本</string>
     <string name="sort_order">排序顺序</string>
     <string name="navigation_drawer_accounts_title">管理账户</string>
     <string name="pref_sync_wifi_only_summary">仅在Wi-Fi上同步</string>
@@ -553,11 +491,9 @@
     <string name="joining_or">或</string>
     <string name="menu_close">關閉</string>
     <string name="menu_reopen">重新开启</string>
-    <string name="warning_synced_account_cannot_be_closed">链接到同步后端的账户无法关闭</string>
     <string name="translated_by">翻译者</string>
     <string name="content_description_dates_are_linked">账面交易日期(booking date)和生效日期(value date)会一起更新</string>
     <string name="content_description_dates_are_not_linked">账面交易日期(booking date)和生效日期(value date)不会一起更新</string>
-    <string name="roadmap_vote">程序开发蓝图投票</string>
     <string name="warning_account_for_transaction_is_closed">至少一个所选交易无法编辑：</string>
     <string name="object_sealed">对象是指已关闭的账户。</string>
     <string name="content_description_download_exchange_rate">下载汇率</string>
@@ -628,7 +564,6 @@
     <string name="scan_result_no_payee">找不到收款人</string>
     <string name="pref_feature_uninstall_title">要求卸载\"功能\"和\"语言\"</string>
     <string name="pref_feature_uninstall_summary">Google Play 商店 尝试在后台删除这些模块。</string>
-    <string name="select_package">请选择一个许可证包。</string>
     <string name="warning_balance_account_delete">如果继续，此账户的所有已对账交易将从数据库中删除，并且您将无法还原它们。</string>
     <string name="confirmation_load_template_discard_data">现有的表格数据将被丢弃。</string>
     <string name="template_default_action_without_amount_hint">应该使用默认操作“编辑”来保存没有金额的模板</string>
@@ -650,7 +585,6 @@
     <string name="budget_widget_configuration">選擇預算</string>
     <string name="merge_parties_select">请选择要合并的交易对象</string>
     <string name="active_tags">活跃标签</string>
-    <string name="request_for_invoice">请求发票</string>
     <string name="crash_reports_user_info">{app_name}會自動發送有關應用程序崩潰報告到它的開發者，這使得他們能夠更迅速地解決問題。</string>
     <string name="pref_enable_acra">允許自動發送崩潰報告</string>
     <string name="pref_acra_user_email">用戶的電子郵件被包含到崩潰報告</string>
@@ -700,7 +634,6 @@
     <string name="menu_reconfigure">重新配置</string>
     <string name="encrypt_database">加密数据库</string>
     <string name="database_is_encrypted">数据库已加密。</string>
-    <string name="github_sponsors">許可證金鑰也提供給 &lt;a href="%s"&gt;Github 贊助者&lt;/a&gt;。</string>
     <string name="notifications_permission_required_planner">
         <i>{app_name}</i> 需要获取权限才能在未来交易发生时向您发送通知</string>
     <string name="notifications_permission_required_sync">透過授予發送通知的權限，您可以監控同步操作的進度。</string>
@@ -748,7 +681,6 @@
     <string name="warning_transform_to_transfer">選取的交易將替換為從 %1$s 至 %2$s 的轉帳。</string>
     <string name="remap_date">在所有選取的交易中，日期將設定為 %s。</string>
     <string name="remap_update_value_date">同時更新起息日</string>
-    <string name="roadmap_intro">%d 年路線圖投票現已開啟！為對您最重要的功能和改進投票。</string>
     <string name="merge_categories_dialog_title">合併類別</string>
     <string name="subcategories_merged_recursively">若合併的類別包含同名的子類別，這些子類別將先進行遞迴合併。</string>
     <string name="merge_categories_prompt">選擇您想要保留的類別</string>
@@ -784,7 +716,6 @@
     <string name="initial_value">初始值</string>
     <string name="current_value">當前值</string>
     <string name="total_value">總價值</string>
-    <string name="enable_automatic_daily_exchange_rate_download">自動每日下載匯率</string>
     <string name="price_history">价格历史</string>
     <string name="dynamic_exchange_rate">動態匯率</string>
     <string name="progress_recalculating">正在重新計算</string>
@@ -869,7 +800,6 @@
     <string name="trade_matching_transaction_found">在資金帳戶中找到符合的交易。選擇以進行連結：</string>
     <string name="asset_quantity_at_price">%1$s @ %2$s</string>
     <string name="contrib_feature_portfolio_tracking">投資組合追蹤</string>
-    <string name="premium_nudge_portfolio_message">您可以免費管理一個投資組合。升級以管理多個投資組合並解鎖進階追蹤功能 (%1$s)。</string>
     <string name="rounding">舍入</string>
     <string name="help_floating_action_button">浮動動作按鈕</string>
     <string name="important_upgrade_information_heading">重要資訊</string>

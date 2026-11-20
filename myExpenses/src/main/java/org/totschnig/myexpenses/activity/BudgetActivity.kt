@@ -66,7 +66,6 @@ import org.totschnig.myexpenses.compose.TEST_TAG_BUDGET_ROOT
 import org.totschnig.myexpenses.compose.breakPoint
 import org.totschnig.myexpenses.compose.rememberMutableStateListOf
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model.Money
@@ -116,11 +115,6 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (!licenceHandler.hasTrialAccessTo(ContribFeature.BUDGET)) {
-            contribFeatureRequested(ContribFeature.BUDGET)
-            finish()
-            return
-        }
         val binding = setupView()
         injector.inject(viewModel)
         val groupingYear = intent.getIntExtra(KEY_YEAR, 0)

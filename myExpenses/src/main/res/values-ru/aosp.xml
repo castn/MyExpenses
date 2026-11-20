@@ -8,7 +8,6 @@
     <string name="saving">"Сохранение…"</string>
     <string name="default_action">"Действие по умолчанию"</string>
     <string name="full_name">"Полное имя"</string>
-    <string name="postal_country">"Страна"</string>
     <string name="toast_text_copied">"Текст скопирован"</string>
     <string name="copy_text">"Копировать в буфер обмена"</string>
     <string name="style">"Стиль"</string>
@@ -57,7 +56,6 @@
     <string name="screen_lock">"Блокировка экрана"</string>
     <string name="screenshot">"Скриншоты"</string>
     <string name="menu_add">"Добавить"</string>
-    <string name="about_ads">"Реклама"</string>
     <string name="menu_merge">Объединить</string>
     <string name="checkbox_is_default">"По умолчанию"</string>
     <string name="action_download">"Скачать"</string>

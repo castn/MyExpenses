@@ -8,7 +8,6 @@
     <string name="saving">"Speichern…"</string>
     <string name="default_action">"Standardaktion"</string>
     <string name="full_name">"Name"</string>
-    <string name="postal_country">"Land"</string>
     <string name="toast_text_copied">"Text kopiert"</string>
     <string name="copy_text">"In Zwischenablage kopieren"</string>
     <string name="style">"Design"</string>
@@ -55,7 +54,6 @@
     <string name="screen_lock">"Displaysperre"</string>
     <string name="screenshot">"Screenshots"</string>
     <string name="menu_add">"Hinzufügen"</string>
-    <string name="about_ads">"Anzeigen"</string>
     <string name="menu_merge">Zusammenführen</string>
     <string name="checkbox_is_default">"Standard"</string>
     <string name="action_download">"Herunterladen"</string>

@@ -27,22 +27,9 @@
     <string name="app_name">Моите разходи</string>
     <string name="backup_success">Успешен запис на база данни и предпочитания в „%1$s“.</string>
     <string name="category">Категория</string>
-    <string name="contrib_feature_ad_free_label">Без реклами</string>
-    <string name="contrib_feature_accounts_unlimited_label">Неограничен брой сметки</string>
     <string name="contrib_feature_attach_picture_label">Прикачане на изображение към транзакция</string>
-    <string name="contrib_feature_distribution_label">Графично разпределение (по категория)</string>
-    <string name="contrib_feature_plans_unlimited_label">Неограничен брой планове</string>
-    <string name="contrib_feature_print_label">Експортиране в PDF на списък транзакции</string>
     <string name="contrib_feature_csv_import_label">Импорт от CSV</string>
-    <string name="contrib_feature_split_template_label">Неограничен брой шаблони за  разпределяне</string>
-    <string name="contrib_feature_pro_support_label"><b>Поддръжка по имейл</b> с гарантиран отговор до 2 работни дни</string>
-    <string name="contrib_feature_roadmap_voting_label">Право да гласувате на <b>картата за развитие</b></string>
-    <string name="contrib_feature_history_label">Графика на историята</string>
-    <string name="licence_status_free">Безплатен</string>
-    <string name="contrib_key">ключ за Основен вариант</string>
-    <string name="extended_key">ключ за Разширен вариант</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Изисква %1$s.</string>
     <string name="currency">Валута</string>
     <string name="current_balance">Настоящ баланс</string>
     <string name="date">Дата</string>
@@ -59,9 +46,6 @@
     <string name="dialog_contrib_reminder_remove_limitation">Премахнете ограниченията и получете повече възможности чрез надстройка на <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> се предлага с отворен код.</string>
     <string name="dialog_contrib_text_2">Моля, допринесете за развитието на <i>{app_name}</i> като надстроите и получете неограничен достъп до следните възможности:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">При сегашния лиценз (%2$s) може да създадете до %1$d сметки.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">При сегашния лиценз (%2$s) може да създадете до %1$d плана.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">При сегашния лиценз (%1$s) може да създадете 1 шаблон за разпределяне.</string>
     <string name="dialog_export_delete">Изтрии експортираните транзакции</string>
     <string name="dialog_export_not_yet_exported">Експорт само на транзакции, които не са били експортирани досега</string>
     <string name="dialog_password_activate_protection">Активиране на защита с парола</string>
@@ -79,7 +63,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">Баланс %1$s</string>
     <string name="dialog_title_contrib_feature">Допълнителна функция</string>
-    <string name="dialog_title_warning_delete_account">Да се изтрие ли профилът?</string>
     <string name="dialog_title_warning_delete_category">Да се изтрие ли категорията?</string>
     <string name="dialog_title_warning_delete_template">Да изтрия ли шаблона?</string>
     <string name="dialog_title_warning_delete_transaction">Да изтрия ли транзакцията?</string>
@@ -103,9 +86,6 @@
     <string name="import_select_transactions">Транзакции</string>
     <string name="income">Приход</string>
     <string name="label">Етикет</string>
-    <string name="licence_validation_failure">Не може да се валидира лицензен ключ.</string>
-    <string name="licence_validation_success">Успешно валидиран ключ: </string>
-    <string name="licence_validation_premium">Допълнителните функции са отключени.</string>
     <string name="menu_aggregates">Общо</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Назад</string>
@@ -114,7 +94,6 @@
     <string name="menu_balance">Баланс на сметка</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Клонирай</string>
-    <string name="menu_contrib">Допринесете</string>
     <string name="menu_create_account">Нова сметка</string>
     <string name="menu_create_instance_edit">Приложи и редактирай</string>
     <string name="menu_create_instance_save">Приложи и запиши</string>
@@ -215,8 +194,6 @@
     <string name="pref_category_title_manage">Управление</string>
     <string name="pref_category_title_more_information">Повече информация</string>
     <string name="pref_category_title_ui">Потребителски интерфейс</string>
-    <string name="pref_contrib_purchase_title_upgrade">Надстройте ключ</string>
-    <string name="pref_enter_licence_title">Въведете ключ</string>
     <string name="pref_export_format_title">Формат на данните</string>
     <string name="pref_import_from_grisbi_title">Внасяне от Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -260,7 +237,6 @@
     <string name="pref_visit_website_summary">Често задавани въпроси (FAQ)</string>
     <string name="pref_visit_website_title">Посетете сайта ни</string>
     <string name="progress_dialog_deleting">Изтриване на обекти</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Открити са множество сметки в %s файла.</string>
     <string name="reference_number">Референтен номер</string>
     <string name="restore_db_failure">Неуспешно възстановяване на база данни.</string>
     <string name="restore_db_success">Базата данни е възстановена успешно.</string>
@@ -292,7 +268,6 @@
     <string name="sum_transfer">Преводи общо</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">Вижте {app_name}, личен финансов мениджър за {platform}, на {website}</string>
-    <string name="thank_you">Благодарим Ви за подкрепата!</string>
     <string name="time">Време</string>
     <string name="title">Име</string>
     <string name="total_cleared">Изчистени общо</string>
@@ -307,7 +282,6 @@
     <string name="unsplit_amount_greater_than_zero">Останала е неразпределена сума.</string>
     <string name="warning_backup">База данни и предпочитания ще бъдат запаметени в „%1$s“.</string>
     <string name="continue_confirmation">Искате ли да продължите?</string>
-    <string name="warning_delete_account">Сметка „%1$s“ ще бъде изтрита с всички нейни плащания.</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">Избраната категория има подкатегории, които също ще бъдат изтрити.</item>
         <item quantity="other">%1$d избрани категории имат подкатегори, които също ще бъдат изтрити.</item>
@@ -374,7 +348,6 @@
     <string name="comparison_operator_date_before">преди</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">след</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Закупуването е неуспешно или отменено.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">Актуализирани са %1$d сметки с валута %2$s .</string>
     <string name="import_source_file">Файл</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -425,7 +398,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">Тази разпределена транзакция не може да бъде преместена в сметка %1$s, защото има отнесени към сметката нейни части.</string>
     <string name="content_description_calculator_delete_button">Изтрии последната цифра</string>
-    <string name="paypal_callback_info">Транзакцията е завършена и квитанцията за покупката Ви е изпратена на електронната поща. За подробности по транзакцията вижте профила си във www.paypal.com.</string>
     <string name="search_transfer">Търсене на превод</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
     <string name="crash_dialog_title">{app_name} спря</string>
@@ -448,16 +420,12 @@
     <string name="dialog_confirm_sync_remove_backend">Отдалеченото хранилище %s ще бъде премахнато. Това няма да повлияе нито локално, нито отдалечено съхранените данни, но ще се загуби състоянието на синхронизиране.</string>
     <string name="dialog_confirm_sync_link_local">Отдалечените данни за тази сметка ще бъдат изтрити. Уверете се, че няма други устройства свързани към тях.</string>
     <string name="dialog_confirm_sync_link_remote">Локалните данни за тази сметка ще бъдат изтрити.</string>
-    <string name="warning_trial_limit_reached">Периодът за тестване на %s е изтекъл.</string>
     <string name="warning_synchronization_folder_usage">Тази папка се използва за синхронизиране на данните между инсталации на {app_name} на различни устройства. Моля, не променяйте ръчно нейното съдържание.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Папката, която избрахте, съответства на сметка от съществуващо отдалечено хранилище. Трябва да изберете родителската й папка, за да използвате отново това отдалечено хранилище.</string>
     <string name="link_account_failure_2">Сметка със същото име вече съществува на отдалеченото хранилище.</string>
     <string name="link_account_failure_3">Конфликтът може да бъде разрешен ръчно от контекстното меню на елемента.</string>
     <string name="progress_dialog_checking_sync_backend">Проверка на отдалеченото хранилище</string>
     <string name="template">Шаблон</string>
-    <string name="contrib_feature_synchronization_label">Синхронизация чрез облак</string>
-    <string name="all_contrib_key_features">Всички възможности на Основен вариант</string>
-    <string name="all_extended_key_features">Всички възможности на Разширен вариант</string>
     <string name="pref_backup_cloud_summary">Освен локално - в това устройство, архивният файл може да бъде запазен и в отдалечено хранилище.</string>
     <string name="auto_backup_cloud_success">Файлът архив %1$s е съхранен успешно в хранилище %2$s.</string>
     <string name="number_of_fraction_digits">Брой дробни символи (цифри след десетичния знак)</string>
@@ -485,26 +453,10 @@
     <string name="pref_sync_notification_summary">Уведомяване за хода на синхронизацията</string>
     <string name="pref_debug_logging_summary">Запис на информация за отстраняване на грешки в системния дневник</string>
     <string name="menu_create_template_for_split">Нов шаблон за разпределяне</string>
-    <string name="progress_validating_licence">Валидиране на лиценза</string>
-    <string name="licence_validation_error_expired">Лицензът изтече</string>
-    <string name="licence_validation_error_device_limit_exceeded">Превишен е броят на устройствата. Моля, премахнете лиценза от друго устройство.</string>
-    <string name="button_validate">Валидиране</string>
-    <string name="licence_key">Лицензен ключ</string>
-    <string name="licence_removal_information">Ако на това устройство вече не се нуждаете от допълнителните възможности на лиценза, може да премахнете лицензния ключ. Това освобождава ключа за активиране на още едно, друго устройство. Ключът може да бъде активиран на до %d устройства.</string>
-    <string name="progress_removing_licence">Премахване на лиценза</string>
-    <string name="licence_removal_success">Лицензният ключ бе успешно премахнат от това устройство.</string>
-    <string name="professional_key">Професионален ключ</string>
-    <string name="n_months">%d месеца</string>
-    <string name="eu_vat_info">За гражданите на Европейския съюз цените не включват ДДС.</string>
-    <string name="valid_until">Валиден до %s</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">Продължете до %1$s за %2$s</string>
-    <string name="extended_upgrade_goodie_github">Допълнителни %d месеца се предоставят еднократно на потребители, които вече притежават Разширен лиценз</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Преминаване на годишен абонамент</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Преминаване на месечен абонамент</string>
-    <string name="extend_validity">Удължаване на валидността</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Извличане на данни от отдалечното хранилище. Това може да отнеме известно време.</string>
-    <string name="donate_button_invoice">Фактура</string>
     <string name="sync_auth_exception">остъпът е отказан.</string>
     <string name="sync_login_again">Моля, влезте отново.</string>
     <plurals name="delete_success">
@@ -541,12 +493,6 @@
     <string name="booking_date">Дата на резервиране</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">Дата на вальора</string>
-    <string name="licence_expires_n_days">Професионалният Ви ключ ще изтече след %d дни.</string>
-    <string name="licence_expires_tomorrow">Професионалният Ви ключ ще изтече утре.</string>
-    <string name="licence_expires_today">Професионалният Ви ключ изтича днес.</string>
-    <string name="licence_expired_yesterday">Професионалният Ви ключ изтече вчера.</string>
-    <string name="licence_has_expired_n_days">Професионалният Ви ключ е изтекъл преди %d дни.</string>
-    <string name="gdpr_consent_button_no">Плащам за версия без реклама</string>
     <string name="sort_order">Подреди по</string>
     <string name="navigation_drawer_accounts_title">Управление на сметки</string>
     <string name="pref_sync_wifi_only_summary">Синхронизиране само при Wi-Fi</string>
@@ -604,11 +550,9 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Направи отворена</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="warning_synced_account_cannot_be_closed">Сметка, която е свързана с хранилище за синхронизиране, не може да бъде затворена</string>
     <string name="translated_by">Превод на български</string>
     <string name="content_description_dates_are_linked">Датата на резервиране и вальорът да се актуализират заедно</string>
     <string name="content_description_dates_are_not_linked">Датата на резервация и вальорът да не се актуализират заедно</string>
-    <string name="roadmap_vote">Гласуване в картата за развитие</string>
     <string name="warning_account_for_transaction_is_closed">Поне една от избраните транзакции не може да се редактира:</string>
     <string name="object_sealed">Обектът се отнася за затворена сметка.</string>
     <string name="content_description_download_exchange_rate">Изтегляне на валутни курсове</string>
@@ -700,7 +644,6 @@
     <string name="pref_feature_uninstall_title">Заявка за деинсталиране на функции и езици</string>
     <string name="pref_feature_uninstall_summary">Play Store се опитва евентуално да премахне тези модули във фонов режим.</string>
     <!-- Toast message shown if user clicks on Upgrade button before having selected a licence -->
-    <string name="select_package">Моля, изберете лицензен пакет.</string>
     <!-- Label for a slider control that allows to configure a plan to be executed (added to the ledger) the give number of days in advance -->
     <string name="warning_balance_account_delete">Ако продължите, всички съгласувани транзакции от тази сметка ще бъдат изтрити от базата данни и няма да можете да ги възстановите.</string>
     <!-- When user opens a template from the transaction form, existing data is discarded. This message appears in a dialgoue to confirm the action -->
@@ -737,7 +680,6 @@
     <!-- This is the label for a field for accounts. Active tags are automatically added to new transactions when an account is selected. -->
     <string name="active_tags">Активни маркери</string>
     <!-- This is used in the title of the email by which user requests an invoice for payment via bank transfer -->
-    <string name="request_for_invoice">Искане за фактура</string>
     <!-- Enables Focus on the Payee field for Auto fill -->
     <!-- This warning is shown when a user calls the Reset or Cancel commands on a scheduled transaction, for a date
      where the transaction has already been created.  -->
@@ -766,8 +708,6 @@
         <item quantity="other">%1$d категории са обновени с икони.</item>
     </plurals>
     <string name="setup_completed">Настройката завърши</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">При сегашния статус на лиценза (%1$s), този диалог ще се показва при всяка употреба.</string>
-    <string name="contrib_feature_category_tree_label">Произволно дълбока йерархия на категориите</string>
     <string name="menu_parent_category_selection">С кратко докосване избирате родителската категория</string>
     <string name="dialog_title_purge_backups">Изчистване на стари архивни копия</string>
     <string name="purge_backups">Следните стари архивни файлове ще бъдат изтрити:</string>
@@ -796,7 +736,6 @@
     <string name="menu_reconfigure">Преконфигуриране</string>
     <string name="encrypt_database">Криптиране на базата данни</string>
     <string name="database_is_encrypted">Базата данни е шифрована.</string>
-    <string name="github_sponsors"><![CDATA[Предоставят се лицензионни ключове за <a href="%s">Github спонсор и</a>.]]></string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> се нуждае от разрешение да ви изпраща известия, когато бъдат публикувани бъдещи транзакции.</string>
     <string name="notifications_permission_required_sync">При предоставяне на разрешение за изпращане на известия, вие може да следите развитието на действията по синхронизиране.</string>
     <string name="notifications_channel_required">Моля, разрешете канала %s.</string>
@@ -835,12 +774,9 @@
     <string name="pref_unmapped_transaction_as_transfer_title">Ненанесени транзакции</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_on">се считат за паричен превод</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_off">се считат за разход/приход</string>
-    <string name="dialog_contrib_trial_info">Текущият статус на лиценза (%1$s) ви позволява да опитате %2$s за %3$d дни (до %4$s).</string>
     <string name="one_time_payment">Еднократно плащане</string>
-    <string name="dialog_contrib_subscription_info_play">Абонамента влиза в сила незабавно, таксува се месечно или годишно и може да бъде отменен по всяко време.</string>
     <string name="menu_aggregate_neutral_categories">Обединяване на неутрални категории (за разход и за приход)</string>
     <string name="warning_delete_default_transfer_category">Категорията %s е зададена като категория по подразбиране за превод и не може да бъде изтрита.</string>
-    <string name="dialog_contrib_trial_info_play">Тази безплатна пробна версия няма да се преобразува в какъвто и да е вид абонамент.</string>
     <string name="default_transfer_category">Категория по подразбиране за превод</string>
     <string name="archive">Архив</string>
     <string name="contact_us">Връзка с нас</string>
@@ -848,14 +784,12 @@
     <string name="pref_transaction_amount_color_source_title">Оцветяване на суми</string>
     <string name="menu_transform_to_transfer">Превърни в превод</string>
     <string name="warning_transform_to_transfer">Избраната транзакция ще бъде заменена с превод от %1$s към %2$s.</string>
-    <string name="roadmap_intro">Отворено е гласуването в Пътната карта %d! Избери функциите и подобренията, които са най-важни за теб.</string>
     <string name="merge_categories_dialog_title">Обединяване на категории</string>
     <string name="warning_archived_transfer_cannot_be_edited">Преводът не може да бъде редактиран, защото отсрещната страна е архивирана.</string>
     <string name="warning_unlink_transfer">Избраният превод ще бъде заменен от нормални транзакции в двете сметки.</string>
     <string name="remap_date">Датата на всички избрани транзакции ще бъде сменена на %s.</string>
     <string name="pref_scroll_to_current_date_account_open">при всяко показване на сметката</string>
     <string name="pref_scroll_to_current_date_app_launch">само при стартиране на приложението</string>
-    <string name="buy">Купи</string>
     <string name="pref_scroll_to_current_date_title">Превърти списъка с транзакции до текущата дата</string>
     <string name="merge_categories_prompt">Изберете категорията, която искате да остане</string>
     <string name="pref_csv_export_category_separator_summary">Разделител на нивата в иерархията на категориите</string>
@@ -890,7 +824,6 @@
     <string name="initial_value">Начална стойност</string>
     <string name="current_value">Текуща стойност</string>
     <string name="total_value">Обща стойност</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Автоматично зареждане на дневния обменен курс</string>
     <string name="price_history">История на обменния курс</string>
     <string name="progress_recalculating">Преизчисляване</string>
     <string name="filter_dialog_empty">Все още не са зададени критерии. Натиснете бутоните по-горе, за да определите заявката и да прецизирате резултатите.</string>
@@ -966,7 +899,6 @@
     <string name="trade_withdraw">Изтеглянe</string>
     <string name="trade_matching_transaction_found">Намерена е съответстваща транзакция в сметката за финансиране. Изберете за свързване:</string>
     <string name="contrib_feature_portfolio_tracking">Проследяване на портфейла</string>
-    <string name="premium_nudge_portfolio_message">Можете да управлявате един портфейл безплатно. Надстройте, за да управлявате няколко портфейла и да отключите разширени функции (като %1$s).</string>
     <string name="trade_buy">Покупка</string>
     <string name="trade_sell">Продажба</string>
     <string name="trade_quantity">Количество</string>
@@ -983,7 +915,6 @@
     <string name="pref_tag_style_outline">Цветен контур</string>
     <string name="pref_tag_style_filled">Изцяло оцветен</string>
     <string name="trade_additional_costs">Допълнителни разходи</string>
-    <string name="dialog_title_warning_delete_closed_account">Да изтрия ли затворената сметка?</string>
     <string name="search_asset">Търсене на актив</string>
     <string name="remap_update_value_date">Актуализирайте и датата на вальора</string>
     <string name="trade_add_cost">Добавете цена</string>

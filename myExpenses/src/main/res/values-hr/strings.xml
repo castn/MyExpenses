@@ -25,14 +25,8 @@
     <string name="app_name">Moji troškovi</string>
     <string name="backup_success">Baza podataka i osobne postavke uspješno su zapisani u „%1$s”.</string>
     <string name="category">Kategorija</string>
-    <string name="contrib_feature_accounts_unlimited_label">Neograničen broj računa</string>
-    <string name="contrib_feature_plans_unlimited_label">Neograničen broj planova</string>
-    <string name="contrib_feature_print_label">Izvezi popis transakcija u PDF</string>
     <string name="contrib_feature_csv_import_label">CSV uvoz</string>
-    <string name="contrib_key">Ključ doprinositelja</string>
-    <string name="extended_key">Prošireni ključ</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Zahtijeva %1$s.</string>
     <string name="currency">Valuta</string>
     <string name="current_balance">Trenutačni saldo</string>
     <string name="date">Datum</string>
@@ -83,8 +77,6 @@
     <string name="import_select_transactions">Transakcije</string>
     <string name="income">Prihod</string>
     <string name="label">Etiketa</string>
-    <string name="licence_validation_failure">Neuspjela provjera valjanosti licensnog ključa.</string>
-    <string name="licence_validation_success">Licencni ključ je uspješno provjeren:</string>
     <string name="menu_aggregates">Ukupno</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Natrag</string>
@@ -93,7 +85,6 @@
     <string name="menu_balance">Uskladi račun</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Dupliciraj</string>
-    <string name="menu_contrib">Doprinesi</string>
     <string name="menu_create_account">Novi račun</string>
     <string name="menu_create_instance_edit">Primjeni i uredi</string>
     <string name="menu_create_instance_save">Primjeni i spremi</string>
@@ -190,7 +181,6 @@
     <string name="pref_category_title_manage">Upravljaj</string>
     <string name="pref_category_title_more_information">Više informacija</string>
     <string name="pref_category_title_ui">Korisničko sučelje</string>
-    <string name="pref_enter_licence_title">Upiši ključ</string>
     <string name="pref_export_format_title">Format podataka</string>
     <string name="pref_import_from_grisbi_title">Uvezi iz Grisbija</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -232,7 +222,6 @@
     <string name="pref_visit_website_summary">Dnevnik promjena i često postavljena pitanja</string>
     <string name="pref_visit_website_title">Posjeti web stranicu</string>
     <string name="progress_dialog_deleting">Brisanje predmeta</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Pronađeno je više računa u %s datoteci.</string>
     <string name="reference_number">Broj reference</string>
     <string name="restore_db_failure">Obnavljanje baze podataka nije uspjelo.</string>
     <string name="restore_db_success">Baza podataka je uspješno obnovljena iz sigurnosne kopije.</string>
@@ -263,7 +252,6 @@
     <string name="sum_transfer">Prijenosi</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">Pregledaj {app_name}, program za upravljanje osobnim novcem za {platform}, od {website}</string>
-    <string name="thank_you">Hvala na podršci!</string>
     <string name="time">Vrijeme</string>
     <string name="title">Naslov</string>
     <string name="total_cleared">Odobreno ukupno</string>
@@ -278,7 +266,6 @@
     <string name="unsplit_amount_greater_than_zero">Dio iznosa je još nije podijeljen.</string>
     <string name="warning_backup">Baza podataka i osobne postavke spremit će se u „%1$s”.</string>
     <string name="continue_confirmation">Želiš li nastaviti\?</string>
-    <string name="warning_delete_account">Račun „%1$s” će se izbrisati sa svim njegovim transakcijama.</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">%1$d odabrana kategorija sadrži podkategorije koje će se također izbrisati.</item>
         <item quantity="few">%1$d odabrane kategorije sadrže podkategorije koje će se također izbrisati.</item>
@@ -332,14 +319,11 @@
     <string name="comparison_operator_lesser_than">manje od</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions between two specified dates. -->
     <string name="comparison_operator_between">između</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Kupovina neuspjela ili prekinuta.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d računi s valutom %2$s su aktualizirani.</string>
     <string name="import_source_file">Datoteka</string>
     <string name="preferences_week_start_day_title">Tjedan počinje u</string>
     <string name="content_description_calculator">Kalkulator</string>
     <string name="template">Predložak</string>
-    <string name="contrib_feature_synchronization_label">Sinkronizacija u oblaku</string>
-    <string name="professional_key">Profesionalni ključ</string>
     <string name="translated_by">Prijevod:</string>
     <!-- Title of a section on the Settings screen where each entry corresponds to a subsection dedicated to one feature (functionality)  -->
     <string name="pref_category_title_features">Funkcije</string>
@@ -349,17 +333,8 @@
     <string name="crash_dialog_text">Dogodila se neočekivana greška prisiljavajući prekid rada programa. Pomogni nam ispraviti grešku slanjem podataka o grešci. Sve što moraš uraditi je pritisnuti „U redu”.</string>
     <string name="dialog_contrib_text_2">Doprinesi putem nadogradnje programa <i>{app_name}</i> i dobij neograničen pristup sljedećim funkcijama:</string>
     <string name="pref_value_date_summary">Dozvoli postavljanje datuma vrijednosti uz datuma uknjiženja. Vrijeme transakcije će se sakriti. Ova se postavka ne primjenjuje na gotovinske račune.</string>
-    <string name="roadmap_vote">Glas u planu razvoja</string>
-    <string name="contrib_feature_roadmap_voting_label">Pravo glasanja u <b>planiranju razvoja</b></string>
-    <string name="contrib_feature_distribution_label">Kružni dijagram (distribucija po kategorijama)</string>
     <string name="currency_code_already_definded">Valuta je već definirana.</string>
     <string name="ungroup_split_transaction_success">Višedjelna transakcija je uspješno razgrupirana.</string>
-    <string name="dialog_title_warning_delete_account">Izbrisati račun\?</string>
-    <string name="licence_has_expired_n_days">Tvoj profesionalni ključ je istekao prije %d dana.</string>
-    <string name="licence_expired_yesterday">Tvoj profesionalni ključ je jučer istekao.</string>
-    <string name="licence_expires_today">Tvoj profesionalni ključ isteče danas.</string>
-    <string name="licence_expires_tomorrow">Tvoj profesionalni ključ isteče sutra.</string>
-    <string name="licence_expires_n_days">Tvoj profesionalni ključ isteče za %d dana.</string>
     <string name="value_date">Datum vrijednosti</string>
     <string name="booking_date">Datum uknjiženja</string>
     <string name="pref_transaction_time_summary">Dozvoli postavljanje točnog vremena transakcije.</string>
@@ -390,24 +365,9 @@
     </plurals>
     <string name="sync_auth_exception">Neuspjela autorizacija.</string>
     <string name="sync_login_again">Prijavi se ponovo.</string>
-    <string name="donate_button_invoice">Račun</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Dohvaćanje podataka s udaljenog pozadinskog sustava. To može potrajati.</string>
-    <string name="extend_validity">Produlji valjanost</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Promijeni na mjesečnu pretplatu</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Promijeni na godišnju pretplatu</string>
-    <string name="extended_upgrade_goodie_github">Korisnicima koji već posjeduju proširenu licencu jednom se dodijeljuje dodatnih %d mjeseci</string>
-    <string name="extend_until">Produlji do %1$s za %2$s</string>
-    <string name="valid_until">Do %s</string>
-    <string name="eu_vat_info">Za stanovnike Europske unije, prikazane cijene ne uključuju PDV.</string>
-    <string name="n_months">%d mj</string>
-    <string name="licence_removal_success">Licencni ključ je uspješno uklonjen s ovog uređaja.</string>
-    <string name="progress_removing_licence">Uklanjanje licence</string>
-    <string name="licence_removal_information">Ako ti na ovom uređaju više ne trebaju premium funkcije, možeš ukloniti licencni ključ. Ovo oslobađa ključ za aktiviranje na još jednom uređaju. Ključ se može aktivirati na do %d uređaja.</string>
-    <string name="licence_key">Licencni ključ</string>
-    <string name="button_validate">Provjeri valjanost</string>
-    <string name="licence_validation_error_device_limit_exceeded">Ograničenje uređaja prekoračeno. Ukloni licencu s jednog drugog uređaja.</string>
-    <string name="licence_validation_error_expired">Licenca je istekla</string>
-    <string name="progress_validating_licence">Provjeravanje valjanosti licence</string>
     <string name="menu_create_template_for_split">Predložak za novu višedjelnu transakciju</string>
     <string name="pref_debug_logging_summary">Piši podatke o otklanjanju grešaka u dnevnik sustava</string>
     <string name="pref_sync_notification_summary">Obavijesti o napretku sinkronizacije</string>
@@ -435,14 +395,11 @@
     <string name="number_of_fraction_digits">Broj decimalnih mjesta</string>
     <string name="auto_backup_cloud_success">Datoteka sigurnosne kopije %1$s uspješno je spremljena na pozadinskom sustavu %2$s.</string>
     <string name="pref_backup_cloud_summary">Pored mogućnosti lokalnog spremanja na uređaju, datoteka sigurnosne kopije može se kopirati u udaljeni pozadinski sustav.</string>
-    <string name="all_extended_key_features">Sve funkcije za prošireni ključ</string>
-    <string name="all_contrib_key_features">Sve funkcije za ključ doprinositelja</string>
     <string name="progress_dialog_checking_sync_backend">Provjeravanje pozadinskog sustava</string>
     <string name="link_account_failure_3">Problem se može riješiti ručno iz kontekstnog izbornika unosa.</string>
     <string name="link_account_failure_2">Račun s istom uuid oznakom već postoji na udaljenom pozadinskom sustavu.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Odabrana mapa odgovara računu jednog postojećeg pozadinskog gustava. Za korištenje tog pozadinskog sustava moraš odabrati njegovu nadređenu mapu.</string>
     <string name="warning_synchronization_folder_usage">Ova se mapa koristi za sinkroniziranje podataka između instalacija programa {app_name} na različitim uređajima. Nemoj ručno mijenjati njen sadržaj.</string>
-    <string name="warning_trial_limit_reached">Probno razdoblje za testiranje funkcije %s je prošlo.</string>
     <string name="dialog_confirm_sync_link_remote">Lokalni podaci za ovaj račun će se izbrisati.</string>
     <string name="dialog_confirm_sync_link_local">Udaljeni podaci za ovaj račun će se izbrisati. Pazi da na njega nisu povezani drugi uređaji.</string>
     <string name="dialog_confirm_sync_remove_backend">Uklonit će se pozadinski sustav %s. To neće utjecati na lokalno ili daljinski spremljene podatke, ali se gubi stanje sinkronizacije.</string>
@@ -462,7 +419,6 @@
     <string name="synchronization">Sinkronizacija</string>
     <string name="crash_dialog_comment_prompt">Niže dolje dodaj svoje komentare o problemu:</string>
     <string name="search_transfer">Traži prijenos</string>
-    <string name="paypal_callback_info">Tvoja je transakcija gotova, a račun za kupnju poslan ti je putem emaila. Za prikaz detalja ove transakcije prijavi se na svoj račun na www.paypal.com.</string>
     <string name="content_description_calculator_delete_button">Izbriši zadnju znamenku</string>
     <string name="warning_cannot_move_split_transaction">Ova se višedjelna transakcija ne može premjestiti na račun %1$s, jer postoje dijelovi prijenosa koji se odnose na ovaj račun.</string>
     <string name="pref_sort_order_custom">Prilagođeno</string>
@@ -504,22 +460,12 @@
     <string name="transaction_deleted">Transakcija je izbrisana</string>
     <string name="pref_manage_stale_images_summary">Upravljaj slikama koje su preostale od izbrisanih transakcija</string>
     <string name="pref_manage_stale_images_title">Stara slika</string>
-    <string name="licence_validation_premium">Premium funkcije su otključane.</string>
     <string name="dialog_title_warning_delete_category">Izbrisati kategoriju\?</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Tvoje trenutačno stanje licence (%1$s) ti dozvoljava stvaranje jednog predloška za višedjelne transakcije.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Tvoje trenutačno stanje licence (%2$s) ti dozvoljava stvaranje %1$d plana.</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Tvoje trenutačno stanje licence (%2$s) ti dozvoljava stvaranje %1$d računa.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Ukloni ovo ograničenje i pristupi dodatnim funkcijama nadogradnjom programa <i>{app_name}</i>.</string>
     <string name="dialog_command_disabled_insert_transfer">Transakcije prijenosa trebaju drugi račun.</string>
     <string name="dialog_confirm_discard_changes">Odbaciti promjene\?</string>
-    <string name="licence_status_free">Besplatno</string>
-    <string name="contrib_feature_history_label">Dijagram povijesti</string>
-    <string name="contrib_feature_pro_support_label"><b>Email podrška</b> uz zajamčen odgovor u roku od 2 radna dana</string>
-    <string name="contrib_feature_split_template_label">Neograničen broj predložaka za višedjelnu transakciju</string>
     <string name="contrib_feature_attach_picture_label">Priloži sliku transakciji</string>
-    <string name="contrib_feature_ad_free_label">Bez oglasa</string>
     <string name="account_types">Vrste računa</string>
-    <string name="request_for_invoice">Zahtjev za račun</string>
     <string name="active_tags">Aktivne oznake</string>
     <string name="merge_parties_select">Odaberi ime spojenog sudionika</string>
     <string name="account_widget_configuration">Konfiguracija widgeta računa</string>
@@ -540,7 +486,6 @@
     <string name="template_default_action_without_amount_hint">Predložak bez iznosa trebao bi se spremiti sa zadanom radnjom „Uredi”</string>
     <string name="confirmation_load_template_discard_data">Postojeći podaci obrasca će se odbaciti.</string>
     <string name="warning_balance_account_delete">Ako nastaviš, sve usklađene transakcije ovog računa će se nepovratno izbrisati iz baze podataka.</string>
-    <string name="select_package">Odaberi paket licence.</string>
     <string name="pref_feature_uninstall_summary">Play Store pokušava na kraju ukloniti te module u pozadini.</string>
     <string name="pref_feature_uninstall_title">Zatraži deinstaliranje funkcija i jezika</string>
     <string name="scan_result_no_payee">Nijedan primalac nije pronađen</string>
@@ -613,7 +558,6 @@
     <string name="warning_account_for_transaction_is_closed">Barem jedna od odabranih transakcija se ne može urediti:</string>
     <string name="content_description_dates_are_not_linked">Datum uknjiženja i datum vrijednosti se ne aktualiziraju zajedno</string>
     <string name="content_description_dates_are_linked">Datum uknjiženja i datum vrijednosti se aktualiziraju zajedno</string>
-    <string name="warning_synced_account_cannot_be_closed">Račun koji je povezan s pozadinskim sustavom sinkronizacije ne može se zatvoriti</string>
     <string name="menu_reopen">Otvori ponovo</string>
     <string name="menu_close">Zatvori</string>
     <string name="joining_or">ili</string>
@@ -658,7 +602,6 @@
     <string name="pref_sync_wifi_only_summary">Sinkroniziraj samo kad koristiš Wi-Fi mrežu</string>
     <string name="navigation_drawer_accounts_title">Upravljaj računima</string>
     <string name="sort_order">Redoslijed razvrstavanja</string>
-    <string name="gdpr_consent_button_no">Plati za verziju bez oglasa</string>
     <string name="comparison_operator_date_after">nakon</string>
     <string name="comparison_operator_date_before">prije</string>
     <string name="after">nakon %s</string>
@@ -678,7 +621,6 @@
     <string name="status_void">anulirano</string>
     <string name="select_payee">Odaberi protustranku</string>
     <string name="pref_manage_sync_backends_summary">Dodaj pozadinske sustave za sinkroniziranje računa (%s).</string>
-    <string name="pref_contrib_purchase_title_upgrade">Nadogradi ključ</string>
     <string name="pref_sort_order_usages">Broj korištenja</string>
     <string name="pref_auto_fill_summary">Ispuni podatke iz zadnje transakcije za istu protustranku</string>
     <string name="no_accounts">Nema računa.</string>
@@ -726,8 +668,6 @@
     </plurals>
     <string name="pref_debug_logging_share_summary">Dijeli datoteke dnevnika</string>
     <string name="pref_purge_backup_keep_title">Maksimalni broj najnovijih datoteka sigurnosnih kopija koje će se zadržati</string>
-    <string name="contrib_feature_category_tree_label">Proizvoljna razina hijerarhije kategorija</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">S tvojim trenutačnim stanjem licence (%1$s) će se ovaj dijalog prikazati pri svakoj upotrebi.</string>
     <string name="menu_parent_category_selection">Odaberi nadređenu kategoriju kratkim dodirom</string>
     <string name="pref_csv_export_split_categories_summary">Koristi zasebne stupce za svaku razinu hijerarhije kategorija</string>
     <string name="pref_csv_export_split_amount_summary">Koristi zasebne stupce za prihod i troškove</string>
@@ -747,7 +687,6 @@
     <string name="debt_lend_additional">Posuđujem %s.</string>
     <string name="debt_borrow_additional">Uzajmljujem %s.</string>
     <string name="debt_paid_off_other">Dug od %s je otplaćen.</string>
-    <string name="github_sponsors"><![CDATA[Licencni ključevi se također dodaju <a href="%s">Github sponzorima</a>.]]></string>
     <string name="notifications_permission_required_sync">Davanjem dozvole za slanje obavijesti možeš pratiti napredak sinkronizacije.</string>
     <string name="notifications_channel_required">Aktiviraj kanal %s.</string>
     <string name="debt_balance_they_owe">%1$s sada duguje %2$s.</string>
@@ -779,10 +718,7 @@
     <string name="widget_title_budget">Moj budžet</string>
     <string name="budget_widget_configuration">Odaberi budžet</string>
     <string name="budget_table_header_overspent">Prekoračeno</string>
-    <string name="dialog_contrib_trial_info">Tvoje trenutačno stanje licence (%1$s) ti dozvoljava isprobati funkciju „%2$s” %3$d dana (do %4$s).</string>
     <string name="one_time_payment">Jednokratno plaćanje</string>
-    <string name="dialog_contrib_trial_info_play">Ovo besplatno probno razdoblje nikad neće se pretvoriti u bilo koju vrstu pretplate.</string>
-    <string name="dialog_contrib_subscription_info_play">Ova pretplata stupa na snagu odmah, naplaćuje se mjesečno ili godišnje i može se otkazati u bilo kojem trenutku.</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_on">se računaju kao prijenos</string>
     <string name="default_transfer_category">Zadana kategorija prijenosa</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_off">se računaju kao trošak / prihod</string>
@@ -801,9 +737,7 @@
     <string name="pref_csv_export_category_separator_summary">Znak odjeljivanja razina hijerarhije kategorija</string>
     <string name="remap_date">Za sve odabrane transakcije će se datum postaviti na %s.</string>
     <string name="menu_transform_to_transfer">Konvertiraj u prijenos</string>
-    <string name="roadmap_intro">Glasanje za plan razvoja aplikacije za %d. je sada otvoreno! Glasaj za funkcije i poboljšanja koja su za tebe najvažnija.</string>
     <string name="not_enough_data">Nema dovoljno podataka</string>
-    <string name="buy">Kupi</string>
     <string name="pref_scroll_to_current_date_app_launch">samo kada se aplikacija pokrene</string>
     <string name="pref_scroll_to_current_date_title">Prolistaj popis transakcija na aktualni datum</string>
     <string name="pref_scroll_to_current_date_account_open">svaki put kada prijeđeš na račun</string>
@@ -846,7 +780,6 @@
     <string name="initial_value">Početna vrijednost</string>
     <string name="current_value">Aktualna vrijednost</string>
     <string name="total_value">Ukupna vrijednost</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Automatsko preuzimanje dnevnog tečaja</string>
     <string name="dynamic_exchange_rate">Dinamički tečaj</string>
     <string name="progress_recalculating">Ponovno izračunavanje</string>
     <string name="equivalent_amount_plural">Ekvivalentni iznosi</string>
@@ -913,7 +846,6 @@
     <string name="pref_tag_style_filled">Potpuno obojeno</string>
     <string name="trade_additional_costs">Dodatni troškovi</string>
     <string name="contrib_feature_portfolio_tracking">Praćenje portfelja</string>
-    <string name="dialog_title_warning_delete_closed_account">Izbrisati zatvoreni račun?</string>
     <string name="search_asset">Traži imovinu</string>
     <string name="remap_update_value_date">Također aktualiziraj datum vrijednosti</string>
     <string name="trade_buy">Kupi</string>
@@ -934,6 +866,5 @@
     <string name="trade_withdraw">Podizanje</string>
     <string name="trade_matching_transaction_found">Na računu za uplatu je pronađena odgovarajuća transakcija. Odaberi za povezivanje:</string>
     <string name="asset_quantity_at_price">%1$s @ %2$s</string>
-    <string name="premium_nudge_portfolio_message">Može besplatno upravljati jednim portfeljem. Nadogradi za upravljanje više portfelja i otključavanje naprednih funkcija praćenja (%1$s).</string>
     <string name="help_floating_action_button">Plutajući gumb za radnju</string>
 </resources>

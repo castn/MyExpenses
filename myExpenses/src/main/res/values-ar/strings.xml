@@ -27,22 +27,9 @@
     <string name="app_name">مصروفاتي</string>
     <string name="backup_success">تم حفظ قاعدة البيانات والتفضيلات في الذاكرة بنجاح (%1$s).</string>
     <string name="category">التصنيف</string>
-    <string name="contrib_feature_ad_free_label">بدون إعلانات</string>
-    <string name="contrib_feature_accounts_unlimited_label">عدد حسابات غير محدود</string>
     <string name="contrib_feature_attach_picture_label">إرفاق صورة إلى عملية</string>
-    <string name="contrib_feature_distribution_label">مخطط دائري (التوزيع حسب الفئة)</string>
-    <string name="contrib_feature_plans_unlimited_label">عدد غير محدود من الخطط</string>
-    <string name="contrib_feature_print_label">تصدير قائمة العمليات إلى PDF</string>
     <string name="contrib_feature_csv_import_label">إستيراد ملف CSV</string>
-    <string name="contrib_feature_split_template_label">عدد غير محدود من القوالب المنقسمة</string>
-    <string name="contrib_feature_pro_support_label"><b>دعم البريد الإلكتروني</b> مع استجابة مضمونة في غضون يومي عمل</string>
-    <string name="contrib_feature_roadmap_voting_label">حق التصويت على <b> مخططات التنمية</b></string>
-    <string name="contrib_feature_history_label">مخطط زمني</string>
-    <string name="licence_status_free">خالي</string>
-    <string name="contrib_key">مفتاح المساهمة</string>
-    <string name="extended_key">مفتاح موسع</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">يتطلب %1$s.</string>
     <string name="currency">العملة</string>
     <string name="current_balance">الرصيد الحالي</string>
     <string name="date">التاريخ</string>
@@ -59,9 +46,6 @@
     <string name="dialog_contrib_reminder_remove_limitation">قم بإزالة هذا القيد والوصول إلى المزيد من الميزات عن طريق ترقية <i> {app_name}</i>.</string>
     <string name="dialog_contrib_text_1">إن <i>{app_name}</i> مفتوح المصدر.</string>
     <string name="dialog_contrib_text_2">يرجى المساهمة بترقية <i>{app_name}</i> والحصول على وصول غير مقيد إلى الميزات التالية:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">تسمح لك حالة الترخيص الحالية (%2$s) بإنشاء %1$d حسابات.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">تسمح لك حالة الترخيص الحالية (%2$s) بإنشاء %1$d من الخطط.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">تسمح لك حالة ترخيصك الحالية (%1$s) بإنشاء نموذج مجزأ واحد.</string>
     <string name="dialog_export_delete">حذف العمليات المصدّرة</string>
     <string name="dialog_export_not_yet_exported">تصدير العمليات التي لم تصدّر بعد</string>
     <string name="dialog_password_activate_protection">تفعيل حماية كلمة المرور</string>
@@ -79,7 +63,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">رصيد %1$s</string>
     <string name="dialog_title_contrib_feature">المميزات الكاملة</string>
-    <string name="dialog_title_warning_delete_account">هل تودّ حذف الحساب؟</string>
     <string name="dialog_title_warning_delete_category">حذف الفئة؟</string>
     <string name="dialog_title_warning_delete_template">حذف نموذج؟</string>
     <string name="dialog_title_warning_delete_transaction">حذف عملية؟</string>
@@ -103,9 +86,6 @@
     <string name="import_select_transactions">العمليات</string>
     <string name="income">الدخل</string>
     <string name="label">عبارة توضيحية</string>
-    <string name="licence_validation_failure">تعذر التحقق من صحة مفتاح الترخيص.</string>
-    <string name="licence_validation_success">تم التحقق من صحة مفتاح الترخيص بنجاح:</string>
-    <string name="licence_validation_premium">تم إلغاء قفل الميزات المتميزة.</string>
     <string name="menu_aggregates">المجموع</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">رجوع</string>
@@ -114,7 +94,6 @@
     <string name="menu_balance">رصيد الحساب</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">استنساخ</string>
-    <string name="menu_contrib">المساهمة</string>
     <string name="menu_create_account">حساب جديد</string>
     <string name="menu_create_instance_edit">تطبيق وتعديل</string>
     <string name="menu_create_instance_save">تطبيق وحفظ</string>
@@ -223,8 +202,6 @@
     <string name="pref_category_title_manage">إدارة</string>
     <string name="pref_category_title_more_information">المزيد من المعلومات</string>
     <string name="pref_category_title_ui">واجهة المستخدم</string>
-    <string name="pref_contrib_purchase_title_upgrade">مفتاح الترقية </string>
-    <string name="pref_enter_licence_title">أدخل المفتاح</string>
     <string name="pref_export_format_title">تنسيق البيانات</string>
     <string name="pref_import_from_grisbi_title">استيراد من Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -268,7 +245,6 @@
     <string name="pref_visit_website_summary">التغييرات والاسئلة المتكررة</string>
     <string name="pref_visit_website_title">زيارة الموقع</string>
     <string name="progress_dialog_deleting">جارِ حذف الكائنات</string>
-    <string name="qif_parse_failure_found_multiple_accounts">تم العثور على أكثر من حساب في ملف %s.</string>
     <string name="reference_number">رقم المرجع</string>
     <string name="restore_db_failure">فشلت عملية استعادة قاعدة البيانات.</string>
     <string name="restore_db_success">تم استعادة قاعدة البيانات من النسخة الاحتياطية.</string>
@@ -304,7 +280,6 @@
     <string name="sum_transfer">التحويلات</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">تحقق من {app_name}، مدير التمويل الشخصي لـ {platform}، من {website}</string>
-    <string name="thank_you">شكراً لدعمك!</string>
     <string name="time">الوقت</string>
     <string name="title">العنوان</string>
     <string name="total_cleared">الإجمالي المُصفّى</string>
@@ -319,7 +294,6 @@
     <string name="unsplit_amount_greater_than_zero">لا يزال هناك بعض القيم لم توحد.</string>
     <string name="warning_backup">سيتم حفظ قاعدة البينات والتفضيلات في الذاكرة %1$s.</string>
     <string name="continue_confirmation">هل تريد الاستمرار ؟</string>
-    <string name="warning_delete_account">سيتم حذف هذا الحساب مع كامل العمليات المتعلقة به (%1$s).</string>
     <plurals name="warning_delete_main_category">
         <item quantity="zero">لدى %1$d من الفئات المحددة فئات فرعية، والتي سيتم حذقها أيضاً.</item>
         <item quantity="one">إحدى الفئات المحددة لديها فئات فرعية، والتي سيتم حذفها أيضاً.</item>
@@ -406,7 +380,6 @@
     <string name="comparison_operator_date_before">قبل</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">بعد</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">عملية الشراء فشلت أو ألغيت.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">تم تحديث %1$d حسابات بعملة %2$s.</string>
     <string name="import_source_file">ملف</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -456,7 +429,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">لا يمكن نقل هذه المعاملة المجزأة إلى الحساب %1$s نظراً لوجود أجزاء نقل تشير إلى هذا الحساب.</string>
     <string name="content_description_calculator_delete_button">احذف الرقم الأخير</string>
-    <string name="paypal_callback_info">تم إتمام معاملتك، وتم إرسال إيصال الشراء عبر البريد الإلكتروني إليك. يمكنك تسجيل الدخول إلى حسابك على www.paypal.com لعرض تفاصيل هذه المعاملة.</string>
     <string name="search_transfer">البحث عن التحويل</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
     <string name="crash_dialog_title">لقد تعطل تطبيق {app_name}</string>
@@ -479,16 +451,12 @@
     <string name="dialog_confirm_sync_remove_backend">ستتم إزالة الواجهة الخلفية البعيدة %s. لن يؤثر ذلك على البيانات المخزنة محلياً أو عن بُعد، ولكن حالة المزامنة سوف تُفقد.</string>
     <string name="dialog_confirm_sync_link_local">سيتم حذف البيانات البعيدة لهذا الحساب. تأكد من عدم وجود أجهزة أخرى مرتبطة به.</string>
     <string name="dialog_confirm_sync_link_remote">سيتم حذف البيانات المحلية لهذا الحساب.</string>
-    <string name="warning_trial_limit_reached">انتهت الفترة التجريبية لاختبار الميزة %s.</string>
     <string name="warning_synchronization_folder_usage">يُستخدم هذا المجلد لمزامنة البيانات بين عمليات تثبيت {app_name} على أجهزة مختلفة. يُرجى عدم تعديل أي من محتوياته يدوياً.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">المجلد الذي حددته يتوافق مع حساب موجود لواجهة خلفية. يتعين عليك تحديد المجلد الأصلي الخاص به لإعادة استخدام هذه الخلفية.</string>
     <string name="link_account_failure_2">حساب بنفس المعرف الفريد العالمي موجود بالفعل على الواجهة الخلفية البعيدة.</string>
     <string name="link_account_failure_3">يمكن حل التعارض يدوياً من قائمة سياق الإدخال.</string>
     <string name="progress_dialog_checking_sync_backend">التحقق من الواجهة الخلفية</string>
     <string name="template">نموذج</string>
-    <string name="contrib_feature_synchronization_label">تزامن سحابي</string>
-    <string name="all_contrib_key_features">جميع ميزات مفتاح المساهمة</string>
-    <string name="all_extended_key_features">جميع ميزات المفتاح الموسع</string>
     <string name="pref_backup_cloud_summary">بالإضافة إلى التخزين المحلي على الجهاز، يمكن نسخ ملف النسخ الاحتياطي إلى خلفية بعيدة.</string>
     <string name="auto_backup_cloud_success">تم تخزين ملف النسخ الاحتياطي %1$s بنجاح على الواجهة الخلفية %2$s.</string>
     <string name="number_of_fraction_digits">عدد الكسور</string>
@@ -516,26 +484,10 @@
     <string name="pref_sync_notification_summary">قم بالإخطار حول تقدم المزامنة المُحرز</string>
     <string name="pref_debug_logging_summary">اكتب معلومات التصحيح في سجل النظام</string>
     <string name="menu_create_template_for_split">نموذج مجزأ جديد</string>
-    <string name="progress_validating_licence">جارِ التحقق من صحة الترخيص</string>
-    <string name="licence_validation_error_expired">انتهت صلاحية الترخيص</string>
-    <string name="licence_validation_error_device_limit_exceeded">تم تجاوز حد الترخيص لهذا الجهاز. يُرجى إزالة الترخيص من جهاز آخر.</string>
-    <string name="button_validate">التحقق من صحة</string>
-    <string name="licence_key">مفتاح الترخيص</string>
-    <string name="licence_removal_information">إذا لم تعد بحاجة إلى وظائف متميزة على هذا الجهاز، فيمكنك إزالة مفتاح الترخيص. هذا يحرر مفتاح التنشيط على جهاز آخر آخر. يمكن تنشيط المفتاح على ما يصل إلى  %d من الأجهزة.</string>
-    <string name="progress_removing_licence">إزالة الرخصة</string>
-    <string name="licence_removal_success">تم تحرير مفتاح الترخيص من هذا الجهاز بنجاح.</string>
-    <string name="professional_key">المفتاح شامل</string>
-    <string name="n_months">%d شهراً</string>
-    <string name="eu_vat_info">بالنسبة للمقيمين في الاتحاد الأوروبي، الأسعار المعروضة لا تشمل ضريبة القيمة المضافة.</string>
-    <string name="valid_until">حتى %s</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">تمديد حتى %1$s لـ %2$s</string>
-    <string name="extended_upgrade_goodie_github">يتم منح %d شهراً إضافياً مرة واحدة للمستخدمين الذين يمتلكون بالفعل الترخيص الممتد</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">قم بالتبديل إلى الاشتراك السنوي</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">التبديل إلى الاشتراك الشهري</string>
-    <string name="extend_validity">مدد الصلاحية</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">جارِ إحضار البيانات من الخلفية البعيدة. هذا قد يستغرق بعض الوقت.</string>
-    <string name="donate_button_invoice">فاتورة</string>
     <string name="sync_auth_exception">تعذَّر التخويل.</string>
     <string name="sync_login_again">الرجاء تسجيل الدخول مرةً أخرى.</string>
     <plurals name="delete_success">
@@ -576,12 +528,6 @@
     <string name="booking_date">تاريخ الحجز</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">تاريخ القيمة</string>
-    <string name="licence_expires_n_days">ستنتهي صلاحية مفتاحك المهني خلال %d يوم.</string>
-    <string name="licence_expires_tomorrow">سوف تنتهي صلاحية مفتاحك المهني غداً. </string>
-    <string name="licence_expires_today">تنتهي صلاحية مفتاحك المهني اليوم.</string>
-    <string name="licence_expired_yesterday">انتهت صلاحية مفتاحك المهني أمس.</string>
-    <string name="licence_has_expired_n_days">انتهت صلاحية مفتاحك المهني قبل %d يوم.</string>
-    <string name="gdpr_consent_button_no">ادفع مقابل النسخة الخالية من الإعلانات</string>
     <string name="sort_order">ترتيب الفرز</string>
     <string name="navigation_drawer_accounts_title">إدارة الحسابات</string>
     <string name="pref_sync_wifi_only_summary">مزامنة فقط عند الاتصال بشبكة Wi-Fi</string>
@@ -639,11 +585,9 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">إعادة فتح</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="warning_synced_account_cannot_be_closed">لا يمكن إغلاق حساب مرتبط بخلفية مزامنة</string>
     <string name="translated_by">مت الترجمة بواسطة</string>
     <string name="content_description_dates_are_linked">يتم تحديث تاريخ الحجز وتاريخ القيمة معاً</string>
     <string name="content_description_dates_are_not_linked">لا يتم تحديث تاريخ الحجز وتاريخ القيمة معاً</string>
-    <string name="roadmap_vote">التصويت على خارطة الطريق</string>
     <string name="warning_account_for_transaction_is_closed">لا يمكن تحرير واحدة على الأقل من المعاملات المحددة:</string>
     <string name="object_sealed">يشير العنصر إلى حساب مغلق.</string>
     <string name="content_description_download_exchange_rate">تنزيل سعر الصرف</string>
@@ -739,7 +683,6 @@
     <string name="pref_feature_uninstall_title">قم بطلب إلغاء تثبيت الميزات واللغات</string>
     <string name="pref_feature_uninstall_summary">يحاول متجر جوجل بلاي في النهاية إزالة هذه الوحدات في الخلفية.</string>
     <!-- Toast message shown if user clicks on Upgrade button before having selected a licence -->
-    <string name="select_package">يُرجى تحديد حزمة الترخيص.</string>
     <!-- Label for a slider control that allows to configure a plan to be executed (added to the ledger) the give number of days in advance -->
     <string name="warning_balance_account_delete">إذا قمت بالمتابعة ، فسيتم حذف جميع المعاملات التي تمت تسويتها لهذا الحساب من قاعدة البيانات ولن تتمكن من استعادتها.</string>
     <!-- When user opens a template from the transaction form, existing data is discarded. This message appears in a dialgoue to confirm the action -->
@@ -775,7 +718,6 @@
     <string name="pref_news_title">الأخبار</string>
     <string name="account_widget_configuration">إعدادات أداة ويدجيت الحساب</string>
     <string name="backup_save_to_sync_backend">حفظ إلى %s</string>
-    <string name="request_for_invoice">طلب فاتورة</string>
     <string name="active_tags">علامات نشطة</string>
     <string name="merge_parties_select">حدد اسم الطرف المدمج</string>
     <string name="account_widget_configuration_sum_total">قم بتضمين المعاملات المستقبلية</string>
@@ -785,7 +727,6 @@
     <string name="account_deleted">تم حذف الحساب</string>
     <string name="dialog_title_purge_backups">حذف النسخ الاحتياطية القديمة</string>
     <string name="icons_for_categories">ايقونات الفئات</string>
-    <string name="contrib_feature_category_tree_label">التصنيفات لأكثر من 2 مستوي</string>
     <string name="menu_reconfigure">إعادة التكوين</string>
     <string name="add_shortcut">أضف اختصارا</string>
     <string name="search_account">البحث عن حساب</string>
@@ -811,7 +752,6 @@
     <string name="budget_table_header_overspent">إسراف في الإنفاق</string>
     <string name="purge_backups">سيتم حذف ملفات النسخ الاحتياطي القديمة التالية:</string>
     <string name="debts">ديون</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">مع حالة الترخيص الحالية (%1$s)، سيتم عرض هذا الحوار عند كل استخدام.</string>
     <string name="cb_label_merge_accounts">دمج الحسابات</string>
     <string name="debt_I_owe">أنا مدين ل %s</string>
     <plurals name="import_categories_icons_updated">
@@ -823,7 +763,6 @@
         <item quantity="other">تم تحديث %1$d فئة مع أيقونات.</item>
     </plurals>
     <string name="pref_unmapped_transaction_as_transfer_title">المعاملات غير المعينة</string>
-    <string name="github_sponsors"><![CDATA[تُقدم مفاتيح الترخيص أيضًا لـ <a href="%s">رعاة جيثب</a>.]]></string>
     <string name="select_template">حدد قالب</string>
     <string name="budget_only_current_period">تعيين لـ %s فقط</string>
     <string name="remove_from_group">إزالة من المجموعة</string>
@@ -878,11 +817,7 @@
     <string name="debt_paid_off_self">تم سداد ديوني.</string>
     <string name="select_all_list_too_large">الأمر %s غير متوفر لأنه تم تحميل القائمة جزئيًا فقط. الرجاء استخدام وظيفة البحث لتقليل حجم القائمة.</string>
     <string name="debt_installment_receive">أحصل على قسط من %s.</string>
-    <string name="dialog_contrib_trial_info">الترخيص الحالي (%1$s) يتيح لك تجربة %2$s لمدة %3$d أيام (حتى %4$s).</string>
     <string name="one_time_payment">دفعة مالية لمرة واحدة</string>
-    <string name="dialog_contrib_trial_info_play">لن يتم تحويل هذه النسخة التجريبية المجانية  أبدًا إلى أي نوع من الاشتراكات.</string>
-    <string name="dialog_contrib_subscription_info_play">يبدأ هذا الاشتراك فورًا، مع إصدار فاتورة شهرية أو سنوية، ويمكن إلغاؤه في أي وقت.</string>
-    <string name="roadmap_intro">تصويت خارطة الطريق لعام %d مفتوح الآن! شارك في التصويت على الميزات والتحسينات الأهم بالنسبة لك.</string>
     <string name="contact_us">اتصل بنا</string>
     <string name="default_transfer_category">فئة النقل الافتراضية</string>
     <string name="menu_aggregate_neutral_categories">تجميع الفئات المحايدة</string>
@@ -913,7 +848,6 @@
     <string name="menu_unlink_transfer">إلغاء ربط التحويل</string>
     <string name="archive_warning">سيتم أرشفة جميع المعاملات (%d) في النطاق الزمني المحدد.</string>
     <string name="warning_delete_archive">سيتم حذف جميع المعاملات الواردة في هذا الأرشيف (%d).</string>
-    <string name="buy">شراء</string>
     <string name="pref_scroll_to_current_date_title">تمرير قائمة المعاملات إلى التاريخ الحالي</string>
     <string name="pref_csv_export_category_separator_summary">فاصل بين مستويات التسلسل الهرمي للفئات</string>
     <string name="pref_scroll_to_current_date_app_launch">فقط عند تشغيل التطبيق</string>
@@ -932,7 +866,6 @@
     <string name="initial_value">القيمة الأولية</string>
     <string name="current_value">القيمة الحالية</string>
     <string name="total_value">القيمة الإجمالية</string>
-    <string name="enable_automatic_daily_exchange_rate_download">تفعيل تنزيل سعر الصرف اليومي تلقائيًا</string>
     <string name="price_history">تاريخ الأسعار</string>
     <string name="dynamic_exchange_rate">سعر الصرف المتغير</string>
     <string name="progress_recalculating">إعَادة الحساب</string>
@@ -1014,7 +947,6 @@
     <string name="trade_matching_transaction_found">تم العثور على معاملة مطابقة في حساب التمويل. اختر للربط:</string>
     <string name="asset_quantity_at_price">%1$s بسعر %2$s</string>
     <string name="contrib_feature_portfolio_tracking">تتبع المحفظة</string>
-    <string name="premium_nudge_portfolio_message">يمكنك إدارة محفظة واحدة مجانًا. قم بالترقية لإدارة محافظ متعددة وإلغاء قفل ميزات متقدمة (بما في ذلك %1$s).</string>
     <string name="rounding">تقريب</string>
     <string name="content_description_show_balance_details">عرض معلومات مفصلة</string>
     <string name="main_navigation">الابحار الرئسى</string>
@@ -1033,7 +965,6 @@
     <string name="pref_tag_style_outline">إطار ملون</string>
     <string name="pref_tag_style_filled">ملون بالكامل</string>
     <string name="trade_additional_costs">تكاليف إضافية</string>
-    <string name="dialog_title_warning_delete_closed_account">هل تريد حذف حساب مغلق؟</string>
     <string name="search_asset">البحث عن الأصول</string>
     <string name="remap_update_value_date">وأيضا تحديث تاريخ القيمة</string>
     <string name="trade_add_cost">إضافة التكلفة</string>

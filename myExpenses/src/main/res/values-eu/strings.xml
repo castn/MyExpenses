@@ -27,22 +27,9 @@
     <string name="app_name">Nire gastuak</string>
     <string name="backup_success">Datu-basea eta hobespenak ondo idatzi dira \"%1$s\"-ra.</string>
     <string name="category">Kategoria</string>
-    <string name="contrib_feature_ad_free_label">Iragarkirik gabe</string>
-    <string name="contrib_feature_accounts_unlimited_label">Kontu kopuru mugagabea</string>
     <string name="contrib_feature_attach_picture_label">Erantsi irudia transakzioari</string>
-    <string name="contrib_feature_distribution_label">Tarta diagrama (kategorien distribuzioa)</string>
-    <string name="contrib_feature_plans_unlimited_label">Plan kopuru mugagabea</string>
-    <string name="contrib_feature_print_label">Esportatu transakzio zerrenda PDFra</string>
     <string name="contrib_feature_csv_import_label">CSV inportazioa</string>
-    <string name="contrib_feature_split_template_label">Zatiketa txantiloi kopuru mugagabea</string>
-    <string name="contrib_feature_pro_support_label"><b>E-mail bidezko laguntza</b> 2 lanegunetan erantzuna jasotzeko bermearekin</string>
-    <string name="contrib_feature_roadmap_voting_label"><b>Garapen ibilbidean</b> bozkatzeko aukera</string>
-    <string name="contrib_feature_history_label">Historikoaren diagrama</string>
-    <string name="licence_status_free">Doan</string>
-    <string name="contrib_key">Kontribuzio Gakoa</string>
-    <string name="extended_key">Gako hedatua</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">%s behar du.</string>
     <string name="currency">Moneta</string>
     <string name="current_balance">Uneko saldoa</string>
     <string name="date">Data</string>
@@ -59,9 +46,6 @@
     <string name="dialog_contrib_reminder_remove_limitation">Kendu muga hau eta eskuratu eginbide gehiago <i>{app_name}</i> bertsio-berrituz.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> doan eta libre eskaintzen da.</string>
     <string name="dialog_contrib_text_2">Mesedez lagundu <i>{app_name}</i> bertsio-berrituz eta lortu murriztu gabeko sarbidea ondorengo eginbideetara:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Zure uneko lizentziak (%2$s) %1$d kontu sortzen uzten dizu.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Zure uneko lizentziaren egoerak (%2$s) %1$d plan sortzen uzten dizu.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Zure oraingo lizentzia egoerak (%1$s) baimentzen dizu zatitze txantiloi bat sortzea.</string>
     <string name="dialog_export_delete">Ezabatu esportatutako transakzioak</string>
     <string name="dialog_export_not_yet_exported">Esportatu soilik oraindik esportatu ez diren transakzioak</string>
     <string name="dialog_password_activate_protection">Aktibatu pasahitz bidezko babesa</string>
@@ -79,7 +63,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">%1$s saldoa</string>
     <string name="dialog_title_contrib_feature">Premium ezaugarria</string>
-    <string name="dialog_title_warning_delete_account">Ezabatu kontua?</string>
     <string name="dialog_title_warning_delete_category">Kategoria ezabatuko?</string>
     <string name="dialog_title_warning_delete_template">Ezabatu txantiloia?</string>
     <string name="dialog_title_warning_delete_transaction">Ezabatu transakzioa?</string>
@@ -103,9 +86,6 @@
     <string name="import_select_transactions">Transakzioak</string>
     <string name="income">Diru-sarrera</string>
     <string name="label">Etiketa</string>
-    <string name="licence_validation_failure">Ezin izan da lizentzia gakoa egiaztatu.</string>
-    <string name="licence_validation_success">Lizentzia gakoa ondo egiaztatu da</string>
-    <string name="licence_validation_premium">Premium ezaugarriak desblokeatu dira.</string>
     <string name="menu_aggregates">Guztira</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Atzera</string>
@@ -114,7 +94,6 @@
     <string name="menu_balance">Kontuaren saldoa</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Klonatu</string>
-    <string name="menu_contrib">Egin kontribuzioa</string>
     <string name="menu_create_account">Kontu berria</string>
     <string name="menu_create_instance_edit">Aplikatu eta editatu</string>
     <string name="menu_create_instance_save">Aplikatu eta gorde</string>
@@ -213,8 +192,6 @@
     <string name="pref_category_title_manage">Kudeatu</string>
     <string name="pref_category_title_more_information">Informazio gehiago</string>
     <string name="pref_category_title_ui">Erabiltzaile interfazea</string>
-    <string name="pref_contrib_purchase_title_upgrade">Eguneratu gakoa</string>
-    <string name="pref_enter_licence_title">Sartu gakoa</string>
     <string name="pref_export_format_title">Datuen formatua</string>
     <string name="pref_import_from_grisbi_title">Inportatu Grisbitik</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -258,7 +235,6 @@
     <string name="pref_visit_website_summary">Aldaketen erregistroa eta maiz egindako galderak</string>
     <string name="pref_visit_website_title">Bisitatu webgunea</string>
     <string name="progress_dialog_deleting">Objektuak ezabatzen</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Hainbat kontu aurkitu dira %s fitxategian.</string>
     <string name="reference_number">Erreferentzia zenbakia</string>
     <string name="restore_db_failure">Huts egin du datu-basea berreskuratzean.</string>
     <string name="restore_db_success">Datu-basea berreskuratu da babeskopiatik.</string>
@@ -290,7 +266,6 @@
     <string name="sum_transfer">Tranferentziak</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">Egiaztatu {app_name} {platform} plataformarako {website} helbidean</string>
-    <string name="thank_you">Eskerrik asko zure babesagatik!</string>
     <string name="time">Ordua</string>
     <string name="title">Izenburua</string>
     <string name="total_cleared">Kitatuta guztira</string>
@@ -305,7 +280,6 @@
     <string name="unsplit_amount_greater_than_zero">Badago batu gabeko kopuruaren zati bat oraindik</string>
     <string name="warning_backup">Datu-basea eta hobespenak \"%1$s\"-ra gordeko dira.</string>
     <string name="continue_confirmation">Jarraitu nahi duzu?</string>
-    <string name="warning_delete_account">\"%1$s\" kontua eta bere transakzio guztiak ezabatuko dira.</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">Aukeratutako kategoria batek azpi-kategoriak ditu, hauek ere ezabatuko dira.</item>
         <item quantity="other">Aukeratutako %1$d kategoriek azpi-kategoriak dituzte, hauek ere ezabatuko dira.</item>
@@ -371,7 +345,6 @@
     <string name="comparison_operator_date_before">lehenago</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">beranduago</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Erosketak huts egin du eta bertan behera utzi da.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%2$s monetako %1$d kontu eguneratu dira.</string>
     <string name="import_source_file">Fitxategia</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -421,7 +394,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">Banatutako transakzio hau ezin da %1$s kontura mugitu kontu honi erreferentzia egiten dioten transferentzia parteak daudelako.</string>
     <string name="content_description_calculator_delete_button">Ezabatu azken digitoa</string>
-    <string name="paypal_callback_info">Zure transakzioa burutu da, eta zure erosketaren egiaztagiri bat bidali da zure e-postara. Zure kontura sartu zaitezke www.paypal.com helbidean eta transakzioaren xehetasunak ikusi.</string>
     <string name="search_transfer">Bilatu transferentzia</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
     <string name="crash_dialog_title">{app_name} kraskatu da</string>
@@ -444,16 +416,12 @@
     <string name="dialog_confirm_sync_remove_backend">%s urruneko atzealdekoa kendu egingo da. Honek ez dio eragingo lokalean edo urrunean biltegiratutako datuei, baina sinkronizazioaren egoera galduko litzateke.</string>
     <string name="dialog_confirm_sync_link_local">Kontu honetako urruneko datuak ezabatuak izango dira. Ziurtatu beste gailurik ez dagoela berari estekatuta.</string>
     <string name="dialog_confirm_sync_link_remote">Kontu honen tokiko informazioa ezabatuko da.</string>
-    <string name="warning_trial_limit_reached">%s eginbidea probatzeko proba-aldia amaitu egin da.</string>
     <string name="warning_synchronization_folder_usage">Karpeta hau gailu desberdinetan {app_name} instalatzean datuak sinkronizatzeko da. Mesedez ez aldatu bere edukirik eskuz.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Hautatu duzun karpeta existitzen den atzealdeko baten kontu bati dagokio. Bere karpeta nagusia hautatu behar duzu atzealdeko hau berrerabiltzeko.</string>
     <string name="link_account_failure_2">UUID bereko kontu bat badago jadanik urruneko atzealdekoan.</string>
     <string name="link_account_failure_3">Gatazka eskuz ebatzi daiteke sarreraren laster-menutik.</string>
     <string name="progress_dialog_checking_sync_backend">Atzealdekoa egiaztatzen.</string>
     <string name="template">Txantiloia</string>
-    <string name="contrib_feature_synchronization_label">Sinkronizazioa hodeian</string>
-    <string name="all_contrib_key_features">Kontribuzio gakoaren eginbide guztiak</string>
-    <string name="all_extended_key_features">Giltza hedatuaren ezaugarri guztiak</string>
     <string name="pref_backup_cloud_summary">Gailuko biltegi lokalaz gain, babeskopia fitxategia urruneko atzealdeko batera kopiatu daiteke.</string>
     <string name="auto_backup_cloud_success"> %1$s babeskopia-fitxategia ondo gorde da %2$satzealdekoan.</string>
     <string name="number_of_fraction_digits">Frakzio zenbaki kopurua</string>
@@ -479,32 +447,15 @@
     <string name="pref_sync_notification_summary">Jakinarazi sinkronizazioaren aurreratzeari buruz</string>
     <string name="pref_debug_logging_summary">Idatzi arazketa informazioa sistemaren egunkarian</string>
     <string name="menu_create_template_for_split">Banaketa txantiloi berria</string>
-    <string name="progress_validating_licence">Lizentzia balioesten</string>
-    <string name="licence_validation_error_expired">Lizentzia iraungita</string>
-    <string name="button_validate">Balioztatu</string>
-    <string name="licence_key">Lizentzia-gakoa</string>
-    <string name="progress_removing_licence">Ezabatzen lizentzia</string>
-    <string name="licence_removal_success">Lizentzia-gakoa onik liberatu da gailu honetatik.</string>
-    <string name="professional_key">Gako profesionala</string>
-    <string name="n_months">%d hilabete</string>
-    <string name="valid_until">%s arte</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">Luzatu  %1$s -raino %2$s-rentzat</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Aldatu urteroko harpidetzara</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Aldatu hileroko harpidetzara</string>
-    <string name="extend_validity">Luzatu balio-epea</string>
-    <string name="donate_button_invoice">Faktura</string>
     <string name="menu_history_show_balance">Erakutsi balantzea</string>
     <string name="menu_history">Historia</string>
     <string name="menu_history_totals">Erakutsi guztizkoak</string>
     <string name="grand_total">Guztizko osoa</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">Balioaren data</string>
-    <string name="licence_expires_n_days">Zure gako profesionala %d egunetan bertan behera geratuko da.</string>
-    <string name="licence_expires_tomorrow">Zure gako profesionala bihar bertan behera geratuko da.</string>
-    <string name="licence_expires_today">Zure gako profesionala gaur bertan behera geratuko da.</string>
-    <string name="licence_has_expired_n_days">Zure gako profesionala duela%d egun bertan behera geratu zen</string>
-    <string name="gdpr_consent_button_no">Ordaindu iragarkiak ez ikusteko</string>
     <string name="sort_order">Sailkatze ordena</string>
     <string name="navigation_drawer_accounts_title">Kudeatu kontuak</string>
     <string name="pref_sync_wifi_only_summary">Sinkronizatu bakarrik Wi-Fi konexio ona dagoenean</string>
@@ -533,7 +484,6 @@
     <string name="dialog_title_purge_backups">Garbitu babeskopia zaharrak</string>
     <string name="menu_reconfigure">Birmoldatu</string>
     <string name="add_shortcut">Gehitu sarbide zuzena</string>
-    <string name="dialog_contrib_trial_info">Egungo lizentziaren egoerak (%1$s) %2$s probatzeko aukera ematen dizu %3$d egunetan (%4$s arte).</string>
     <string name="one_time_payment">Aldi bakarreko ordainketa</string>
     <string name="archive">Artxiboa</string>
     <string name="quick_search">Bilaketa azkarra</string>

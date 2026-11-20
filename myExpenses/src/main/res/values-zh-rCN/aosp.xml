@@ -8,7 +8,6 @@
     <string name="saving">"正在保存…"</string>
     <string name="default_action">"默认操作"</string>
     <string name="full_name">"姓名"</string>
-    <string name="postal_country">"国家/地区"</string>
     <string name="toast_text_copied">"文本已复制"</string>
     <string name="copy_text">"复制到剪贴板"</string>
     <string name="style">"样式"</string>
@@ -54,7 +53,6 @@
     <string name="screen_lock">"屏幕锁定"</string>
     <string name="screenshot">"屏幕截图"</string>
     <string name="menu_add">"添加"</string>
-    <string name="about_ads">"广告"</string>
     <string name="menu_merge">合并</string>
     <string name="checkbox_is_default">"默认"</string>
     <string name="action_download">"下载"</string>

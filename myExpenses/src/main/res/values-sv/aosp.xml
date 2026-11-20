@@ -119,7 +119,6 @@
     <string name="default_action">Standardåtgärd</string>
     <string name="add_file_attachment">Bifoga fil</string>
     <string name="full_name">Namn</string>
-    <string name="postal_country">Land</string>
     <string name="toast_text_copied">Text kopierad</string>
     <string name="copy_text">Kopiera till urklipp</string>
     <string name="menu_export">Exportera</string>
@@ -145,7 +144,6 @@
     <string name="nickname">Smeknamn</string>
     <string name="screenshot">Skärmdump</string>
     <string name="menu_add">Lägg till</string>
-    <string name="about_ads">Annonser</string>
     <string name="menu_merge">Sammanfoga</string>
     <string name="buttons">Knappar</string>
     <string name="not_exist_file_desc">Filen existerar inte</string>

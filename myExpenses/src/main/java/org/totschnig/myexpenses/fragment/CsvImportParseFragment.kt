@@ -34,11 +34,9 @@ import org.totschnig.myexpenses.dialog.configureDateFormat
 import org.totschnig.myexpenses.dialog.getDisplayName
 import org.totschnig.myexpenses.io.ImportDateFormat
 import org.totschnig.myexpenses.preference.PrefHandler
-import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.util.ImportFileResultHandler
 import org.totschnig.myexpenses.util.ImportFileResultHandler.FileNameHostFragment
 import org.totschnig.myexpenses.util.linkInputsWithLabels
-import org.totschnig.myexpenses.util.ui.checkNewAccountLimitation
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
 import org.totschnig.myexpenses.viewmodel.ImportConfigurationViewModel
 import org.totschnig.myexpenses.viewmodel.data.AccountMinimal
@@ -283,8 +281,7 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
 
     val isReady: Boolean
         get() {
-            return uri != null && (prefHandler.getBoolean(PrefKey.NEW_ACCOUNT_ENABLED, true) ||
-                    binding.AccountTable.Account.selectedItemId != 0L)
+            return uri != null
         }
 
     override fun onItemSelected(
@@ -311,10 +308,6 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
                 val selected = accountsAdapter.getItem(position)!!
                 viewModel.accountId = selected.id
 
-                binding.AccountTable.Account.checkNewAccountLimitation(
-                    prefHandler,
-                    requireContext()
-                )
                 with(binding.AccountTable.Currency) {
                     setSelection(
                         currencyAdapter.getPosition(

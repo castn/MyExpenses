@@ -8,7 +8,6 @@
     <string name="saving">"Menyimpan…"</string>
     <string name="default_action">"Tindakan lalai"</string>
     <string name="full_name">"Nama"</string>
-    <string name="postal_country">"Negara"</string>
     <string name="toast_text_copied">Teks disalin</string>
     <string name="copy_text">Salin ke papan keratan</string>
     <string name="style">"Gaya"</string>
@@ -54,7 +53,6 @@
     <string name="screen_lock">"Kunci skrin"</string>
     <string name="screenshot">"Tangkapan skrin"</string>
     <string name="menu_add">"Tambah"</string>
-    <string name="about_ads">"Iklan"</string>
     <string name="menu_merge">Gabung</string>
     <string name="checkbox_is_default">"Lalai"</string>
     <string name="action_download">"Muat turun"</string>

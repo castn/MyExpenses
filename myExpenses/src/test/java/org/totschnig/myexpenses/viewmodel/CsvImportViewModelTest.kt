@@ -38,7 +38,6 @@ import org.totschnig.myexpenses.db2.loadTagsForTransaction
 import org.totschnig.myexpenses.db2.loadTransaction
 import org.totschnig.myexpenses.db2.loadTransactions
 import org.totschnig.myexpenses.io.ImportDateFormat
-import org.totschnig.myexpenses.model.ContribFeatureNotAvailableException
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.PREDEFINED_NAME_BANK
 import org.totschnig.myexpenses.model.PreDefinedPaymentMethod
@@ -545,17 +544,13 @@ class CsvImportViewModelTest : BaseViewModelTest() {
     }
 
     @Test
-    fun tooManyNewAccountsWithoutLicenceAreAFailure() {
-        val result = import(
+    fun manyNewAccountsAreAllCreated() {
+        import(
             (1..6).joinToString("\n") { "Account$it,1" },
             intArrayOf(R.string.account, R.string.amount)
-        )
-        assertThat(result.exceptionOrNull())
-            .isInstanceOf(ContribFeatureNotAvailableException::class.java)
-        // Accounts up to the limit have been written at that point
-        assertThat(repository.findAnyOpenByLabel("Account5")).isNotNull()
-        assertThat(repository.findAnyOpenByLabel("Account6")).isNull()
-        assertThat(rowsOf(repository.findAnyOpenByLabel("Account1")!!)).isEmpty()
+        ).getOrThrow()
+        assertThat(repository.findAnyOpenByLabel("Account6")).isNotNull()
+        assertThat(rowsOf(repository.findAnyOpenByLabel("Account1")!!)).hasSize(1)
     }
 
     @Test

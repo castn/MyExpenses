@@ -9,7 +9,6 @@
     <string name="saving">"저장 중…"</string>
     <string name="default_action">"기본 작업"</string>
     <string name="full_name">"이름"</string>
-    <string name="postal_country">"국가"</string>
     <string name="toast_text_copied">"텍스트 복사됨"</string>
     <string name="copy_text">"클립보드에 복사"</string>
     <string name="style">"종류"</string>
@@ -55,7 +54,6 @@
     <string name="screen_lock">"화면 잠금"</string>
     <string name="screenshot">"스크린샷"</string>
     <string name="menu_add">"추가"</string>
-    <string name="about_ads">"광고"</string>
     <string name="menu_merge">병합</string>
     <string name="checkbox_is_default">"기본값"</string>
     <string name="action_download">"다운로드"</string>

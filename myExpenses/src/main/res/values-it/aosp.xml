@@ -8,7 +8,6 @@
     <string name="saving">"Salvataggio…"</string>
     <string name="default_action">"Azione predefinita"</string>
     <string name="full_name">"Nome"</string>
-    <string name="postal_country">"Paese"</string>
     <string name="toast_text_copied">"Testo copiato"</string>
     <string name="copy_text">"Copia negli appunti"</string>
     <string name="style">"Stile"</string>
@@ -55,7 +54,6 @@
     <string name="screen_lock">"Blocco schermo"</string>
     <string name="screenshot">"Screenshot"</string>
     <string name="menu_add">"Aggiungi"</string>
-    <string name="about_ads">"Annunci"</string>
     <string name="menu_merge">Unisci</string>
     <string name="checkbox_is_default">"Predefinita"</string>
     <string name="action_download">"Scarica"</string>

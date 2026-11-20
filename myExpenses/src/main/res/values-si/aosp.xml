@@ -5,7 +5,6 @@
     <string name="saving">"සුරැකේ…"</string>
     <string name="default_action">"සුපුරුදු ක්‍රියාව"</string>
     <string name="full_name">"නම‍"</string>
-    <string name="postal_country">"රට"</string>
     <string name="toast_text_copied">"පෙළ පිටපත් කරන ලදී"</string>
     <string name="copy_text">"පසුරු පුවරුවට පිටපත් කරන්න"</string>
     <string name="style">"විලාසය"</string>
@@ -52,7 +51,6 @@
     <string name="screen_lock">"තිර අගුල"</string>
     <string name="screenshot">"තිර රුව"</string>
     <string name="menu_add">"එක් කරන්න"</string>
-    <string name="about_ads">"දැන්වීම්"</string>
     <string name="menu_merge">ඒකාබද්ධ කරන්න</string>
     <string name="checkbox_is_default">"සුපුරුදු"</string>
     <string name="action_download">"බාගන්න"</string>

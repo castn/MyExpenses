@@ -86,7 +86,6 @@ abstract class RestoreActivity: ProtectedFragmentActivity() {
 
     protected open fun onPostRestoreTask(result: Result<Unit>) {
         if (result.isSuccess) {
-            licenceHandler.reset()
             // if the backup is password protected, we want to force the password
             // check
             // is it not enough to set mLastPause to zero, since it would be

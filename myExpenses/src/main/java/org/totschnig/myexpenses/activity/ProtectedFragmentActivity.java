@@ -16,8 +16,6 @@
 package org.totschnig.myexpenses.activity;
 
 import static org.totschnig.myexpenses.activity.ConstantsKt.CALCULATOR_REQUEST;
-import static org.totschnig.myexpenses.activity.ConstantsKt.CONTRIB_REQUEST;
-import static org.totschnig.myexpenses.activity.ContribInfoDialogActivity.KEY_FEATURE;
 import static org.totschnig.myexpenses.preference.PrefKey.UI_FONT_SIZE;
 import static org.totschnig.myexpenses.provider.ConstantsKt.KEY_AMOUNT;
 
@@ -28,8 +26,6 @@ import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
-import androidx.core.content.IntentCompat;
-import org.totschnig.myexpenses.model.ContribPayload;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.Menu;
@@ -42,7 +38,6 @@ import androidx.annotation.NonNull;
 import org.totschnig.myexpenses.MyApplication;
 import org.totschnig.myexpenses.R;
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment;
-import org.totschnig.myexpenses.model.ContribFeature;
 import org.totschnig.myexpenses.model.CurrencyUnit;
 import org.totschnig.myexpenses.ui.AmountInput;
 
@@ -136,15 +131,6 @@ public abstract class ProtectedFragmentActivity extends BaseActivity
   protected void onActivityResult(int requestCode, int resultCode,
                                   Intent intent) {
     super.onActivityResult(requestCode, resultCode, intent);
-    if (requestCode == CONTRIB_REQUEST && intent != null) {
-      ContribFeature contribFeature = ContribFeature.valueOf(intent.getStringExtra(KEY_FEATURE));
-      if (resultCode == RESULT_OK) {
-        ((ContribIFace) this).contribFeatureCalled(contribFeature,
-            IntentCompat.getParcelableExtra(intent, ContribInfoDialogActivity.KEY_TAG, ContribPayload.class));
-      } else if (resultCode == RESULT_CANCELED) {
-        this.contribFeatureNotCalled(contribFeature);
-      }
-    }
     if (resultCode == RESULT_OK && requestCode == CALCULATOR_REQUEST && intent != null) {
       View target = findViewById(intent.getIntExtra(CalculatorInput.EXTRA_KEY_INPUT_ID, 0));
       if (target instanceof AmountInput) {

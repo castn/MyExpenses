@@ -51,8 +51,6 @@ import org.totschnig.myexpenses.dialog.configureCurrencySpinner
 import org.totschnig.myexpenses.dialog.configureTypeSpinner
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.AccountType
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model2.Account
@@ -85,7 +83,7 @@ import java.math.BigDecimal
  * @author Michael Totschnig
  */
 class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Host,
-    AdapterView.OnItemSelectedListener, ContribIFace, OnDialogResultListener {
+    AdapterView.OnItemSelectedListener, OnDialogResultListener {
     lateinit var binding: OneAccountBinding
     private lateinit var currencySpinner: SpinnerHelper
     private lateinit var accountTypeSpinner: SpinnerHelper
@@ -389,7 +387,7 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
 
             R.id.Sync -> {
                 if (position > 0) {
-                    contribFeatureRequested(ContribFeature.SYNCHRONIZATION)
+                    selectSyncAccount()
                 } else {
                     viewModel.syncAccountName = null
                 }
@@ -504,7 +502,8 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
         binding.Criterion.addTextChangedListener(this)
     }
 
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
+    /** Takes the sync account chosen in the spinner, after checking it unless the account is new */
+    private fun selectSyncAccount() {
         if (syncSpinner.selectedItemPosition > 0) {
             val syncAccountName = syncSpinner.selectedItem as String
             if (!newInstance) {
@@ -523,12 +522,6 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
             } else {
                 viewModel.syncAccountName = syncAccountName
             }
-        }
-    }
-
-    override fun contribFeatureNotCalled(feature: ContribFeature) {
-        if (feature === ContribFeature.SYNCHRONIZATION) {
-            syncSpinner.setSelection(0)
         }
     }
 

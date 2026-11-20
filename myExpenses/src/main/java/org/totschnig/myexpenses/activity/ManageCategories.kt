@@ -67,8 +67,6 @@ import org.totschnig.myexpenses.dialog.MessageDialogFragment
 import org.totschnig.myexpenses.dialog.SelectCategoryMoveTargetDialogFragment
 import org.totschnig.myexpenses.dialog.SetupCategoriesConfirmDialogFragment
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.model.sort.Sort
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
@@ -91,8 +89,7 @@ import org.totschnig.myexpenses.viewmodel.ManageCategoriesViewModel.DeleteResult
 import org.totschnig.myexpenses.viewmodel.ManageCategoriesViewModel.DeleteResult.OperationPending
 import org.totschnig.myexpenses.viewmodel.data.Category
 
-class ManageCategories : ProtectedFragmentActivity(),
-    ContribIFace {
+class ManageCategories : ProtectedFragmentActivity() {
 
     private var actionMode: ActionMode? = null
     private val viewModel: ManageCategoriesViewModel by viewModels()
@@ -216,14 +213,7 @@ class ManageCategories : ProtectedFragmentActivity(),
                         }
                         LaunchedEffect(selectionStateForMapping.value) {
                             selectionStateForMapping.value?.let {
-                                if (it.level > 2) {
-                                    contribFeatureRequested(
-                                        ContribFeature.CATEGORY_TREE,
-                                        ContribPayload.CategoryTree(R.id.SELECT_COMMAND, category = it)
-                                    )
-                                } else {
-                                    doSingleSelection(it)
-                                }
+                                doSingleSelection(it)
                             }
                         }
                         ChoiceMode.SingleChoiceMode(
@@ -250,19 +240,7 @@ class ManageCategories : ProtectedFragmentActivity(),
                                     viewModel.dialogState = ManageCategoriesViewModel.NoShow
                                 },
                                 onSave = { label, icon, typeFlags, parentId ->
-                                    val parent = categories.find { it.id == parentId }
-                                    if (parent != null && parent.level > 1) {
-                                        contribFeatureRequested(
-                                            ContribFeature.CATEGORY_TREE,
-                                            ContribPayload.CategoryTree(
-                                                R.id.CREATE_SUB_COMMAND_DO,
-                                                saveParams =
-                                                    ContribPayload.SaveCategoryParams(label, icon, typeFlags, parentId)
-                                            )
-                                        )
-                                    } else {
-                                        viewModel.saveCategory(label, icon, typeFlags, parentId)
-                                    }
+                                    viewModel.saveCategory(label, icon, typeFlags, parentId)
                                 }
                             )
                         }
@@ -866,18 +844,6 @@ class ManageCategories : ProtectedFragmentActivity(),
     private fun editCat(category: Category) {
         viewModel.dialogState =
             ManageCategoriesViewModel.Edit(category = category)
-    }
-
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
-        if (feature == ContribFeature.CATEGORY_TREE && tag is ContribPayload.CategoryTree) {
-            when (tag.command) {
-                R.id.CREATE_SUB_COMMAND -> tag.category?.let { createCat(it) }
-                R.id.CREATE_SUB_COMMAND_DO -> tag.saveParams?.let { (label, icon, typeFlags, parentId) ->
-                    viewModel.saveCategory(label, icon, typeFlags, parentId)
-                }
-                R.id.SELECT_COMMAND -> tag.category?.let { doSingleSelection(it) }
-            }
-        }
     }
 
     companion object {

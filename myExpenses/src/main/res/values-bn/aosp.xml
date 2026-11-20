@@ -20,7 +20,6 @@
     <string name="default_action">"ডিফল্ট অ্যাকশন"</string>
     <string name="add_file_attachment">"ফাইল সংযুক্ত করুন"</string>
     <string name="full_name">নাম</string>
-    <string name="postal_country">দেশ</string>
     <string name="toast_text_copied">"পাঠ্য অনুলিপি হয়েছে"</string>
     <string name="copy_text">"ক্লিপবোর্ডে কপি করুন"</string>
     <string name="menu_export">"রপ্তানি করুন"</string>
@@ -51,7 +50,6 @@
     <string name="security_settings_title">"নিরাপত্তা"</string>
     <string name="screen_lock">"স্ক্রিন লক"</string>
     <string name="menu_add">"যোগ করুন"</string>
-    <string name="about_ads">"বিজ্ঞাপনগুলি"</string>
     <string name="menu_merge">মার্জ করুন</string>
     <string name="checkbox_is_default">"ডিফল্ট"</string>
     <string name="action_download">"ডাউনলোড করুন"</string>

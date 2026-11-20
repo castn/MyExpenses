@@ -39,9 +39,6 @@
     <color name="material_grey_400">#BDBDBD</color>
     <color name="material_grey_700">#ff616161</color>
 
-    <color name="premium_licence">#250D47A1</color>
-    <color name="extended_licence">#25004D40</color>
-    <color name="professional_licence">#25F57F17</color>
 
     <color name="future_background">#11000000</color>
     <color name="activatedBackground">@color/material_grey_300</color>

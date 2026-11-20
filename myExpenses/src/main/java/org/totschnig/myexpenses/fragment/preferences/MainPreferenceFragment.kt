@@ -16,8 +16,6 @@ import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.MoreInfoDialogFragment
-import org.totschnig.myexpenses.feature.BankingFeature
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PopupMenuPreference
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.util.AppDirHelper
@@ -184,11 +182,6 @@ class MainPreferenceFragment : BasePreferenceFragment(),
         }
 
     override fun onPreferenceTreeClick(preference: Preference) = when {
-        matches(preference, PrefKey.CONTRIB_PURCHASE) && !licenceHandler.hasAnyLicence -> {
-            preferenceActivity.dispatchCommand(R.id.CONTRIB_INFO_COMMAND, null)
-            true
-        }
-
         matches(preference, PrefKey.MORE_INFO_DIALOG) -> {
             MoreInfoDialogFragment().show(parentFragmentManager, "MORE_INFO")
             true
@@ -227,7 +220,7 @@ class MainPreferenceFragment : BasePreferenceFragment(),
 
         super.onPreferenceTreeClick(preference) -> true
 
-        handleContrib(PrefKey.BANKING_FINTS, ContribFeature.BANKING, preference) -> true
+        handleBanking(preference) -> true
         else -> false
     }
 
@@ -249,8 +242,6 @@ class MainPreferenceFragment : BasePreferenceFragment(),
     private fun pickAppDir(appDirInfo: SettingsViewModel.AppDirInfo?) {
         try {
             pickFolder.launch(appDirInfo?.documentFile?.uri)
-
-private const val STATE_HIGHLIGHTED_KEY = "highlightedKey"
         } catch (_: ActivityNotFoundException) {
             preferenceActivity.showSnackBar(
                 "Could not open directory picker. This feature may not be supported on your device.",
@@ -258,3 +249,5 @@ private const val STATE_HIGHLIGHTED_KEY = "highlightedKey"
         }
     }
 }
+
+private const val STATE_HIGHLIGHTED_KEY = "highlightedKey"

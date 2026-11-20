@@ -5,7 +5,6 @@ import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.EditNote
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Info
@@ -31,7 +30,6 @@ val SettingsGroup.title: Int
         SettingsGroup.ADVANCED -> R.string.next_settings_advanced
         SettingsGroup.HELP -> R.string.next_settings_help
         SettingsGroup.FEEDBACK -> R.string.next_settings_feedback
-        SettingsGroup.PREMIUM -> R.string.next_settings_premium
         SettingsGroup.SHARE -> R.string.next_settings_share
         SettingsGroup.ABOUT -> R.string.next_settings_about
     }
@@ -64,7 +62,6 @@ val SettingsGroup.icon: ImageVector
         SettingsGroup.ADVANCED -> Icons.Outlined.Tune
         SettingsGroup.HELP -> Icons.AutoMirrored.Outlined.HelpOutline
         SettingsGroup.FEEDBACK -> Icons.Outlined.Forum
-        SettingsGroup.PREMIUM -> Icons.Outlined.FavoriteBorder
         SettingsGroup.SHARE -> Icons.Outlined.Share
         SettingsGroup.ABOUT -> Icons.Outlined.Info
     }

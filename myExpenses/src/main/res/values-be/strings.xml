@@ -42,13 +42,8 @@
     <string name="template">Шаблон</string>
     <string name="new_version">Новая версія</string>
     <string name="grouping_day">Дзень</string>
-    <string name="licence_validation_premium">Прэміум-функцыі былі разблакаваны.</string>
     <string name="warning_balance_account">Калі ласка, параўнайце вычарпаную суму з канчатковым балансам у вашай банкаўскай выпісцы. Калі вы працягнеце, вычарпаныя транзакцыі будуць пазначаны як узгадненыя.</string>
-    <string name="dialog_contrib_trial_info" tools:ignore="PluralsCandidate">Ваша бягучая ліцэнзія (%1$s) дазваляе вам паспрабаваць %2$s на працягу %3$d дзён (да %4$s).</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">З вашым бягучым статусам ліцэнзіі (%1$s), гэты дыялог будзе адлюстроўвацца пры кожным выкарыстанні.</string>
     <string name="dialog_title_warning_delete_category">Выдаліць катэгорыю?</string>
-    <string name="contrib_feature_pro_support_label"><b>падтрымка па электроннай пошце</b> з гарантаваным адказам на працягу 2 рабочых дзён</string>
-    <string name="contrib_feature_synchronization_label">Сінхранізацыя з воблакам</string>
     <string name="warning_reset_account_matched">Калі вы працягнеце, транзакцыі, якія адпавядаюць бягучаму фільтру, будуць выдалены з базы дадзеных і не могуць быць адноўлены.</string>
     <string name="warning_delete_category_with_budget">Як мінімум для адной выбранай катэгорыі ёсць бюджэтныя размеркаванні, якія таксама будуць выдалены.</string>
     <string name="warning_change_fraction_digits_2_divided" tools:ignore="PluralsCandidate">Калі сумы не абнаўляюцца, пасля змены яны будуць адлюстроўвацца як падзеленыя на %d.</string>
@@ -107,14 +102,12 @@
     <string name="pref_category_title_ui">Інтэрфейс</string>
     <string name="transaction">Транзакцыя</string>
     <string name="sum_income">Прыбытак</string>
-    <string name="warning_delete_account">Рахунак \"%1$s\" будзе выдалены разам з усімі яго транзакцыямі.</string>
     <string name="menu_categories_setup_default">Наладзіць катэгорыі па змаўчанні</string>
     <string name="and">і</string>
     <string name="synchronization_none">Няма сінхранізацыі</string>
     <string name="no_sync_backends">Няма сервераў сінхранізацыі</string>
     <string name="menu_create_sync_backend">Новы сервер сінхранізацыі</string>
     <string name="menu_sync_unlink">Спыніць сінхранізацыю</string>
-    <string name="all_contrib_key_features">Усе функцыі Contrib Key</string>
     <string name="password_disabled_reenable">Абарона паролем адключана. Вы можаце зноў уключыць яе ў наладах.</string>
     <string name="opening_balance">Пачатковы баланс</string>
     <string name="payee">Атрымальнік</string>
@@ -150,7 +143,6 @@
     <string name="share_scheme_not_supported">Схема %1$s не падтрымліваецца</string>
     <string name="share_sending">Адправіць файл экспарту</string>
     <string name="status">Статус</string>
-    <string name="thank_you">Дзякуй за вашу падтрымку!</string>
     <string name="type">Тып</string>
     <string name="unsplit_amount">Непадзеленая сума</string>
     <string name="unsplit_amount_greater_than_zero">Засталася яшчэ некаторая сума непадзеленай.</string>
@@ -174,7 +166,6 @@
     <string name="crash_dialog_title">{app_name} выйшаў з ладу</string>
     <string name="synchronization">Сінхранізацыя</string>
     <string name="link_account_failure_2">Рахунак з такім жа uuid ужо існуе на выдаленым серверы.</string>
-    <string name="all_extended_key_features">Усе функцыі Extended Key</string>
     <string name="sync_io_exception_reset_account_data">Памылка падчас скіду налад аддаленага акаўнта.</string>
     <string name="sync_io_exception_setup_remote_account">Памылка пры наладжванні аддаленага акаўнта.</string>
     <string name="sync_io_exception_syncing">Памылка падчас сінхранізацыі змяненняў з серверам.</string>
@@ -205,7 +196,6 @@
     </plurals>
     <string name="pref_auto_backup_summary">Рэзервовае капіраванне базы дадзеных штодня ў пазначаны час (толькі калі дадзеныя змяніліся).</string>
     <string name="crash_dialog_comment_prompt">Вы можаце дадаць свае каментарыі аб праблеме ніжэй:</string>
-    <string name="paypal_callback_info">Ваша транзакцыя была завершана, і квітанцыя аб вашай пакупцы была адпраўлена вам па электроннай пошце. Вы можаце ўвайсці ў свой уліковы запіс на сайце www.paypal.com, каб праглядзець дэталі гэтай аперацыі.</string>
     <string name="dialog_sync_link">Акаўнт з uuid %s існуе як у лакальнай базе дадзеных, так і на аддаленым серверы. Калі вы звязваеце абодва, вам трэба вырашыць, ці хочаце вы першапачаткова загружаць лакальныя даныя ў аддалены бэкэнд або спампоўваць аддаленыя даныя ў лакальную базу дадзеных.</string>
     <string name="sync_database_error">Падчас сінхранізацыі адбылася памылка базы дадзеных.</string>
     <string name="synchronization_end_success_none">Няма змяненняў для сінхранізацыі.</string>
@@ -219,7 +209,6 @@
     <string name="help_button_rate">Ацаніце або напішыце водгук</string>
     <string name="label">Пазнака</string>
     <string name="menu_create_instance_edit">Ужыць і рэдагаваць</string>
-    <string name="menu_contrib">Унесці уклад</string>
     <string name="menu_create_instance_save">Ужыць і захаваць</string>
     <string name="menu_create_main_cat">Новая асноўная катэгорыя</string>
     <string name="menu_create_method">Новы спосаб аплаты</string>
@@ -276,7 +265,6 @@
     <string name="folder_name">Імя тэчкі</string>
     <string name="validate_error_not_empty">Не павінна быць пустым</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Стан сінхранізацыі быў адноўлены для акаўнтаў %d.</string>
-    <string name="contrib_feature_category_tree_label">Адвольна глыбокая іерархія катэгорый</string>
     <string name="dialog_command_disabled_balance">Няма вылічаных транзакцый для ўзгаднення.</string>
     <string name="menu_create_transfer">Новы перавод</string>
     <string name="pm_type_neutral">Нейтральны</string>
@@ -287,11 +275,6 @@
     <string name="preferences_week_start_day_title">Тыдзень пачынаецца з</string>
     <string name="exchange_rate">Абменны курс</string>
     <string name="contrib_feature_attach_picture_label">Далучыць выяву да транзакцыі</string>
-    <string name="contrib_feature_distribution_label">Кругавая дыяграма (Размеркаванне па катэгорыях)</string>
-    <string name="licence_status_free">Бясплатна</string>
-    <string name="contrib_key">Contrib-ключ</string>
-    <string name="extended_key">Пашыраны ключ</string>
-    <string name="contrib_key_requires">Патрабуецца %1$s.</string>
     <string name="help_heading_whats_new">Што новага</string>
     <string name="menu_aggregates">Агулам</string>
     <string name="date_format">Фармат даты</string>
@@ -317,7 +300,6 @@
     <string name="pref_security_question_summary">Дазваляе разблакіраваць праграму, калі вы забыліся пароль.</string>
     <string name="pref_security_question_title">Сакрэтнае пытанне</string>
     <string name="pref_visit_website_title">Наведаць вэб-сайт</string>
-    <string name="qif_parse_failure_found_multiple_accounts">У файле %s знойдзена некалькі ўліковых запісаў.</string>
     <string name="reference_number">Нумар спасылкі</string>
     <string name="restore_db_failure">Аднаўленне базы дадзеных не атрымалася.</string>
     <string name="status_void">пустэча</string>
@@ -334,9 +316,6 @@
     <string name="dialog_remind_rate_how_many_stars">Колькі зорачак вы б паставілі {app_name}?</string>
     <string name="password_security_answer_not_valid">Няправільны адказ. Паспрабуйце яшчэ раз!</string>
     <string name="move_category_success">Адна катэгорыя была паспяхова перамешчана.</string>
-    <string name="dialog_title_warning_delete_account">Выдаліць акаўнт?</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Ваш бягучы статус ліцэнзіі (%2$s) дазваляе вам ствараць %1$d планаў.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Ваш бягучы статус ліцэнзіі (%1$s) дазваляе вам стварыць 1 падзелены шаблон.</string>
     <string name="dialog_export_delete">Выдаліць экспартаваныя транзакцыі</string>
     <string name="dialog_title_contrib_feature">Прэміум-функцыя</string>
     <string name="pref_category_title_manage">Кіраваць</string>
@@ -366,13 +345,10 @@
         <item quantity="other">%1$d выбраных транзакцый будуць выдалены.</item>
     </plurals>
     <string name="grouping_this_week">На гэтым тыдні</string>
-    <string name="licence_validation_failure">Немагчыма праверыць ліцэнзійны ключ.</string>
-    <string name="licence_validation_success">Ліцэнзійны ключ паспяхова пацверджаны:</string>
     <string name="menu_clone_transaction">Дубляваць</string>
     <string name="menu_save_and_new">Захаваць і стварыць новы</string>
     <string name="button_label_close">Закрыць</string>
     <string name="parse_error_file_not_found">Немагчыма знайсці файл %1$s</string>
-    <string name="buy">Купля</string>
     <string name="pref_backup_cloud_summary">У дадатак да лакальнага сховішча на прыладзе, файл рэзервовай копіі можна скапіяваць на аддалены бэкэнд.</string>
     <string name="no_categories">Ніякіх катэгорый.</string>
     <string name="no_exportable_expenses">Няма транзакцый, якія яшчэ не былі экспартаваны.</string>
@@ -412,10 +388,7 @@
     <string name="payer_or_payee">Кантрагент</string>
     <string name="plan">План</string>
     <string name="dialog_confirm_sync_link_remote">Лакальныя даныя гэтага акаўнта будуць выдалены.</string>
-    <string name="warning_trial_limit_reached">Выпрабавальны перыяд для тэставай функцыі %s скончыўся.</string>
     <string name="dialog_confirm_sync_remove_backend">Аддалены бэкэнд %s будзе выдалены. Гэта не паўплывае на дадзеныя, якія захоўваюцца лакальна або аддалена, але стан сінхранізацыі будзе страчаны.</string>
-    <string name="pref_contrib_purchase_title_upgrade">Ключ абнаўлення</string>
-    <string name="pref_enter_licence_title">Увесці ключ</string>
     <string name="pref_export_format_title">Фармат дадзеных</string>
     <string name="pref_import_summary">Імпартаваць транзакцыі, катэгорыі і ўдзельнікаў з файла %s</string>
     <string name="crash_dialog_text">Адбылася нечаканая памылка, якая прымусіла прыкладанне спыніцца. Калі ласка, дапамажыце нам выправіць гэта, даслаўшы нам дадзеныя пра памылку, усё, што вам трэба зрабіць, гэта націснуць OK.</string>
@@ -425,9 +398,6 @@
         <item quantity="many">%1$d аб\'ектаў адлюстраваны ў транзакцыях і не могуць быць выдалены.</item>
         <item quantity="other">%1$d аб\'ектаў адлюстраваны ў транзакцыях і не могуць быць выдалены.</item>
     </plurals>
-    <string name="dialog_contrib_trial_info_play">Гэтая бясплатная пробная версія ніколі не будзе ператворана ў іншы тып падпіскі.</string>
-    <string name="dialog_contrib_subscription_info_play">Гэтая падпіска ўступае ў сілу неадкладна, аплачваецца штомесяц або штогод і можа быць адменена ў любы час.</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Ваш бягучы статус ліцэнзіі (%2$s) дазваляе вам ствараць %1$d акаўнтаў.</string>
     <string name="dialog_export_not_yet_exported">Экспартуюцца транзакцыі, якія яшчэ не экспартаваныя</string>
     <string name="dialog_password_activate_protection">Актываваць абарону паролем</string>
     <string name="dialog_remind_rate_2">Вашы каментарыі дазваляюць нам пастаянна ўносіць паляпшэнні і ўдасканаленні.</string>
@@ -442,7 +412,6 @@
     <string name="title">Назва</string>
     <string name="comparison_operator_between">паміж</string>
     <string name="comparison_operator_date_after">пасля</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Купля не атрымалася або адменена.</string>
     <string name="pref_manage_stale_images_title">Састарэлыя выявы</string>
     <string name="pref_manage_stale_images_summary">Кіруйце фотаздымкамі, якія засталіся пасля выдаленых транзакцый</string>
     <string name="menu_show_transactions">Паказаць транзакцыі</string>
@@ -454,13 +423,7 @@
     <string name="dialog_command_sync_link_remote">Выдаленая загрузка</string>
     <string name="link_account_failure_3">Канфлікт можна вырашыць уручную з кантэкстнага меню запісу.</string>
     <string name="progress_dialog_checking_sync_backend">Праверка сервернай часткі</string>
-    <string name="contrib_feature_accounts_unlimited_label">Неабмежаваная колькасць акаўнтаў</string>
-    <string name="contrib_feature_plans_unlimited_label">Неабмежаваная колькасць тарыфных планаў</string>
-    <string name="contrib_feature_print_label">Экспарт спісу транзакцый у фармат PDF</string>
-    <string name="contrib_feature_roadmap_voting_label">Права голасу па <b>дарожнай карце развіцця</b></string>
-    <string name="contrib_feature_history_label">Гістарычная дыяграма</string>
     <string name="contrib_feature_csv_import_label">Імпарт CSV-файла</string>
-    <string name="contrib_feature_split_template_label">Неабмежаваная колькасць падзеленых шаблонаў</string>
     <string name="dialog_password_new_password">Новы пароль</string>
     <string name="search_category">Пошук па катэгорыі</string>
     <string name="search_date">Пошук па даце</string>
@@ -474,7 +437,6 @@
     <string name="dialog_synced_to_other">Акаўнт з uuid %s ўжо існуе ў лакальнай базе дадзеных і прывязаная да іншага выдаленаму серверу.</string>
     <string name="warning_synchronization_folder_usage">Гэта папка выкарыстоўваецца для сінхранізацыі даных паміж устаноўкамі {app_name} на розных прыладах. Калі ласка, не змяняйце яго змесціва ўручную.</string>
     <string name="pref_sync_notification_summary">Паведамляць аб прагрэсе сінхранізацыі</string>
-    <string name="contrib_feature_ad_free_label">Няма аб\'яваў</string>
     <string name="status_reconciled">узгадніць</string>
     <string name="status_cleared">ачысціць</string>
     <string name="status_unreconciled">не ўзгадняць</string>
@@ -484,9 +446,7 @@
     <string name="currency_code">Код</string>
     <string name="content_description_clear_category">Ачысціць катэгорыю</string>
     <string name="pref_security_export_passphrase_summary">Рэзервовыя копіі будуць зашыфраваны з дапамогай гэтай парольнай фразы</string>
-    <string name="extended_upgrade_goodie_github" tools:ignore="PluralsCandidate">Дадатковыя %d месяцы прадастаўляюцца адзін раз карыстальнікам, якія ўжо маюць пашыраную ліцэнзію</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Перайсці на штомесячную падпіску</string>
-    <string name="extend_validity">Падоўжыць тэрмін дзеяння</string>
     <string name="value_date">Дата валютавання</string>
     <string name="pref_sync_changes_immediately_summary">Запісвайце лакальныя змены адразу ў бэкенд</string>
     <string name="content_description_remove_icon">Выдаліць значок</string>
@@ -496,18 +456,14 @@
     <string name="budget_filter_all_accounts">Усе акаўнты</string>
     <string name="budget_onetime">Аднаразовы</string>
     <string name="pref_manage_tags_summary">Дадаць, змяніць, выдаліць тэгі.</string>
-    <string name="valid_until">Да %s</string>
-    <string name="eu_vat_info">Для жыхароў Еўрапейскага Саюза цэны паказаны без уліку VAT.</string>
     <string name="sync_auth_exception">Аўтарызацыя не ўдалася.</string>
     <string name="history_chart_in_label">Прыбытак</string>
     <string name="menu_original_amount">Першапачатковая сума</string>
     <string name="menu_equivalent_amount">Эквівалентная сума</string>
     <string name="pref_transaction_time_summary">Дазваляе ўсталяваць дакладны час транзакцыі.</string>
-    <string name="licence_expires_tomorrow">Тэрмін дзеяння вашага Professional ключа мінае заўтра.</string>
     <string name="sub_budget_under_allocated_error">%s ужо размеркаваны па падкатэгорыях. Калі вы не выдаліце з іх грошы, вы павінны хаця б размеркаваць гэтую суму ў асноўную катэгорыю.</string>
     <string name="backup_is_encrypted">Файл рэзервовай копіі зашыфраваны. Каб расшыфраваць яго, вам трэба ўказаць яго пароль.</string>
     <string name="menu_close">Зачыніць</string>
-    <string name="roadmap_vote">Дарожная карта і галасаванне</string>
     <string name="content_description_dates_are_linked">Дата браніравання і дата валютавання абнаўляюцца разам</string>
     <string name="content_description_dates_are_not_linked">Дата браніравання і дата валютавання не абнаўляюцца разам</string>
     <string name="pref_exchange_rates_api_key_summary">Калі ласка, зарэгіструйце бясплатны акаўнт на %s і падайце свой ідэнтыфікатар праграмы</string>
@@ -515,12 +471,7 @@
     <string name="remapping_result">Выбраныя аперацыі былі пераназначаны.</string>
     <string name="split_transaction_not_possible">Толькі транзакцыі з аднолькавым рахункам, контрагентам і статусам могуць быць згрупаваны ў адну падзеленую транзакцыю.</string>
     <string name="menu_budget">Бюджэтаванне</string>
-    <string name="progress_validating_licence">Праверка ліцэнзіі</string>
-    <string name="licence_removal_success">Ліцэнзійны ключ быў паспяхова вызвалены з гэтай прылады.</string>
-    <string name="professional_key">Professional ключ</string>
-    <string name="extend_until">Падоўжыць да %1$s для %2$s</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Перайсці на гадавую падпіску</string>
-    <string name="donate_button_invoice">Рахунак-фактура</string>
     <string name="feature_deprecated">Састарэла</string>
     <string name="pref_protection_device_lock_screen_title">Экран блакіроўкі прылады</string>
     <string name="warning_device_lock_screen_not_set_up_1">Экран бяспечнай блакіроўкі прылады не настроены.</string>
@@ -530,22 +481,16 @@
     <string name="passphrase_for_synchronization">Увядзіце пароль, калі вы хочаце, каб сінхранізацыя дадзеных на гэтым серверы была зашыфравана.</string>
     <string name="sync_backend_is_encrypted">Аддалены сервер зашыфраваны. Вам трэба ўказаць пароль.</string>
     <string name="input_label_passphrase">Парольная фраза</string>
-    <string name="warning_synced_account_cannot_be_closed">Акаўнт, звязаны з бэкэндам сінхранізацыі, нельга закрыць</string>
     <string name="warning_account_for_transaction_is_closed">Па меншай меры, адна з выбраных транзакцый, не можа быць адрэдагавана:</string>
     <string name="discover_feature_expense_income_switch" tools:ignore="UnusedResources">Выкарыстоўвайце гэтую кнопку пераключэння для запісу даходу.</string>
     <string name="synchronization_select_folder_dialog_title">Выберыце існуючую тэчку або стварыце новую</string>
     <string name="menu_remap">Пераафармленні</string>
     <string name="remap_account">Усе выбраныя транзакцыі будуць звязаныя з рахункам %s.</string>
     <string name="menu_create_template_for_split">Новы шаблон падзелу</string>
-    <string name="progress_removing_licence">Выдаленне ліцэнзіі</string>
-    <string name="licence_validation_error_device_limit_exceeded">Перавышаны ліміт прылад. Калі ласка, адключыце ліцэнзію на адной з прылад.</string>
-    <string name="button_validate">Пацвердзіць</string>
     <string name="button_label_no_encryption">Без шыфравання</string>
     <string name="sync_backend_wrong_passphrase">Здаецца, што аддалены сервер зашыфраваны іншай парольнай фразай.</string>
     <string name="split_transaction_one_success">Транзакцыя паспяхова пераўтворана ў падзел.</string>
     <string name="split_transaction_group_success" tools:ignore="PluralsCandidate">Транзакцыі %1$d былі паспяхова згрупаваны ў адну падзеленую транзакцыю.</string>
-    <string name="licence_expires_today">Тэрмін дзеяння вашага Professional ключа мінае сёння.</string>
-    <string name="licence_expired_yesterday">Тэрмін дзеяння вашага Professional ключа скончыўся ўчора.</string>
     <string name="saving_goal">Захаванне мэты</string>
     <string name="budget_exceeded_error_1_2">Увесь ваш бюджэт быў размеркаваны на іншыя катэгорыі.</string>
     <string name="budget_exceeded_error_2">Павялічце запланаваную суму або выдаліце грошы з іншых катэгорый.</string>
@@ -569,9 +514,7 @@
     <string name="tags_create_or_select">Стварыць ці абраць тэгі</string>
     <string name="budget_date_end_after_start">Дата заканчэння бюджэту павінна быць пасля даты яго пачатку.</string>
     <string name="menu_create_budget">Новы бюджэт</string>
-    <string name="licence_key">Ліцэнзійны ключ</string>
     <string name="menu_history_totals">Паказаць вынікі</string>
-    <string name="licence_removal_information" tools:ignore="PluralsCandidate">Калі вам больш не патрэбныя прэміум-функцыяналы на гэтай прыладзе, вы можаце выдаліць ліцэнзійны ключ. Гэта вызваліць ключ для актывацыі на яшчэ адной прыладзе. Ключ можна актываваць на максімум %d прыладах.</string>
     <plurals name="delete_success">
         <item quantity="one">Аб\'ект быў паспяхова выдалены.</item>
         <item quantity="few">%d аб\'екта былі паспяхова выдалены.</item>
@@ -581,7 +524,6 @@
     <string name="content_description_clear_method">Ачысціць метад</string>
     <string name="budget_filter_all_states">Усе статусы</string>
     <string name="budget_exceeded_error_1_1">Уся сума вашага бюджэту, акрамя %s, была размеркавана на іншыя катэгорыі.</string>
-    <string name="licence_expires_n_days" tools:ignore="PluralsCandidate">Тэрмін дзеяння вашага прафесійнага ключа скончыцца праз %d дзён.</string>
     <string name="pref_value_date_summary">Дазволіць усталёўваць дату валютавання ў дадатак да даты браніравання. Час транзакцыі будзе схаваны. Гэтая налада не распаўсюджваецца на грашовыя рахункі.</string>
     <string name="booking_date">Дата браніравання</string>
     <string name="pref_sync_wifi_only_summary">Сінхранізаваць толькі пры падключэнні да Wi-Fi</string>
@@ -610,17 +552,13 @@
     <string name="clear_all_filters">Ачысціце ўсе фільтры</string>
     <string name="pref_scroll_to_current_date_title">Пракруціць спіс транзакцый да бягучай даты</string>
     <string name="pref_scroll_to_current_date_app_launch">толькі пры запуску прыкладання</string>
-    <string name="licence_validation_error_expired">Ліцэнзія скончылася</string>
     <string name="joining_or">або</string>
     <string name="sort_order">Парадак сартавання</string>
-    <string name="licence_has_expired_n_days" tools:ignore="PluralsCandidate">Тэрмін дзеяння вашага Professional ключа скончыўся %d дзён таму.</string>
-    <string name="gdpr_consent_button_no">Аплаціце версію без рэкламы</string>
     <string name="pref_translation_title">Пераклад</string>
     <string name="credit_limit">Крэдытны ліміт</string>
     <string name="budget_table_header_allocated">Выдзелена</string>
     <string name="budget_under_allocated_error">%s ужо размеркаваны па катэгорыях. Калі вы не здымаеце з іх грошы, вы павінны закласці ў бюджэт хаця б гэту суму.</string>
     <string name="clone_and_remap_result">Выбраныя аперацыі былі кланіраваны і пераназначаны.</string>
-    <string name="n_months" tools:ignore="PluralsCandidate">%d месяцаў</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Атрыманне дадзеных з аддаленага сервера. Гэта можа заняць некаторы час.</string>
     <string name="pref_warning_only_one_protection">Перш чым выкарыстоўваць абарону з дапамогай %1$s, неабходна адключыць абарону з дапамогай %2$s.</string>
     <string name="menu_history">Гісторыя</string>
@@ -674,7 +612,6 @@
     <string name="pref_csv_export_split_categories_summary">Выкарыстоўвайце асобныя слупкі для кожнага ўзроўню іерархіі катэгорый</string>
     <string name="budget_only_current_period">Усталяваць толькі для %s</string>
     <string name="rollover_edit_invalid">Сума пераводаў, прызначаных катэгорыі, і пераводаў, прызначаных падкатэгорыям, не можа перавышаць рэшту.</string>
-    <string name="github_sponsors"><![CDATA[Licence keys are also provided to <a href="%s">Спонсары Github</a>.]]></string>
     <string name="debt_lend_additional">Я падаю ў доўг %s.</string>
     <string name="debt_paid_off_self">Я цалкам разлічыўся з абавязкам.</string>
     <string name="maximum_size">Максімальны памер</string>
@@ -725,7 +662,6 @@
     <string name="pref_planner_manual_time_noon">12 вечара (поўдзень)</string>
     <string name="warning_unencrypted_backup">Нягледзячы на тое, што вашы даныя абаронены ад несанкцыянаванага доступу на гэтай прыладзе, рэзервовыя копіі ствараюцца без шыфравання, калі вы не наладзіце %s.</string>
     <string name="warning_balance_account_delete">Калі вы працягнеце, усе ўзгодненыя аперацыі гэтага рахунку будуць выдаленыя з базы дадзеных, і вы не зможаце іх аднавіць.</string>
-    <string name="request_for_invoice">Запыт на рахунак-фактуру</string>
     <string name="pref_debug_logging_share_summary">Падзяліцца файламі журнала</string>
     <string name="dialog_confirm_rollover_delete">Усе сумы пераводу за гэты перыяд будуць выдалены.</string>
     <string name="tesseract_download_confirmation">Вы хочаце спампаваць дадзеныя распазнавання тэксту для %s?</string>
@@ -759,7 +695,6 @@
     <string name="notifications_permission_required_auto_backup">Даючы дазвол на адпраўку апавяшчэнняў, вы будзеце атрымліваць інфармацыю аб аўтаматычным рэзервовым капіраванні.</string>
     <string name="add_shortcut">Дадаць ярлык</string>
     <string name="scan_result_multiple_candidates_dialog_title">Знойдзена некалькі кандыдатаў. Калі ласка, выберыце:</string>
-    <string name="select_package">Калі ласка, абярыце пакет ліцэнзій.</string>
     <string name="pref_ocr_total_indicators_title">Паказчыкі агульнай сумы</string>
     <string name="pref_ocr_total_indicators_summary">Спіс радкоў, якія вызначаюць агульную суму ў чэку. Кожную значэнне ўводзьце ў новым радку. Пакіньце поле пустым, каб аднавіць значэнне па змаўчанні.</string>
     <string name="new_balance">Новы баланс</string>
@@ -804,14 +739,12 @@
     <string name="default_transfer_category">Катэгорыя перадачы па змаўчанні</string>
     <string name="pref_sync_now_all_summary">%s сінхранізуе ўсе акаўнты для аднаго і таго ж бэкенда</string>
     <string name="warning_unlink_transfer">Выбраны перавод будзе адвязаны: ён будзе заменены звычайнымі транзакцыямі на абодвух рахунках.</string>
-    <string name="roadmap_intro">Галасаванне па дарожнай карце на %d год адкрыта! Галасуйце за функцыі і паляпшэнні, якія найбольш важныя для вас.</string>
     <string name="not_enough_data">Недастаткова дадзеных</string>
     <string name="archive">Архіў</string>
     <string name="warning_archive_inconsistent_state">Транзакцыі ў выбраным дыяпазоне дат маюць супярэчлівыя статусы (%s).</string>
     <string name="initial_value">Пачатковае значэнне</string>
     <string name="current_value">Бягучае значэнне</string>
     <string name="total_value">Агульны кошт</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Аўтаматычная загрузка штодзённага абменнага курса</string>
     <string name="price_history">Гісторыя цэн</string>
     <string name="dynamic_exchange_rate">Дынамічны абменны курс</string>
     <string name="progress_recalculating">Пераразлік</string>

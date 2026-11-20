@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="contrib_feature_pro_support_label" tools:ignore="UnusedResources"><b>E-poststøtte</b> med garantert svar innen 2 arbeidsdager</string>
-    <string name="contrib_feature_print_label" tools:ignore="UnusedResources">Eksporter overføringsliste til PDF</string>
-    <string name="contrib_feature_plans_unlimited_label" tools:ignore="UnusedResources">Ubegrenset antall planer</string>
-    <string name="contrib_feature_distribution_label" tools:ignore="UnusedResources">Kakediagram (distribusjon per kategori)</string>
     <string name="current_balance">Nåværende saldo</string>
     <string name="menu_edit_budget">Rediger budsjett</string>
     <string name="warning_delete_budget">Budsjettet «%1$s» vil bli slettet.</string>
@@ -29,22 +25,12 @@
     <string name="pref_sync_wifi_only_summary">Kun synkroniser på Wi-Fi</string>
     <string name="navigation_drawer_accounts_title">Håndter kontoer</string>
     <string name="sort_order">Sorteringsrekkefølge</string>
-    <string name="gdpr_consent_button_no">Betal for den reklamefrie versjonen</string>
     <string name="menu_equivalent_amount">Motsvarende beløp</string>
     <string name="menu_original_amount">Opprinnelig beløp</string>
     <string name="menu_history">Historikk</string>
     <string name="menu_history_show_balance">Vis saldo</string>
-    <string name="valid_until">Til %s</string>
-    <string name="n_months">%d måneder</string>
-    <string name="professional_key">Profesjonell nøkkel</string>
-    <string name="progress_removing_licence">Fjerner lisens …</string>
-    <string name="licence_key">Lisensnøkkel</string>
-    <string name="button_validate">Bekreft</string>
-    <string name="licence_validation_error_expired">Utløpt lisens</string>
-    <string name="progress_validating_licence">Bekrefter lisens …</string>
     <string name="pref_webdav_timeout_title">WebDAV-tidsavbrudd (i sekunder)</string>
     <string name="synchronization_end_success_none">Ingen endringer å synkronisere.</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">Sky-synkronisering</string>
     <string name="template">Mal</string>
     <string name="progress_dialog_checking_sync_backend">Bekrefter bakende</string>
     <string name="menu_sync_download">Last ned og synkroniser</string>
@@ -111,7 +97,6 @@
     <string name="transfer_from_account">Fra</string>
     <string name="title">Tittel</string>
     <string name="time">Tid</string>
-    <string name="thank_you">Takk for din støtte.</string>
     <string name="sum_transfer">Overføringer</string>
     <string name="sum_income">Inntekt</string>
     <string name="sum_expenses">Utgifter</string>
@@ -123,7 +108,6 @@
     <string name="select">Velg</string>
     <string name="save_transaction_and_new_success">Lagret</string>
     <string name="reference_number">Referansenummer</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Fant flere kontoer i %s-filen.</string>
     <string name="progress_dialog_deleting">Sletter objekter …</string>
     <string name="pref_visit_website_title">Besøk nettsiden</string>
     <string name="pref_visit_website_summary">Endringslogg og O-S-S</string>
@@ -146,7 +130,6 @@
     <string name="pref_manage_accounts_title">Kontoer</string>
     <string name="pref_import_from_grisbi_title">Importer fra Grisbi</string>
     <string name="pref_export_format_title">Dataformat</string>
-    <string name="pref_contrib_purchase_title_upgrade">Oppgrader nøkkel</string>
     <string name="pref_category_title_ui">Brukergrensesnitt</string>
     <string name="pref_category_title_more_information">Mer info</string>
     <string name="pref_category_title_manage">Håndter</string>
@@ -193,10 +176,8 @@
     <string name="menu_create_main_cat">Ny hovedkategori</string>
     <string name="menu_create_instance_edit">Bruk og rediger</string>
     <string name="menu_create_account">Ny konto</string>
-    <string name="menu_contrib">Bidra</string>
     <string name="menu_clone_transaction">Klon</string>
     <string name="menu_back">Tilbake</string>
-    <string name="licence_validation_failure">Kunne ikke bekrefte lisensnøkkel.</string>
     <string name="label">Etikett</string>
     <string name="income">Inntekt</string>
     <string name="import_select_transactions">Overføringer</string>
@@ -216,7 +197,6 @@
     <string name="dialog_title_warning_delete_transaction">Slett overføring\?</string>
     <string name="dialog_title_warning_delete_template">Slett mal\?</string>
     <string name="dialog_title_warning_delete_category">Slett kategori\?</string>
-    <string name="dialog_title_warning_delete_account">Slett konto\?</string>
     <string name="dialog_title_contrib_feature">Premiumsfunksjon</string>
     <string name="dialog_security_question">Spørsmål</string>
     <string name="dialog_security_answer">Svar</string>
@@ -226,7 +206,6 @@
     <string name="dialog_password_change_password">Endre passord</string>
     <string name="dialog_export_not_yet_exported">Kun eksporter overføringer som ikke er eksportert enda</string>
     <string name="dialog_export_delete">Slett eksporterte overføringer</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Din nåværende lisensstatus (%2$s) lar deg opprette %1$d planer.</string>
     <string name="dialog_confirm_discard_changes">Forkast endringer\?</string>
     <string name="description">Beskrivelse</string>
     <string name="number_format_illegal">Ugyldig nummerformat</string>
@@ -234,11 +213,7 @@
     <string name="date_format">Datoformat</string>
     <string name="date">Dato</string>
     <string name="currency">Valuta</string>
-    <string name="contrib_key_requires">Krever %1$s.</string>
-    <string name="licence_status_free">Gratis</string>
     <string name="contrib_feature_csv_import_label" tools:ignore="UnusedResources">CSV-import</string>
-    <string name="contrib_feature_accounts_unlimited_label" tools:ignore="UnusedResources">Ubegrenset antall konti</string>
-    <string name="contrib_feature_ad_free_label" tools:ignore="UnusedResources">Ingen reklamer</string>
     <string name="category">Kategori</string>
     <string name="app_name">Mine utgifter</string>
     <string name="amount">Beløp</string>
@@ -251,7 +226,6 @@
     <string name="dialog_remind_later">Senere</string>
     <string name="dialog_password_new_password_confirmation">Nytt passord (bekreftelse)</string>
     <string name="new_version">Ny versjon</string>
-    <string name="contrib_feature_category_tree_label" tools:ignore="UnusedResources">Kategoritre</string>
     <string name="decimal_separator">Desimaltegn</string>
     <string name="menu_edit_transfer">Rediger overføring</string>
     <string name="add_shortcut">Legg til snarvei</string>

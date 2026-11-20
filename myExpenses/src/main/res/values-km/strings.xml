@@ -27,23 +27,8 @@
     <string name="app_name">ការចំណាយរបស់ខ្ញុំ</string>
     <string name="backup_success">មូលដ្ឋានទិន្នន័យ និងចំណង់ចំណូលចិត្ត​ បានស្តុក ដោយជោគជ័យទៅ sdcard ។ (%1$s)</string>
     <string name="category">ចំណាត់ថ្នាក់</string>
-    <string name="contrib_feature_ad_free_label">គ្មានពាណិជ្ជកម្ម</string>
-    <string name="contrib_feature_accounts_unlimited_label">ចំនួន​គណនី​គ្មាន​ដែន​កំណត់</string>
     <string name="contrib_feature_attach_picture_label">ភ្ជាប់រូបភាពទៅប្រតិបត្តិការ</string>
-    <string name="contrib_feature_distribution_label">គំនូសតាងផ្លិត (ការបែងចែកតាមចំណាត់ថ្នាក់)</string>
-    <string name="contrib_feature_plans_unlimited_label">ចំនួន​ផែនការគ្មានដែន​កំណត់​</string>
-    <string name="contrib_feature_print_label">នាំចេញបញ្ជីប្រតិបត្តិការទៅជា PDF</string>
     <string name="contrib_feature_csv_import_label">ការនាំចូលស៊ីអេសវី</string>
-    <string name="contrib_feature_split_template_label">ចំនួនពុម្ពបំបែកគ្មានដែនកំណត់</string>
-    <string name="contrib_feature_pro_support_label"><b>ការគាំទ្រតាមអ៊ីម៉ែល</b> ជាមួយនឹងការឆ្លើយតបដែលបានធានាក្នុងរយៈពេល 2 ថ្ងៃធ្វើការ</string>
-    <string name="contrib_feature_roadmap_voting_label">សិទ្ធិបោះឆ្នោតលើ <b>ផែនទីបង្ហាញផ្លូវនៃការអភិវឌ្ឍន៍</b></string>
-    <string name="contrib_feature_history_label">គំនូសតាងប្រវត្តិ</string>
-    <string name="contrib_feature_category_tree_label">ឋានានុក្រមចំណាត់ថ្នាក់ជ្រៅតាមចិត្ត</string>
-    <string name="contrib_feature_synchronization_label">ធ្វើសមកាលកម្មពពក</string>
-    <string name="licence_status_free">ឥតគិតថ្លៃ</string>
-    <string name="contrib_key">កូនសោកុងតឺន័រ</string>
-    <string name="extended_key">កូនសោពង្រីក</string>
-    <string name="contrib_key_requires">ត្រូវការកម្មវិធី %1$s.</string>
     <string name="currency">រូបិយប័ណ្ណ</string>
     <string name="current_balance">សមតុល្យ​បច្ចុប្បន្ន</string>
     <string name="date">កាលបរិច្ឆេទ</string>
@@ -60,13 +45,6 @@
     <string name="dialog_contrib_reminder_remove_limitation">លុបការកម្រិតនេះ ហើយចូលប្រើមុខងារបន្ថែមទៀតដោយការអាប់ហ្គ្រេដ <i>{app_name}</i>។</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> ត្រូវបានផ្តល់ជូនជាកូដចំហ។</string>
     <string name="dialog_contrib_text_2">សូមរួមចំណែកដោយការអាប់ហ្គ្រេដ <i>{app_name}</i> និងទទួលបានការចូលប្រើប្រាស់ដោយគ្មានការកម្រិតចំពោះមុខងារខាងក្រោម៖</string>
-    <string name="dialog_contrib_trial_info" tools:ignore="PluralsCandidate">ស្ថានភាពអាជ្ញាប័ណ្ណបច្ចុប្បន្នរបស់អ្នក (%1$s) អនុញ្ញាតឱ្យអ្នកសាកល្បង %2$s រយៈពេល %3$d ថ្ងៃ (រហូតដល់ %4$s)។</string>
-    <string name="dialog_contrib_trial_info_play">ការសាកល្បងឥតគិតថ្លៃនេះនឹងមិនបំប្លែងទៅជាប្រភេទនៃការជាវណាមួយឡើយ។</string>
-    <string name="dialog_contrib_subscription_info_play">ការជាវនេះមានប្រសិទ្ធភាពភ្លាមៗ គិតថ្លៃប្រចាំខែ ឬប្រចាំឆ្នាំ ហើយអាចបោះបង់បានគ្រប់ពេល។</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">ស្ថានភាពអាជ្ញាប័ណ្ណបច្ចុប្បន្នរបស់អ្នក (%2$s) អនុញ្ញាតឱ្យអ្នកបង្កើតគណនី %1$d។</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">ស្ថានភាពអាជ្ញាប័ណ្ណបច្ចុប្បន្នរបស់អ្នក (%2$s) អនុញ្ញាតឱ្យអ្នកបង្កើតផែនការ %1$d។</string>
-    <string name="dialog_contrib_usage_limit_split_templates">ស្ថានភាពអាជ្ញាប័ណ្ណបច្ចុប្បន្នរបស់អ្នក (%1$s) អនុញ្ញាតឱ្យអ្នកបង្កើតពុម្ពបំបែក 1។</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">ជាមួយនឹងស្ថានភាពអាជ្ញាប័ណ្ណបច្ចុប្បន្នរបស់អ្នក (%1$s) ប្រអប់នេះនឹងត្រូវបង្ហាញរាល់ពេលប្រើប្រាស់។</string>
     <string name="dialog_export_delete">លុបចោលប្រតិបតិ្តការដែលបាននាំចេញ</string>
     <string name="dialog_export_not_yet_exported">នាំចេញតែប្រតិបត្តិការណាដែលមិនទាន់បាននាំចេញនៅឡើយ</string>
     <string name="dialog_password_activate_protection">ធ្វើឱ្យសកម្មនូវការពារពាក្យសម្ងាត់</string>
@@ -83,8 +61,6 @@
     <string name="dialog_security_question">សំនួរ</string>
     <string name="dialog_title_balance_account">សមតុល្យ %1$s</string>
     <string name="dialog_title_contrib_feature">លក្ខណៈពិសេសល្អជាងគេ</string>
-    <string name="dialog_title_warning_delete_account">លុបគណនី?</string>
-    <string name="dialog_title_warning_delete_closed_account">លុបគណនីដែលបានបិទ?</string>
     <string name="dialog_title_warning_delete_category">លុបចំណាត់ថ្នាក់?</string>
     <string name="dialog_title_warning_delete_template">លុប​ទិន្នន័យ​គំរូ?</string>
     <string name="dialog_title_warning_delete_transaction">លុប​ប្រតិបត្តិ​ការ?</string>
@@ -106,15 +82,11 @@
     <string name="import_select_transactions">ប្រតិបត្តិការ</string>
     <string name="income">ចំណូល</string>
     <string name="label">ស្លាក</string>
-    <string name="licence_validation_failure">មិនអាចបញ្ជាក់សុពលភាពអាជ្ញាប័ណ្ណ</string>
-    <string name="licence_validation_success">កូនសោអាជ្ញាប័ណ្ណត្រូវបានបញ្ជាក់ភាពត្រឹមត្រូវដោយជោគជ័យ៖</string>
-    <string name="licence_validation_premium">មុខងារពិសេសត្រូវបានដោះសោ។</string>
     <string name="menu_aggregates">សរុប</string>
     <string name="menu_back">ត្រឡប់​ក្រោយ</string>
     <string name="menu_backup">ការ​បម្រុង​ទុក</string>
     <string name="menu_balance">គណនីសមតុល្យ</string>
     <string name="menu_clone_transaction">ក្លូន</string>
-    <string name="menu_contrib">រួមចំណែក</string>
     <string name="menu_create_account">គណនីថ្មី</string>
     <string name="menu_create_instance_edit">ដាក់​យក និង​កែ</string>
     <string name="menu_create_instance_save">ដាក់​យក​ និង​រក្សាទុក</string>
@@ -206,8 +178,6 @@
     <string name="pref_category_title_manage">គ្រប់គ្រង</string>
     <string name="pref_category_title_more_information">ព័ត៌មានបន្ថែម</string>
     <string name="pref_category_title_ui">ចំណុចប្រទាក់អ្នកប្រើប្រាស់</string>
-    <string name="pref_contrib_purchase_title_upgrade">អាប់ហ្គ្រេដកូនសោ</string>
-    <string name="pref_enter_licence_title">បញ្ចូលកូនសោ</string>
     <string name="pref_export_format_title">ទ្រង់ទ្រាយទិន្នន័យ</string>
     <string name="pref_import_from_grisbi_title">នាំចូលពី Grisbi</string>
     <string name="pref_import_summary">នាំចូលប្រតិបត្តិការ ចំណាត់ថ្នាក់ និងភាគីពីឯកសារ %s</string>
@@ -247,7 +217,6 @@
     <string name="pref_visit_website_summary">ការផ្លាស់ប្ដូរ និងសំណួរ​គេសួរ​ញឹក​ញាប់</string>
     <string name="pref_visit_website_title">សូមចូលទស្សនាគេហទំព័រ</string>
     <string name="progress_dialog_deleting">កំពុងលុប​អ្វីផ្សេងៗ</string>
-    <string name="qif_parse_failure_found_multiple_accounts">រកឃើញគណនីច្រើននៅក្នុងឯកសារ %s។</string>
     <string name="reference_number">លេខ​យោង</string>
     <string name="restore_db_failure">ការ​ restore មូលដ្ឋានទិន្នន័យមិនបានសំរេច</string>
     <string name="restore_db_success">មូលដ្ឋានទិន្នន័យត្រូវបានស្តារឡើងវិញពីការបម្រុងទុក។</string>
@@ -277,7 +246,6 @@
     <string name="sum_income">ចំណូល</string>
     <string name="sum_transfer">ការបញ្ជូនចេញ</string>
     <string name="tell_a_friend_message">{app_name}, កម្មវិធី​គ្រប់គ្រង​ហិរញ្ញវត្ថុផ្ទាល់ខ្លួន​ សម្រាប់​ប្រព័ន្ធ​​ប្រតិបត្តិការ {platform}, {website}</string>
-    <string name="thank_you">សូមអរគុណសម្រាប់ការគាំទ្ររបស់អ្នក!</string>
     <string name="time">ពេលវេលា</string>
     <string name="title">ចំណងជើង</string>
     <string name="total_cleared">គិតបញ្ជីចេញសរុប</string>
@@ -291,7 +259,6 @@
     <string name="unsplit_amount_greater_than_zero">នៅ​មាន​ចំនួន​​ទឹក​ប្រាក់​​ខ្លះ​​ស្ថិត​នៅ​ភាព​​មិនបំបែក</string>
     <string name="warning_backup">មូលដ្ឋានទិន្នន័យនិងចំណង់ចំណូលចិត្តនឹងត្រូវបានរក្សាទុកទៅ sdកាត ។ (%1$s)</string>
     <string name="continue_confirmation">អ្នកចង់បន្តឬ?</string>
-    <string name="warning_delete_account">គណនី \"%1$s\" នឹង​ត្រូវ​លុប​ចេញ​ជាមួយនឹង​ប្រតិបត្តិការ​ទាំងអស់ផងដែរ។</string>
     <plurals name="warning_delete_main_category">
         <item quantity="other">%1$d ចំណាត់ថ្នាក់ដែលបានជ្រើសរើសមានចំណាត់ថ្នាក់រង ដែលនឹងត្រូវលុបចោលផងដែរ។</item>
     </plurals>
@@ -349,7 +316,6 @@
     <string name="comparison_operator_between">រវាង</string>
     <string name="comparison_operator_date_before">មុន</string>
     <string name="comparison_operator_date_after">បន្ទាប់ពី</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">ការទិញបានបរាជ័យ ឬត្រូវបានបោះបង់។</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">គណនី %1$d ដែលមានរូបិយប័ណ្ណ %2$s ត្រូវបានធ្វើបច្ចុប្បន្នភាព។</string>
     <string name="import_source_file">ឯកសារ</string>
     <string name="pref_manage_stale_images_title">រូបភាពចាស់ៗ</string>
@@ -396,7 +362,6 @@
     <string name="content_description_calculator">ម៉ាស៊ីនគិតលេខ</string>
     <string name="warning_cannot_move_split_transaction">ប្រតិបត្តិការបំបែកនេះមិនអាចផ្លាស់ទីទៅគណនី %1$s បានទេ ព្រោះមានផ្នែកផ្ទេរប្រាក់ដែលយោងទៅគណនីនេះ។</string>
     <string name="content_description_calculator_delete_button">លុបខ្ទង់ចុងក្រោយ</string>
-    <string name="paypal_callback_info">ប្រតិបត្តិការរបស់អ្នកត្រូវបានបញ្ចប់ ហើយបង្កាន់ដៃសម្រាប់ការទិញរបស់អ្នកត្រូវបានផ្ញើតាមអ៊ីម៉ែលទៅអ្នក។ អ្នកអាចចូលទៅក្នុងគណនីរបស់អ្នកនៅ www.paypal.com ដើម្បីមើលព័ត៌មានលម្អិតនៃប្រតិបត្តិការនេះ។</string>
     <string name="search_transfer">ស្វែងរកការផ្ទេរ</string>
     <string name="search_account">ស្វែងរកគណនី</string>
     <string name="search_asset">ស្វែងរកទ្រព្យសកម្ម</string>
@@ -421,16 +386,12 @@
     <string name="dialog_confirm_sync_remove_backend">ផ្នែកខាងក្រោយពីចម្ងាយ %s នឹងត្រូវលុបចេញ។ វានឹងមិនប៉ះពាល់ដល់ទិន្នន័យដែលបានរក្សាទុកក្នុងស្រុក ឬពីចម្ងាយទេ ប៉ុន្តែស្ថានភាពធ្វើសមកាលកម្មនឹងត្រូវបាត់បង់។</string>
     <string name="dialog_confirm_sync_link_local">ទិន្នន័យពីចម្ងាយសម្រាប់គណនីនេះនឹងត្រូវលុប។ សូមប្រាកដថាកម្មវិធីមិនមានឧបករណ៍ផ្សេងទៀតភ្ជាប់ទៅវាទេ។</string>
     <string name="dialog_confirm_sync_link_remote">ទិន្នន័យក្នុងស្រុកសម្រាប់គណនីនេះនឹងត្រូវលុប។</string>
-    <string name="warning_trial_limit_reached">រយៈពេលសាកល្បងសម្រាប់មុខងារ %s បានបញ្ចប់ហើយ។</string>
     <string name="warning_synchronization_folder_usage">ថតនេះត្រូវបានប្រើប្រាស់សម្រាប់ការធ្វើសមកាលកម្មទិន្នន័យរវាងការដំឡើង {app_name} លើឧបករណ៍ផ្សេងៗគ្នា។ សូមកុំកែប្រែមាតិការបស់វាដោយផ្ទាល់ដៃ។</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">ថតដែលអ្នកបានជ្រើសរើសត្រូវគ្នានឹងគណនីមួយនៃផ្នែកខាងក្រោយដែលមានស្រាប់។ អ្នកត្រូវជ្រើសរើសថតមេរបស់វា ដើម្បីប្រើប្រាស់ផ្នែកខាងក្រោយនេះឡើងវិញ។</string>
     <string name="link_account_failure_2">គណនីដែលមាន uuid ដូចគ្នានេះមានរួចហើយនៅលើផ្នែកខាងក្រោយពីចម្ងាយ។</string>
     <string name="link_account_failure_3">បញ្ហាជម្លោះអាចត្រូវបានដោះស្រាយដោយផ្ទាល់ដៃពីម៉ឺនុយបរិបទរបស់ធាតុ។</string>
     <string name="progress_dialog_checking_sync_backend">កំពុងផ្ទៀងផ្ទាត់ផ្នែកខាងក្រោយ</string>
     <string name="template">ទិន្ន​ន័យ​គំរូ</string>
-    <string name="all_contrib_key_features">មុខងារទាំងអស់នៃ Contrib Key</string>
-    <string name="all_extended_key_features">មុខងារទាំងអស់នៃ Extended Key</string>
-    <string name="buy">ទិញ</string>
     <string name="pref_backup_cloud_summary">បន្ថែមពីលើការរក្សាទុកក្នុងស្រុកលើឧបករណ៍ ឯកសារបម្រុងទុកអាចត្រូវបានចម្លងទៅផ្នែកខាងក្រោយពីចម្ងាយ។</string>
     <string name="auto_backup_cloud_success">ឯកសារបម្រុងទុក %1$s ត្រូវបានរក្សាទុកដោយជោគជ័យនៅលើផ្នែកខាងក្រោយ %2$s។</string>
     <string name="number_of_fraction_digits">ចំនួនខ្ទង់ទសភាគ</string>
@@ -458,25 +419,9 @@
     <string name="pref_sync_notification_summary">ជូនដំណឹងអំពីដំណើរកើនឡើងនៃការធ្វើសមកាលកម្ម</string>
     <string name="pref_debug_logging_summary">សរសេរព័ត៌មានបំបាត់កំហុសទៅក្នុងកំណត់ហេតុប្រព័ន្ធ</string>
     <string name="menu_create_template_for_split">ពុម្ពបំបែកថ្មី</string>
-    <string name="progress_validating_licence">កំពុងផ្ទៀងផ្ទាត់អាជ្ញាប័ណ្ណ</string>
-    <string name="licence_validation_error_expired">អាជ្ញាប័ណ្ណបានផុតកំណត់</string>
-    <string name="licence_validation_error_device_limit_exceeded">លើសដែនកំណត់ឧបករណ៍។ សូមលុបអាជ្ញាប័ណ្ណចេញពីឧបករណ៍ផ្សេងទៀត។</string>
-    <string name="button_validate">ផ្ទៀងផ្ទាត់</string>
-    <string name="licence_key">កូនសោអាជ្ញាប័ណ្ណ</string>
-    <string name="licence_removal_information" tools:ignore="PluralsCandidate">ប្រសិនបើអ្នកលែងត្រូវការមុខងារពិសេសលើឧបករណ៍នេះទៀតហើយ អ្នកអាចលុបកូនសោអាជ្ញាប័ណ្ណចេញ។ វានឹងធ្វើឱ្យកូនសោទំនេរសម្រាប់ការធ្វើសកម្មភាពលើឧបករណ៍ផ្សេងទៀត។ កូនសោអាចត្រូវធ្វើសកម្មភាពលើឧបករណ៍រហូតដល់ %d។</string>
-    <string name="progress_removing_licence">កំពុងលុបអាជ្ញាប័ណ្ណ</string>
-    <string name="licence_removal_success">កូនសោអាជ្ញាប័ណ្ណត្រូវបានលុបចេញពីឧបករណ៍នេះដោយជោគជ័យ។</string>
-    <string name="professional_key">គន្លឹះវិជ្ជាជីវៈ</string>
-    <string name="n_months" tools:ignore="PluralsCandidate">%d ខែ</string>
-    <string name="eu_vat_info">សម្រាប់អ្នករស់នៅក្នុងសហភាពអឺរ៉ុប តម្លៃដែលបានបង្ហាញមិនរាប់បញ្ចូលពន្ធ VAT ទេ។</string>
-    <string name="valid_until">រហូតដល់ %s</string>
-    <string name="extend_until">ពន្យាររហូតដល់ %1$s សម្រាប់ %2$s</string>
-    <string name="extended_upgrade_goodie_github" tools:ignore="PluralsCandidate">រយៈពេល %d ខែបន្ថែមត្រូវបានផ្តល់ជូនម្តងដល់អ្នកប្រើប្រាស់ដែលមានអាជ្ញាប័ណ្ណ Extended រួចហើយ</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">ប្តូរទៅជាការជាវប្រចាំឆ្នាំ</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">ប្តូរទៅជាការជាវប្រចាំខែ</string>
-    <string name="extend_validity">ពន្យារសុពលភាព</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">កំពុងទាញយកទិន្នន័យពីផ្នែកខាងក្រោយពីចម្ងាយ។ វាអាចចំណាយពេលខ្លះ។</string>
-    <string name="donate_button_invoice">វិក្កយបត្រ</string>
     <string name="sync_auth_exception">ការអនុញ្ញាតបានបរាជ័យ។</string>
     <string name="sync_login_again">សូមចូលម្តងទៀត។</string>
     <plurals name="delete_success">
@@ -507,12 +452,6 @@
     <string name="pref_value_date_summary">អនុញ្ញាតឱ្យកំណត់កាលបរិច្ឆេទតម្លៃបន្ថែមលើកាលបរិច្ឆេទកត់ត្រា។ ពេលវេលាប្រតិបត្តិការនឹងត្រូវលាក់។ ការកំណត់នេះមិនត្រូវបានអនុវត្តចំពោះគណនីសាច់ប្រាក់ទេ។</string>
     <string name="booking_date">កាលបរិច្ឆេទកត់ត្រា</string>
     <string name="value_date">កាលបរិច្ឆេទតម្លៃ</string>
-    <string name="licence_expires_n_days" tools:ignore="PluralsCandidate">កូនសោវិជ្ជាជីវៈរបស់អ្នកនឹងផុតកំណត់ក្នុងរយៈពេល %d ថ្ងៃ។</string>
-    <string name="licence_expires_tomorrow">កូនសោវិជ្ជាជីវៈរបស់អ្នកនឹងផុតកំណត់នៅថ្ងៃស្អែក។</string>
-    <string name="licence_expires_today">កូនសោវិជ្ជាជីវៈរបស់អ្នកផុតកំណត់នៅថ្ងៃនេះ។</string>
-    <string name="licence_expired_yesterday">កូនសោវិជ្ជាជីវៈរបស់អ្នកបានផុតកំណត់កាលពីម្សិលមិញ។</string>
-    <string name="licence_has_expired_n_days" tools:ignore="PluralsCandidate">កូនសោវិជ្ជាជីវៈរបស់អ្នកបានផុតកំណត់កាលពី %d ថ្ងៃមុន។</string>
-    <string name="gdpr_consent_button_no">បង់ប្រាក់សម្រាប់កំណែគ្មានពាណិជ្ជកម្ម</string>
     <string name="sort_order">លំដាប់តម្រៀប</string>
     <string name="navigation_drawer_accounts_title">គ្រប់គ្រងគណនី</string>
     <string name="pref_sync_wifi_only_summary">ធ្វើសមកាលកម្មលុះត្រាតែប្រើ Wi-Fi</string>
@@ -564,11 +503,9 @@
     <string name="joining_or">ឬ</string>
     <string name="menu_close">បិទ</string>
     <string name="menu_reopen">បើកឡើងវិញ</string>
-    <string name="warning_synced_account_cannot_be_closed">គណនីដែលបានភ្ជាប់ទៅផ្នែកខាងក្រោយធ្វើសមកាលកម្មមិនអាចបិទបានទេ</string>
     <string name="translated_by">បកប្រែដោយ</string>
     <string name="content_description_dates_are_linked">កាលបរិច្ឆេទកត់ត្រា និងកាលបរិច្ឆេទតម្លៃត្រូវបានធ្វើបច្ចុប្បន្នភាពជាមួយគ្នា</string>
     <string name="content_description_dates_are_not_linked">កាលបរិច្ឆេទកត់ត្រា និងកាលបរិច្ឆេទតម្លៃមិនត្រូវបានធ្វើបច្ចុប្បន្នភាពជាមួយគ្នាទេ</string>
-    <string name="roadmap_vote">ការបោះឆ្នោតលើផែនទីបង្ហាញផ្លូវ</string>
     <string name="warning_account_for_transaction_is_closed">យ៉ាងហោចណាស់ប្រតិបត្តិការមួយក្នុងចំណោមប្រតិបត្តិការដែលបានជ្រើសរើសមិនអាចកែសម្រួលបានទេ៖</string>
     <string name="object_sealed">វត្ថុយោងទៅកាន់គណនីដែលបានបិទ។</string>
     <string name="content_description_download_exchange_rate">ទាញយកអត្រាប្តូរប្រាក់</string>
@@ -639,7 +576,6 @@
     <string name="scan_result_no_payee">រកមិនឃើញអ្នកទទួលប្រាក់ទេ</string>
     <string name="pref_feature_uninstall_title">ស្នើសុំការលុបមុខងារ និងភាសា</string>
     <string name="pref_feature_uninstall_summary">Play Store ព្យាយាមលុបម៉ូឌុលទាំងនោះនៅផ្ទៃខាងក្រោយ។</string>
-    <string name="select_package">សូមជ្រើសរើសកញ្ចប់អាជ្ញាប័ណ្ណ។</string>
     <string name="warning_balance_account_delete">ប្រសិនបើអ្នកបន្ត ប្រតិបត្តិការស្រុះស្រួលទាំងអស់នៃគណនីនេះនឹងត្រូវលុបចេញពីមូលដ្ឋានទិន្នន័យ ហើយអ្នកនឹងមិនអាចស្ដារពួកវាឡើងវិញបានទេ។</string>
     <string name="confirmation_load_template_discard_data">ទិន្នន័យសំណុំបែបបទដែលមានស្រាប់នឹងត្រូវបោះបង់។</string>
     <string name="template_default_action_without_amount_hint">ពុម្ពដែលគ្មានចំនួនទឹកប្រាក់គួរត្រូវបានរក្សាទុកជាមួយនឹងសកម្មភាពលំនាំដើម \'កែសម្រួល\'</string>
@@ -661,7 +597,6 @@
     <string name="budget_widget_configuration">ជ្រើសរើសថវិកា</string>
     <string name="merge_parties_select">ជ្រើសរើសឈ្មោះភាគីដែលបានបញ្ចូលចូលគ្នា</string>
     <string name="active_tags">ស្លាកសកម្ម</string>
-    <string name="request_for_invoice">ការស្នើសុំវិក្កយបត្រ</string>
     <string name="crash_reports_user_info">{app_name} នឹងផ្ញើរបាយការណ៍អំពីការគាំងកម្មវិធីដោយស្វ័យប្រវត្តិទៅកាន់អ្នកអភិវឌ្ឍន៍របស់ខ្លួន ដែលអនុញ្ញាតឱ្យពួកគេដោះស្រាយបញ្ហាកាន់តែរហ័ស។</string>
     <string name="pref_enable_acra">អនុញ្ញាតិ​ផ្ញើ​របាយការណ៍​សាច់​ប្រាក់​ដោយ​ស្វ័យ​ប្រវត្តិ</string>
     <string name="pref_acra_user_email">អ៊ីម៉ែល​អ្នក​ប្រើ​ប្រាស់ ត្រូវ​បាន​ដាក់បញ្ចូល​ក្នុង របាយការណ៍​ជាប់គាំង</string>
@@ -711,7 +646,6 @@
     <string name="menu_reconfigure">កំណត់រចនាសម្ព័ន្ធឡើងវិញ</string>
     <string name="encrypt_database">រ៉កខូដមូលដ្ឋានទិន្នន័យ</string>
     <string name="database_is_encrypted">មូលដ្ឋានទិន្នន័យត្រូវបានរ៉កខូដ។</string>
-    <string name="github_sponsors">កូនសោអាជ្ញាប័ណ្ណត្រូវបានផ្តល់ជូនផងដែរដល់ <a href="%s">អ្នកឧបត្ថម្ភ GitHub</a>។</string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> ត្រូវការការអនុញ្ញាតដើម្បីផ្ញើការជូនដំណឹងមកអ្នក នៅពេលប្រតិបត្តិការនាពេលអនាគតត្រូវបានបង្ហោះ។</string>
     <string name="notifications_permission_required_sync">ដោយការផ្តល់ការអនុញ្ញាតក្នុងការផ្ញើការជូនដំណឹង អ្នកអាចឃ្លាំមើលដំណើរកើនឡើងនៃប្រតិបត្តិការធ្វើសមកាលកម្មបាន។</string>
     <string name="notifications_permission_required_auto_backup">ដោយការផ្តល់ការអនុញ្ញាតក្នុងការផ្ញើការជូនដំណឹង អ្នកនឹងទទួលបានព័ត៌មានអំពីការបម្រុងទុកស្វ័យប្រវត្តិ។</string>
@@ -758,7 +692,6 @@
     <string name="warning_transform_to_transfer">ប្រតិបត្តិការដែលបានជ្រើសរើសនឹងត្រូវជំនួសដោយការផ្ទេរពី %1$s ទៅ %2$s។</string>
     <string name="remap_date">នៅលើប្រតិបត្តិការដែលបានជ្រើសរើសទាំងអស់ កាលបរិច្ឆេទនឹងត្រូវកំណត់ទៅ %s។</string>
     <string name="remap_update_value_date">ធ្វើបច្ចុប្បន្នភាពកាលបរិច្ឆេទតម្លៃផងដែរ</string>
-    <string name="roadmap_intro">ការបោះឆ្នោតលើផែនទីបង្ហាញផ្លូវ %d ត្រូវបានបើកហើយ! បោះឆ្នោតសម្រាប់មុខងារ និងការកែលម្អដែលសំខាន់បំផុតសម្រាប់អ្នក។</string>
     <string name="merge_categories_dialog_title">បញ្ចូលចំណាត់ថ្នាក់ចូលគ្នា</string>
     <string name="subcategories_merged_recursively">ប្រសិនបើចំណាត់ថ្នាក់ដែលបានបញ្ចូលចូលគ្នាមានចំណាត់ថ្នាក់រងដែលមានស្លាកដូចគ្នា ពួកវានឹងត្រូវបញ្ចូលចូលគ្នាមុនគេតាមលំដាប់លំដោយ។</string>
     <string name="merge_categories_prompt">ជ្រើសរើសចំណាត់ថ្នាក់ដែលអ្នកចង់រក្សាទុក</string>
@@ -794,7 +727,6 @@
     <string name="initial_value">តម្លៃដើម</string>
     <string name="current_value">តម្លៃបច្ចុប្បន្ន</string>
     <string name="total_value">តម្លៃសរុប</string>
-    <string name="enable_automatic_daily_exchange_rate_download">ការទាញយកអត្រាប្តូរប្រាក់ប្រចាំថ្ងៃដោយស្វ័យប្រវត្តិ</string>
     <string name="price_history">ប្រវត្តិតម្លៃ</string>
     <string name="dynamic_exchange_rate">អត្រាប្តូរប្រាក់ថាមវន្ត</string>
     <string name="progress_recalculating">កំពុងគណនាឡើងវិញ</string>
@@ -879,7 +811,6 @@
     <string name="trade_matching_transaction_found">រកឃើញប្រតិបត្តិការត្រូវគ្នានៅក្នុងគណនីមូលនិធិ។ ជ្រើសរើសដើម្បីភ្ជាប់៖</string>
     <string name="asset_quantity_at_price">%1$s @ %2$s</string>
     <string name="contrib_feature_portfolio_tracking">ការតាមដានផលប័ត្រ</string>
-    <string name="premium_nudge_portfolio_message">អ្នកអាចគ្រប់គ្រងផលប័ត្រមួយដោយឥតគិតថ្លៃ។ អាប់ហ្គ្រេដដើម្បីគ្រប់គ្រងផលប័ត្រច្រើន និងដោះសោមុខងារតាមដានកម្រិតខ្ពស់ (%1$s)។</string>
     <string name="rounding">ការបង្គត់</string>
     <string name="help_floating_action_button">ប៊ូតុងសកម្មភាពអណ្តែត</string>
     <string name="important_upgrade_information_heading">ព័ត៌​មាន​សំខាន់</string>

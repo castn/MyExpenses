@@ -27,17 +27,9 @@
     <string name="app_name">Cheltuielile Mele</string>
     <string name="backup_success">Preferinţele şi baza de date au fost salvate la \"%1$s\".</string>
     <string name="category">Categorie</string>
-    <string name="contrib_feature_ad_free_label" tools:ignore="UnusedResources">Fără reclame</string>
-    <string name="contrib_feature_accounts_unlimited_label" tools:ignore="UnusedResources">Număr nelimitat de conturi</string>
     <string name="contrib_feature_attach_picture_label" tools:ignore="UnusedResources">Ataseaza imagine la tranzactie</string>
-    <string name="contrib_feature_plans_unlimited_label" tools:ignore="UnusedResources">Număr nelimitat de scadenţe</string>
-    <string name="contrib_feature_print_label" tools:ignore="UnusedResources">Export listă tranzacţii în PDF</string>
     <string name="contrib_feature_csv_import_label" tools:ignore="UnusedResources">CSV import</string>
-    <string name="licence_status_free">Gratuit</string>
-    <string name="contrib_key">Cheie Contrib</string>
-    <string name="extended_key">Cheie Extinse</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Necesită %s.</string>
     <string name="currency">Moneda</string>
     <string name="current_balance">Sold curent</string>
     <string name="date">Data</string>
@@ -68,7 +60,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">Sold  %1$s</string>
     <string name="dialog_title_contrib_feature">Funcţionaliate premium</string>
-    <string name="dialog_title_warning_delete_account">Șterge cont?</string>
     <string name="dialog_title_warning_delete_template">Şterg şablon?</string>
     <string name="dialog_title_warning_delete_transaction">Şterg  tranzacţie?</string>
     <string name="expense">Cheltuială</string>
@@ -91,9 +82,6 @@
     <string name="import_select_transactions">Tranzacţii</string>
     <string name="income">Venituri</string>
     <string name="label">Eticheta</string>
-    <string name="licence_validation_failure">Validare imposibilă a Chei licenţei.</string>
-    <string name="licence_validation_success">Cheie Licenţă validată:</string>
-    <string name="licence_validation_premium">Funcţionalităţile Premium au fost deblocate.</string>
     <string name="menu_aggregates">Total</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Înapoi</string>
@@ -102,7 +90,6 @@
     <string name="menu_balance">Sold acont</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Clonează</string>
-    <string name="menu_contrib">Contribuie</string>
     <string name="menu_create_account">Cont nou</string>
     <string name="menu_create_instance_edit">Aplică şi editează</string>
     <string name="menu_create_instance_save">Aplică şi salvează</string>
@@ -202,8 +189,6 @@
     <string name="pref_category_title_manage">Gestionează</string>
     <string name="pref_category_title_more_information">Mai multe informaţii</string>
     <string name="pref_category_title_ui">Interfaţa utilizator</string>
-    <string name="pref_contrib_purchase_title_upgrade">Actualizează cheia</string>
-    <string name="pref_enter_licence_title">Introduceţi cheia</string>
     <string name="pref_export_format_title">Format date</string>
     <string name="pref_import_from_grisbi_title">Import din Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -245,7 +230,6 @@
     <string name="pref_visit_website_summary">Jurnal modificări şi FAQ</string>
     <string name="pref_visit_website_title">Vizitează site web</string>
     <string name="progress_dialog_deleting">Ştergere obiecte</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Multiple conturi găsite în  fişierul %s.</string>
     <string name="reference_number">Număr referință</string>
     <string name="restore_db_failure">Restaurare  baze de date eşuată.</string>
     <string name="restore_db_success">Baza de date a fost restaurată din backup.</string>
@@ -277,7 +261,6 @@
     <string name="sum_transfer">Transferuri</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">Check out {app_name}, Manager Finanţe  Personale pentru {platform}, de la {website}</string>
-    <string name="thank_you">Mulţumim pentru suportul dvs!</string>
     <string name="time">Timp</string>
     <string name="title">Titlu</string>
     <string name="total_cleared">Total procesate</string>
@@ -292,7 +275,6 @@
     <string name="unsplit_amount_greater_than_zero">Există încă unele valori nerepartizate</string>
     <string name="warning_backup">Baza de date si preferinţele vor fi salvate în \"%1$s\".</string>
     <string name="continue_confirmation">Doriţi să continuaţi?</string>
-    <string name="warning_delete_account">Contul \"%1$s\" va fi şters cu toate tranzacţiile sale.</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">O categorie selectată are subcategorii, care vor fi şterse de asemenea.</item>
         <item quantity="few">%1$d  categorii selectate  au subcategorii, care vor fi şterse de asemenea.</item>
@@ -354,7 +336,6 @@
     <string name="comparison_operator_date_before">înainte </string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">după</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Cumpărare eşuată sau anulată.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d  conturi cu moneda %2$s au fost actualizate.</string>
     <string name="import_source_file">Fişier</string>
     <string name="pref_manage_stale_images_summary">Gestionați imaginile rămase din tranzacțiile șterse</string>
@@ -391,8 +372,6 @@
     <string name="synchronization">Sincronizare</string>
     <string name="synchronization_none">Fără sincronizare</string>
     <string name="template">Şablon</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">Sincronizare în cloud</string>
-    <string name="professional_key">Cheie profesională</string>
     <!-- Action of closing an account. A closed account does not allow any modifications on its data. -->
     <string name="menu_close">Închide</string>
     <string name="translated_by">Tradus de</string>
@@ -408,21 +387,13 @@
     <string name="new_version">Versiune nouă</string>
     <string name="pref_news_title">Știri</string>
     <string name="title_scan_receipt_feature">Scanați chitanța</string>
-    <string name="all_contrib_key_features">Toate caracteristicile Contrib Cheie</string>
-    <string name="all_extended_key_features">Toate caracteristicile Cheii Extinse</string>
     <string name="ui_refinement">Perfecționarea interfeței cu utilizatorul</string>
     <string name="menu_budget">Bugetare</string>
     <string name="dialog_title_purge_backups">Elimină copiile de rezervă vechi</string>
     <string name="add_shortcut">Adaugă scurtătură</string>
-    <string name="dialog_contrib_trial_info">Starea actuală a licenței (%1$s) vă permite să încercați %2$s timp de %3$d zile (până la %4$s).</string>
     <string name="one_time_payment">Plată unică</string>
-    <string name="dialog_contrib_trial_info_play">Această încercare gratuită nu va niciodata converti la niciun tip de abonament.</string>
-    <string name="dialog_contrib_subscription_info_play">Acest abonament are efect imediat, este facturat lunar sau anual și poate fi anulat oricând.</string>
     <string name="stability_improvements" tools:ignore="UnusedResources">Îmbunătățiri ale stabilității</string>
     <string name="pref_manage_stale_images_title">Imagini vechi</string>
-    <string name="contrib_feature_split_template_label">Număr nelimitat de șabloane divizate</string>
-    <string name="contrib_feature_distribution_label">Diagramă circulară (Distribuție pe categorie)</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Starea actuală a licenței (%2$s) vă permite să creați conturi %1$d .</string>
     <string name="move_category_success">O categorie a fost mutată cu succes.</string>
     <string name="warning_change_fraction_digits_2_multiplied" tools:ignore="PluralsCandidate">Dacă sumele nu sunt actualizate, acestea vor fi afișate ca înmulțite cu %d după modificare.</string>
     <string name="menu_undelete_transaction">Anulați ștergerea</string>
@@ -430,9 +401,6 @@
     <string name="no_accounts">Fără conturi.</string>
     <string name="search_tag">Căutați etichetă</string>
     <string name="csv_import_records_discarded" tools:ignore="PluralsCandidate">Înregistrările %d au fost eliminate.</string>
-    <string name="contrib_feature_pro_support_label"><b>Suport prin e-mail</b> cu răspuns garantat în 2 zile lucrătoare</string>
-    <string name="contrib_feature_roadmap_voting_label">Dreptul de vot asupra foii <b>dezvoltare</b></string>
-    <string name="contrib_feature_history_label">Diagrama istoricului</string>
     <string name="dialog_command_disabled_insert_transfer">Tranzacțiile de transfer necesită un al doilea cont.</string>
     <string name="pref_auto_fill_summary">Completați datele din ultima tranzacție pentru același beneficiar/plătitor</string>
     <string name="warning_change_fraction_digits_1">Sumele din baza de date trebuie actualizate pentru a corespunde noului număr de fracții.</string>
@@ -448,7 +416,6 @@
     <string name="csv_import_no_mapping_found_for_amount">Vă rugăm să mapați o coloană fie la sumă, la venituri sau la cheltuieli.</string>
     <string name="calendar_permission_required"><i>{app_name}</i> are nevoie de permisiune pentru a vă accesa calendarul, pentru a crea planuri pentru tranzacții viitoare și recurente.</string>
     <string name="io_error_unable_to_create_file">Imposibil de creat fișierul %1$s în folderul %2$s</string>
-    <string name="contrib_feature_category_tree_label">Ierarhie de categorii arbitrar de profundă</string>
     <string name="warning_delete_category_with_budget">Pentru cel puțin o categorie selectată, există alocări bugetare, care vor fi, de asemenea, șterse.</string>
     <string name="warning_reset_account_matched">Dacă continuați, tranzacțiile corelate cu filtrul curent vor fi șterse din baza de date și nu vor putea fi restaurate.</string>
     <string name="mark_void_instead_of_delete">Nu ștergeți tranzacția, marcați în schimb ca nulă.</string>
@@ -462,9 +429,6 @@
     <string name="budget_deleted">Bugetul a fost eliminat</string>
     <string name="warning_cannot_move_split_transaction">Această tranzacție divizată nu poate fi mutată în cont %1$s deoarece există părți de transfer care se referă la această cont.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Eliminați această limitare și accesați mai multe caracteristici actualizând <i>{app_name}</i>.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Starea actuală a licenței (%2$s) vă permite să creați planuri %1$d.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Starea actuală a licenței (%1$s) vă permite să creați 1 șablon divizat.</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">Cu starea actuală a licenței (%1$s), acest dialog va fi afișat la fiecare utilizare.</string>
     <string name="menu_create_sync_backend">Noul backend de sincronizare</string>
     <string name="crash_dialog_title">{app_name} s-a blocat</string>
     <string name="crash_dialog_comment_prompt">Puteți adăuga comentariile dvs. despre problemă mai jos:</string>
@@ -472,7 +436,6 @@
     <string name="dialog_sync_link">Un cont cu uuid %s există atât în baza de date locală, cât și pe backend-ul de la distanță. Când le conectați pe ambele, trebuie să decideți dacă, inițial, doriți să încărcați date locale în backend-ul de la distanță sau să descărcați date de la distanță în baza de date locală.</string>
     <string name="dialog_command_sync_link_remote">Descărcați de la distanță</string>
     <string name="validate_error_not_empty">Nu trebuie să fie goală</string>
-    <string name="paypal_callback_info">Tranzacția dvs. a fost finalizată și o chitanță pentru achiziția dvs. v-a fost trimisă prin e-mail. Vă puteți conecta în contul dvs. la www.paypal.com pentru a vedea detaliile acestei tranzacții.</string>
     <string name="menu_sync_unlink">Opriți sincronizarea</string>
     <string name="menu_sync_download">Descărcați și sincronizați</string>
     <string name="crash_dialog_text">A apărut o eroare neașteptată forțând aplicația să se oprească. Vă rugăm să ne ajutați să remediem acest lucru trimițându-ne date de eroare, tot ce trebuie să faceți este să faceți clic pe OK.</string>
@@ -491,8 +454,6 @@
     <string name="pref_backup_cloud_summary">Pe lângă stocarea locală pe dispozitiv, fișierul de rezervă poate fi copiat pe un backend de la distanță.</string>
     <string name="auto_backup_cloud_success">Fișierul de rezervă %1$s a fost stocat cu succes pe backend %2$s.</string>
     <string name="dialog_confirm_sync_link_remote">Datele locale pentru acest cont vor fi șterse.</string>
-    <string name="warning_trial_limit_reached">Perioada de încercare pentru funcția de testare %s s-a încheiat.</string>
-    <string name="buy">Cumpără</string>
     <string name="dialog_confirm_sync_link_local">Datele de la distanță pentru acest cont vor fi șterse. Asigurați-vă că nu sunt conectate alte dispozitive la acesta.</string>
     <string name="warning_synchronization_folder_usage">Acest folder este utilizat pentru sincronizarea datelor între instalările {app_name} pe diferite dispozitive. Vă rugăm să nu modificați manual conținutul acestuia.</string>
     <string name="dialog_confirm_sync_remove_backend">Backend-ul la distanță %s va fi eliminat. Acest lucru nu va afecta datele stocate local sau de la distanță, dar starea sincronizării se pierde.</string>
@@ -517,30 +478,16 @@
     <string name="pref_tracking_title">Colectarea datelor de utilizare</string>
     <string name="sync_database_error">A apărut o eroare a bazei de date în timpul sincronizării.</string>
     <string name="sync_auth_exception">Autorizatia a esuat.</string>
-    <string name="progress_removing_licence">Eliminarea licenței</string>
-    <string name="licence_key">Cheie de licență</string>
-    <string name="licence_removal_success">Cheia de licență a fost eliberată cu succes de pe acest dispozitiv.</string>
-    <string name="extend_validity">Prelungiți valabilitatea</string>
     <string name="pref_debug_logging_summary">Scrieți informațiile de depanare în jurnalul de sistem</string>
     <string name="menu_create_template_for_split">Șablon de scindare nou</string>
     <string name="pref_protection_device_lock_screen_title">Ecran de blocare a dispozitivului</string>
     <string name="pref_warning_only_one_protection">Înainte de a putea utiliza protecția prin %1$s, trebuie să dezactivați protecția prin %2$s.</string>
-    <string name="extend_until">Se prelungește până la %1$s pentru %2$s</string>
-    <string name="licence_validation_error_device_limit_exceeded">Limita dispozitivului a fost depășită. Vă rugăm să eliminați licența de pe un alt dispozitiv.</string>
-    <string name="licence_removal_information" tools:ignore="PluralsCandidate">Dacă nu mai aveți nevoie de funcționalitate premium pe acest dispozitiv, puteți elimina cheia de licență. Acest lucru eliberează cheia pentru activare pe încă un alt dispozitiv. Cheia poate fi activată pe până la %d dispozitive.</string>
     <string name="feature_deprecated">Învechit</string>
-    <string name="progress_validating_licence">Validarea licenței</string>
-    <string name="licence_validation_error_expired">Licența a expirat</string>
-    <string name="n_months" tools:ignore="PluralsCandidate">%d luni</string>
-    <string name="eu_vat_info">Pentru rezidentii Uniunii Europene preturile afisate nu contin TVA.</string>
-    <string name="extended_upgrade_goodie_github" tools:ignore="PluralsCandidate">O singură dată se acordă %d luni suplimentare utilizatorilor care dețin deja licența extinsă</string>
     <string name="onboarding_restore_from_cloud">Restaurați din sincronizarea în cloud</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Treceți la abonamentul anual</string>
     <string name="sync_login_again">Te rog Logheaza te din nou.</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Treceți la abonamentul lunar</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Preluarea datelor din backend-ul la distanță. Acest lucru poate dura ceva timp.</string>
-    <string name="donate_button_invoice">Factură</string>
-    <string name="button_validate">Validează</string>
     <string name="contributed_by">A contribuit %s</string>
     <string name="pref_sync_notification_summary">Notificare despre progresul sincronizării</string>
     <string name="warning_device_lock_screen_not_set_up_1">Ecranul securizat de blocare a dispozitivului nu a fost configurat.</string>
@@ -549,29 +496,24 @@
         <item quantity="few">%d obiecte au fost șterse cu succes.</item>
         <item quantity="other">%d de obiecte au fost șterse cu succes.</item>
     </plurals>
-    <string name="valid_until">Până %s</string>
     <string name="grand_total">Totalul mare</string>
     <string name="warning_split_transactions">Tranzacțiile selectate vor fi grupate într-o singură tranzacție divizată. Informațiile privind data acestora se vor pierde, adică vor fi înlocuite cu media lor.</string>
     <string name="booking_date">Data rezervării</string>
     <string name="navigation_drawer_accounts_title">Administrați conturile</string>
     <string name="pref_sync_wifi_only_summary">Sincronizați numai când este conectat la Wi-Fi</string>
     <string name="menu_equivalent_amount">Suma echivalentă</string>
-    <string name="licence_expired_yesterday">Cheia profesională a expirat ieri.</string>
     <string name="pref_sync_changes_immediately_summary">Scrieți imediat modificările locale în backend</string>
     <string name="synchronization_postponed">Sincronizarea este amânată.</string>
-    <string name="licence_has_expired_n_days" tools:ignore="PluralsCandidate">Cheia profesională a expirat acum %d zile.</string>
     <string name="history_chart_out_label">Cheltuieli</string>
     <string name="warning_ungroup_split_transactions">Tranzacțiile divizate selectate vor fi negrupate, adică părțile lor divizate vor deveni tranzacții normale.</string>
     <string name="split_transaction_one_success">Tranzacția s-a transformat cu succes în divizare.</string>
     <string name="split_transaction_group_success" tools:ignore="PluralsCandidate">%1$d tranzacții au fost grupate cu succes într-o singură tranzacție divizată.</string>
     <string name="pref_transaction_time_summary">Permiteți setarea exactă a orei tranzacției.</string>
-    <string name="gdpr_consent_button_no">Plătiți pentru versiunea fără anunțuri</string>
     <string name="sort_order">Ordine de sortare</string>
     <string name="menu_history_transfers">Includeți transferuri</string>
     <string name="menu_history">Istorie</string>
     <string name="pref_home_currency_title">Moneda națională</string>
     <string name="ungroup_split_transaction_success">Tranzacția divizată a fost degrupată cu succes.</string>
-    <string name="licence_expires_tomorrow">Cheia profesională va expira mâine.</string>
     <string name="menu_ungroup_split_transaction">Anularea divizării grupului</string>
     <string name="split_transaction_not_possible">Numai tranzacțiile care au același cont, beneficiar și statut pot fi grupate într-o singură tranzacție.</string>
     <string name="menu_history_show_balance">Afișați echilibrul</string>
@@ -580,8 +522,6 @@
     <string name="menu_original_amount">Suma inițială</string>
     <string name="pref_value_date_summary">Permiteți setarea datei valorii în plus față de data rezervării. Timpul tranzacției va fi ascuns. Această setare nu se aplică conturilor de numerar.</string>
     <string name="value_date">Data valutei</string>
-    <string name="licence_expires_n_days" tools:ignore="PluralsCandidate">Cheia dvs. profesională va expira în %d zile.</string>
-    <string name="licence_expires_today">Cheia profesională expiră astăzi.</string>
     <string name="content_description_clear_category">Eliminare categorie</string>
     <string name="credit_limit">Limita de credit</string>
     <string name="currency_still_used">Moneda este în uz, nu poate fi ștearsă.</string>
@@ -625,10 +565,8 @@
     <string name="input_label_passphrase">Frază parola</string>
     <string name="joining_or">sau</string>
     <string name="content_description_dates_are_not_linked">Data rezervării și data valutei nu sunt actualizate împreună</string>
-    <string name="warning_synced_account_cannot_be_closed">Un cont care este legat la un backend de sincronizare nu poate fi închis</string>
     <string name="menu_reopen">Redeschide</string>
     <string name="content_description_dates_are_linked">Data rezervării și data valutei sunt actualizate împreună</string>
-    <string name="roadmap_vote">Vot pentru foaia de parcurs</string>
     <string name="language_download_requested">Traducerile pentru limba %s sunt solicitate din Magazin Play</string>
     <string name="feature_download_requested">Caracteristica %s este solicitată din Magazinul Play.</string>
     <string name="encrypt_database">Criptați baza de date</string>
@@ -658,7 +596,6 @@
     <string name="menu_scan_mode">Modul de scanare</string>
     <string name="pref_feature_uninstall_title">Solicitați dezinstalarea caracteristicilor și limbilor</string>
     <string name="template_default_action_without_amount_hint">Șablonul fără sumă ar trebui salvat cu acțiunea implicită „Editare”</string>
-    <string name="github_sponsors"><![CDATA[Cheile de licență sunt, de asemenea, furnizate <unui href=%s>Sponsorilor Github</a>.]]></string>
     <string name="menu_tag">Etichetă</string>
     <string name="pref_ocr_time_formats_title">Formate de timp</string>
     <string name="content_description_download_exchange_rate">Descărcați cursul de schimb</string>
@@ -697,14 +634,12 @@
     <string name="template_shortcut">Comandă rapidă pentru șablon</string>
     <string name="select_template">Selectați șablonul</string>
     <string name="scan_result_no_payee">Nu a fost găsit niciun beneficiar</string>
-    <string name="request_for_invoice">Cerere de factură</string>
     <string name="debt_owes_me">%s îmi datorează</string>
     <string name="debt">Datorie</string>
     <string name="dialog_confirm_rollover_delete">Toate sumele reportate pentru această perioadă vor fi șterse.</string>
     <string name="debt_paid_off_self">Datoria mea este plătită.</string>
     <string name="budget_filter_all_parties">Toate părțile</string>
     <string name="warning_delete_budget">Bugetul „%1$s” va fi șters.</string>
-    <string name="select_package">Vă rugăm să selectați un pachet de licențe.</string>
     <string name="account_widget_configuration_sum">Tipul sumei afișate</string>
     <string name="account_widget_configuration_sum_total">Includeți tranzacțiile viitoare</string>
     <string name="pref_exchange_rate_provider_summary">Selectați furnizorul pentru a descărca ratele de schimb</string>
@@ -808,7 +743,6 @@
     <string name="default_transfer_category">Categoria de transfer implicită</string>
     <string name="menu_unlink_transfer">Deconectați transferul</string>
     <string name="menu_transform_to_transfer">Transformați în transfer</string>
-    <string name="roadmap_intro">Votul pentru foaia de parcurs %d este acum deschis! Votați pentru funcțiile și îmbunătățirile care contează cel mai mult pentru dvs.</string>
     <string name="merge_categories_prompt">Selectați categoria pe care doriți să o păstrați</string>
     <string name="pref_csv_export_category_separator_summary">Separator între nivelurile ierarhiei categoriilor</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_on">sunt considerate drept transfer</string>

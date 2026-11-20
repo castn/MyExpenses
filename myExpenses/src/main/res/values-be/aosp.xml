@@ -25,7 +25,6 @@
     <!-- Gemini -->
     <string name="add_file_attachment">"Далучыць файл"</string>
     <string name="full_name">Імя</string>
-    <string name="postal_country">Краіна</string>
     <string name="toast_text_copied">Тэкст скапіяваны</string>
     <string name="copy_text">Скапіраваць у буфер абмену</string>
     <string name="menu_export">Экспартаваць</string>
@@ -58,7 +57,6 @@
     <string name="screen_lock">Блакіроўка экрана</string>
     <string name="screenshot">Скрыншот</string>
     <string name="menu_add">"Дадаць"</string>
-    <string name="about_ads">Рэклама</string>
     <string name="menu_merge">Аб\'яднаць</string>
     <string name="checkbox_is_default">"Стандартна"</string>
     <string name="menu">"Меню"</string>

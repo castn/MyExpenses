@@ -27,22 +27,9 @@
     <string name="app_name">Quản lý chi tiêu</string>
     <string name="backup_success">Đã ghi dữ liệu về cơ sở dữ liệu và tùy biến thành công vào \"%1$s\".</string>
     <string name="category">Phân loại</string>
-    <string name="contrib_feature_ad_free_label" tools:ignore="UnusedResources">Không quảng cáo</string>
-    <string name="contrib_feature_accounts_unlimited_label" tools:ignore="UnusedResources">Số lượng không giới hạn các tài khoản</string>
     <string name="contrib_feature_attach_picture_label" tools:ignore="UnusedResources">Chèn ảnh vào giao dịch</string>
-    <string name="contrib_feature_distribution_label" tools:ignore="UnusedResources">Biểu đồ quạt (dựa theo phân phối danh mục)</string>
-    <string name="contrib_feature_plans_unlimited_label" tools:ignore="UnusedResources">Tạo các kế hoạch với số lượng không giới hạn</string>
-    <string name="contrib_feature_print_label" tools:ignore="UnusedResources">Xuất danh sách giao dịch sang dạng PDF</string>
     <string name="contrib_feature_csv_import_label" tools:ignore="UnusedResources">Nhập CSV</string>
-    <string name="contrib_feature_split_template_label" tools:ignore="UnusedResources">Không giới hạn số lượng bản mẫu chia tách</string>
-    <string name="contrib_feature_pro_support_label" tools:ignore="UnusedResources"><b>Hỗ trợ qua email</b> với đảm bảo sẽ nhận được phản hồi sau 2 ngày làm việc</string>
-    <string name="contrib_feature_roadmap_voting_label" tools:ignore="UnusedResources">Có quyền bầu chọn đối với <b>quá trình phát triển ứng dụng</b></string>
-    <string name="contrib_feature_history_label" tools:ignore="UnusedResources">Biểu đồ thời gian</string>
-    <string name="licence_status_free">Miễn phí</string>
-    <string name="contrib_key">Khóa đóng góp</string>
-    <string name="extended_key">Khóa mở rộng</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Yêu cầu %1$s.</string>
     <string name="currency">Tiền tệ</string>
     <string name="current_balance">Số dư</string>
     <string name="date">Ngày tháng</string>
@@ -58,9 +45,6 @@
     <string name="dialog_command_disabled_insert_transfer">Việc chuyển khoản yêu cầu một tài khoản khác.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Loại bỏ sự giới hạn này và sử dụng nhiều tính năng hơn bằng cách nâng cấp <i>{app_name}</i></string>
     <string name="dialog_contrib_text_2">Xin hãy đóng góp bằng cách nâng cấp <i>{app_name}</i> và sử dụng không giới hạn các tính năng sau:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Bản quyền hiện tại của bạn (%2$s) cho phép bạn tạo %1$d tài khoản.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Bản quyền hiện tại của bạn (%2$s) cho phép bạn tạo %1$d kế hoạch.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Bản quyền hiện tại của bạn (%1$s) cho phép bạn tạo chỉ một bản mẫu chia tách.</string>
     <string name="dialog_export_delete">Xóa các giao dịch đã được xuất</string>
     <string name="dialog_export_not_yet_exported">Xuất các giao dịch chưa được xuất</string>
     <string name="dialog_password_activate_protection">Cài mật khẩu</string>
@@ -78,7 +62,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">Số dư %1$s</string>
     <string name="dialog_title_contrib_feature">Tính năng trả phí</string>
-    <string name="dialog_title_warning_delete_account">Xóa tài khoản?</string>
     <string name="dialog_title_warning_delete_template">Xoá bản mẫu?</string>
     <string name="dialog_title_warning_delete_transaction">Xoá giao dịch?</string>
     <string name="expense">Chi</string>
@@ -101,9 +84,6 @@
     <string name="import_select_transactions">Các giao dịch</string>
     <string name="income">Thu</string>
     <string name="label">Nhãn</string>
-    <string name="licence_validation_failure">Không thể xác minh khóa bản quyền.</string>
-    <string name="licence_validation_success">Khoá bản quyền đã được xác minh</string>
-    <string name="licence_validation_premium">Các tính năng trả phí đã được mở khoá.</string>
     <string name="menu_aggregates">Tổng</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Trước</string>
@@ -112,7 +92,6 @@
     <string name="menu_balance">Đối chiếu số dư</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Sao y</string>
-    <string name="menu_contrib">Đóng góp</string>
     <string name="menu_create_account">Tài khoản mới</string>
     <string name="menu_create_instance_edit">Áp dụng và sửa</string>
     <string name="menu_create_instance_save">Áp dụng và lưu</string>
@@ -209,8 +188,6 @@
     <string name="pref_category_title_manage">Quản lý</string>
     <string name="pref_category_title_more_information">Thêm thông tin</string>
     <string name="pref_category_title_ui">Giao diện người dùng</string>
-    <string name="pref_contrib_purchase_title_upgrade">Nâng cấp khóa</string>
-    <string name="pref_enter_licence_title">Nhập khóa</string>
     <string name="pref_export_format_title">Định dạng dữ liệu</string>
     <string name="pref_import_from_grisbi_title">Nhập dữ liệu về Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -254,7 +231,6 @@
     <string name="pref_visit_website_summary">Xem các thay đổi về tính năng và những câu hỏi thường gặp</string>
     <string name="pref_visit_website_title">Truy cập Website</string>
     <string name="progress_dialog_deleting">Đang xóa mục</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Phát hiện nhiều tài khoản trong tập tin %s.</string>
     <string name="reference_number">Số tham chiếu</string>
     <string name="restore_db_failure">Xảy ra lỗi khi khôi phục cơ sở dữ liệu</string>
     <string name="restore_db_success">Cơ sở dữ liệu đã được phục hồi từ phần sao lưu</string>
@@ -284,7 +260,6 @@
     <string name="sum_transfer">Chuyển khoản</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">{app_name}, Quản lý tài chính cá nhân trên {platform}, {website}</string>
-    <string name="thank_you">Xin cảm ơn về sự hỗ trợ của bạn!</string>
     <string name="time">Thời gian</string>
     <string name="title">Tiêu đề</string>
     <string name="total_cleared">Đã thanh toán</string>
@@ -299,7 +274,6 @@
     <string name="unsplit_amount_greater_than_zero">Có một số thao tác về số lượng chưa được phân tách</string>
     <string name="warning_backup">Cơ sở dữ liệu và tùy biến sẽ được lưu vào thẻ nhớ (%1$s).</string>
     <string name="continue_confirmation">Bạn có muốn tiếp tục?</string>
-    <string name="warning_delete_account">Tài khoản này sẽ bị xóa kèm theo tất cả các giao dịch bên trong (%1$s). </string>
     <plurals name="warning_delete_main_category">
         <item quantity="other">%1$d danh mục được chọn có các danh mục con, chúng cũng sẽ bị xóa đi.</item>
     </plurals>
@@ -359,7 +333,6 @@
     <string name="comparison_operator_date_before">trước</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">sau</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Giao dịch thất bại hoặc đã bị huỷ bỏ</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d tài khoản với loại tiền %2$s đã được cập nhật.</string>
     <string name="import_source_file">Tập tin</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -409,7 +382,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">Giao dịch chia tách này không thể được dời tới tài khoản %1$s bởi vì có một khoản chuyển đã chỉ tới tài khoản này.</string>
     <string name="content_description_calculator_delete_button">Xoá chữ số cuối cùng</string>
-    <string name="paypal_callback_info">Giao dịch của bạn đã hoàn tất và biên lai mua hàng của bạn đã được gửi qua email cho bạn. Bạn có thể đăng nhập vào tài khoản của bạn tại www.paypal.com để xem chi tiết giao dịch này.</string>
     <string name="search_transfer">Tìm các khoản chuyển</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
     <string name="crash_dialog_title">{app_name} đã dừng đột ngột</string>
@@ -432,16 +404,12 @@
     <string name="dialog_confirm_sync_remove_backend">Backend từ xa %s sẽ bị xoá. Điều này sẽ không ảnh hưởng tới dữ liệu ở trong máy lẫn bên ngoài, nhưng việc đồng bộ hoá sẽ bị ngưng.</string>
     <string name="dialog_confirm_sync_link_local">Những dữ liệu từ xa của tài khoản này sẽ bị xoá. Đảm bảo rằng không có thiết bị nào khác được liên kết với tài khoản này.</string>
     <string name="dialog_confirm_sync_link_remote">Dữ liệu nội bộ của tài khoản này sẽ bị xoá.</string>
-    <string name="warning_trial_limit_reached">Thời gian dùng thử tính năng %s đã kết thúc.</string>
     <string name="warning_synchronization_folder_usage">Thư mục này được sử dụng cho việc đồng bộ dữ liệu giữa các bản cài của ứng dụng trên những thiết bị khác nhau ({app_name}). Vui lòng không tuỳ ý chỉnh sửa các thư mục này và nội dung của nó.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Thư mục bạn đã chọn tương ứng với một tài khoản của một backend sẵn có. Bạn cần chọn thư mục mẹ của nó để dùng lại backend này.</string>
     <string name="link_account_failure_2">Một tài khoản có cùng uuid đã tồn tại trên phần phụ trợ bên ngoài.</string>
     <string name="link_account_failure_3">Mâu thuẫn có thể được giải quyết bằng tay từ trình đơn ngữ cảnh của mục nhập.</string>
     <string name="progress_dialog_checking_sync_backend">Đang xác minh phần phụ trợ</string>
     <string name="template">Bản mẫu</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">Đồng bộ hoá đám mây</string>
-    <string name="all_contrib_key_features">Tất cả các tính năng của Khóa đóng góp</string>
-    <string name="all_extended_key_features">Tất cả tính năng trong bản Mở rộng</string>
     <string name="pref_backup_cloud_summary">Cùng với bộ nhớ lưu trữ trên máy, tập tin sao lưu cũng có thể được sao chép tới một backend từ xa.</string>
     <string name="number_of_fraction_digits">Số chữ số thập phân</string>
     <string name="warning_auto_backup_deactivated">Chức năng tự động sao lưu đã bị vô hiệu hoá. Bạn có thể bật lại nó từ màn hình cài đặt sau khi xử lý xong vấn đề (như là chọn một thư mục khác để sao lưu).</string>
@@ -467,26 +435,10 @@
     <string name="pref_sync_notification_summary">Thông báo về quá trình đồng bộ hoá</string>
     <string name="pref_debug_logging_summary">Ghi thông tin gỡ lỗi vào nhật ký hệ thống</string>
     <string name="menu_create_template_for_split">Bản mẫu chia tách mới</string>
-    <string name="progress_validating_licence">Đang xác minh bản quyền</string>
-    <string name="licence_validation_error_expired">Bản quyền đã hết hạn</string>
-    <string name="licence_validation_error_device_limit_exceeded">Đã chạm mốc giới hạn số lượng thiết bị. Vui lòng xoá bớt bản quyền trên các thiết bị khác.</string>
-    <string name="button_validate">Xác minh</string>
-    <string name="licence_key">Khoá bản quyền</string>
-    <string name="licence_removal_information">Nếu bạn không còn cần tính năng trả phí trên thiết bị này, bạn có thể gỡ bỏ khoá bản quyền. Điều này sẽ cho phép bạn đăng ký bản quyền cho một thiết bị khác. Khoá này có thể được dùng để kích hoạt tới %d thiết bị.</string>
-    <string name="progress_removing_licence">Đang gỡ bỏ bản quyền</string>
-    <string name="licence_removal_success">Khoá bản quyền đã được xoá khỏi thiết bị này.</string>
-    <string name="professional_key">Chìa khóa chuyên nghiệp</string>
-    <string name="n_months">%d tháng</string>
-    <string name="eu_vat_info">Đối với những người cư trú tại Liên minh châu Âu, số tiền hiển thị không bao gồm thuế giá trị gia tăng.</string>
-    <string name="valid_until">Cho tới %s</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">Mở rộng cho tới %1$s trong %2$s</string>
-    <string name="extended_upgrade_goodie_github">Thêm %d tháng nữa. bạn sẽ được tiếp tục sử dụng bản quyền Mở rộng</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Chuyển sang trả theo năm</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Chuyển sang trả theo tháng</string>
-    <string name="extend_validity">Gia hạn tính hợp lệ</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Đang lấy dữ liệu từ backend từ xa. Điều này có thể mất một lúc.</string>
-    <string name="donate_button_invoice">Hoá đơn</string>
     <string name="sync_auth_exception">Không thể uỷ quyền.</string>
     <string name="sync_login_again">Vui lòng đăng nhập lại.</string>
     <plurals name="delete_success">
@@ -516,12 +468,6 @@
     <string name="booking_date">Ngày ghi sổ</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">Ngày hiệu lực</string>
-    <string name="licence_expires_n_days">Khoá cao cấp của bạn sẽ hết hạn sau %d ngày.</string>
-    <string name="licence_expires_tomorrow">Khoá cao cấp của bạn sẽ hết hạn ngày mai.</string>
-    <string name="licence_expires_today">Khoá cao cấp của bạn hết hạn hôm nay.</string>
-    <string name="licence_expired_yesterday">Khoá cao cấp của bạn đã hết hạn trong ngày hôm qua.</string>
-    <string name="licence_has_expired_n_days">Khoá cao cấp của bạn đã hết hạn %d ngày trước.</string>
-    <string name="gdpr_consent_button_no">Mua bản không quảng cáo</string>
     <string name="sort_order">Thứ tự sắp xếp</string>
     <string name="navigation_drawer_accounts_title">Quản lý tài khoản</string>
     <string name="pref_sync_wifi_only_summary">Chỉ đồng bộ khi có Wi-Fi</string>
@@ -572,9 +518,6 @@
     <string name="ui_refinement">Cải tiến giao diện người dùng</string>
     <string name="bug_fixes" tools:ignore="UnusedResources">Sửa lỗi</string>
     <string name="dialog_title_purge_backups">Thanh lọc các bản sao lưu cũ</string>
-    <string name="dialog_contrib_trial_info">Trạng thái giấy phép hiện tại của bạn (%1$s) cho phép bạn dùng thử %2$s trong %3$d ngày (cho đến %4$s).</string>
-    <string name="dialog_contrib_trial_info_play">Bản dùng thử miễn phí này sẽ không bao giờ chuyển đổi sang bất kỳ loại đăng ký nào.</string>
-    <string name="dialog_contrib_subscription_info_play">Đăng ký này có hiệu lực ngay lập tức, được lập hóa đơn hàng tháng hoặc hàng năm và có thể bị hủy bất kỳ lúc nào.</string>
     <string name="search_tag">Tìm kiếm thẻ</string>
     <string name="object_sealed_debt">Đối tượng đề cập đến một khoản nợ đã đóng.</string>
     <string name="pref_csv_export_split_categories_summary">Sử dụng các cột riêng biệt cho mỗi cấp phân cấp danh mục</string>
@@ -594,7 +537,6 @@
     <string name="pref_ocr_date_formats_title">Định dạng ngày</string>
     <string name="scan_result_no_date">Không tìm thấy ngày</string>
     <string name="pref_feature_uninstall_summary">Cửa hàng Play cuối cùng sẽ cố gắng xóa các mô-đun đó trong nền.</string>
-    <string name="request_for_invoice">Yêu cầu hóa đơn</string>
     <string name="debt_I_owe">Tôi nợ %s</string>
     <plurals name="purge_backup_success">
         <item quantity="other">%d tập tin sao lưu cũ đã bị xóa.</item>
@@ -606,7 +548,6 @@
     <string name="budget_table_header_rollover">Chuyển khoản</string>
     <string name="menu_reconfigure">Cấu hình lại</string>
     <string name="database_is_encrypted">Cơ sở dữ liệu được mã hóa.</string>
-    <string name="github_sponsors"><![CDATA[Khóa cấp phép cũng được cung cấp cho <a href=%s>Nhà tài trợ Github</a>.]]></string>
     <string name="notifications_permission_required_auto_backup">Bằng cách cấp quyền gửi thông báo, bạn sẽ được thông báo về tự động sao lưu.</string>
     <string name="notifications_channel_required">Vui lòng bật kênh %s.</string>
     <string name="debt_lend_additional">Tôi cho mượn %s.</string>
@@ -627,7 +568,6 @@
     <string name="warning_unlink_transfer">Chuyển khoản đã chọn sẽ bị hủy liên kết: Nó sẽ được thay thế bằng các giao dịch thông thường trong cả hai tài khoản.</string>
     <string name="menu_transform_to_transfer">Chuyển thành chuyển khoản</string>
     <string name="warning_transform_to_transfer">Giao dịch đã chọn sẽ được thay thế bằng chuyển khoản từ %1$s sang %2$s.</string>
-    <string name="roadmap_intro">Cuộc bỏ phiếu Lộ trình năm %d hiện đã mở! Bình chọn cho các tính năng và cải tiến quan trọng nhất đối với bạn.</string>
     <string name="tags_create_or_select">Tạo hoặc chọn thẻ</string>
     <string name="cb_label_merge_accounts">Hợp nhất tài khoản</string>
     <string name="pref_attachment_mime_types_title">Các loại MIME được phép cho phần đính kèm</string>
@@ -647,7 +587,6 @@
     <string name="template_shortcut">Lối tắt mẫu</string>
     <string name="add_shortcut">Thêm phím tắt</string>
     <string name="menu_aggregate_neutral_categories">Tổng hợp các danh mục trung tính</string>
-    <string name="roadmap_vote">Lộ trình bỏ phiếu</string>
     <string name="warning_delete_category_with_budget">Đối với ít nhất một danh mục được chọn, có phân bổ ngân sách, cũng sẽ bị xóa.</string>
     <string name="search_account">Tìm kiếm tài khoản</string>
     <string name="image_capture_not_installed">Không tìm thấy ứng dụng nào để chụp ảnh.</string>
@@ -669,9 +608,7 @@
     <string name="pref_transaction_amount_color_source_title">Màu sắc cho số lượng</string>
     <string name="menu_unlink_transfer">Hủy liên kết chuyển</string>
     <string name="merge_parties_strategy_delete">Các bản sao sẽ bị xóa.</string>
-    <string name="contrib_feature_category_tree_label">Hệ thống phân cấp danh mục sâu tùy ý</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> được cung cấp mã nguồn mở.</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">Với trạng thái giấy phép hiện tại của bạn (%1$s), hộp thoại này sẽ được hiển thị trên mọi lần sử dụng.</string>
     <string name="warning_ungroup_split_transactions">Các giao dịch phân tách đã chọn sẽ được hủy nhóm, tức là các phần phân tách của chúng sẽ trở thành giao dịch bình thường.</string>
     <string name="budget_table_header_overspent">Chi tiêu quá mức</string>
     <string name="pref_security_export_passphrase_title">Cụm mật khẩu để sao lưu</string>
@@ -721,7 +658,6 @@
     <string name="pref_unmapped_transaction_as_transfer_summary_on">được tính là chuyển khoản</string>
     <string name="budget_filter_all_categories">Tất cả danh mục</string>
     <string name="menu_scan_mode">Chế độ quét</string>
-    <string name="select_package">Vui lòng chọn gói giấy phép.</string>
     <string name="pref_planner_manual_time_noon">12 giờ trưa (trưa)</string>
     <string name="pref_planner_manual_time_current">Thời gian áp dụng</string>
     <string name="warning_balance_account_delete">Nếu bạn tiếp tục, tất cả các giao dịch đã đối chiếu của tài khoản này sẽ bị xóa khỏi cơ sở dữ liệu và bạn sẽ không thể khôi phục chúng.</string>
@@ -784,7 +720,6 @@
     <string name="passphrase_for_synchronization">Nhập cụm mật khẩu, nếu bạn muốn dữ liệu đồng bộ hóa trên chương trình phụ trợ này được mã hóa.</string>
     <string name="sync_backend_is_encrypted">Backend từ xa được mã hóa. Bạn cần chỉ định một cụm mật khẩu.</string>
     <string name="sync_backend_wrong_passphrase">Phụ trợ từ xa dường như được mã hóa bằng một cụm mật khẩu khác.</string>
-    <string name="warning_synced_account_cannot_be_closed">Không thể đóng tài khoản được liên kết với phụ trợ đồng bộ hóa</string>
     <string name="content_description_dates_are_not_linked">Ngày đặt phòng và ngày giá trị không được cập nhật cùng nhau</string>
     <string name="exchange_rate_not_supported">Nhà cung cấp tỷ giá hối đoái được cấu hình không cung cấp tỷ giá %1$s : %2$s. Bạn có thể thử chọn một cái khác trong cài đặt.</string>
     <string name="pref_exchange_rate_provider_summary">Chọn nhà cung cấp để tải xuống tỷ giá hối đoái</string>

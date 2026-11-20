@@ -27,24 +27,9 @@
     <string name="app_name">আমার খরচ</string>
     <string name="backup_success">ডাটাবেস এবং পছন্দসমূহ সফলভাবে \"%1$s\" এ লেখা হয়েছে।</string>
     <string name="category">ক্যাটাগরি</string>
-    <string name="contrib_feature_ad_free_label">কোন বিজ্ঞাপন নেই</string>
-    <string name="contrib_feature_accounts_unlimited_label">আনলিমিটেড অ্যাকাউন্ট</string>
     <string name="contrib_feature_attach_picture_label">লেনদেনের সাথে ছবি অ্যাট্যাচ করুন</string>
-    <string name="contrib_feature_distribution_label">পাই চার্ট (ক্যাটাগরি অনুযায়ী বিতরণ)</string>
-    <string name="contrib_feature_plans_unlimited_label">আনলিমিটেড প্লান সংখ্যা</string>
-    <string name="contrib_feature_print_label">লেনদেনের তালিকা PDF-এ এক্সপোর্ট করুন</string>
     <string name="contrib_feature_csv_import_label">CSV ইমপোর্ট</string>
-    <string name="contrib_feature_split_template_label">আনলিমিটেড স্প্লিট টেমপ্লেট</string>
-    <string name="contrib_feature_pro_support_label"><b>ইমেল সাপোর্ট</b> ২ কার্যদিবসের মধ্যে প্রতিউত্তর</string>
-    <string name="contrib_feature_roadmap_voting_label"><b>ডেভেলপমেন্ট রোডম্যাপে</b> ভোটাধিকার</string>
-    <string name="contrib_feature_history_label">ইতিহাস চার্ট</string>
-    <string name="contrib_feature_category_tree_label">স্বেচ্ছাকৃতভাবে গভীর ক্যাটাগরি পদানুক্রম</string>
-    <string name="contrib_feature_synchronization_label">ক্লাউড সিঙ্ক্রোনাইজেশন</string>
-    <string name="licence_status_free">ফ্রি</string>
-    <string name="contrib_key">কনট্রিব কী</string>
-    <string name="extended_key">এক্সটেন্ডেড কী</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">%1$s প্রয়োজন।</string>
     <string name="currency">কারেন্সি</string>
     <string name="current_balance">বর্তমান ব্যালেন্স</string>
     <string name="date">তারিখ</string>
@@ -62,13 +47,6 @@
     <string name="dialog_contrib_text_1"><i>{app_name}</i> ওপেন সোর্স অফার করে।</string>
     <string name="dialog_contrib_text_2">অনুগ্রহ করে <i>{app_name}</i> আপগ্রেড করে অবদান রাখুন এবং নিম্নলিখিত ফিচারগুলিতে অ্যাক্সেস পান:</string>
     <!-- %1$s is replaced with user's current licence (Free, Contrib, Extended or Professional), %2$s with the label of the feature, eg. Budgeting,  %3$d with the number of days, currently 60, %4$s with the end of the trial for the currently requested feature-->
-    <string name="dialog_contrib_trial_info" tools:ignore="PluralsCandidate">আপনার বর্তমান লাইসেন্সে স্ট্যাটাস (%1$s) আপনাকে %2$s %3$d দিন (%4$s পর্যন্ত) ট্রায়াল করতে দেয়।</string>
-    <string name="dialog_contrib_trial_info_play">এই ফ্রি ট্রায়াল কখনও কোনও ধরনের সাবস্ক্রিপশনে রূপান্তরিত হবে না।</string>
-    <string name="dialog_contrib_subscription_info_play">এই সাবস্ক্রিপশন অবিলম্বে কার্যকর হয়, মাসিক বা বার্ষিকভাবে বিল করা হয় এবং যেকোন সময় বাতিল করা যেতে পারে।</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">আপনার বর্তমান লাইসেন্সে স্ট্যাটাস (%2$s) যা আপনাকে %1$d অ্যাকাউন্ট তৈরি করতে দেয়।</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">আপনার বর্তমান লাইসেন্সে স্ট্যাটাস (%2$s) যা আপনাকে %1$d প্লান তৈরি করতে দেয়।</string>
-    <string name="dialog_contrib_usage_limit_split_templates">আপনার বর্তমান লাইসেন্সে স্ট্যাটাস (%1$s) আপনাকে ১টি স্প্লিট টেমপ্লেট তৈরি করতে দেয়।</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">আপনার বর্তমান লাইসেন্সে স্ট্যাটাসের সাথে (%1$s), প্রতিটি ব্যবহারে এই ডায়ালগটি প্রদর্শিত হবে।</string>
     <string name="dialog_export_delete">এক্সপোর্ট করা লেনদেন মুছুন</string>
     <string name="dialog_export_not_yet_exported">শুধুমাত্র এক্সপোর্ট না করা লেনদেন এক্সপোর্ট করুন</string>
     <string name="dialog_password_activate_protection">পাসওয়ার্ড প্রটেকশন চালু করুন</string>
@@ -86,7 +64,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">ব্যালেন্স %1$s</string>
     <string name="dialog_title_contrib_feature">প্রিমিয়াম ফিচার</string>
-    <string name="dialog_title_warning_delete_account">অ্যাকাউন্ট মুছবেন?</string>
     <string name="dialog_title_warning_delete_category">ক্যাটাগরি মুছবেন?</string>
     <string name="dialog_title_warning_delete_template">টেমপ্লেট মুছবেন?</string>
     <string name="dialog_title_warning_delete_transaction">লেনদেন মুছবেন?</string>
@@ -110,9 +87,6 @@
     <string name="import_select_transactions">লেনদেন</string>
     <string name="income">আয়</string>
     <string name="label">লেবেল</string>
-    <string name="licence_validation_failure">লাইসেন্স কী যাচাই করা যায়নি।</string>
-    <string name="licence_validation_success">লাইসেন্স কী সফলভাবে যাচাই করা হয়েছে:</string>
-    <string name="licence_validation_premium">প্রিমিয়াম ফিচার আনলক করা হয়েছে।</string>
     <string name="menu_aggregates">মোট</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">পিছনে যান</string>
@@ -121,7 +95,6 @@
     <string name="menu_balance">অ্যাকাউন্ট ব্যালেন্স</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">ক্লোন</string>
-    <string name="menu_contrib">কনট্রিবিউট</string>
     <string name="menu_create_account">নতুন অ্যাকাউন্ট</string>
     <string name="menu_create_instance_edit">এডিট এবং অ্যাপ্লাই করুন</string>
     <string name="menu_create_instance_save">এডিট এবং সেভ করুন</string>
@@ -223,8 +196,6 @@
     <string name="pref_category_title_manage">পরিচালনা</string>
     <string name="pref_category_title_more_information">আরও তথ্য</string>
     <string name="pref_category_title_ui">ইউজার ইন্টারফেস</string>
-    <string name="pref_contrib_purchase_title_upgrade">কী আপগ্রেড করুন</string>
-    <string name="pref_enter_licence_title">কী পেস্ট করুন</string>
     <string name="pref_export_format_title">ডাটা ফরম্যাট</string>
     <string name="pref_import_from_grisbi_title">Grisbi থেকে ইমপোর্ট করুন</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -272,7 +243,6 @@
     <string name="progress_dialog_deleting">অবজেক্ট মুছছে</string>
     <!-- %s is replaced with format (PDF, HTML) -->
     <!-- %s is replaced with format (CSV, QIF) -->
-    <string name="qif_parse_failure_found_multiple_accounts">%s ফাইলে একাধিক অ্যাকাউন্ট পাওয়া গেছে।</string>
     <string name="reference_number">রেফারেন্স নম্বর</string>
     <string name="restore_db_failure">ডাটাবেস পুনরুদ্ধার ব্যর্থ হয়েছে।</string>
     <string name="restore_db_success">ডাটাবেস ব্যাকআপ থেকে পুনরুদ্ধার করা হয়েছে।</string>
@@ -304,7 +274,6 @@
     <string name="sum_transfer">ট্রান্সফার</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">{platform} এর জন্য ব্যক্তিগত অর্থ ব্যবস্থাপক, {app_name} দেখুন, {website} থেকে</string>
-    <string name="thank_you">আপনার সমর্থনের জন্য ধন্যবাদ!</string>
     <string name="time">সময়</string>
     <string name="title">শিরোনাম</string>
     <string name="total_cleared">ক্লিয়ারর্ড মোট</string>
@@ -319,7 +288,6 @@
     <string name="unsplit_amount_greater_than_zero">এখনও কিছু পরিমাণ অনস্প্লিট আছে।</string>
     <string name="warning_backup">ডাটাবেস এবং পছন্দসমূহ \"%1$s\" এ সেভ হবে।</string>
     <string name="continue_confirmation">আপনি কি চালিয়ে যেতে চান?</string>
-    <string name="warning_delete_account">অ্যাকাউন্ট \"%1$s\" এর সব লেনদেন সহ মুছে ফেলা হবে।</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">একটি নির্বাচিত ক্যাটাগরির সাব-ক্যাটাগরি আছে, যা একইভাবে মুছে ফেলা হবে।</item>
         <item quantity="other">%1$d নির্বাচিত ক্যাটাগরির সাব-ক্যাটাগরি আছে, যা একইভাবে মুছে ফেলা হবে।</item>
@@ -386,7 +354,6 @@
     <string name="comparison_operator_date_before">আগে</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">পরে</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">ট্রানজেকশন ব্যর্থ হয়েছে বা বাতিল করা হয়েছে।</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d অ্যাকাউন্ট যার কারেন্সি %2$s আপডেট করা হয়েছে।</string>
     <string name="import_source_file">ফাইল</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -439,7 +406,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">এই স্প্লিট লেনদেনটি %1$s অ্যাকাউন্টে সরানো যাবে না কারণ এমন ট্রান্সফার পার্ট আছে যা এই অ্যাকাউন্টকে উল্লেখ করে।</string>
     <string name="content_description_calculator_delete_button">শেষ সংখ্যা মুছুন</string>
-    <string name="paypal_callback_info">আপনার লেনদেন সম্পন্ন হয়েছে, এবং আপনাকে একটি রসিদ ইমেল করা হয়েছে। আপনি এই লেনদেনের বিবরণ দেখতে www.paypal.com এ আপনার অ্যাকাউন্টে লগইন করতে পারেন।</string>
     <string name="search_transfer">ট্রান্সফার সার্চ করুন</string>
     <string name="search_account">অ্যাকাউন্টে সার্চ করুন</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
@@ -464,17 +430,13 @@
     <string name="dialog_confirm_sync_remove_backend">রিমোট ব্যাকএন্ড %s সরানো হবে। এটি লোকাল বা রিমোট সেভ ডাটাকে প্রভাবিত করবে না, কিন্তু সিঙ্ক্রোনাইজেশন স্টেটাস হারিয়ে যাবে।</string>
     <string name="dialog_confirm_sync_link_local">এই অ্যাকাউন্টের রিমোট ডাটা মুছে ফেলা হবে। নিশ্চিত করুন যে অন্য কোন ডিভাইস এর সাথে লিঙ্ক করা নেই।</string>
     <string name="dialog_confirm_sync_link_remote">এই অ্যাকাউন্টের লোকালডাটা মুছে ফেলা হবে।</string>
-    <string name="warning_trial_limit_reached">%s ফিচার পরীক্ষার সময়কাল শেষ হয়েছে।</string>
     <string name="warning_synchronization_folder_usage">এই ফোল্ডারটি বিভিন্ন ডিভাইসে {app_name} ইনস্টলেশনের মধ্যে ডাটা সিঙ্ক্রোনাইজ করার জন্য ব্যবহৃত হয়। অনুগ্রহ করে এর কোনও সামগ্রী ম্যানুয়ালি পরিবর্তন করবেন না।</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">আপনি যে ফোল্ডার নির্বাচন করেছেন তা একটি বিদ্যমান ব্যাকএন্ডের একটি অ্যাকাউন্টের সাথে সম্পর্কিত। এই ব্যাকএন্ড পুনরায় ব্যবহার করতে আপনাকে এর প্যারেন্ট ফোল্ডার নির্বাচন করতে হবে।</string>
     <string name="link_account_failure_2">একই uuid সহ একটি অ্যাকাউন্ট ইতিমধ্যে রিমোট ব্যাকএন্ডে বিদ্যমান।</string>
     <string name="link_account_failure_3">এন্ট্রির কন্টেক্সট মেনু থেকে দ্বন্দ্ব ম্যানুয়ালি সমাধান করা যেতে পারে।</string>
     <string name="progress_dialog_checking_sync_backend">ব্যাকএন্ড যাচাই করছে</string>
     <string name="template">টেমপ্লেট</string>
-    <string name="all_contrib_key_features">কনট্রিব কী এর সমস্ত ফিচার</string>
-    <string name="all_extended_key_features">এক্সটেন্ডেড কী এর সমস্ত ফিচার</string>
     <!-- button leading user to purchase flow for licence keys -->
-    <string name="buy">কিনুন</string>
     <string name="pref_backup_cloud_summary">ডিভাইসে লোকাল স্টোরেজের পাশাপাশি, ব্যাকআপ ফাইল রিমোট ব্যাকএন্ডে কপি করা যেতে পারে।</string>
     <string name="auto_backup_cloud_success">ব্যাকআপ ফাইল %1$s সফলভাবে ব্যাকএন্ড %2$s এ সেভ করা হয়েছে।</string>
     <string name="number_of_fraction_digits">ভগ্নাংশ অঙ্কের সংখ্যা</string>
@@ -502,26 +464,10 @@
     <string name="pref_sync_notification_summary">সিঙ্ক্রোনাইজেশন অগ্রগতি সম্পর্কে অবহিত করুন</string>
     <string name="pref_debug_logging_summary">ডিবাগিং তথ্য সিস্টেম লগে লিখুন</string>
     <string name="menu_create_template_for_split">নতুন স্প্লিট টেমপ্লেট</string>
-    <string name="progress_validating_licence">লাইসেন্স যাচাই করা হচ্ছে</string>
-    <string name="licence_validation_error_expired">লাইসেন্স মেয়াদ উত্তীর্ণ হয়েছে</string>
-    <string name="licence_validation_error_device_limit_exceeded">ডিভাইস সীমা ছাড়িয়েছে। অনুগ্রহ করে অন্য ডিভাইস থেকে লাইসেন্স সরান।</string>
-    <string name="button_validate">যাচাই করুন</string>
-    <string name="licence_key">লাইসেন্স কী</string>
-    <string name="licence_removal_information" tools:ignore="PluralsCandidate">যদি আপনার এই ডিভাইসে প্রিমিয়াম ফাংশনালিটি আর প্রয়োজন না হয়, আপনি লাইসেন্স কী সরাতে পারেন। তাহলে এটি আরও একটি অন্য ডিভাইসে ব্যবহার করা যাবে। কী সর্বাধিক %d ডিভাইসে চালু করা যেতে পারে।</string>
-    <string name="progress_removing_licence">লাইসেন্স সরাচ্ছে</string>
-    <string name="licence_removal_success">লাইসেন্স কী সফলভাবে এই ডিভাইস থেকে মুক্ত করা সরানো।</string>
-    <string name="professional_key">প্রফেশনাল কী</string>
-    <string name="n_months" tools:ignore="PluralsCandidate">%d মাস</string>
-    <string name="eu_vat_info">ইউরোপীয় ইউনিয়নের বাসিন্দাদের জন্য প্রদর্শিত মূল্যে ভ্যাট অন্তর্ভুক্ত নয়।</string>
-    <string name="valid_until">%s পর্যন্ত</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">%2$s এর বিনিময়ে %1$s পর্যন্ত বাড়ান</string>
-    <string name="extended_upgrade_goodie_github" tools:ignore="PluralsCandidate">যারা ইতিমধ্যে এক্সটেন্ডেড লাইসেন্সের মালিক তাদেরকে একবার অতিরিক্ত %d মাস মঞ্জুর করা হয়</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">বার্ষিক সাবস্ক্রিপশনে পরিবর্তন করুন</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">মাসিক সাবস্ক্রিপশনে পরিবর্তন করুন</string>
-    <string name="extend_validity">মেয়াদ বাড়ান</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">রিমোট ব্যাকএন্ড থেকে ডাটা আনা হচ্ছে। এতে কিছু সময় লাগতে পারে।</string>
-    <string name="donate_button_invoice">চালান</string>
     <string name="sync_auth_exception">অনুমোদন করা যায়নি।</string>
     <string name="sync_login_again">অনুগ্রহ করে আবার লগ ইন করুন।</string>
     <plurals name="delete_success">
@@ -558,12 +504,6 @@
     <string name="booking_date">বুকিং তারিখ</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">মূল্য তারিখ</string>
-    <string name="licence_expires_n_days" tools:ignore="PluralsCandidate">আপনার প্রফেশনাল কী %d দিনের মধ্যে মেয়াদ উত্তীর্ণ হবে।</string>
-    <string name="licence_expires_tomorrow">আপনার প্রফেশনাল কী আগামীকাল মেয়াদ উত্তীর্ণ হবে।</string>
-    <string name="licence_expires_today">আপনার প্রফেশনাল কী আজ মেয়াদ উত্তীর্ণ হবে।</string>
-    <string name="licence_expired_yesterday">আপনার প্রফেশনাল কী গতকাল মেয়াদ উত্তীর্ণ হয়েছে।</string>
-    <string name="licence_has_expired_n_days" tools:ignore="PluralsCandidate">আপনার প্রফেশনাল কী %d দিন আগে মেয়াদ উত্তীর্ণ হয়েছে।</string>
-    <string name="gdpr_consent_button_no">বিজ্ঞাপন-মুক্ত ভার্সনের জন্য ফি প্রদান করুন</string>
     <string name="sort_order">সাজানোর ক্রম</string>
     <string name="navigation_drawer_accounts_title">অ্যাকাউন্ট পরিচালনা করুন</string>
     <string name="pref_sync_wifi_only_summary">শুধুমাত্র ওয়াই-ফাই সংযোগ থাকলে সিঙ্ক করুন</string>
@@ -627,11 +567,9 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">পুনরায় খুলুন</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="warning_synced_account_cannot_be_closed">একটি অ্যাকাউন্ট যা একটি সিঙ্ক্রোনাইজেশন ব্যাকএন্ডের সাথে লিঙ্ক করা আছে তা বন্ধ করা যাবে না</string>
     <string name="translated_by">অনুবাদ করেছেন</string>
     <string name="content_description_dates_are_linked">বুকিং তারিখ এবং মূল্য তারিখ একসাথে আপডেট করা হয়</string>
     <string name="content_description_dates_are_not_linked">বুকিং তারিখ এবং মূল্য তারিখ একসাথে আপডেট করা হয় না</string>
-    <string name="roadmap_vote">রোডম্যাপ ভোট</string>
     <string name="warning_account_for_transaction_is_closed">নির্বাচিত লেনদেনগুলির মধ্যে অন্তত একটি এডিট করা যাবে না:</string>
     <string name="object_sealed">অবজেক্ট একটি বন্ধ অ্যাকাউন্টকে উল্লেখ করে।</string>
     <string name="content_description_download_exchange_rate">এক্সচেঞ্জ রেট ডাউনলোড করুন</string>
@@ -724,7 +662,6 @@
     <string name="pref_feature_uninstall_title">ফিচার ও ভাষার আনইনস্টলের অনুরোধ করুন</string>
     <string name="pref_feature_uninstall_summary">প্লে স্টোর ব্যাকগ্রাউন্ডে ওই মডিউলগুলি সরাতে চেষ্টা করবে।</string>
     <!-- Toast message shown if user clicks on Upgrade button before having selected a licence -->
-    <string name="select_package">অনুগ্রহ করে একটি লাইসেন্স প্যাকেজ নির্বাচন করুন।</string>
     <!-- Label for a slider control that allows to configure a plan to be executed (added to the ledger) the give number of days in advance -->
     <string name="warning_balance_account_delete">আপনি যদি চালিয়ে যান, এই অ্যাকাউন্টের সমস্ত মিলিত লেনদেন ডাটাবেস থেকে মুছে ফেলা হবে এবং আপনি সেগুলি পুনরুদ্ধার করতে পারবেন না।</string>
     <!-- When user opens a template from the transaction form, existing data is discarded. This message appears in a dialgoue to confirm the action -->
@@ -763,7 +700,6 @@
     <!-- This is the label for a field for accounts. Active tags are automatically added to new transactions when an account is selected. -->
     <string name="active_tags">চালু ট্যাগ</string>
     <!-- This is used in the title of the email by which user requests an invoice for payment via bank transfer -->
-    <string name="request_for_invoice">ইনভয়েসের জন্য অনুরোধ</string>
     <!-- Enables Focus on the Payee field for Auto fill -->
     <!-- This warning is shown when a user calls the Reset or Cancel commands on a scheduled transaction, for a date
     where the transaction has already been created.  -->
@@ -836,7 +772,6 @@
     <string name="menu_reconfigure">পুনরায় কনফিগার করুন</string>
     <string name="encrypt_database">ডাটাবেস এনক্রিপ্ট করুন</string>
     <string name="database_is_encrypted">ডাটাবেস এনক্রিপ্ট করা আছে।</string>
-    <string name="github_sponsors"><![CDATA[লাইসেন্স কী <a href="%s">Github Sponsors</a> দেরও প্রদান করা হয়।]]></string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> এর নেটিফিকেশন পাঠানোর অনুমতি প্রয়োজন, যখন ভবিষ্যতে লেনদেন পোস্ট করা হবে।</string>
     <string name="notifications_permission_required_sync">নেটিফিকেশন পাঠানোর অনুমতি দেওয়ার মাধ্যমে, আপনি সিঙ্ক্রোনাইজেশন অপারেশনের অগ্রগতি মনিটর করতে পারেন।</string>
     <string name="notifications_permission_required_auto_backup">নেটিফিকেশন পাঠানোর অনুমতি দেওয়ার মাধ্যমে, আপনাকে অটো-ব্যাকআপ সম্পর্কে অবহিত করা হবে।</string>
@@ -900,7 +835,6 @@
     <string name="menu_transform_to_transfer">ট্রান্সফারে রূপান্তর করুন</string>
     <string name="warning_transform_to_transfer">নির্বাচিত লেনদেন %1$s থেকে %2$s তে ট্রান্সফার দ্বারা প্রতিস্থাপিত হবে।</string>
     <string name="remap_date">সমস্ত নির্বাচিত লেনদেনে, তারিখ %s তে সেট করা হবে।</string>
-    <string name="roadmap_intro">%d রোডম্যাপ ভোট এখন খোলা! আপনার কাছে সবচেয়ে গুরুত্বপূর্ণ ফিচার এবং ডেভেলপমেন্টের জন্য ভোট দিন।</string>
     <string name="merge_categories_dialog_title">ক্যাটাগরি একত্রিত করুন</string>
     <string name="subcategories_merged_recursively">যদি একত্রিত ক্যাটাগরিগুলির মধ্যে একই লেবেলযুক্ত সাব-ক্যাটাগরি থাকে, তবে সেগুলি প্রথমে রিকারসিভভাবে একত্রিত করা হবে।</string>
     <string name="merge_categories_prompt">আপনি যে ক্যাটাগরিটি রাখতে চান তা নির্বাচন করুন</string>
@@ -945,7 +879,6 @@
     <string name="initial_value">প্রাথমিক মূল্য</string>
     <string name="current_value">বর্তমান মূল্য</string>
     <string name="total_value">মোট মূল্য</string>
-    <string name="enable_automatic_daily_exchange_rate_download">অটোমেটিক দৈনিক এক্সচেঞ্জ রেট ডাউনলোড</string>
     <string name="price_history">মূল্য ইতিহাস</string>
     <string name="dynamic_exchange_rate">গতিশীল এক্সচেঞ্জ রেট</string>
     <string name="progress_recalculating">পুনরায় গণনা করা হচ্ছে</string>
@@ -972,6 +905,5 @@
     <string name="trade_additional_costs">অতিরিক্ত খরচ</string>
     <string name="contrib_feature_portfolio_tracking">পোর্টফোলিও ট্র্যাকিং</string>
     <string name="account_type_investment">বিনিয়োগ</string>
-    <string name="dialog_title_warning_delete_closed_account">বন্ধ হিসাব মুছে ফেলবেন?</string>
     <string name="search_asset">অ্যাসেট অনুসন্ধান করুন</string>
 </resources>

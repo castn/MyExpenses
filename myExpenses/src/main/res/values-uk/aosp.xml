@@ -9,7 +9,6 @@
     <string name="saving">"Збереження…"</string>
     <string name="default_action">"Дія за умовчанням"</string>
     <string name="full_name">"Ім’я"</string>
-    <string name="postal_country">"Країна"</string>
     <string name="toast_text_copied">"Текст скопійовано"</string>
     <string name="copy_text">"Копіювати в буфер обміну"</string>
     <string name="style">"Стиль"</string>
@@ -58,7 +57,6 @@
     <string name="screen_lock">"Блокування екрана"</string>
     <string name="screenshot">"Знімки екрана"</string>
     <string name="menu_add">"Додати"</string>
-    <string name="about_ads">"Реклама"</string>
     <string name="menu_merge">Об’єднати</string>
     <string name="checkbox_is_default">"За умовчанням"</string>
     <string name="action_download">"Завантажити"</string>

@@ -5,7 +5,6 @@
     <string name="saving">"محفوظ ہو رہا ہے…"</string>
     <string name="default_action">"ڈیفالٹ کارروائی"</string>
     <string name="full_name">نام</string>
-    <string name="postal_country">ملک</string>
     <string name="toast_text_copied">"متن کاپی ہوگیا"</string>
     <string name="copy_text">"کلپ بورڈ میں کاپی کریں"</string>
     <string name="style">"طرز"</string>
@@ -51,7 +50,6 @@
     <string name="security_settings_title">"سیکیورٹی"</string>
     <string name="screen_lock">"اسکرین لاک"</string>
     <string name="menu_add">"شامل کریں"</string>
-    <string name="about_ads">"اشتہارات"</string>
     <string name="menu_merge">ضم کریں</string>
     <string name="checkbox_is_default">"ڈیفالٹ"</string>
     <string name="action_download">"ڈاؤن لوڈ کریں"</string>

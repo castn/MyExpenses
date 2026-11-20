@@ -19,7 +19,6 @@ import android.accounts.AbstractAccountAuthenticator
 import android.accounts.Account
 import android.accounts.AccountAuthenticatorResponse
 import android.accounts.AccountManager
-import android.app.Application
 import android.app.Service
 import android.content.ContentResolver
 import android.content.Context
@@ -28,7 +27,6 @@ import android.os.Bundle
 import android.os.IBinder
 import org.totschnig.myexpenses.BuildConfig
 import org.totschnig.myexpenses.activity.ManageSyncBackends
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.DbUtils
@@ -36,7 +34,6 @@ import org.totschnig.myexpenses.provider.KEY_KEY
 import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import timber.log.Timber
 
 class GenericAccountService : Service() {
@@ -236,29 +233,6 @@ class GenericAccountService : Service() {
                     )
                 }
             }
-        }
-
-        fun updateAccountsIsSyncable(
-            context: Application,
-            licenceHandler: LicenceHandler,
-            prefHandler: PrefHandler
-        ) {
-            val isSyncable = licenceHandler.hasTrialAccessTo(ContribFeature.SYNCHRONIZATION)
-            val accountManager = AccountManager.get(context)
-            getAccounts(context)
-                .filter { account ->
-                    accountManager.getUserData(
-                        account,
-                        KEY_BROKEN
-                    ) == null
-                }
-                .forEach { account ->
-                    if (isSyncable) {
-                        activateSync(account, prefHandler)
-                    } else {
-                        deactivateSync(account)
-                    }
-                }
         }
 
         @JvmStatic

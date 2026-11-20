@@ -35,7 +35,6 @@ import androidx.test.espresso.matcher.ViewMatchers.isNotChecked
 import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withSpinnerText
-import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.rule.GrantPermissionRule
 import androidx.test.uiautomator.UiDevice
@@ -66,7 +65,6 @@ import org.totschnig.myexpenses.db2.loadTemplate
 import org.totschnig.myexpenses.db2.loadTransaction
 import org.totschnig.myexpenses.db2.saveCategory
 import org.totschnig.myexpenses.model.AccountType
-import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.generateUuid
@@ -82,7 +80,6 @@ import org.totschnig.myexpenses.provider.TABLE_ACCOUNTS
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.TransactionProvider.TEMPLATES_URI
 import org.totschnig.myexpenses.util.ICurrencyFormatter
-import org.totschnig.myexpenses.util.distrib.DistributionHelper
 import org.totschnig.myexpenses.util.toEpoch
 import org.totschnig.sharedtest.TransactionData
 import org.totschnig.sharedtest.assertTransaction
@@ -255,22 +252,6 @@ abstract class BaseUiTest<A : ProtectedFragmentActivity> {
             return activity[0]
         }
 
-    protected fun handleContribDialog(contribFeature: ContribFeature?) {
-        if (!app.appComponent.licenceHandler().hasAccessTo(contribFeature!!)) {
-            if (DistributionHelper.isPlay) {
-                try {
-                    //without play service a billing setup error dialog is displayed
-                    onView(withText(android.R.string.ok)).perform(click())
-                } catch (_: Exception) {
-                }
-            }
-            onView(ViewMatchers.withSubstring(getString(R.string.dialog_title_contrib_feature))).check(
-                matches(isDisplayed())
-            )
-            onView(withText(R.string.button_try)).perform(scrollTo(), click())
-        }
-    }
-
     lateinit var testScenario: ActivityScenario<A>
 
     protected fun doWithRotation(actions: () -> Unit) {
@@ -350,10 +331,6 @@ abstract class BaseUiTest<A : ProtectedFragmentActivity> {
                 icon = icon
             )
         )!!
-
-    fun unlock() {
-        (app.appComponent.licenceHandler() as MockLicenceHandler).setLockState(false)
-    }
 
     protected fun prepareSplit(accountId: Long) = repository.createSplitTransaction(
         Transaction(

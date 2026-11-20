@@ -9,7 +9,6 @@
     <string name="saving">"Ukládání…"</string>
     <string name="default_action">"Výchozí akce"</string>
     <string name="full_name">"Jméno"</string>
-    <string name="postal_country">"Země"</string>
     <string name="toast_text_copied">"Text zkopírován"</string>
     <string name="copy_text">"Zkopírovat do schránky"</string>
     <string name="style">"Styl"</string>
@@ -58,7 +57,6 @@
     <string name="screen_lock">"Zámek obrazovky"</string>
     <string name="screenshot">"Snímky obrazovky"</string>
     <string name="menu_add">"Přidat"</string>
-    <string name="about_ads">"Reklamy"</string>
     <string name="menu_merge">Sloučit</string>
     <string name="checkbox_is_default">"Výchozí"</string>
     <string name="action_download">"Stáhnout"</string>

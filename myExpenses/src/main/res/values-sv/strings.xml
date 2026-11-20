@@ -6,7 +6,6 @@
     <string name="grouping_month">Månad</string>
     <string name="menu_create_template">Ny mall</string>
     <string name="currency">Valuta</string>
-    <string name="licence_status_free">Gratis</string>
     <string name="income">Inkomst</string>
     <string name="dialog_export_delete">Ta bort exporterade transaktioner</string>
     <string name="account_type_ccard">Kreditkort</string>
@@ -22,13 +21,11 @@
     <string name="default_account_name">Budgetbok</string>
     <string name="account_types">Konto-typer</string>
     <string name="menu_create_transfer">Ny Överföring</string>
-    <string name="contrib_feature_ad_free_label">Inga annonser</string>
     <string name="description">Beskrivning</string>
     <string name="contrib_feature_csv_import_label">CSV-importering</string>
     <string name="menu_delete">Ta bort</string>
     <string name="account_type_bank">Bank</string>
     <string name="feedback">Återkoppling</string>
-    <string name="contrib_feature_accounts_unlimited_label">Obegränsat antal konton</string>
     <string name="dialog_title_warning_delete_transaction">Ta bort transaktion?</string>
     <string name="menu_create_template_from_transaction">Spara som mall</string>
     <string name="menu_create_account">Nytt konto</string>
@@ -37,14 +34,12 @@
     <string name="menu_create_sub_cat">Ny underkategori</string>
     <string name="import_select_transactions">Transaktioner</string>
     <string name="account">Konto</string>
-    <string name="contrib_feature_synchronization_label">Molnsynkronisering</string>
     <string name="menu_create_instance_edit">Verkställ och redigera</string>
     <string name="dialog_remind_later">Senare</string>
     <string name="menu_distribution">Distribution</string>
     <string name="expense">Utgift</string>
     <string name="dialog_title_warning_delete_template">Ta bort mall?</string>
     <string name="dialog_password_new_password_confirmation">Nytt lösenord (bekräftelse)</string>
-    <string name="contrib_feature_print_label">Exportera transaktionslistan till PDF</string>
     <string name="date_format_illegal">Ogiltigt datumformat</string>
     <string name="menu_edit">Redigera</string>
     <string name="menu_create_method">Ny betalningsmetod</string>
@@ -53,7 +48,6 @@
     <string name="menu_create_instance_save">Verkställ och spara</string>
     <string name="label">Etikett</string>
     <string name="grouping_last_week">Förra veckan</string>
-    <string name="extended_key">Utökad nyckel</string>
     <string name="dialog_remind_rate_yes">Betygssätt nu</string>
     <string name="date_format">Datumformat</string>
     <string name="dialog_security_answer">Svara</string>
@@ -63,32 +57,22 @@
     <string name="category">Kategori</string>
     <string name="grouping_year">År</string>
     <string name="grouping_this_week">Den här veckan</string>
-    <string name="dialog_title_warning_delete_account">Ta bort kontot?</string>
-    <string name="contrib_feature_plans_unlimited_label">Obegränsat antalet abbonemang</string>
     <string name="dialog_password_new_password">Nytt lösenord</string>
-    <string name="licence_validation_failure">Kunde inte bekräfta licensnyckeln.</string>
     <string name="menu_back">Bakåt</string>
     <string name="dialog_balance_delete">Ta bort avstämda transaktioner</string>
-    <string name="contrib_feature_distribution_label">Cirkeldiagram (Distribution per kategori)</string>
     <string name="contrib_feature_attach_picture_label">Bifoga bild till transaktionen</string>
-    <string name="contrib_key_requires">Kräver %1$s.</string>
     <string name="decimal_separator">Decimaltecken</string>
     <string name="dialog_confirm_discard_changes">Kasta bort ändringarna?</string>
     <string name="already_defined">%1$s är redan definierat</string>
     <string name="menu_create_party">Ny part</string>
-    <string name="licence_validation_premium">Premium-funktioner har låsts upp.</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Din aktuella licens status (%2$s) tillåter dig att skapa %1$d konton.</string>
     <string name="menu_aggregates">Totalt</string>
-    <string name="licence_validation_success">Valideringen av licensnyckeln lyckades:</string>
     <string name="menu_reset">Exportera och återställ</string>
-    <string name="all_extended_key_features">Alla funktioner av Extended Key</string>
     <string name="menu_help">Hjälp</string>
     <string name="menu_clone_transaction">Klona</string>
     <string name="help_heading_whats_new">Vad är nytt</string>
     <string name="menu_create_main_cat">Ny huvudkategori</string>
     <string name="dialog_remind_rate_2">Dina kommentarer tillåter oss att fortsättningsvis lägga till förbättringar och utökningar.</string>
     <string name="button_label_close">Stäng</string>
-    <string name="menu_contrib">Bidra</string>
     <string name="export_sdcard_failure">Exporteringen till filen \"%1$s\" misslyckades: %2$s</string>
     <string name="grouping_none">Ogrupperad</string>
     <string name="menu_save">Spara</string>
@@ -101,7 +85,6 @@
     <string name="pref_visit_website_summary">Ändringslogg och FAQ</string>
     <string name="pref_ui_home_screen_shortcuts">Genvägar för Hemskärmen</string>
     <string name="pref_category_title_import">Importera</string>
-    <string name="warning_delete_account">Kontot \"%1$s\" med alla dess transaktioner kommer att tas bort.</string>
     <string name="title">Titel</string>
     <string name="sum_expenses">Utgifter</string>
     <string name="status_cleared">avstämd</string>
@@ -110,7 +93,6 @@
     <string name="image_capture_not_installed">Ingen app hittades för att ta bilder.</string>
     <string name="pref_password_not_equal">Lösenorden matchar inte</string>
     <string name="pref_category_title_more_information">Mer information</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Din nuvarande licensstatus (%2$s) tillåter dig att skapa %1$d abonnemang.</string>
     <string name="select_payee">Välj motpart</string>
     <string name="menu_reset_all">Exportera och återställ allihopa</string>
     <string name="sum_transfer">Överföringar</string>
@@ -119,43 +101,36 @@
     <string name="pref_manage_parties_title">Parter</string>
     <string name="pref_app_dir_title">Mapp för säkerhetskopior och exporteringar</string>
     <string name="pref_shortcut_summary">Lägg till genvägen till Hemskärmen.</string>
-    <string name="contrib_feature_history_label">Historiskt diagram</string>
     <string name="restore_preferences_success">Egenskaper har återställts från säkerhetskopia.</string>
     <string name="payer">Betalare</string>
     <string name="plan">Abonnemang</string>
     <string name="menu_balance">Saldo för kontot</string>
     <string name="dialog_export_not_yet_exported">Exportera endast transaktioner som inte ännu har exporterats</string>
-    <string name="contrib_key">Contrib-nyckel</string>
     <string name="select_category">Välj kategori</string>
     <string name="pref_import_summary">Importera transaktioner, kategorier och parter från %s-fil</string>
     <string name="password_prompt">Fyll i ditt lösenord</string>
     <string name="pref_more_info_dialog_title">Licens &amp; Medverkande</string>
     <string name="menu_backup">Säkerhetskopiering</string>
     <string name="pm_deposit">Insättning</string>
-    <string name="pref_enter_licence_title">Fyll i nyckel</string>
     <string name="dialog_title_contrib_feature">Premium-funktion</string>
     <string name="save_transaction_and_new_success">Sparningen lyckades</string>
     <string name="password_security_answer_not_valid">Fel svar. Försök igen!</string>
     <string name="no_accounts">Inga konton.</string>
     <string name="transfer_from_account">Från</string>
     <string name="type">Typ</string>
-    <string name="dialog_contrib_trial_info_play">Den här gratisperioden kommer inte att konvertera till någon typ av prenumeration.</string>
     <string name="pref_import_from_grisbi_title">Importera från Grisbi</string>
     <string name="menu_edit_method">Rwdigera betalningsmetod</string>
     <string name="no_exportable_expenses">Det finns inga transaktioner som inte redan har exporterats.</string>
     <string name="export_sdcard_success">Exporteringen av datan till filen \"%1$s\" lyckades</string>
     <string name="payee">Betalningsmottagare</string>
     <string name="no_templates">Inga mallar.</string>
-    <string name="dialog_contrib_subscription_info_play">Den här prenumerationen får effekt direkt, faktureras varje månad eller årligen och kan avbrytas när som helst.</string>
     <string name="pm_type_neutral">Neutral</string>
     <string name="plan_calendar_name">{app_name}-planerare</string>
-    <string name="dialog_contrib_trial_info" tools:ignore="PluralsCandidate">Din aktuella licensstatus (%1$s) tillåter dig att prova %2$s under %3$d dagar (till %4$s).</string>
     <string name="move_category_success">Flyttningen av en kategori lyckades.</string>
     <string name="transfer_to_account">Till</string>
     <string name="menu_forward">Vidarebefordra</string>
     <string name="pref_manage_methods_title">Betalningsmetoder</string>
     <string name="no_filemanager_installed">Ingen filhanterare installerad</string>
-    <string name="contrib_feature_pro_support_label"><b>Hjälp via e-post</b> med garanterat svar inom 2 arbetsdagar</string>
     <string name="no_categories">Inga kategorier.</string>
     <string name="warning_backup">Databasen och egenskaper kommer att sparas till \"%1$s\".</string>
     <plurals name="warning_delete_template">
@@ -168,7 +143,6 @@
     <string name="method">Betalningsmetod</string>
     <string name="pref_restore_title">Återställ</string>
     <string name="pref_news_title">Nyheter</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Flera konton hittades i %s-filen.</string>
     <string name="split_transaction">Delad transaktion</string>
     <string name="menu_edit_template">Redigera mall</string>
     <string name="continue_confirmation">Vill du fortsätta?</string>
@@ -210,7 +184,6 @@
     <string name="pref_ui_language_title">Språk</string>
     <string name="no_methods">Inga betalningsmetoder.</string>
     <string name="pref_category_title_export">Exportera</string>
-    <string name="contrib_feature_category_tree_label">Godtyckligt djup kategorihierarki</string>
     <string name="pref_manage_parties_summary" tools:ignore="UnusedResources">Lägg till, redigera, ta bort motparter.</string>
     <string name="pm_creditcard">Kreditkort</string>
     <string name="time">Tid</string>
@@ -223,7 +196,6 @@
     <string name="menu_edit_account">Redigera konto</string>
     <string name="pref_visit_website_title">Besök hemsida</string>
     <string name="pref_auto_fill_summary">Fyll i datan från senaste transaktionen med samma motpart</string>
-    <string name="thank_you">Tack för ditt stöd!</string>
     <string name="pref_manage_methods_summary">Skapa och redigera betalningsmetoder och associera dem med kontotyper.</string>
     <string name="pref_export_format_title">Dataformat</string>
     <string name="pm_type_debit">Skuld</string>
@@ -233,10 +205,8 @@
     <string name="dialog_remind_rate_1_suggest_improvement">Vänligen ta en stund för att skicka dina förbättringsförslag till oss.</string>
     <string name="menu_create_split">Ny uppdelning</string>
     <string name="pm_directdebit">Autogiro</string>
-    <string name="pref_contrib_purchase_title_upgrade">Uppgradera nyckeln</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_off">Lösenordet krävs.</string>
     <string name="share_sending">Skicka exporteringsfil</string>
-    <string name="contrib_feature_split_template_label">Obegränsat antal delningsmallar</string>
     <string name="menu_exclude_from_totals">Exkludera från totalen</string>
     <string name="no_mapped_transactions">Inga transaktioner har kartlagts till kategorier under den här perioden.</string>
     <string name="pref_import_title">%s-importer</string>
@@ -254,7 +224,6 @@
     <string name="content_description_calculator">Kalkylator</string>
     <string name="synchronization">Synkronisering</string>
     <string name="template">Mall</string>
-    <string name="donate_button_invoice">Faktura</string>
     <string name="menu_history">Historik</string>
     <string name="pref_translation_title">Översättning</string>
     <plurals name="import_categories_icons_updated">
@@ -275,7 +244,6 @@
     <string name="content_description_attachment">Bilaga</string>
     <string name="menu_reconfigure">Konfigurera om</string>
     <string name="attachments">Bilagor</string>
-    <string name="buy">Köp</string>
     <string name="menu_unpack">Packa upp</string>
     <string name="archive">Arkiv</string>
     <string name="saving_goal_short_fall">Underskott</string>
@@ -303,13 +271,6 @@
     <string name="synchronization_none">Ingen synkronisering</string>
     <string name="menu_sync_unlink">Sluta synkronisera</string>
     <string name="menu_sync_link">Börja synkronisera</string>
-    <string name="progress_validating_licence">Validerar licens</string>
-    <string name="licence_validation_error_expired">Licensen har löpt ut</string>
-    <string name="licence_key">Licensnyckel</string>
-    <string name="progress_removing_licence">Tar bort licens</string>
-    <string name="n_months" tools:ignore="PluralsCandidate">%d månader</string>
-    <string name="valid_until">Till %s</string>
-    <string name="extend_validity">Förläng giltighet</string>
     <string name="menu_history_show_balance">Visa saldo</string>
     <string name="menu_history_transfers">Inkludera överföringar</string>
     <string name="pref_home_currency_title">Hemmavaluta</string>
@@ -427,11 +388,8 @@
     <string name="synchronization_end_success_none">Inga ändringar att synkronisera.</string>
     <string name="onboarding_restore_from_cloud">Återställ från molnsynkronisering</string>
     <string name="account_type_investment">Investeringar</string>
-    <string name="contrib_feature_roadmap_voting_label">Rösträtt på <b>färdplan för utveckling</b></string>
     <string name="dialog_command_disabled_balance">Inga clearade transaktioner att stämma av.</string>
     <string name="dialog_contrib_text_2">Vänligen bidra genom att uppgradera <i>{app_name}</i> och få obegränsad åtkomst till följande funktioner:</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Din nuvarande licensstatus (%1$s) låter dig skapa 1 delad mall.</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">Med din nuvarande licensstatus (%1$s), visas denna dialog vid varje användning.</string>
     <string name="menu_create_split_part_category">Ny kategoriuppdelning</string>
     <string name="menu_create_split_part_transfer">Ny överföringsuppdelning</string>
     <string name="menu_edit_split">Redigera delad transaktion</string>
@@ -509,7 +467,6 @@
     <string name="search_comment">Sök efter noter</string>
     <string name="search_payee">Sök efter motpart</string>
     <string name="between_and">mellan %1$s och %2$s</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Köpet misslyckades eller avbröts.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d konton med valutan %2$s har uppdaterats.</string>
     <string name="pref_manage_stale_images_title">Kvarblivna bilder</string>
     <string name="pref_manage_stale_images_summary">Hantera bilder som blivit kvar från raderade transaktioner</string>
@@ -533,7 +490,6 @@
     <string name="pref_sort_order_custom">Anpassad</string>
     <string name="warning_cannot_move_split_transaction">Denna uppdelade transaktion kan inte flyttas till konto %1$s eftersom det finns överföringsdelar som hänvisar till denna konto.</string>
     <string name="content_description_calculator_delete_button">Ta bort senaste siffran</string>
-    <string name="paypal_callback_info">Din transaktion har slutförts och ett kvitto på ditt köp har skickats till dig via e-post. Du kan logga in på ditt konto på www.paypal.com för att se detaljer om denna transaktion.</string>
     <string name="search_transfer">Sök efter överföring</string>
     <string name="crash_dialog_title">{app_name} har kraschat</string>
     <string name="crash_dialog_text">Ett oväntat fel uppstod vilket tvingade applikationen att stanna. Hjälp oss att åtgärda detta genom att skicka feldata, allt du behöver göra är att klicka OK.</string>
@@ -549,13 +505,11 @@
     <string name="dialog_confirm_sync_remove_backend">Fjärrbackend %s kommer att tas bort. Detta påverkar inte data som lagras lokalt eller på distans, men synkroniseringsstatusen går förlorad.</string>
     <string name="dialog_confirm_sync_link_local">Extern data för detta konto kommer att raderas. Se till att inga andra enheter är kopplade till den.</string>
     <string name="dialog_confirm_sync_link_remote">Lokal data för detta konto kommer att raderas.</string>
-    <string name="warning_trial_limit_reached">Provperioden för funktionen %s har löpt ut.</string>
     <string name="warning_synchronization_folder_usage">Denna mapp används för att synkronisera data mellan installationer av {app_name} på olika enheter. Vänligen ändra inget av innehållet manuellt.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Mappen du har valt motsvarar ett konto i en befintlig backend. Du måste välja dess föräldramapp för att återanvända denna backend.</string>
     <string name="link_account_failure_2">Ett konto med samma uuid finns redan på den fjärranslutna backend.</string>
     <string name="link_account_failure_3">Konflikten kan lösas manuellt från postens kontextmeny.</string>
     <string name="progress_dialog_checking_sync_backend">Verifiering av backend</string>
-    <string name="all_contrib_key_features">Alla funktioner i Contrib Key</string>
     <string name="pref_webdav_timeout_title">WebDAV-timeout (i sekunder)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Synkroniseringstillståndet återställdes för %d konton.</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Synkroniseringstillståndet kunde inte återställas för %d konton.</string>
@@ -564,11 +518,6 @@
     <string name="pref_sync_notification_summary">Meddela om synkroniseringsframsteg</string>
     <string name="pref_debug_logging_summary">Skriv felsökningsinformation i systemloggen</string>
     <string name="menu_create_template_for_split">Ny delningsmall</string>
-    <string name="licence_validation_error_device_limit_exceeded">Gränsen för antal enheter överskriden. Vänligen ta bort licensen från en annan enhet.</string>
-    <string name="button_validate">Validera</string>
-    <string name="licence_removal_information" tools:ignore="PluralsCandidate">Om du inte längre behöver premiumfunktionalitet på denna enhet kan du ta bort licensnyckeln. Detta frigör nyckeln för aktivering på ytterligare en annan enhet. Nyckeln kan aktiveras på upp till %d enheter.</string>
-    <string name="licence_removal_success">Licensnyckeln frigjordes framgångsrikt från denna enhet.</string>
-    <string name="professional_key">Professionell nyckel</string>
     <string name="pref_backup_cloud_summary">Utöver lokal lagring på enheten kan backupfilen kopieras till en fjärrbackend.</string>
     <string name="auto_backup_cloud_success">Säkerhetskopieringsfilen %1$s har lagrats framgångsrikt på backend %2$s.</string>
     <string name="warning_auto_backup_deactivated">Automatisk säkerhetskopiering har inaktiverats. Du kan slå på den igen från inställningarna efter att du har löst problemet (t.ex. genom att välja en annan mapp för säkerhetskopior).</string>
@@ -583,9 +532,6 @@
     <string name="sync_io_exception_locking">Remote backend är låst eller kan inte låsas.</string>
     <string name="synchronization_start">Börjar synkronisering av kontot %s.</string>
     <string name="synchronization_end_success" tools:ignore="PluralsCandidate">%1$d fjärrändringar skrevs till den lokala databasen. %2$d lokala ändringar skrevs till fjärrbackend.</string>
-    <string name="eu_vat_info">För invånare i Europeiska unionen inkluderar de priser som visas inte moms.</string>
-    <string name="extend_until">Förläng till %1$s för %2$s</string>
-    <string name="extended_upgrade_goodie_github" tools:ignore="PluralsCandidate">Användare som redan äger den utökade licensen ges vid ett tillfälle ytterligare %d månader</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Byt till årsprenumeration</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Byt till månadsprenumeration</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Hämtar data från fjärrbackend. Detta kan ta lite tid.</string>
@@ -611,12 +557,6 @@
     <string name="pref_transaction_time_summary">Tillåt inställning av exakt transaktionstid.</string>
     <string name="pref_value_date_summary">Tillåt att sätta värdedatum utöver bokningsdatum. Transaktionstiden kommer att vara dold. Denna inställning gäller inte för kontantkonton.</string>
     <string name="value_date">Värdedatum</string>
-    <string name="licence_expires_n_days" tools:ignore="PluralsCandidate">Din yrkesnyckel går ut om %d dagar.</string>
-    <string name="licence_expires_tomorrow">Din yrkesnyckel går ut imorgon.</string>
-    <string name="licence_expires_today">Din yrkesnyckel går ut idag.</string>
-    <string name="licence_expired_yesterday">Din yrkesnyckel gick ut igår.</string>
-    <string name="licence_has_expired_n_days" tools:ignore="PluralsCandidate">Din yrkesnyckel har gått ut för %d dagar sedan.</string>
-    <string name="gdpr_consent_button_no">Betala för den annonsfria versionen</string>
     <string name="pref_sync_wifi_only_summary">Synkronisera endast när du är på Wi-Fi</string>
     <string name="pref_sync_changes_immediately_summary">Skriv lokala ändringar omedelbart till backend</string>
     <string name="saving_goal">Sparmål</string>
@@ -651,10 +591,8 @@
     <string name="warning_backup_protected">Arkivet kommer att skyddas av din lösenfras.</string>
     <string name="menu_close">Avsluta</string>
     <string name="menu_reopen">Återöppna</string>
-    <string name="warning_synced_account_cannot_be_closed">Ett konto som är kopplat till synkronisering kan inte avslutas</string>
     <string name="content_description_dates_are_linked">Bokningsdatum och värdedatum uppdateras tillsammans</string>
     <string name="content_description_dates_are_not_linked">Bokningsdatum och värdedatum uppdateras inte tillsammans</string>
-    <string name="roadmap_vote">Rösträtt angående färdplanen</string>
     <string name="warning_account_for_transaction_is_closed">Minst en av de valda transaktionerna kan inte redigeras:</string>
     <string name="object_sealed">Objektet refererar till ett avslutat konto.</string>
     <string name="content_description_download_exchange_rate">Ladda ner växelkurs</string>
@@ -704,7 +642,6 @@
     <string name="scan_result_no_payee">Ingen betalningsmottagare hittades</string>
     <string name="pref_feature_uninstall_title">Begär avinstallation av funktioner och språk</string>
     <string name="pref_feature_uninstall_summary">Play Store försöker så småningom ta bort dessa moduler i bakgrunden.</string>
-    <string name="select_package">Välj ett licenspaket.</string>
     <string name="warning_balance_account_delete">Om du fortsätter kommer alla avstämda transaktioner på detta konto att raderas från databasen och du kommer inte kunna återställa dem.</string>
     <string name="confirmation_load_template_discard_data">Befintlig formulärdata kommer att kasseras.</string>
     <string name="template_default_action_without_amount_hint">Mall utan belopp ska sparas med standardåtgärden \'Redigera\'</string>
@@ -721,7 +658,6 @@
     <string name="warning_link_transfer">De två valda transaktionerna kommer att kopplas ihop som överföring. Motparts- och kategoriinformation kommer att tas bort.</string>
     <string name="account_widget_configuration_sum">Typ av visad summa</string>
     <string name="merge_parties_select">Välj namn på sammanslagen part</string>
-    <string name="request_for_invoice">Begäran om faktura</string>
     <string name="crash_reports_user_info">{app_name} skickar automatiskt rapporter om applikationskrascher till sina utvecklare, vilket gör att de kan åtgärda problem snabbare.</string>
     <string name="pref_enable_acra">Tillåt automatisk sändning av kraschrapporter</string>
     <string name="pref_acra_user_email">Användarens e-postadress som ska inkluderas i kraschrapporten</string>
@@ -754,7 +690,6 @@
     <string name="rollover_edit_invalid">Summan av ackumuleringen för en kategori och dess underkategorier kan inte överstiga återstoden.</string>
     <string name="dialog_confirm_rollover_delete">Alla ackumulerade belopp för denna period kommer att raderas.</string>
     <string name="select_all_list_too_large">Kommandot %s är inte tillgängligt eftersom listan bara är delvis laddad. Använd sökfunktionen för att minska liststorleken.</string>
-    <string name="github_sponsors"><![CDATA[Licensnycklar tillhandahålls även till <a href="%s">Github-sponsorer</a>.]]></string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> behöver tillstånd för att skicka notiser till dig när framtida transaktioner bokas.</string>
     <string name="notifications_permission_required_sync">Genom att ge tillstånd att skicka notiser kan du övervaka framstegen i synkroniseringsoperationerna.</string>
     <string name="notifications_permission_required_auto_backup">Genom att ge tillstånd att skicka aviseringar kommer du att informeras om automatiska säkerhetskopior.</string>
@@ -807,7 +742,6 @@
     <string name="warning_budget_sync_import">Konfigurationen av denna budget importeras från synkroniseringsbackend. Alla lokala förändringar kommer att gå förlorade.</string>
     <string name="budget_import_cannot_be_imported">Följande budgetar avser konton som inte är synkroniserade:</string>
     <string name="filter_dialog_empty">Inga kriterier tillagda än. Tryck på knapparna ovan för att definiera din sökning och förfina dina resultat.</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Automatisk daglig nedladdning av växelkurs</string>
     <string name="dynamic_exchange_rate">Dynamisk växelkurs</string>
     <string name="equivalent_amount_plural">Motsvarande belopp</string>
     <string name="recalculate_equivalent_amounts_warning">Motsvarande belopp kommer att (om)beräknas om tillämpliga lagrade växelkurser finns tillgängliga.</string>
@@ -819,7 +753,6 @@
     <string name="balance_sheet_net_worth">Nettovärde</string>
     <string name="mark_as_cleared">Markera som avstämd</string>
     <string name="mark_as_unreconciled">Markera som ej avstämd</string>
-    <string name="roadmap_intro">%d års omröstning om färdplanen är nu öppen! Rösta för de funktioner och förbättringar som betyder mest för dig.</string>
     <string name="pref_equivalent_amounts_automatic_update_title">Uppdatera automatiskt motsvarande belopp när priserna ändras</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Visa nytt saldo efter att transaktionen sparats</string>
     <string name="warning_expense_category_credit">Du tilldelar en utgiftskategori till en inkomsttransaktion. Som en följd minskar transaktionen summan av dina utgifter, och som standard visas den i rött.</string>

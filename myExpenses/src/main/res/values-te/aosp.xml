@@ -5,7 +5,6 @@
     <string name="saving">"సేవ్ చేస్తోంది…"</string>
     <string name="default_action">"డిఫాల్ట్ చర్య"</string>
     <string name="full_name">"పేరు"</string>
-    <string name="postal_country">"దేశం"</string>
     <string name="toast_text_copied">"వచనం కాపీ చేయబడింది"</string>
     <string name="copy_text">"క్లిప్‌బోర్డ్‌కు కాపీ చేయి"</string>
     <string name="style">"శైలి"</string>
@@ -51,7 +50,6 @@
     <string name="security_settings_title">"సెక్యూరిటీ"</string>
     <string name="screen_lock">"స్క్రీన్ లాక్"</string>
     <string name="menu_add">"జోడించండి"</string>
-    <string name="about_ads">"ప్రకటనలు"</string>
     <string name="menu_merge">విలీనం చేయి</string>
     <string name="checkbox_is_default">"ఆటోమేటిక్"</string>
     <string name="action_download">"డౌన్‌లోడ్ చేయి"</string>

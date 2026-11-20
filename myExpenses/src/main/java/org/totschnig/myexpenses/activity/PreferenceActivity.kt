@@ -8,9 +8,6 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.Menu
 import androidx.activity.viewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
@@ -25,8 +22,6 @@ import org.totschnig.myexpenses.fragment.preferences.PreferencesBackupRestoreFra
 import org.totschnig.myexpenses.fragment.preferences.PreferencesBackupRestoreFragment.Companion.KEY_CHECKED_FILES
 import org.totschnig.myexpenses.fragment.preferences.PreferencesOcrFragment
 import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
@@ -36,7 +31,6 @@ import org.totschnig.myexpenses.util.config.Configurator.Configuration.USE_SET_D
 import org.totschnig.myexpenses.util.config.get
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.ui.setNightMode
-import org.totschnig.myexpenses.viewmodel.LicenceValidationViewModel
 import org.totschnig.myexpenses.viewmodel.ModalProgressViewModel
 import org.totschnig.myexpenses.viewmodel.PriceCalculationViewModel
 import org.totschnig.myexpenses.viewmodel.SettingsViewModel
@@ -47,6 +41,12 @@ import org.totschnig.myexpenses.widget.TemplateWidget
 import org.totschnig.myexpenses.widget.WIDGET_CONTEXT_CHANGED
 import org.totschnig.myexpenses.widget.updateWidgets
 import timber.log.Timber
+
+class PreferenceActivity : SyncBackendSetupActivity(),
+    SortUtilityDialogFragment.OnConfirmListener {
+
+    var resultCode: Int = RESULT_OK
+
     override fun saveState(outState: Bundle) {
         super.saveState(outState)
         outState.putInt(STATE_RESULT_CODE, resultCode)
@@ -57,51 +57,16 @@ import timber.log.Timber
         resultCode = state.getInt(STATE_RESULT_CODE)
     }
 
-
-class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
-    SortUtilityDialogFragment.OnConfirmListener {
-
-    var resultCode: Int = RESULT_OK
-
     val viewModel: SettingsViewModel?
         get() = twoPanePreference.getDetailFragment<BasePreferenceFragment>()
             ?.viewModel
-
-    private val licenceValidationViewModel: LicenceValidationViewModel by viewModels()
 
     private val progressViewModel: ModalProgressViewModel by viewModels()
 
     private val priceCalculationViewModel: PriceCalculationViewModel by viewModels()
 
-    private val dismissCallback = object : Snackbar.Callback() {
-        override fun onDismissed(
-            transientBottomBar: Snackbar,
-            event: Int,
-        ) {
-            if (event == DISMISS_EVENT_SWIPE || event == DISMISS_EVENT_ACTION)
-                licenceValidationViewModel.messageShown()
-        }
-    }
-
     val calledFromSystemSettings
         get() = intent.action == Intent.ACTION_APPLICATION_PREFERENCES
-
-    private fun observeLicenceApiResult() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                licenceValidationViewModel.result.collect { result ->
-                    result?.let {
-                        showDismissibleSnackBar(it.second, dismissCallback)
-                    }
-                }
-            }
-        }
-    }
-
-    fun validateLicence() {
-        showSnackBarIndefinite(R.string.progress_validating_licence)
-        licenceValidationViewModel.validateLicence()
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         if (configurator[USE_SET_DECOR_PADDING_WORKAROUND, false]) {
@@ -109,7 +74,6 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
             window.decorView
         }
         super.onCreate(savedInstanceState)
-        injector.inject(licenceValidationViewModel)
         injector.inject(priceCalculationViewModel)
         setupWithFragment(savedInstanceState == null, false) {
             TwoPanePreference.newInstance(
@@ -119,7 +83,6 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
         }
         setupToolbar()
         title = getString(R.string.settings_label)
-        observeLicenceApiResult()
     }
 
     override fun injectDependencies() {
@@ -157,12 +120,6 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
                         prefHandler.putString(PrefKey.HOME_CURRENCY, currencyCode)
                     }
                 }
-                true
-            }
-
-            R.id.REMOVE_LICENCE_COMMAND -> {
-                showSnackBarIndefinite(R.string.progress_removing_licence)
-                licenceValidationViewModel.removeLicence()
                 true
             }
 
@@ -305,18 +262,6 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
             ?.loadSyncAccountData(data.accountName)
     }
 
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
-        when (feature) {
-            ContribFeature.CSV_IMPORT -> {
-                startActivity(Intent(this, CsvImportActivity::class.java))
-            }
-
-private const val STATE_RESULT_CODE = "resultCode"
-
-            else -> super.contribFeatureCalled(feature, tag)
-        }
-    }
-
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -325,9 +270,6 @@ private const val STATE_RESULT_CODE = "resultCode"
                 twoPanePreference.startPerformProtection()
                 requireApplication().unlock()
             }
-        }
-        if (requestCode == CONTRIB_REQUEST && resultCode == RESULT_FIRST_USER) {
-            validateLicence()
         }
     }
 
@@ -368,3 +310,5 @@ private const val STATE_RESULT_CODE = "resultCode"
                 .putExtra(KEY_SINGLE_SCREEN, singleScreen)
     }
 }
+
+private const val STATE_RESULT_CODE = "resultCode"

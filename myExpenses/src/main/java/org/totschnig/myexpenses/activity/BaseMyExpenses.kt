@@ -58,7 +58,6 @@ import org.totschnig.myexpenses.contract.TransactionsContract.Transactions
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions.TYPE_SPLIT
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions.TYPE_TRANSFER
 import org.totschnig.myexpenses.db2.SealedCheckResult
-import org.totschnig.myexpenses.db2.countAccounts
 import org.totschnig.myexpenses.dialog.ArchiveDialogFragment
 import org.totschnig.myexpenses.dialog.BalanceDialogFragment
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
@@ -72,11 +71,8 @@ import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDia
 import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment.Companion.KEY_IS_INCOME
 import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment.Companion.KEY_SOURCE
 import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment.Companion.TRANSFORM_TO_TRANSFER_REQUEST
-import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.AccountGrouping
-import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.ExportFormat
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING
@@ -98,7 +94,6 @@ import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_RECONCILED_TOTAL
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
-import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
 import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.TransactionDatabase.SQLiteDowngradeFailedException
@@ -115,7 +110,6 @@ import org.totschnig.myexpenses.provider.filter.PayeeCriterion
 import org.totschnig.myexpenses.provider.filter.SimpleCriterion
 import org.totschnig.myexpenses.provider.filter.TagCriterion
 import org.totschnig.myexpenses.ui.SnackbarAction
-import org.totschnig.myexpenses.util.ContribUtils
 import org.totschnig.myexpenses.util.GroupingInfo
 import org.totschnig.myexpenses.util.TextUtils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
@@ -165,7 +159,7 @@ typealias RenderFactory = (
     tagStyle: TagStyle,
 ) -> ItemRenderer
 
-abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
+abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivity(),
     NewProgressDialogFragment.Host {
 
     @Inject
@@ -494,9 +488,11 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
             R.id.FINTS_SYNC_COMMAND -> (currentAccount as? FullAccount)
                 ?.takeIf { it.bankId != null }
                 ?.let {
-                    contribFeatureRequested(
-                        ContribFeature.BANKING,
-                        ContribPayload.Banking(it.bankId!!, it.id, it.type.id)
+                    bankingFeature.startSyncFragment(
+                        it.bankId!!,
+                        it.id,
+                        it.type.id,
+                        supportFragmentManager
                     )
                 }
 
@@ -535,11 +531,11 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
 
             R.id.RESET_COMMAND -> checkReset()
 
-            R.id.HISTORY_COMMAND -> contribFeatureRequested(ContribFeature.HISTORY)
+            R.id.HISTORY_COMMAND -> openHistory()
 
-            R.id.DISTRIBUTION_COMMAND -> contribFeatureRequested(ContribFeature.DISTRIBUTION)
+            R.id.DISTRIBUTION_COMMAND -> openDistribution()
 
-            R.id.BUDGET_COMMAND -> contribFeatureRequested(ContribFeature.BUDGET, null)
+            R.id.BUDGET_COMMAND -> startActivity(Intent(this, ManageBudgets::class.java))
 
             R.id.MANAGE_PARTIES_COMMAND -> startActivity(
                 Intent(this, ManageParties::class.java).apply {
@@ -643,22 +639,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         }
 
     protected fun createAccount() {
-        if (licenceHandler.hasAccessTo(ContribFeature.ACCOUNTS_UNLIMITED)) {
-            createAccountDo()
-        } else {
-            createAccountWithCheck()
-        }
-    }
-
-    open fun createAccountWithCheck() {
-        if (accountCount < ContribFeature.FREE_ACCOUNTS) {
-            createAccountDo()
-        } else {
-            showContribDialog(ContribFeature.ACCOUNTS_UNLIMITED, null)
-        }
-    }
-
-    open fun createAccountDo() {
         createAccount.launch(Unit)
     }
 
@@ -678,7 +658,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         isIncome: Boolean = false,
     ) {
         when (type) {
-            TYPE_SPLIT -> contribFeatureRequested(ContribFeature.SPLIT_TRANSACTION)
+            TYPE_SPLIT -> createRowDo(TYPE_SPLIT, false)
             TYPE_TRANSFER if !transferEnabled -> showTransferAccountMissingMessage()
             else -> createRowDo(type, isIncome)
         }
@@ -766,79 +746,45 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         }
     }
 
-    override fun contribFeatureCalled(feature: ContribFeature, tag: ContribPayload?) {
-        when (feature) {
-            ContribFeature.DISTRIBUTION -> {
-                currentAccount?.let {
-                    recordUsage(feature)
-                    startActivity(Intent(this, DistributionActivity::class.java).apply {
-                        forwardCurrentConfiguration(it)
-                        val groupingInfo = (tag as? ContribPayload.Distribution)?.groupingInfo
-                        putExtra(DistributionViewModelBase.KEY_GROUPING_INFO, groupingInfo as Parcelable?)
-                    })
-                }
+    /** The distribution of the account shown, optionally of the period of a header */
+    fun openDistribution(groupingInfo: GroupingInfo? = null) {
+        currentAccount?.let {
+            val intent = Intent(this, DistributionActivity::class.java).apply {
+                forwardCurrentConfiguration(it)
+                putExtra(DistributionViewModelBase.KEY_GROUPING_INFO, groupingInfo as Parcelable?)
             }
-
-            ContribFeature.HISTORY -> {
-                currentAccount?.let {
-                    recordUsage(feature)
-                    startActivity(Intent(this, HistoryActivity::class.java).apply {
-                        forwardCurrentConfiguration(it)
-                    })
-                }
-            }
-
-            ContribFeature.SPLIT_TRANSACTION -> {
-                val rowIds = (tag as? ContribPayload.GroupToSplit)?.rowIds
-                if (rowIds != null) {
-                    showConfirmationDialog(
-                        tag = "SPLIT_TRANSACTION",
-                        message = getString(R.string.warning_split_transactions),
-                        commandPositive = R.id.SPLIT_TRANSACTION_COMMAND,
-                        commandPositiveLabel = R.string.menu_split_transaction
-                    ) {
-                        putLongArray(KEY_ROW_IDS, rowIds)
-                    }
-                } else {
-                    createRowDo(TYPE_SPLIT, false)
-                }
-            }
-
-            ContribFeature.BUDGET -> {
-                val budgetPayload = tag as? ContribPayload.Budget
-                if (budgetPayload != null) {
-                    startActivity(Intent(this, BudgetActivity::class.java).apply {
-                        putExtra(KEY_ROWID, budgetPayload.budgetId)
-                        fillIntentForGroupingFromTag(budgetPayload.headerId)
-                    })
-                } else {
-                    recordUsage(feature)
-                    val i = Intent(this, ManageBudgets::class.java)
-                    startActivity(i)
-                }
-            }
-
-            ContribFeature.BANKING -> {
-                (tag as? ContribPayload.Banking)?.let { (bankId, accountId, accountTypeId) ->
-                    bankingFeature.startSyncFragment(
-                        bankId,
-                        accountId,
-                        accountTypeId,
-                        supportFragmentManager
-                    )
-                }
-            }
-
-            ContribFeature.OCR -> if (featureViewModel.isFeatureAvailable(this, Feature.OCR)) {
-                //ocrViewModel.startOcrFeature(Uri.parse("file:///android_asset/OCR.jpg"), supportFragmentManager);
-                startMediaChooserDo("SCAN")
-            } else {
-                featureViewModel.requestFeature(this, Feature.OCR)
-            }
-
-            else -> super.contribFeatureCalled(feature, tag)
+            startActivity(intent)
         }
     }
+
+    private fun openHistory() {
+        currentAccount?.let {
+            val intent = Intent(this, HistoryActivity::class.java).apply {
+                forwardCurrentConfiguration(it)
+            }
+            startActivity(intent)
+        }
+    }
+
+    /** Asks before the selected transactions are grouped to a split */
+    private fun confirmSplit(rowIds: LongArray) {
+        showConfirmationDialog(
+            tag = "SPLIT_TRANSACTION",
+            message = getString(R.string.warning_split_transactions),
+            commandPositive = R.id.SPLIT_TRANSACTION_COMMAND,
+            commandPositiveLabel = R.string.menu_split_transaction
+        ) {
+            putLongArray(KEY_ROW_IDS, rowIds)
+        }
+    }
+
+    private fun openBudget(budgetId: Long, headerId: Int) {
+        startActivity(Intent(this, BudgetActivity::class.java).apply {
+            putExtra(KEY_ROWID, budgetId)
+            fillIntentForGroupingFromTag(headerId)
+        })
+    }
+
 
     protected fun unarchive(transactionId: Long) {
         showConfirmationDialog(
@@ -1046,10 +992,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
     private fun split(itemIds: List<Long>) {
         lifecycleScope.launch {
             if (checkSealed(itemIds)) {
-                contribFeatureRequested(
-                    ContribFeature.SPLIT_TRANSACTION,
-                    ContribPayload.GroupToSplit(itemIds.toLongArray())
-                )
+                confirmSplit(itemIds.toLongArray())
             }
         }
     }
@@ -1100,7 +1043,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                         result.fold(
                             onSuccess = {
                                 if (it) {
-                                    recordUsage(ContribFeature.SPLIT_TRANSACTION)
                                     if (ids.size > 1)
                                         getString(
                                             R.string.split_transaction_group_success,
@@ -1234,26 +1176,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
             upgradeHandlerViewModel.upgrade(this, prevVersion, currentVersion)
 
             showVersionDialog(prevVersion)
-        } else {
-            lifecycleScope.launch(Dispatchers.IO) {
-                if ((!licenceHandler.hasTrialAccessTo(ContribFeature.SYNCHRONIZATION)
-                            && viewModel.repository.countAccounts(
-                        "$KEY_SYNC_ACCOUNT_NAME IS NOT NULL",
-                        null
-                    ) > 0
-                            && !prefHandler.getBoolean(
-                        PrefKey.SYNC_UPSELL_NOTIFICATION_SHOWN,
-                        false
-                    )
-                            )
-                ) {
-                    prefHandler.putBoolean(PrefKey.SYNC_UPSELL_NOTIFICATION_SHOWN, true)
-                    ContribUtils.showContribNotification(
-                        this@BaseMyExpenses,
-                        ContribFeature.SYNCHRONIZATION
-                    )
-                }
-            }
         }
     }
 
@@ -1539,7 +1461,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                         futureCriterion = futureCriterion,
                         expansionHandler = viewModel.expansionHandlerForTransactionGroups(account),
                         onBudgetClick = { budgetId, headerId ->
-                            contribFeatureRequested(ContribFeature.BUDGET, ContribPayload.Budget(budgetId, headerId))
+                            openBudget(budgetId, headerId)
                         },
                         showSumDetails = viewModel.showSumDetails.collectAsState(initial = true).value,
                         scrollToCurrentDate = viewModel.scrollToCurrentDate.getValue(account.id),
@@ -1625,10 +1547,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         when (event) {
             HeaderEvent.Distribution -> {
                 if (row.mappedCategories) {
-                    contribFeatureRequested(
-                        ContribFeature.DISTRIBUTION,
-                        ContribPayload.Distribution(GroupingInfo(account.grouping, row.year, row.second))
-                    )
+                    openDistribution(GroupingInfo(account.grouping, row.year, row.second))
                 } else {
                     showSnackBar(R.string.no_mapped_transactions)
                 }

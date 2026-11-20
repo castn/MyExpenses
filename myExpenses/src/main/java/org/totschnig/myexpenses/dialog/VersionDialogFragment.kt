@@ -14,7 +14,6 @@
 */
 package org.totschnig.myexpenses.dialog
 
-import android.content.DialogInterface
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.foundation.Image
@@ -44,25 +43,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.activityViewModels
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity
-import org.totschnig.myexpenses.dialog.MessageDialogFragment.MessageDialogListener
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
-import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel
 import org.totschnig.myexpenses.viewmodel.data.VersionInfo
-import javax.inject.Inject
 
-class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnClickListener {
-
-    @Inject
-    lateinit var licenceHandler: LicenceHandler
+class VersionDialogFragment : ComposeBaseDialogFragment() {
 
     private lateinit var versions: List<VersionInfo>
 
@@ -247,13 +238,6 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
 
     private fun showMoreInfo(uri: String) {
         (requireActivity() as BaseActivity).startActionView(uri)
-    }
-
-    override fun onClick(dialog: DialogInterface, which: Int) {
-        if (which == AlertDialog.BUTTON_POSITIVE) (activity as? MessageDialogListener)?.dispatchCommand(
-            R.id.CONTRIB_INFO_COMMAND,
-            null
-        )
     }
 
     companion object {

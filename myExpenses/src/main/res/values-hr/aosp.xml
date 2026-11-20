@@ -9,7 +9,6 @@
     <string name="saving">"Spremanje …"</string>
     <string name="default_action">"Standardna radnja"</string>
     <string name="full_name">"Ime"</string>
-    <string name="postal_country">"Zemlja"</string>
     <string name="toast_text_copied">"Tekst kopiran"</string>
     <string name="copy_text">"Kopiraj u međuspremnik"</string>
     <string name="style">"Stil"</string>
@@ -57,7 +56,6 @@
     <string name="screen_lock">"Zaključavanje ekrana"</string>
     <string name="screenshot">"Snimka ekrana"</string>
     <string name="menu_add">"Dodaj"</string>
-    <string name="about_ads">"Oglasi"</string>
     <string name="menu_merge">"Spoji"</string>
     <string name="checkbox_is_default">"Standardno"</string>
     <string name="action_download">"Preuzmi"</string>

@@ -80,7 +80,6 @@ class AccountEditViewModel(application: Application, savedStateHandle: SavedStat
                 repository.updateAccount(accountIn.id, accountIn.toContentValues())
                 accountIn
             }
-            licenceHandler.updateNewAccountEnabled()
             repository.saveActiveTagsForAccount(tagsLiveData.value?.map { it.id }, account.id)
             val homeCurrency = currencyContext.homeCurrencyUnit
             if (account.currency != homeCurrency.code) {

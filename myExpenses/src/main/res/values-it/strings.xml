@@ -27,22 +27,9 @@
     <string name="app_name">Le mie spese</string>
     <string name="backup_success">Il database e le impostazioni sono stati salvati correttamente su «%1$s».</string>
     <string name="category">Categoria</string>
-    <string name="contrib_feature_ad_free_label">Nessun annuncio</string>
-    <string name="contrib_feature_accounts_unlimited_label">Numero illimitato di conti</string>
     <string name="contrib_feature_attach_picture_label">Allega un\'immagine alla transazione</string>
-    <string name="contrib_feature_distribution_label">Grafico a torta (Distribuzione per categoria)</string>
-    <string name="contrib_feature_plans_unlimited_label">Numero illimitato di piani</string>
-    <string name="contrib_feature_print_label">Esporta l\'elenco delle transazioni in formato PDF</string>
     <string name="contrib_feature_csv_import_label">Importa CSV</string>
-    <string name="contrib_feature_split_template_label">Numero illimitato di modelli per operazioni frazionate</string>
-    <string name="contrib_feature_pro_support_label"><b>Supporto per e-mail</b> con risposta garantita entro 2 giorni lavorativi</string>
-    <string name="contrib_feature_roadmap_voting_label">Votare direttamente sulla <b>roadmap di sviluppo</b></string>
-    <string name="contrib_feature_history_label">Grafico storico</string>
-    <string name="licence_status_free">Gratuito</string>
-    <string name="contrib_key">Licenza Contributore</string>
-    <string name="extended_key">Licenza Funzionalità Estese</string>
     <!-- Placeholder: 1 will be replace with either My Expenses Contrib Key or My Expenses Extended Key -->
-    <string name="contrib_key_requires">Richiede %1$s.</string>
     <string name="currency">Valuta</string>
     <string name="current_balance">Saldo corrente</string>
     <string name="date">Data</string>
@@ -59,9 +46,6 @@
     <string name="dialog_contrib_reminder_remove_limitation">Rimuovere questa limitazione e accedere ad altre funzionalità aggiornando <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> è offerta open source.</string>
     <string name="dialog_contrib_text_2">Si prega di contribuire aggiornando <i>{app_name}</i> e ottenere l\'accesso illimitato alle seguenti caratteristiche:</string>
-    <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">La tua corrente licenza (%2$s) consente di creare %1$d conti.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Il tuo stato corrente della licenza (%2$s) consente di creare %1$d piani.</string>
-    <string name="dialog_contrib_usage_limit_split_templates">Lo stato della licenza corrente (%1$s) consente di creare 1 modello di operazioni frazionate.</string>
     <string name="dialog_export_delete">Cancellare le transazioni esportate</string>
     <string name="dialog_export_not_yet_exported">Esportare solo le operazioni non ancora esportate</string>
     <string name="dialog_password_activate_protection">Attivare la protezione con password</string>
@@ -79,7 +63,6 @@
     <!-- %1$s is replace with account label -->
     <string name="dialog_title_balance_account">Bilanciare %1$s</string>
     <string name="dialog_title_contrib_feature">Funzionalità premium</string>
-    <string name="dialog_title_warning_delete_account">Eliminare il conto\?</string>
     <string name="dialog_title_warning_delete_category">Eliminare la categoria?</string>
     <string name="dialog_title_warning_delete_template">Eliminare modello ?</string>
     <string name="dialog_title_warning_delete_transaction">Eliminare transazione ?</string>
@@ -103,9 +86,6 @@
     <string name="import_select_transactions">Operazioni</string>
     <string name="income">Entrate</string>
     <string name="label">Etichetta</string>
-    <string name="licence_validation_failure">Impossible convalidare la licenza.</string>
-    <string name="licence_validation_success">Licenza convalidata con successo:</string>
-    <string name="licence_validation_premium">Le funzionalità premium sono state sbloccate.</string>
     <string name="menu_aggregates">Sommato</string>
     <!-- Shown in a notification; allows to apply a template (instantiate a new transaction from it) -->
     <string name="menu_back">Indietro</string>
@@ -114,7 +94,6 @@
     <string name="menu_balance">Bilanciare conto</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_clone_transaction">Ricopiare</string>
-    <string name="menu_contrib">Contribuire</string>
     <string name="menu_create_account">Nuovo conto</string>
     <string name="menu_create_instance_edit">Applica e modifica</string>
     <string name="menu_create_instance_save">Applica e salva</string>
@@ -217,8 +196,6 @@
     <string name="pref_category_title_manage">Gestione</string>
     <string name="pref_category_title_more_information">Maggiori informazioni</string>
     <string name="pref_category_title_ui">Interfaccia utente</string>
-    <string name="pref_contrib_purchase_title_upgrade">Aggiorna la licenza</string>
-    <string name="pref_enter_licence_title">Inserisci la licenza</string>
     <string name="pref_export_format_title">Formato dati</string>
     <string name="pref_import_from_grisbi_title">Importa da Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
@@ -263,7 +240,6 @@
     <string name="pref_visit_website_summary">Aggiornamenti e FAQ</string>
     <string name="pref_visit_website_title">Visita il sito Web</string>
     <string name="progress_dialog_deleting">Cancellazione di oggetti</string>
-    <string name="qif_parse_failure_found_multiple_accounts">Più conti sono stati trovati nel file %s.</string>
     <string name="reference_number">Numero di riferimento</string>
     <string name="restore_db_failure">Ripristino del database non riuscito.</string>
     <string name="restore_db_success">Il database è stato ripristinato dal backup.</string>
@@ -296,7 +272,6 @@
     <string name="sum_transfer">Trasferimenti</string>
     <!-- platform is replaced with Android or Blackberry -->
     <string name="tell_a_friend_message">{app_name}, Gestione delle finanze personali per {platform}, {website}</string>
-    <string name="thank_you">Grazie per il tuo sostegno!</string>
     <string name="time">Ora</string>
     <string name="title">Titolo</string>
     <string name="total_cleared">Totale liquidato</string>
@@ -311,7 +286,6 @@
     <string name="unsplit_amount_greater_than_zero">C\'è ancora qualche importo non frazionato.</string>
     <string name="warning_backup">Il database e le preferenze verranno salvati su «%1$s».</string>
     <string name="continue_confirmation">Vuoi continuare?</string>
-    <string name="warning_delete_account">Il conto \"%1$s\" e tutte le sue transazioni saranno eliminati.</string>
     <plurals name="warning_delete_main_category">
         <item quantity="one">La categoria selezionata ha sottocategorie, che verranno quindi cancellate.</item>
         <item quantity="other">%1$d categorie selezionate hanno sottocategorie, che verranno quindi cancellate.</item>
@@ -378,7 +352,6 @@
     <string name="comparison_operator_date_before">prima</string>
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">dopo</string>
-    <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Acquisto non riuscito o annullato.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d conti in valuta %2$s sono stati aggiornati.</string>
     <string name="import_source_file">File</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -429,7 +402,6 @@
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="warning_cannot_move_split_transaction">Questa operazione frazionata non può essere spostato per %1$s perché ci sono frazionamenti che fanno riferimento a questo conto.</string>
     <string name="content_description_calculator_delete_button">Eliminare l\'ultima cifra</string>
-    <string name="paypal_callback_info">La transazione è stata completata e una ricevuta per l\'acquisto le è stata inviata per e-mail. Può accedere al suo account su www.paypal.com per visualizzare i dettagli di questa transazione.</string>
     <string name="search_transfer">Ricerca per il trasferimento</string>
     <!-- Sort plans (recurring transactions) by the next instance  -->
     <string name="crash_dialog_title">{app_name} ha avuto un problema</string>
@@ -452,16 +424,12 @@
     <string name="dialog_confirm_sync_remove_backend">Il back-end remoto %s verrà rimosso. Ciò non influirà sui dati salvati in locale o in remoto, ma lo stato di sincronizzazione verrà interrotto definitivamente.</string>
     <string name="dialog_confirm_sync_link_local">I dati remoti per questo account saranno cancellati. Accertati che non ci siano altri dispositivi collegati all\'account.</string>
     <string name="dialog_confirm_sync_link_remote">I dati locali per questo account saranno cancellati.</string>
-    <string name="warning_trial_limit_reached">Il periodo di prova per provare la funzionalità %s è terminato.</string>
     <string name="warning_synchronization_folder_usage">Questa cartella è usata per la sincronizzazione dei dati tra le installazioni di {app_name} sui diversi dispositivi. Per favore non modificarne il contenuto manualmente.</string>
     <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">La cartella che hai selezionato corrisponde al conto di un back-end esistente. È necessario selezionare la propria cartella principale per poter riutilizzare questo back-end.</string>
     <string name="link_account_failure_2">Un conto con lo stesso uuid esiste già sul back-end remoto.</string>
     <string name="link_account_failure_3">Il conflitto può essere risolto manualmente dalle voci del menu contestuale.</string>
     <string name="progress_dialog_checking_sync_backend">Sto verificando il back-end</string>
     <string name="template">Modello</string>
-    <string name="contrib_feature_synchronization_label" tools:ignore="UnusedResources">Sincronizzazione con il cloud</string>
-    <string name="all_contrib_key_features">Tutte le funzionalità della Licenza Contributore</string>
-    <string name="all_extended_key_features">Tutte le funzionalità della Licenza Funzionalità Estese</string>
     <string name="pref_backup_cloud_summary">Oltre nella memoria locale del dispositivo, il file di backup può essere copiato su un back-end remoto.</string>
     <string name="auto_backup_cloud_success">Il file di backup %1$s è stato salvato correttamente sul back-end %2$s.</string>
     <string name="number_of_fraction_digits">Numero di decimali</string>
@@ -489,26 +457,10 @@
     <string name="pref_sync_notification_summary">Notifica sull\'avanzamento della sincronizzazione</string>
     <string name="pref_debug_logging_summary">Scrivi le informazioni di debug nel registro di sistema</string>
     <string name="menu_create_template_for_split">Nuovo modello di operazione frazionata</string>
-    <string name="progress_validating_licence">Convalida della licenza</string>
-    <string name="licence_validation_error_expired">Licenza scaduta</string>
-    <string name="licence_validation_error_device_limit_exceeded">Il numero di dispositivi supera il limite. Si prega di rimuovere la licenza da un altro dispositivo.</string>
-    <string name="button_validate">Convalidare</string>
-    <string name="licence_key">Licenza</string>
-    <string name="licence_removal_information">Se non hai più bisogno di funzionalità premium su questo dispositivo, puoi rimuovere la licenza. Fare ciò disimpegna la licenza, per l\'attivazione su di un altro dispositivo. La licenza può essere attivata su fino a %d dispositivi.</string>
-    <string name="progress_removing_licence">Rimozione della licenza</string>
-    <string name="licence_removal_success">La licenza è stata disaccoppiata correttamente da questo dispositivo.</string>
-    <string name="professional_key">Licenza Professionale</string>
-    <string name="n_months">%d mesi</string>
-    <string name="eu_vat_info">Per i residenti nell\'Unione europea i prezzi indicati non includono l\'IVA.</string>
-    <string name="valid_until">Fino a %s</string>
     <!-- %1$s date, %2$s price  -->
-    <string name="extend_until">Estendere fino a %1$s per %2$s</string>
-    <string name="extended_upgrade_goodie_github">Ulteriori mesi %d sono concessi una volta agli utenti che già possiedono la Licenza Ampliata</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Passa all\'abbonamento annuale</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Passa all\'abbonamento mensile</string>
-    <string name="extend_validity">Estendere la validità</string>
     <string name="progress_dialog_fetching_data_from_sync_backend">Recupero dei dati dal back-end remoto. Questo potrebbe richiedere del tempo.</string>
-    <string name="donate_button_invoice">Fattura</string>
     <string name="sync_auth_exception">Autorizzazione fallita.</string>
     <string name="sync_login_again">Per favore esegui nuovamente l\'accesso.</string>
     <plurals name="delete_success">
@@ -545,12 +497,6 @@
     <string name="booking_date">Data di prenotazione</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
     <string name="value_date">Data di valuta</string>
-    <string name="licence_expires_n_days">La tua Licenza Professionale scadrà tra %d giorni.</string>
-    <string name="licence_expires_tomorrow">La tua Licenza Professionale scadrà domani.</string>
-    <string name="licence_expires_today">La tua Licenza Professionale scade oggi.</string>
-    <string name="licence_expired_yesterday">La tua Licenza Professionale è scaduta ieri.</string>
-    <string name="licence_has_expired_n_days">La tua Licenza Professionale è scaduta %d giorni fa.</string>
-    <string name="gdpr_consent_button_no">Paga per la versione senza pubblicità</string>
     <string name="sort_order">Ordinamento</string>
     <string name="navigation_drawer_accounts_title">Gestione dei conti</string>
     <string name="pref_sync_wifi_only_summary">Sincronizza solo quando su Wi-Fi</string>
@@ -608,11 +554,9 @@
     <!-- Action of re-opening an account that had previously been closed. A closed account does not allow any modifications on its data. -->
     <string name="menu_reopen">Riapri</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
-    <string name="warning_synced_account_cannot_be_closed">Un conto collegato al back-end di sincronizzazione non può essere chiuso</string>
     <string name="translated_by">Tradotto da</string>
     <string name="content_description_dates_are_linked">Data di prenotazione e data di valuta vengono aggiornate insieme</string>
     <string name="content_description_dates_are_not_linked">Data di prenotazione e data di valuta non vengono aggiornate insieme</string>
-    <string name="roadmap_vote">Voto sulla Roadmap</string>
     <string name="warning_account_for_transaction_is_closed">Almeno una delle transazioni selezionate non può essere modificata:</string>
     <string name="object_sealed">L\'oggetto fa riferimento ad un account chiuso.</string>
     <string name="content_description_download_exchange_rate">Scarica il tasso di cambio</string>
@@ -704,7 +648,6 @@
     <string name="pref_feature_uninstall_title">Richiedi la disinstallazione di funzionalità e lingue</string>
     <string name="pref_feature_uninstall_summary">Play Store cercherà di rimuovere quei moduli in background.</string>
     <!-- Toast message shown if user clicks on Upgrade button before having selected a licence -->
-    <string name="select_package">Seleziona una tipologia di licenza.</string>
     <!-- Label for a slider control that allows to configure a plan to be executed (added to the ledger) the give number of days in advance -->
     <string name="warning_balance_account_delete">Se procedi, tutte le transazioni riconciliate di questo account verranno eliminate dal database e non potrai ripristinarle.</string>
     <!-- When user opens a template from the transaction form, existing data is discarded. This message appears in a dialgoue to confirm the action -->
@@ -741,7 +684,6 @@
     <!-- This is the label for a field for accounts. Active tags are automatically added to new transactions when an account is selected. -->
     <string name="active_tags">Tag attivi</string>
     <!-- This is used in the title of the email by which user requests an invoice for payment via bank transfer -->
-    <string name="request_for_invoice">Richiesta di fattura</string>
     <!-- Enables Focus on the Payee field for Auto fill -->
     <!-- This warning is shown when a user calls the Reset or Cancel commands on a scheduled transaction, for a date
      where the transaction has already been created.  -->
@@ -770,8 +712,6 @@
         <item quantity="other">%1$d categorie sono state aggiornate con le icone.</item>
     </plurals>
     <string name="setup_completed">Impostazione completata</string>
-    <string name="contrib_feature_category_tree_label">Gerarchia di categorie arbitrariamente profonda</string>
-    <string name="dialog_contrib_usage_limit_with_dialog">Al tuo attuale stato di licenza (%1$s), questa finestra verrà visualizzato ad ogni utilizzo.</string>
     <string name="dialog_title_purge_backups">Elimina i vecchi backup</string>
     <string name="icons_for_categories">Icone per le categorie</string>
     <string name="content_description_attachment">Allegato</string>
@@ -812,7 +752,6 @@
     <string name="optimize_image_file_size">Ottimizza le dimensioni del file di immagine</string>
     <string name="dialog_confirm_rollover_delete">Tutti gli importi di resto per questo periodo saranno cancellati.</string>
     <string name="encrypt_database">Crittografa il database</string>
-    <string name="github_sponsors"><![CDATA[Chiavi di licenza vengono fornite anche agli <a href=%s>Sponsor su Github</a>.]]></string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> ha bisogno dell\'autorizzazione per inviare notifiche quando verranno registrate transazioni future.</string>
     <string name="notifications_permission_required_sync">Concedendo l\'autorizzazione all\'invio di notifiche, è possibile monitorare l\'avanzamento delle operazioni di sincronizzazione.</string>
     <string name="notifications_channel_required">Si prega di attivare il canale %s.</string>
@@ -820,10 +759,7 @@
     <string name="image_optimize_quality_summary">Una qualità di 0 significa comprimere per ottenere le dimensioni più piccole. 100 significa comprimere per ottenere la massima qualità visiva.</string>
     <string name="add_shortcut">Aggiungi collegamento</string>
     <string name="content_description_remove_icon">Rimuovi l\'icona</string>
-    <string name="dialog_contrib_trial_info">Lo stato attuale della tua licenza (%1$s) ti consente di provare %2$s per %3$d giorni (fino a %4$s).</string>
     <string name="one_time_payment">Pagamento unico</string>
-    <string name="dialog_contrib_trial_info_play">Questa prova gratuita non si convertirà mai in alcun tipo di abbonamento.</string>
-    <string name="dialog_contrib_subscription_info_play">Questo abbonamento ha effetto immediato, viene fatturato mensilmente o annualmente, e può essere cancellato in qualsiasi momento.</string>
     <string name="pref_unmapped_transaction_as_transfer_title">Transazioni non assegnate</string>
     <string name="select_template">Seleziona il modello</string>
     <string name="remove_from_group">Rimuovi dal gruppo</string>
@@ -849,7 +785,6 @@
     <string name="warning_delete_default_transfer_category">La categoria %s è configurata come categoria di bonifico predefinita e non deve essere eliminata.</string>
     <string name="default_transfer_category">Categoria di trasferimento predefinita</string>
     <string name="menu_transform_to_transfer">Converti in trasferimento</string>
-    <string name="roadmap_intro">La votazione sulla Roadmap %d è ora aperta! Vota per le funzionalità e i miglioramenti che più ti interessano.</string>
     <string name="pref_sync_now_all_summary">%s sincronizza tutti i conti dello stesso back-end</string>
     <string name="menu_unlink_transfer">Scorpora il trasferimento</string>
     <string name="warning_unlink_transfer">Il trasferimento selezionato sarà scorporato: verrà sostituito da transazioni normali in entrambi i conti.</string>
@@ -883,7 +818,6 @@
     <string name="pref_scroll_to_current_date_title">Scorrere l\'elenco delle transazioni fino alla data corrente</string>
     <string name="pref_scroll_to_current_date_app_launch">solo all\'avvio dell\'app</string>
     <string name="pref_scroll_to_current_date_account_open">Ogni volta che accedi all\'conto</string>
-    <string name="buy">Comprare</string>
     <string name="quick_search">Ricerca rapida</string>
     <string name="complex_search">Ricerca complessa</string>
     <string name="pref_sync_frequency_summary_0">Impostare su 0 per disattivare la sincronizzazione automatica.</string>
@@ -896,7 +830,6 @@
     <string name="filter_dialog_empty">Non sono ancora stati aggiunti criteri. Tocca i pulsanti in alto per definire la query e perfezionare i risultati.</string>
     <string name="initial_value">Valore iniziale</string>
     <string name="current_value">Valore attuale</string>
-    <string name="enable_automatic_daily_exchange_rate_download">Scaricamento automatico del tasso di cambio giornaliero</string>
     <string name="price_history">Cronologia dei prezzi</string>
     <string name="dynamic_exchange_rate">Tasso di cambio dinamico</string>
     <string name="progress_recalculating">Ricalcolo</string>
@@ -974,7 +907,6 @@
     <string name="trade_matching_transaction_found">Trovata transazione corrispondente nel conto di finanziamento. Seleziona per collegare:</string>
     <string name="asset_quantity_at_price">%1$s a %2$s</string>
     <string name="contrib_feature_portfolio_tracking">Tracciamento del portafoglio</string>
-    <string name="premium_nudge_portfolio_message">Puoi gestire un portafoglio gratuitamente. Passa a Premium per gestire più portafogli e sbloccare funzionalità avanzate (%1$s).</string>
     <string name="rounding">Arrotondamento</string>
     <string name="main_navigation">Navigazione principale</string>
     <string name="pref_fab_style_title">Stile pulsante d\'azione fluttuante</string>
@@ -990,7 +922,6 @@
     <string name="pref_tag_style_outline">Bordo colorato</string>
     <string name="pref_tag_style_filled">Completamente colorato</string>
     <string name="trade_additional_costs">Costi aggiuntivi</string>
-    <string name="dialog_title_warning_delete_closed_account">Eliminare un conto chiuso?</string>
     <string name="search_asset">Ricerca dell\'asset</string>
     <string name="remap_update_value_date">Aggiorna anche la Data di valuta</string>
     <string name="trade_add_cost">Aggiungi costo</string>

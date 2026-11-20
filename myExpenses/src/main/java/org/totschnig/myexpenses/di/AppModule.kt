@@ -11,7 +11,6 @@ import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.DatabaseCurrencyContext
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.util.Utils
-import org.totschnig.myexpenses.util.licence.LicenceStatus
 import org.totschnig.myexpenses.util.tracking.Tracker
 import timber.log.Timber
 import java.util.Locale
@@ -19,7 +18,7 @@ import javax.inject.Named
 import javax.inject.Singleton
 
 object NoOpTracker : Tracker {
-    override fun init(context: Context, licenceStatus: LicenceStatus?) {
+    override fun init(context: Context) {
         //noop
     }
 
