@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
-import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
@@ -31,7 +30,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.google.android.material.snackbar.Snackbar
 import eltos.simpledialogfragment.form.AmountInput
 import eltos.simpledialogfragment.form.AmountInputHostDialog
 import kotlinx.coroutines.Dispatchers
@@ -68,7 +66,6 @@ import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_COMMAND_POSITIVE
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_MESSAGE
 import org.totschnig.myexpenses.dialog.ExportDialogFragment
-import org.totschnig.myexpenses.dialog.MessageDialogFragment
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment
@@ -129,7 +126,6 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.ui.asDateTimeFormatter
 import org.totschnig.myexpenses.util.ui.dateTimeFormatter
 import org.totschnig.myexpenses.util.ui.dateTimeFormatterLegacy
-import org.totschnig.myexpenses.viewmodel.AccountSealedException
 import org.totschnig.myexpenses.viewmodel.CompletedAction
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.DeleteState.DeleteComplete
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.DeleteState.DeleteProgress
@@ -397,34 +393,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
 
     }
 
-    protected open fun editAccount(account: FullAccount) {
-        startActivity(Intent(this, AccountEdit::class.java).apply {
-            putExtra(KEY_ROWID, account.id)
-            putExtra(KEY_COLOR, account.color)
-        })
-    }
-
-    protected fun confirmAccountDelete(account: FullAccount) {
-        MessageDialogFragment.newInstance(
-            getString(
-                if (account.sealed) R.string.dialog_title_warning_delete_closed_account else
-                    R.string.dialog_title_warning_delete_account
-            ),
-            getString(
-                R.string.warning_delete_account,
-                account.label
-            ) + " " + getString(R.string.continue_confirmation),
-            MessageDialogFragment.Button(
-                R.string.menu_delete,
-                R.id.DELETE_ACCOUNT_COMMAND_DO,
-                longArrayOf(account.id)
-            ),
-            null,
-            MessageDialogFragment.noButton(), 0
-        )
-            .show(supportFragmentManager, "DELETE_ACCOUNT")
-    }
-
     override fun dispatchCommand(command: Int, tag: Any?): Boolean {
         if (super.dispatchCommand(command, tag)) {
             return true
@@ -579,28 +547,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
                 }
             )
 
-            R.id.DELETE_ACCOUNT_COMMAND_DO -> {
-                val accountIds = tag as LongArray
-                showSnackBarIndefinite(R.string.progress_dialog_deleting)
-                viewModel.deleteAccounts(accountIds).observe(this) { result ->
-                    result.onSuccess {
-                        showSnackBar(
-                            resources.getQuantityString(
-                                R.plurals.delete_success,
-                                accountIds.size,
-                                accountIds.size
-                            )
-                        )
-                    }.onFailure {
-                        if (it is AccountSealedException) {
-                            showSnackBar(R.string.object_sealed_debt)
-                        } else {
-                            showDeleteFailureFeedback(null)
-                        }
-                    }
-                }
-            }
-
             R.id.CLEAR_FILTER_COMMAND -> {
                 lifecycleScope.launch {
                     currentFilter.persist(null)
@@ -683,29 +629,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         }
     }
 
-    protected fun toggleAccountSealed(account: FullAccount, snackBarContainer: View? = null) {
-        if (account.sealed) {
-            viewModel.setSealed(account.id, false)
-        } else {
-            if (account.syncAccountName == null) {
-                viewModel.setSealed(account.id, true)
-            } else {
-                showSnackBar(
-                    getString(R.string.warning_synced_account_cannot_be_closed),
-                    Snackbar.LENGTH_LONG, null, null, snackBarContainer
-                )
-            }
-        }
-    }
-
-    protected fun toggleExcludeFromTotals(account: FullAccount) {
-        viewModel.setExcludeFromTotals(account.id, !account.excludeFromTotals)
-    }
-
-    protected fun toggleDynamicExchangeRate(account: FullAccount) {
-        viewModel.setDynamicExchangeRate(account.id, !account.dynamic)
-    }
-
     var selectedAccountId: Long
         get() = viewModel.selectedAccountId.value
         set(value) {
@@ -743,7 +666,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : LaunchActivity(),
         showSnackBar(
             message = getString(R.string.account_closed),
             snackBarAction = SnackbarAction(getString(R.string.menu_reopen)) {
-                dispatchCommand(R.id.TOGGLE_SEALED_COMMAND, null)
+                (currentAccount as? FullAccount)?.let { viewModel.setSealed(it.id, false) }
             }
         )
         false
