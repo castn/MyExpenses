@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Keine Anwendung für das Versenden von E-Mails gefunden.</string>
     <string name="no_app_handling_mime_type_available">Keine App für das Öffnen von %s Dateien gefunden.</string>
     <string name="no_categories">Noch keine Kategorien vorhanden.</string>
-    <string name="no_expenses">Noch keine Ausgaben!</string>
     <string name="no_exportable_expenses">Es gibt keine Buchungen, die noch nicht exportiert wurden.</string>
     <string name="no_filemanager_installed">Kein Dateimanager installiert</string>
     <string name="image_capture_not_installed">Keine App zum Fotografieren gefunden.</string>
@@ -504,7 +503,6 @@
     <string name="goal_or_limit">Ziel / Limit</string>
     <string name="saving_goal">Sparziel</string>
     <string name="credit_limit">Kreditlimit</string>
-    <string name="clear_all_filters">Alle Filter löschen</string>
     <string name="menu_budget">Budgetierung</string>
     <string name="dialog_title_edit_budget">Budget bearbeiten</string>
     <string name="budget_table_header_budgeted">Budgetiert</string>
@@ -823,7 +821,6 @@
     <string name="budget_import_cannot_be_imported">Die folgenden Budgets beziehen sich auf Konten, die nicht synchronisiert sind:</string>
     <string name="budget_import_none_found">Keine Budgets gefunden.</string>
     <string name="pref_sync_frequency_summary_0">Setzen Sie diesen Wert auf 0, um die automatische Synchronisierung zu deaktivieren.</string>
-    <string name="filter_dialog_empty">Es wurden noch keine Kriterien hinzugefügt. Tippen Sie auf die Schaltflächen oben, um Ihre Abfrage zu definieren und Ihre Ergebnisse zu verfeinern.</string>
     <string name="initial_value">Anfangswert</string>
     <string name="current_value">Aktueller Wert</string>
     <string name="total_value">Gesamtwert</string>

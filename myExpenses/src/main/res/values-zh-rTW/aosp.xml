@@ -113,15 +113,10 @@
     <string name="wifi_not_connected">"Wi-Fi 無法連上網際網路"</string>
     <string name="action_archive">"封存"</string>
     <string name="percent_long">"{value,plural, =1{百分之 1}other{百分之 #}}"</string>
-    <string name="matchAll">"符合下列全部"</string>
-    <string name="matchAny">"符合下列任一項"</string>
     <string name="filter_is">是</string>
     <string name="filter_is_not">不是</string>
-    <string name="apply">"套用"</string>
-    <string name="add_filter">"加入篩選"</string>
     <string name="contains">"包含"</string>
     <string name="does_not_contain">"不包含"</string>
-    <string name="no_matches_found">找不到符合的項目</string>
     <string name="information">"資訊"</string>
     <string name="menu_create_folder">"新資料夾"</string>
     <string name="delimiter_comma">"逗號"</string>
@@ -135,7 +130,6 @@
     <string name="done_label">"完成"</string>
     <string name="action_move_top">"移至頂端"</string>
     <string name="action_move_bottom">"移到底端"</string>
-    <string name="negation">"負"</string>
     <string name="bottom">"下"</string>
     <string name="left">"左"</string>
     <string name="right">"右"</string>

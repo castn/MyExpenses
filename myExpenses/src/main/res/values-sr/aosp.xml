@@ -48,14 +48,10 @@
     <string name="wifi_not_connected">"Wi‑Fi мрежа није повезана на интернет"</string>
     <string name="action_archive">"Архивирај"</string>
     <string name="percent_long">"{value,plural, =1{1 посто}one{# посто}few{# посто}other{# посто}}"</string>
-    <string name="matchAll">"Уклопи све од наведеног"</string>
-    <string name="matchAny">"Уклопи било шта од наведеног"</string>
     <string name="filter_is">је</string>
     <string name="filter_is_not">није</string>
-    <string name="apply">"Примени"</string>
     <string name="contains">"садржи"</string>
     <string name="does_not_contain">"не садржи"</string>
-    <string name="no_matches_found">Нема подударања</string>
     <string name="information">"Информације"</string>
     <string name="menu_create_folder">"Нови фолдер"</string>
     <string name="enabled">"Омогућено"</string>

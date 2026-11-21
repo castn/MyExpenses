@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Нет доступных приложений для обработки электронной почты.</string>
     <string name="no_app_handling_mime_type_available">Не доступно приложение для чтения %s.</string>
     <string name="no_categories">Нет категорий.</string>
-    <string name="no_expenses">Ещё нет расходов!</string>
     <string name="no_exportable_expenses">Нет операций, которые еще не были экспортированы.</string>
     <string name="no_filemanager_installed">Нет установленного файл-менеджера</string>
     <string name="no_mapped_transactions">Нет операций с сопоставленными категориями в этот период.</string>
@@ -520,7 +519,6 @@
     <string name="goal_or_limit">Цель / Лимит</string>
     <string name="saving_goal">Сохранение цели</string>
     <string name="credit_limit">Кредитный лимит</string>
-    <string name="clear_all_filters">Очистите все фильтры</string>
     <string name="menu_budget">Бюджетирование</string>
     <string name="dialog_title_edit_budget">Редактировать бюджет</string>
     <string name="budget_table_header_budgeted">в бюджете</string>
@@ -817,7 +815,6 @@
     <string name="budget_import_cannot_be_imported">Следующие бюджеты относятся к счетам, которые не синхронизированы:</string>
     <string name="budget_import_none_found">Бюджеты не найдены.</string>
     <string name="pref_sync_frequency_summary_0">Установите значение 0, чтобы отключить автоматическую синхронизацию.</string>
-    <string name="filter_dialog_empty">Критерии ещё не заданы. Нажмите кнопки выше, чтобы определить запрос и уточнить результаты.</string>
     <string name="initial_value">Начальная стоимость</string>
     <string name="current_value">Текущая стоимость</string>
     <string name="total_value">Общая стоимость</string>

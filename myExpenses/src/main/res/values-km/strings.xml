@@ -132,7 +132,6 @@
     <string name="no_app_handling_email_available">គ្មាន​កម្មវិធី​ដំណើការ​អ៊ីម៉ែល​ទេ</string>
     <string name="no_app_handling_mime_type_available">គ្មានកម្មវិធីដែលអាចដំណើរការឯកសារ %s ទេ។</string>
     <string name="no_categories">គ្មាន​ចំណាត់ថ្នាក់​កំណត់។</string>
-    <string name="no_expenses">គ្មាន​ទិន្នន័យចំណាយ​នៅឡើយទេ។</string>
     <string name="no_exportable_expenses">មិនមានប្រតិបត្តិការដែលមិនទាន់ត្រូវបាននាំចេញទេ។</string>
     <string name="no_filemanager_installed">គ្មាន​កម្មវិធី​គ្រប់គ្រងឯកសារបញ្ចូលទេ</string>
     <string name="image_capture_not_installed">រកមិនឃើញកម្មវិធីសម្រាប់ថតរូបទេ។</string>
@@ -461,7 +460,6 @@
     <string name="goal_or_limit">គោលដៅ / ដែនកំណត់</string>
     <string name="saving_goal">គោលដៅសន្សំ</string>
     <string name="credit_limit">ដែនកំណត់ឥណទាន</string>
-    <string name="clear_all_filters">សំអាតតម្រងទាំងអស់</string>
     <string name="pref_scroll_to_current_date_title">រំកិលបញ្ជីប្រតិបត្តិការទៅកាន់កាលបរិច្ឆេទបច្ចុប្បន្ន</string>
     <string name="pref_scroll_to_current_date_app_launch">លុះត្រាតែកម្មវិធីត្រូវបានបើក</string>
     <string name="pref_scroll_to_current_date_account_open">រាល់ពេលដែលអ្នកចូលទៅកាន់គណនី</string>
@@ -723,7 +721,6 @@
     <string name="budget_import_can_be_imported">ថវិកាខាងក្រោមអាចត្រូវនាំចូល៖</string>
     <string name="budget_import_cannot_be_imported">ថវិកាខាងក្រោមយោងទៅកាន់គណនីដែលមិនត្រូវបានធ្វើសមកាលកម្ម៖</string>
     <string name="budget_import_none_found">រកមិនឃើញថវិកាទេ។</string>
-    <string name="filter_dialog_empty">មិនទាន់មានលក្ខណៈវិនិច្ឆ័យត្រូវបានបន្ថែមនៅឡើយទេ។ ប៉ះប៊ូតុងខាងលើដើម្បីកំណត់សំណួររបស់អ្នក និងចម្រាញ់លទ្ធផលរបស់អ្នក។</string>
     <string name="initial_value">តម្លៃដើម</string>
     <string name="current_value">តម្លៃបច្ចុប្បន្ន</string>
     <string name="total_value">តម្លៃសរុប</string>

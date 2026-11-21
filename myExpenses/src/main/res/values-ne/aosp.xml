@@ -58,7 +58,6 @@
     <string name="wifi_not_connected">"Wi-Fi इन्टरनेटमा कनेक्ट भएको छैन"</string>
     <string name="action_archive">"अभिलेख"</string>
     <string name="percent_long">"{value,plural, =1{१ प्रतिशत}other{# प्रतिशत}}"</string>
-    <string name="apply">"लागू गर्नुहोस्"</string>
     <string name="information">"जानकारी"</string>
     <string name="menu_create_folder">"नयाँ फोल्डर"</string>
     <string name="delimiter_comma">"अल्पविराम"</string>
@@ -72,7 +71,6 @@
     <string name="done_label">"भयो"</string>
     <string name="action_move_top">"माथिल्लो भागमा सार्नुहोस्"</string>
     <string name="action_move_bottom">"तल्लो भागमा सार्नुहोस्"</string>
-    <string name="negation">"नेगेसन"</string>
     <string name="bottom">"तल"</string>
     <string name="left">"बायाँ"</string>
     <string name="right">"दायाँ"</string>

@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Aucune application disponible pour envoyer un courriel.</string>
     <string name="no_app_handling_mime_type_available">Aucune application pour les fichiers %s disponible.</string>
     <string name="no_categories">Aucune catégorie.</string>
-    <string name="no_expenses">Aucune dépense !</string>
     <string name="no_exportable_expenses">Aucune opération exportable.</string>
     <string name="no_filemanager_installed">Aucun gestionnaire de fichiers installé</string>
     <string name="image_capture_not_installed">Aucune application trouvée pour prendre des photos.</string>
@@ -513,7 +512,6 @@
     <string name="goal_or_limit">Objectif / Limite</string>
     <string name="saving_goal">Objectif d’épargne</string>
     <string name="credit_limit">Limite de crédit</string>
-    <string name="clear_all_filters">Effacer tous les filtres</string>
     <string name="menu_budget">Budgétisation</string>
     <string name="dialog_title_edit_budget">Modifier le budget</string>
     <string name="budget_table_header_budgeted">Budgétisé</string>
@@ -834,7 +832,6 @@
     <string name="budget_import_can_be_imported">Les budgets suivants peuvent être importés :</string>
     <string name="budget_import_none_found">Aucun budget trouvé.</string>
     <string name="pref_sync_frequency_summary_0">Réglez sur 0 afin de désactiver la synchronisation automatique.</string>
-    <string name="filter_dialog_empty">Aucun critère n\'a encore été ajouté. Appuyez sur les boutons ci-dessus pour définir votre requête et affiner vos résultats.</string>
     <string name="initial_value">Valeur initiale</string>
     <string name="total_value">Valeur totale</string>
     <string name="price_history">Historique des prix</string>

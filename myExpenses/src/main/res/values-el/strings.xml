@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Δεν υπάρχει app διαθέσιμο για χειρισμό email.</string>
     <string name="no_app_handling_mime_type_available">Δεν υπάρχει διαθέσιμη εφαρμογή για το χειρισμό αρχείων %s.</string>
     <string name="no_categories">Καμία κατηγορία.</string>
-    <string name="no_expenses">Δεν υπαρχουν έξοδα ακόμη!</string>
     <string name="no_exportable_expenses">Δεν υπάρχουν συναλλαγές που δεν έχουν ακόμα εξαχθεί.</string>
     <string name="no_filemanager_installed">Δεν υπάρχει εγκατεστημένος διαχειριστής αρχείων</string>
     <string name="image_capture_not_installed">Δεν βρέθηκε εφαρμογή για τη λήψη φωτογραφιών.</string>
@@ -479,7 +478,6 @@
     <string name="goal_or_limit">Στόχος / Όριο</string>
     <string name="saving_goal">Στόχος Αποταμίευσης</string>
     <string name="credit_limit">Πιστωτικό όριο</string>
-    <string name="clear_all_filters">Απαλοιφή όλων των φίλτρων</string>
     <string name="menu_budget">Προϋπολογισμός</string>
     <string name="dialog_title_edit_budget">Επεξεργασία προϋπολογισμού</string>
     <string name="budget_table_header_budgeted">Προϋπολογισμένο</string>
@@ -800,7 +798,6 @@
     <string name="budget_import_can_be_imported">Μπορούν να εισαχθούν οι ακόλουθοι προϋπολογισμοί:</string>
     <string name="budget_import_cannot_be_imported">Οι ακόλουθοι προϋπολογισμοί αναφέρονται σε λογαριασμούς που δεν είναι συγχρονισμένοι:</string>
     <string name="budget_import_none_found">Δεν βρέθηκαν προϋπολογισμοί.</string>
-    <string name="filter_dialog_empty">Δεν έχουν προστεθεί ακόμη κριτήρια. Πατήστε τα παραπάνω κουμπιά για να ορίσετε το ερώτημά σας και να βελτιώσετε τα αποτελέσματά σας.</string>
     <string name="initial_value">Αρχική αξία</string>
     <string name="current_value">Τρέχουσα αξία</string>
     <string name="total_value">Συνολική αξία</string>

@@ -118,15 +118,10 @@
     <string name="wifi_not_connected">"A Wi‑Fi-hálózat nem kapcsolódik az internethez"</string>
     <string name="action_archive">"Archiválás"</string>
     <string name="percent_long">"{value,plural, =1{1 százalék}other{# százalék}}"</string>
-    <string name="matchAll">"A következők mind illeszkedjenek"</string>
-    <string name="matchAny">"A következők bármelyike illeszkedjen"</string>
     <string name="filter_is">van</string>
     <string name="filter_is_not">nem</string>
-    <string name="apply">"Alkalmaz"</string>
-    <string name="add_filter">"Szűrő hozzáadása"</string>
     <string name="contains">"tartalmazza"</string>
     <string name="does_not_contain">"nem tartalmazza"</string>
-    <string name="no_matches_found">Nincs találat</string>
     <string name="information">"Információ"</string>
     <string name="menu_create_folder">"Új mappa"</string>
     <string name="delimiter_comma">"Vessző"</string>
@@ -140,7 +135,6 @@
     <string name="done_label">"Kész"</string>
     <string name="action_move_top">"Mozgatás az elejére"</string>
     <string name="action_move_bottom">"Mozgatás a végére"</string>
-    <string name="negation">"Negáció"</string>
     <string name="bottom">"Le"</string>
     <string name="left">"Balra"</string>
     <string name="right">"Jobbra"</string>

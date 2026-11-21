@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Nenhum app de e-mail disponível.</string>
     <string name="no_app_handling_mime_type_available">Nenhum app de %s disponível.</string>
     <string name="no_categories">Nenhuma categoria.</string>
-    <string name="no_expenses">Nenhuma despesa ainda!</string>
     <string name="no_exportable_expenses">Não existe nenhuma transação que ainda não tenha sido exportada.</string>
     <string name="no_filemanager_installed">Nenhum gestor de ficheiros instalado</string>
     <string name="image_capture_not_installed">Não foi encontrado nenhum app para tirar fotos.</string>
@@ -511,7 +510,6 @@
     <string name="goal_or_limit">Meta / Limite</string>
     <string name="saving_goal">Meta de poupança</string>
     <string name="credit_limit">Limite de crédito</string>
-    <string name="clear_all_filters">Limpar todos os filtros</string>
     <string name="menu_budget">Orçamento</string>
     <string name="dialog_title_edit_budget">Editar o orçamento</string>
     <string name="budget_table_header_budgeted">Orçado</string>
@@ -839,7 +837,6 @@
     <string name="warning_nested_archives">Arquivos aninhados não são suportados.</string>
     <string name="pref_sync_frequency_summary_0">Defina como 0 para desativar a sincronização automática.</string>
     <string name="content_description_exchange_rate">Taxa de câmbio para 1 %1$s em %2$s</string>
-    <string name="filter_dialog_empty">Nenhum critério adicionado ainda. Toque nos botões acima para definir sua consulta e refinar seus resultados.</string>
     <string name="pref_scroll_to_current_date_account_open">toda vez que você navega para a conta</string>
     <string name="pref_scroll_to_current_date_title">Rolar a lista de transações para a data atual</string>
     <string name="warning_delete_archive">Todas as transações contidas neste arquivo (%d) serão excluídas.</string>

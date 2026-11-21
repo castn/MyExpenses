@@ -118,15 +118,10 @@
     <string name="wifi_not_connected">"Мережу Wi-Fi не під’єднано до Інтернету"</string>
     <string name="action_archive">"Архів"</string>
     <string name="percent_long">"{value,plural, =1{1 відсоток}one{# відсоток}few{# відсотки}many{# відсотків}other{# відсотка}}"</string>
-    <string name="matchAll">"За всіма наступними умовами"</string>
-    <string name="matchAny">"За будь-якою з наступних умов"</string>
     <string name="filter_is">збігається з</string>
     <string name="filter_is_not">не збігається з</string>
-    <string name="apply">"Застосувати"</string>
-    <string name="add_filter">"Додати фільтр"</string>
     <string name="contains">"містить"</string>
     <string name="does_not_contain">"не містить"</string>
-    <string name="no_matches_found">Збігів немає</string>
     <string name="information">"Інформація"</string>
     <string name="menu_create_folder">"Нова папка"</string>
     <string name="delimiter_comma">"Кома"</string>
@@ -152,5 +147,4 @@
     <string name="options">"Параметри"</string>
     <string name="actions">"Дії"</string>
     <string name="buttons">Кнопки</string>
-    <string name="negation">Заперечення</string>
 </resources>

@@ -139,7 +139,6 @@
     <string name="no_app_handling_email_available">Không có ứng dụng nào hiện có để xử lý email</string>
     <string name="no_app_handling_mime_type_available">Không có ứng dụng để xử lý %s.</string>
     <string name="no_categories">Không có phân loại nào.</string>
-    <string name="no_expenses">Chưa có giao dịch nào!</string>
     <string name="no_exportable_expenses">Hiện không có giao dịch nào mà vẫn chưa được xuất ra.</string>
     <string name="no_filemanager_installed">Không có trình quản lý tập tin nào được cài đặt</string>
     <string name="no_mapped_transactions">Không có giao dịch nào được cho vào phần phân loại trong suốt giai đoạn này.</string>
@@ -477,7 +476,6 @@
     <string name="goal_or_limit">Mục tiêu</string>
     <string name="saving_goal">Mục tiêu tiết kiệm</string>
     <string name="credit_limit">Giới hạn tín dụng</string>
-    <string name="clear_all_filters">Xóa tất cả bộ lọc</string>
     <string name="menu_budget">Ngân quỹ</string>
     <string name="dialog_title_edit_budget">Sửa quỹ</string>
     <string name="budget_table_header_budgeted">Đã góp quỹ</string>

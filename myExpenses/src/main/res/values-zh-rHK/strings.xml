@@ -119,7 +119,6 @@
     <string name="no_app_handling_email_available">沒有可用的應用程序電子郵件。</string>
     <string name="no_app_handling_mime_type_available">沒有可用的處理 %s 檔案的應用程式。</string>
     <string name="no_categories">沒有分類。</string>
-    <string name="no_expenses">未有開支!</string>
     <string name="no_exportable_expenses">沒有交易未被匯出</string>
     <string name="no_filemanager_installed">未安裝檔案管理程式</string>
     <string name="image_capture_not_installed">沒有找到用於拍照的應用程式。</string>
@@ -449,7 +448,6 @@
     <string name="goal_or_limit">储蓄目标/信用额度</string>
     <string name="saving_goal">储蓄目标</string>
     <string name="credit_limit">信用额度</string>
-    <string name="clear_all_filters">清除所有的筛选条件</string>
     <string name="pref_scroll_to_current_date_title">將交易列表捲動至當前日期</string>
     <string name="pref_scroll_to_current_date_app_launch">僅限應用程式啟動時</string>
     <string name="pref_scroll_to_current_date_account_open">每次導航至帳戶時</string>
@@ -712,7 +710,6 @@
     <string name="budget_import_can_be_imported">可以匯入以下預算：</string>
     <string name="budget_import_cannot_be_imported">以下預算參照了未同步的帳戶：</string>
     <string name="budget_import_none_found">未找到預算。</string>
-    <string name="filter_dialog_empty">尚未新增條件。輕觸上方的按鈕以定義查詢並精確篩選結果。</string>
     <string name="initial_value">初始值</string>
     <string name="current_value">當前值</string>
     <string name="total_value">總價值</string>

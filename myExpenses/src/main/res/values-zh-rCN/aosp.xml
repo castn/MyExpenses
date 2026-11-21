@@ -114,15 +114,10 @@
     <string name="wifi_not_connected">"此 WLAN 网络无法连接到互联网"</string>
     <string name="action_archive">"归档"</string>
     <string name="percent_long">"{value,plural, =1{百分之 1}other{百分之 #}}"</string>
-    <string name="matchAll">"满足所有以下条件"</string>
-    <string name="matchAny">"满足以下任一条件"</string>
     <string name="filter_is">是</string>
     <string name="filter_is_not">不是</string>
-    <string name="apply">"应用"</string>
-    <string name="add_filter">"添加「筛选」"</string>
     <string name="contains">"包含了"</string>
     <string name="does_not_contain">"不包含"</string>
-    <string name="no_matches_found">未发现符合条件的消息</string>
     <string name="information">"信息"</string>
     <string name="menu_create_folder">"新建文件夹"</string>
     <string name="delimiter_comma">"逗号"</string>
@@ -136,7 +131,6 @@
     <string name="done_label">"完成"</string>
     <string name="action_move_top">"移至顶部"</string>
     <string name="action_move_bottom">"移至底部"</string>
-    <string name="negation">"非"</string>
     <string name="bottom">"底部"</string>
     <string name="left">"左"</string>
     <string name="right">"右"</string>

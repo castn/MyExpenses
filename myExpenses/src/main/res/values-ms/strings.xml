@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Tiada emel pengendalian apl tersedia.</string>
     <string name="no_app_handling_mime_type_available">Tiada apl pengendalian fail %s tersedia.</string>
     <string name="no_categories">Tiada kategori.</string>
-    <string name="no_expenses">Tiada Perbelanjaan Lagi!</string>
     <string name="no_exportable_expenses">Tiada transaksi yang belum lagi dieksport.</string>
     <string name="no_filemanager_installed">Tiada pengurus fail dipasang</string>
     <string name="no_mapped_transactions">Tiada transaksi dipetakan pada kategori ketika tempoh ini.</string>
@@ -490,7 +489,6 @@
     <string name="goal_or_limit">Matlamat / Had</string>
     <string name="saving_goal">Matlamat simpanan</string>
     <string name="credit_limit">Had kredit</string>
-    <string name="clear_all_filters">Kosongkan semua penapis</string>
     <string name="menu_budget">Pembelanjawan</string>
     <string name="dialog_title_edit_budget">Sunting bajet</string>
     <string name="budget_table_header_budgeted">Dibajetkan</string>

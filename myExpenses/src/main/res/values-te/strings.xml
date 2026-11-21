@@ -250,7 +250,6 @@
     <string name="menu_budget">బడ్జెట్లో</string>
     <string name="budget_table_header_budgeted">బడ్జెట్</string>
     <string name="dialog_title_edit_budget">బడ్జెట్‌ను సవరించండి</string>
-    <string name="clear_all_filters">అన్ని ఫిల్టర్‌లను క్లియర్ చేయండి</string>
     <string name="credit_limit">క్రెడిట్ పరిమితి</string>
     <string name="saving_goal">లక్ష్యాన్ని ఆదా చేస్తోంది</string>
     <string name="goal_or_limit">లక్ష్యం / పరిమితి</string>
@@ -443,7 +442,6 @@
     <string name="image_capture_not_installed">చిత్రాన్ని తీయడానికి అనువర్తనం కనుగొనబడలేదు.</string>
     <string name="no_filemanager_installed">ఫైల్‌మేనేజర్ ఇన్‌స్టాల్ చేయబడలేదు</string>
     <string name="no_exportable_expenses">ఇంకా ఎగుమతి చేయని లావాదేవీలు లేవు.</string>
-    <string name="no_expenses">ఇంకా ఖర్చులు లేవు!</string>
     <string name="no_categories">వర్గాలు లేవు.</string>
     <string name="no_app_handling_mime_type_available">%s ఫైల్‌లను నిర్వహించే అనువర్తనం అందుబాటులో లేదు.</string>
     <string name="no_app_handling_email_available">అనువర్తన నిర్వహణ ఇమెయిల్ అందుబాటులో లేదు.</string>

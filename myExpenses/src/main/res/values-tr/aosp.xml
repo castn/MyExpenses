@@ -115,15 +115,10 @@
     <string name="wifi_not_connected">"Kablosuz ağ internet'e bağlı değil"</string>
     <string name="action_archive">"Arşiv"</string>
     <string name="percent_long">"{value,plural, =1{yüzde 1}other{yüzde #}}"</string>
-    <string name="matchAll">"Aşağıdakilerin tümüyle eşleştir"</string>
-    <string name="matchAny">"Aşağıdakilerin herhangi biriyle eşleştir"</string>
     <string name="filter_is">sağdaki ile aynıysa</string>
     <string name="filter_is_not">sağdaki değilse</string>
-    <string name="apply">"Uygula"</string>
-    <string name="add_filter">"Süzgeç ekle"</string>
     <string name="contains">"içerir"</string>
     <string name="does_not_contain">"içermez"</string>
-    <string name="no_matches_found">Eşleşme bulunamadı</string>
     <string name="information">"Bilgi"</string>
     <string name="menu_create_folder">"Yeni klasör"</string>
     <string name="delimiter_comma">"Virgül"</string>
@@ -137,7 +132,6 @@
     <string name="done_label">"Bitti"</string>
     <string name="action_move_top">"En üste taşı"</string>
     <string name="action_move_bottom">"En alta taşı"</string>
-    <string name="negation">"Eksi"</string>
     <string name="bottom">"Alt"</string>
     <string name="left">"Sol"</string>
     <string name="right">"Sağ"</string>

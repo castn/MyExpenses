@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">No se ha encontrado una aplicación para enviar un correo electrónico.</string>
     <string name="no_app_handling_mime_type_available">No se ha encontrado una aplicación para abrir archivos %s.</string>
     <string name="no_categories">No hay categorías.</string>
-    <string name="no_expenses">¡Todavía no hay gastos!</string>
     <string name="no_exportable_expenses">No existen transacción que no hayan sido exportadas.</string>
     <string name="no_filemanager_installed">No hay instalado ningún administrador de archivos</string>
     <string name="image_capture_not_installed">No se ha encontrado una aplicación para realizar una captura.</string>
@@ -511,7 +510,6 @@
     <string name="goal_or_limit">Meta / Límite</string>
     <string name="saving_goal">Meta de ahorro</string>
     <string name="credit_limit">Límite de crédito</string>
-    <string name="clear_all_filters">Limpiar todos los filtros</string>
     <string name="menu_budget">Presupuestar</string>
     <string name="dialog_title_edit_budget">Editar presupuesto</string>
     <string name="budget_table_header_budgeted">Presupuestado</string>
@@ -837,7 +835,6 @@
     <string name="price_history">Historial de precios</string>
     <string name="dynamic_exchange_rate">Tipo de cambio dinámico</string>
     <string name="equivalent_amount_plural">Cantidades equivalentes</string>
-    <string name="filter_dialog_empty">Todavía no se han añadido criterios. Toque los botones de arriba para definir su consulta y refinar sus resultados.</string>
     <string name="pref_sync_frequency_summary_0">Establézcalo en 0 para desactivar la sincronización automática.</string>
     <string name="current_value">Valor actual</string>
     <string name="progress_recalculating">Recalculando</string>

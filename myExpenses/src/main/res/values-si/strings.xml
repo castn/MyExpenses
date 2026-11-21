@@ -114,7 +114,6 @@
     <string name="method">ගෙවීමේ ක්රමය</string>
     <string name="no_app_handling_email_available"> නියැලුම් පරිහරණය කිරීමේ විද්‍යුත් ලිපිනයක් නොමැත.</string>
     <string name="no_categories">වර්ග නැත </string>
-    <string name="no_expenses">තවම වියදම් නැත </string>
     <string name="no_exportable_expenses">අපනයන නොකළ ගනුදෙනු නොමැත </string>
     <string name="no_filemanager_installed">ලිපිගොනු කළමනාකරණයක් පිහිටුවා නොමැත </string>
     <string name="no_mapped_transactions">මෙම කාලපරාසය තුල කිසම ගනුදෙනුවක් ප්‍රබේධ තුලට වෙන්  කොට නැත </string>

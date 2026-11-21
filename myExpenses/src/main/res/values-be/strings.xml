@@ -93,7 +93,6 @@
     <string name="menu_reset">Экспартаваць і скінуць</string>
     <string name="menu_reset_all">Экспартаваць і скінуць усё</string>
     <string name="menu_save">Захаваць</string>
-    <string name="no_expenses">Выдаткаў пакуль няма!</string>
     <string name="no_templates">Няма шаблонаў.</string>
     <string name="parse_error_other_exception">Адбылася памылка: %1$s</string>
     <string name="password_prompt">Увядзіце свой пароль</string>
@@ -549,7 +548,6 @@
     <string name="object_sealed">Аб\'ект адносіцца да закрытага рахунку.</string>
     <string name="remap_method">Усе выбраныя аперацыі будуць супастаўлены з метадам %s.</string>
     <string name="pref_scroll_to_current_date_account_open">кожны раз, калі вы пераходзіце да акаўнта</string>
-    <string name="clear_all_filters">Ачысціце ўсе фільтры</string>
     <string name="pref_scroll_to_current_date_title">Пракруціць спіс транзакцый да бягучай даты</string>
     <string name="pref_scroll_to_current_date_app_launch">толькі пры запуску прыкладання</string>
     <string name="joining_or">або</string>
@@ -750,7 +748,6 @@
     <string name="progress_recalculating">Пераразлік</string>
     <string name="equivalent_amount_plural">Эквівалентныя сумы</string>
     <string name="menu_transform_to_transfer">Канвертаваць у перавод</string>
-    <string name="filter_dialog_empty">Крытэрыі пакуль не дададзены. Націсніце кнопкі вышэй, каб вызначыць свой запыт і ўдакладніць вынікі.</string>
     <string name="merge_parties_strategy_group">Дублікаты групаваны як залежныя.</string>
     <string name="attachments">Укладанні</string>
     <string name="merge_parties_strategy_delete">Дублікаты выдалены.</string>

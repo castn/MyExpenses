@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">E-postayı yöneten bir uygulama yok.</string>
     <string name="no_app_handling_mime_type_available">%s dosyalarını yönetecek hiçbir uygulama yok.</string>
     <string name="no_categories">Kategori yok.</string>
-    <string name="no_expenses">Henüz hiçbir harcama yok!</string>
     <string name="no_exportable_expenses">Henüz dışa aktarılmamış hiçbir muamele yok.</string>
     <string name="no_filemanager_installed">Hiçbir dosya yöneticisi kurulu değil</string>
     <string name="image_capture_not_installed">Resim çekmek için hiçbir uygulama bulunamadı.</string>
@@ -504,7 +503,6 @@
     <string name="goal_or_limit">Hedef / Sınır</string>
     <string name="saving_goal">Tasarruf hedefi </string>
     <string name="credit_limit">Kredi sınırı</string>
-    <string name="clear_all_filters">Tüm filtreleri temizle</string>
     <string name="menu_budget">Bütçeleme</string>
     <string name="dialog_title_edit_budget">Bütçeyi düzenle</string>
     <string name="budget_table_header_budgeted">Bütçelenmiş</string>
@@ -853,7 +851,6 @@
     <string name="budget_import_can_be_imported">Şu bütçeler içe aktarılabilir:</string>
     <string name="budget_import_cannot_be_imported">Şu bütçeler eşzamanlanmayan hesaplara ait:</string>
     <string name="budget_import_none_found">Bütçe bulunamadı.</string>
-    <string name="filter_dialog_empty">Henüz bir ölçüt eklenmedi. Sorgunuzu tanımlamak ve sonuçlarınızı daraltmak için yukarıdaki düğmelere dokunun.</string>
     <string name="initial_value">İlk değer</string>
     <string name="current_value">Güncel değer</string>
     <string name="total_value">Toplam değer</string>

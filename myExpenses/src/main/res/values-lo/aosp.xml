@@ -57,7 +57,6 @@
     <string name="wifi_not_connected">"Wi‑Fi ບໍ່ໄດ້ເຊື່ອມຕໍ່ອິນເຕີເນັດ"</string>
     <string name="action_archive">"ຈັດ​ເກັບເຂົ້າແຟ້ມ"</string>
     <string name="percent_long">"{value,plural, =1{1 ເປີເຊັນ}other{# ເປີເຊັນ}}"</string>
-    <string name="apply">"ນຳໃຊ້"</string>
     <string name="information">"ຂໍ້ມູນ"</string>
     <string name="menu_create_folder">"ໂຟນເດີໃໝ່"</string>
     <string name="enabled">"ເປີດການນຳໃຊ້ແລ້ວ"</string>

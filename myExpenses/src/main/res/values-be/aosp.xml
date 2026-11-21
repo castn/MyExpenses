@@ -109,13 +109,8 @@
     <string name="show">"Паказаць"</string>
     <string name="wifi_not_connected">"Wi‑Fi не падключаны да інтэрнэту"</string>
     <string name="percent_long">"{value,plural, =1{1 працэнт}one{# працэнт}few{# працэнты}many{# працэнтаў}other{# працэнта}}"</string>
-    <string name="matchAll">"Адпавядаюць усім з наступных"</string>
-    <string name="matchAny">"Адпавядаюць якому-небудзь з наступных"</string>
     <string name="filter_is">супадае з</string>
     <string name="filter_is_not">не супадае з</string>
-    <string name="apply">"Прымяніць"</string>
-    <string name="add_filter">"Дадаць фільтр"</string>
-    <string name="no_matches_found">Супадзенні не знойдзены</string>
     <string name="information">"Інфармацыя"</string>
     <string name="menu_create_folder">"Новая папка"</string>
     <string name="enabled">"Уключана"</string>
@@ -152,5 +147,4 @@
     <string name="delimiter_semicolon">Кропка з коскай</string>
     <string name="delimiter_tab">Табліцаванне</string>
     <string name="preview">Перадпрагляд</string>
-    <string name="negation">Аднамесны мінус</string>
 </resources>

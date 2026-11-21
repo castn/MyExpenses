@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">மின்னஞ்சல் கையாளும் செயலி ஏதும் இல்லை.</string>
     <string name="no_app_handling_mime_type_available">%s கோப்புகள் கையாளும் செயலி ஏதும் இல்லை.</string>
     <string name="no_categories">வகைகள் ஏதுமில்லை.</string>
-    <string name="no_expenses">இன்னும் செலவுகள் ஏதுமில்லை!</string>
     <string name="no_exportable_expenses">இதுவரை ஏற்றுமதி செய்யப்படாத பரிமாற்றங்கள் எதுவும் இல்லை.</string>
     <string name="no_filemanager_installed">எந்த கோப்பு மேலாளரும் நிறுவப்படவில்லை</string>
     <string name="image_capture_not_installed">படம் எடுப்பதற்கான செயலி எதுவும் கிடைக்கவில்லை.</string>
@@ -504,7 +503,6 @@
     <string name="goal_or_limit">இலக்கு / வரம்பு</string>
     <string name="saving_goal">சேமிப்பு இலக்கு</string>
     <string name="credit_limit">கடன் வரம்பு</string>
-    <string name="clear_all_filters">அனைத்து வடிப்பான்களையும் நீக்கு</string>
     <string name="menu_budget">வரவு செலவுத் திட்டம்</string>
     <string name="dialog_title_edit_budget">வரவு செலவுத் திட்டத்தை தொகு</string>
     <string name="budget_table_header_budgeted">திட்டமிடப்பட்டது</string>
@@ -827,7 +825,6 @@
     <string name="balance_sheet_section_liabilities">கடன்கள்</string>
     <string name="balance_sheet_net_worth">நிகர மதிப்பு</string>
     <string name="sort_direction">திசையை வரிசைப்படுத்துங்கள்</string>
-    <string name="filter_dialog_empty">இதுவரை எந்த அளவுகோல்களும் சேர்க்கப்படவில்லை. உங்கள் வினவலை வரையறுக்கவும், உங்கள் முடிவுகளை செம்மைப்படுத்தவும் மேலே உள்ள பொத்தான்களைத் தட்டவும்.</string>
     <string name="initial_value">தொடக்க மதிப்பு</string>
     <string name="current_value">தற்போதைய மதிப்பு</string>
     <string name="equivalent_amount_plural">சமமான அளவு</string>

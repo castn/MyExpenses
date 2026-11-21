@@ -137,7 +137,6 @@
     <string name="no_app_handling_email_available">이메일을 다룰 수 있는 앱이 없습니다.</string>
     <string name="no_app_handling_mime_type_available">%s 파일을 다룰 수 있는 앱이 없습니다.</string>
     <string name="no_categories">카테고리가 없습니다.</string>
-    <string name="no_expenses">지출이 아직 없습니다!</string>
     <string name="no_exportable_expenses">아직 내보내지 않은 거래 내역이 없습니다.</string>
     <string name="no_filemanager_installed">설치된 파일 탐색기가 없습니다</string>
     <string name="no_mapped_transactions">이 기간동안 카테고리에 배치된 거래 내역이 없습니다.</string>

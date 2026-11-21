@@ -53,11 +53,8 @@
     <string name="wifi_not_connected">"Wi‑Fi мрежата не е поврзана на интернет"</string>
     <string name="action_archive">"Архивирај"</string>
     <string name="percent_long">"{value,plural, =1{1 процент}one{# процент}other{# проценти}}"</string>
-    <string name="matchAll">"Сите да се совпаѓаат"</string>
-    <string name="matchAny">"Да се совпаѓа било кој од следниве"</string>
     <string name="filter_is">е</string>
     <string name="filter_is_not">не е</string>
-    <string name="apply">"Примени"</string>
     <string name="information">"Информации"</string>
     <string name="menu_create_folder">"Нова папка"</string>
     <string name="delimiter_comma">"Запирка"</string>
@@ -71,7 +68,6 @@
     <string name="done_label">"Готово"</string>
     <string name="action_move_top">"Премести најгоре"</string>
     <string name="action_move_bottom">"Премести најдолу"</string>
-    <string name="negation">"Negation"</string>
     <string name="bottom">"Долу"</string>
     <string name="left">Лево</string>
     <string name="right">Десно</string>

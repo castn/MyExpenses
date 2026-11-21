@@ -109,8 +109,6 @@
     <string name="wifi_not_connected">"Wi-Fi ఇంటర్నెట్‌కు కనెక్ట్ కాలేదు"</string>
     <string name="action_archive">"ఆర్కైవ్ చేయి"</string>
     <string name="percent_long">"{value,plural, =1{1 శాతం}other{# శాతం}}"</string>
-    <string name="apply">"వర్తింపజేయి"</string>
-    <string name="add_filter">"వడపోత జతచేయి"</string>
     <string name="information">"సమాచారం"</string>
     <string name="menu_create_folder">"కొత్త ఫోల్డర్"</string>
     <string name="enabled">"ఎనేబుల్ చేయబడింది"</string>

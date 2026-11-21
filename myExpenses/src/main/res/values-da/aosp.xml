@@ -117,15 +117,10 @@
     <string name="wifi_not_connected">"Der er ikke internetadgang via Wi-Fi"</string>
     <string name="action_archive">"Arkivér"</string>
     <string name="percent_long">"{value,plural, =1{1 procent}one{# procent}other{# procent}}"</string>
-    <string name="matchAll">"Match alle de følgende"</string>
-    <string name="matchAny">"Match en af følgende"</string>
     <string name="filter_is">er</string>
     <string name="filter_is_not">ikke er</string>
-    <string name="apply">"Anvend"</string>
-    <string name="add_filter">"Tilføj filter"</string>
     <string name="contains">"indeholder"</string>
     <string name="does_not_contain">"indeholder ikke"</string>
-    <string name="no_matches_found">Ingen forekomster fundet</string>
     <string name="information">"Information"</string>
     <string name="menu_create_folder">"Ny mappe"</string>
     <string name="delimiter_comma">"Komma"</string>
@@ -139,7 +134,6 @@
     <string name="done_label">"Udfør"</string>
     <string name="action_move_top">"Flyt til toppen"</string>
     <string name="action_move_bottom">"Flyt til bunden"</string>
-    <string name="negation">"Negation"</string>
     <string name="bottom">"Bund"</string>
     <string name="left">"Venstre"</string>
     <string name="right">"Højre"</string>

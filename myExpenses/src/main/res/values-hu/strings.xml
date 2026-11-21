@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Nincs elérhető email kezelő alkalmazás.</string>
     <string name="no_app_handling_mime_type_available">Nincs elérhető %s-fájlokat kezelő alkalmazás.</string>
     <string name="no_categories">Nincsenek kategóriák.</string>
-    <string name="no_expenses">Még nincsenek kiadások!</string>
     <string name="no_exportable_expenses">Nincs olyan tranzakció, amely ne került volna exportálásra.</string>
     <string name="no_filemanager_installed">Nincs fájlkezelő telepítve</string>
     <string name="image_capture_not_installed">Nem található alkalmazás kép készítéséhez.</string>
@@ -504,7 +503,6 @@
     <string name="goal_or_limit">Cél / Határ</string>
     <string name="saving_goal">Cél mentése</string>
     <string name="credit_limit">Hitelkeret</string>
-    <string name="clear_all_filters">Összes szűrő törlése</string>
     <string name="menu_budget">Költségvetés</string>
     <string name="dialog_title_edit_budget">Költségvetés szerkesztése</string>
     <string name="budget_table_header_budgeted">Költségvetési</string>
@@ -833,7 +831,6 @@
     <string name="budget_import_can_be_imported">Az alábbi költségvetések importálhatók:</string>
     <string name="budget_import_cannot_be_imported">Az alábbi költségvetések azokra a számlákra vonatkoznak, amelyek nincsenek szinkronizálva:</string>
     <string name="budget_import_none_found">Nem találtak költségvetést.</string>
-    <string name="filter_dialog_empty">Még nincs hozzáadott kritérium. Érintsd meg a fenti gombokat, hogy meghatározd a lekérdezésedet és finomítsd az eredményeket.</string>
     <string name="initial_value">Kezdeti érték</string>
     <string name="current_value">Jelenlegi érték</string>
     <string name="total_value">Összérték</string>

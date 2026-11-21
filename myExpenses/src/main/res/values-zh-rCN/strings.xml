@@ -119,7 +119,6 @@
     <string name="no_app_handling_email_available">无处理电子邮件的应用</string>
     <string name="no_app_handling_mime_type_available">没有可以处理%s文件的应用程序。</string>
     <string name="no_categories">无类别</string>
-    <string name="no_expenses">未有开支!</string>
     <string name="no_exportable_expenses">没有尚未导出的交易数据。</string>
     <string name="no_filemanager_installed">未安装文件管理应用程序</string>
     <string name="image_capture_not_installed">找不到用于拍照的应用程序。</string>
@@ -449,7 +448,6 @@
     <string name="goal_or_limit">储蓄目标/信用额度</string>
     <string name="saving_goal">储蓄目标</string>
     <string name="credit_limit">信用额度</string>
-    <string name="clear_all_filters">清除所有的筛选条件</string>
     <string name="pref_scroll_to_current_date_title">将交易列表滚动至当前日期</string>
     <string name="pref_scroll_to_current_date_app_launch">仅限应用程序启动时</string>
     <string name="pref_scroll_to_current_date_account_open">每次导航至账户时</string>
@@ -712,7 +710,6 @@
     <string name="budget_import_can_be_imported">可以导入以下预算：</string>
     <string name="budget_import_cannot_be_imported">以下预算引用的账户未同步：</string>
     <string name="budget_import_none_found">未找到预算。</string>
-    <string name="filter_dialog_empty">尚未添加条件。轻按上方的按钮以定义查询并精确筛选结果。</string>
     <string name="initial_value">初始值</string>
     <string name="current_value">当前值</string>
     <string name="total_value">总价值</string>

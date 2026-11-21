@@ -113,15 +113,10 @@
     <string name="wifi_not_connected">"Wifi heeft geen verbinding met internet"</string>
     <string name="action_archive">"Archiveren"</string>
     <string name="percent_long">"{value,plural, =1{1 procent}other{# procent}}"</string>
-    <string name="matchAll">"Moet voldoen aan al het volgende"</string>
-    <string name="matchAny">"Moet voldoen aan één van het volgende"</string>
     <string name="filter_is">is</string>
     <string name="filter_is_not">is niet</string>
-    <string name="apply">"Toepassen"</string>
-    <string name="add_filter">"Filter toevoegen"</string>
     <string name="contains">"bevat"</string>
     <string name="does_not_contain">"bevat niet"</string>
-    <string name="no_matches_found">Geen overeenkomsten gevonde</string>
     <string name="information">"Informatie"</string>
     <string name="menu_create_folder">"Nieuwe map"</string>
     <string name="delimiter_comma">"Komma"</string>
@@ -135,7 +130,6 @@
     <string name="done_label">"Klaar"</string>
     <string name="action_move_top">"Bovenaan zetten"</string>
     <string name="action_move_bottom">"Onderaan zetten"</string>
-    <string name="negation">"Negatief maken"</string>
     <string name="bottom">"Onder"</string>
     <string name="left">"Links"</string>
     <string name="right">"Rechts"</string>

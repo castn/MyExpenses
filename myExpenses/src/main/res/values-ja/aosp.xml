@@ -114,15 +114,10 @@
     <string name="wifi_not_connected">"Wi-Fi はインターネットに接続していません"</string>
     <string name="action_archive">"アーカイブ"</string>
     <string name="percent_long">"{value,plural, =1{1 パーセント}other{# パーセント}}"</string>
-    <string name="matchAll">"すべての条件に一致"</string>
-    <string name="matchAny">"いずれかの条件に一致"</string>
     <string name="filter_is">が次と一致する</string>
     <string name="filter_is_not">が次と異なる</string>
-    <string name="apply">"適用"</string>
-    <string name="add_filter">"フィルターを追加"</string>
     <string name="contains">"次を含む"</string>
     <string name="does_not_contain">"次を含まない"</string>
-    <string name="no_matches_found">見つかりませんでした</string>
     <string name="information">"情報"</string>
     <string name="menu_create_folder">"新しいフォルダ"</string>
     <string name="delimiter_comma">"コンマ"</string>
@@ -136,7 +131,6 @@
     <string name="done_label">"完了"</string>
     <string name="action_move_top">"一番上に移動します"</string>
     <string name="action_move_bottom">"一番下に移動します"</string>
-    <string name="negation">"負の数"</string>
     <string name="bottom">"下揃え"</string>
     <string name="left">"左揃え"</string>
     <string name="right">"右"</string>

@@ -130,7 +130,6 @@
     <string name="no_app_handling_email_available">Nema programa za email.</string>
     <string name="no_app_handling_mime_type_available">Nema programa za čitanje %s datoteka.</string>
     <string name="no_categories">Nema kategorija.</string>
-    <string name="no_expenses">Još nema troškova!</string>
     <string name="no_exportable_expenses">Nema transakcija koje još nisu izvezene.</string>
     <string name="no_filemanager_installed">Nijedan upravljač datoteka nije instaliran</string>
     <string name="no_mapped_transactions">Nijedna transakcija nije povezana s kategorijama tijekom ovog razdoblja.</string>
@@ -593,7 +592,6 @@
     <string name="budget_table_header_budgeted">Budžetirano</string>
     <string name="dialog_title_edit_budget">Uredi budžet</string>
     <string name="menu_budget">Budžetiranje</string>
-    <string name="clear_all_filters">Isprazni sve filtre</string>
     <string name="credit_limit">Kreditno ograničenje</string>
     <string name="saving_goal">Cilj štednje</string>
     <string name="goal_or_limit">Cilj/Ograničenje</string>
@@ -764,7 +762,6 @@
     <string name="warning_budget_sync_import">Konfiguracija ovog budžeta će se uvesti iz pozadinskog sustava za sinkronizaciju. Svi lokalni unosi će se izgubiti.</string>
     <string name="budget_import_can_be_imported">Sljedeći budžeti se mogu uvesti:</string>
     <string name="budget_import_none_found">Nijedan budžet nije pronađen.</string>
-    <string name="filter_dialog_empty">Još nema kriterija. Dodirni gornje gumbe za definiranje upita i za dobivanje preciznijih rezultata.</string>
     <string name="budget_import_cannot_be_imported">Sljedeći budžeti se odnose na račune koji nisu sinkronizirani:</string>
     <string name="content_description_original_amount">Definiraj izvorni iznos ove transakcije odabirom valute i unosom iznosa. Za izračun stvarnog iznosa možeš definirati i tečaj koji će se koristiti.</string>
     <string name="pref_sync_frequency_summary_0">Postavi na 0 za deaktiviranje automatske sinkronizacije.</string>

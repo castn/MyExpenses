@@ -60,8 +60,6 @@
     <string name="wifi_not_connected">"Wi‑Fi ከበይነመረብ ጋር አልተገናኘም"</string>
     <string name="action_archive">"ማኅደር"</string>
     <string name="percent_long">"{value,plural, =1{1 መቶኛ}one{# መቶኛ}other{# መቶኛ}}"</string>
-    <string name="apply">"ተግብር"</string>
-    <string name="add_filter">"ማጣሪያ መጨመሪያ"</string>
     <string name="contains">"የያዘው"</string>
     <string name="does_not_contain">"አልያዘም"</string>
     <string name="information">"መረጃ"</string>
@@ -77,7 +75,6 @@
     <string name="done_label">"ተከናውኗል"</string>
     <string name="action_move_top">"ወደ ላይ ውሰድ"</string>
     <string name="action_move_bottom">"ወደ ታች ውሰድ"</string>
-    <string name="negation">"አሉታዊ"</string>
     <string name="bottom">"ከ ታች"</string>
     <string name="left">"በ ግራ"</string>
     <string name="right">"በ ቀኝ"</string>

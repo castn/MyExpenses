@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Няма приложение за електронна поща.</string>
     <string name="no_app_handling_mime_type_available">Няма приложение за %s файлове.</string>
     <string name="no_categories">Няма категории.</string>
-    <string name="no_expenses">Все още без разходи!</string>
     <string name="no_exportable_expenses">Няма транзакции, които да не са експортирани.</string>
     <string name="no_filemanager_installed">Няма инсталиран файлов менажер</string>
     <string name="image_capture_not_installed">Не е намерено приложение за снимане.</string>
@@ -504,7 +503,6 @@
     <string name="goal_or_limit">Цел / Лимит</string>
     <string name="saving_goal">Цел за спестяване</string>
     <string name="credit_limit">Кредитен лимит</string>
-    <string name="clear_all_filters">Премахни филтрите</string>
     <string name="menu_budget">Бюджетиране</string>
     <string name="dialog_title_edit_budget">Редактиране на бюджет</string>
     <string name="budget_table_header_budgeted">В бюджета</string>
@@ -826,7 +824,6 @@
     <string name="total_value">Обща стойност</string>
     <string name="price_history">История на обменния курс</string>
     <string name="progress_recalculating">Преизчисляване</string>
-    <string name="filter_dialog_empty">Все още не са зададени критерии. Натиснете бутоните по-горе, за да определите заявката и да прецизирате резултатите.</string>
     <string name="dynamic_exchange_rate">Динамичен обменен курс</string>
     <string name="quick_search">Бързо търсене</string>
     <string name="complex_search">Разширено търсене</string>

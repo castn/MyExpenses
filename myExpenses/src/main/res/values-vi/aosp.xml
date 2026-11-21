@@ -112,14 +112,10 @@
     <string name="wifi_not_connected">"Wi‑Fi chưa kết nối với Internet"</string>
     <string name="action_archive">"Lưu trữ"</string>
     <string name="percent_long">"{value,plural, =1{1 phần trăm}other{# phần trăm}}"</string>
-    <string name="matchAll">"Phù hợp tất cả những tìm kiếm sau"</string>
-    <string name="matchAny">"Phù hợp bất kì tìm kiếm nào"</string>
     <string name="filter_is">là</string>
     <string name="filter_is_not">không là</string>
-    <string name="apply">"Áp dụng"</string>
     <string name="contains">"chứa"</string>
     <string name="does_not_contain">"không chứa"</string>
-    <string name="no_matches_found">Không tìm thấy</string>
     <string name="information">"Thông tin"</string>
     <string name="menu_create_folder">"Thư mục mới"</string>
     <string name="delimiter_comma">"Dấu phẩy"</string>
@@ -133,7 +129,6 @@
     <string name="done_label">"Xong"</string>
     <string name="action_move_top">"Chuyển lên trên cùng"</string>
     <string name="action_move_bottom">"Chuyển xuống dưới cùng"</string>
-    <string name="negation">"Phủ định"</string>
     <string name="bottom">"Đáy"</string>
     <string name="left">"Trái"</string>
     <string name="right">"Phải"</string>

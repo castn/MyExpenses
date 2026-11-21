@@ -59,15 +59,10 @@
     <string name="wifi_not_connected">"Wi‑Fi-ը միացված չէ համացանցին"</string>
     <string name="action_archive">"Արխիվ"</string>
     <string name="percent_long">"{value,plural, =1{1 տոկոս}one{# տոկոս}other{# տոկոս}}"</string>
-    <string name="matchAll">"Համապատասխան հետևյալին"</string>
-    <string name="matchAny">"Համապատասխան ցանկ. հետևյալին"</string>
     <string name="filter_is">համընկնում է</string>
     <string name="filter_is_not">չի համընկնում</string>
-    <string name="apply">"Կիրառել"</string>
-    <string name="add_filter">"Ավելացնել զտիչ"</string>
     <string name="contains">"պարունակում է"</string>
     <string name="does_not_contain">"չի պարունակում"</string>
-    <string name="no_matches_found">Չի գտնվել</string>
     <string name="information">"Տեղեկություններ"</string>
     <string name="menu_create_folder">"Նոր պանակ"</string>
     <string name="enabled">"Միացված է"</string>

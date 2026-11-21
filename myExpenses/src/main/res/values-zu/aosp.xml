@@ -58,7 +58,6 @@
     <string name="wifi_not_connected">"I-Wi-Fi ayixhunyiwe kwi-inthanethi"</string>
     <string name="action_archive">"Ingobo yomlando"</string>
     <string name="percent_long">"{value,plural, =1{iphesenti eli-1}one{amaphesenti angu-#}other{amaphesenti angu-#}}"</string>
-    <string name="apply">"Faka"</string>
     <string name="information">"Ulwazi"</string>
     <string name="menu_create_folder">"Ifolda entsha"</string>
     <string name="enabled">"Kunikwe amandla"</string>

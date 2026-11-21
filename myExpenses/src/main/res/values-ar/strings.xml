@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">لا يوجد تطبيق للبريد الالكتروني.</string>
     <string name="no_app_handling_mime_type_available">لا يوجد تطبيق لمعاينة ملفات ال%s.</string>
     <string name="no_categories">لا يوجد تصنيفات.</string>
-    <string name="no_expenses">لا يوجد مصروفات حتى الأن!</string>
     <string name="no_exportable_expenses">لا يوجد عمليات لم يتم تصديرها بعد.</string>
     <string name="no_filemanager_installed">لم يتم تثبيت مدير ملفات</string>
     <string name="image_capture_not_installed">لم يتم العثور على تطبيق لالتقاط الصورة.</string>
@@ -539,7 +538,6 @@
     <string name="goal_or_limit">الهدف / الحد</string>
     <string name="saving_goal">هدف الإدخار</string>
     <string name="credit_limit">سقف الائتمان</string>
-    <string name="clear_all_filters">مسح كل عوامل التصفية</string>
     <string name="menu_budget">وضع الميزانية</string>
     <string name="dialog_title_edit_budget">تحرير الميزانية</string>
     <string name="budget_table_header_budgeted">مدرج في الميزانية</string>
@@ -871,7 +869,6 @@
     <string name="progress_recalculating">إعَادة الحساب</string>
     <string name="equivalent_amount_plural">المبالغ المعادلة</string>
     <string name="content_description_exchange_rate">سعر الصرف لوحدة 1 %1$s مقابل %2$s</string>
-    <string name="filter_dialog_empty">لم تتم إضافة معايير حتى الآن. اضغط على الأزرار أعلاه لتحديد استعلامك وتحسين نتائجك.</string>
     <string name="recalculate_equivalent_amounts_warning">سيتم إعادة حساب المبالغ المعادلة إذا كانت أسعار الصرف المخزنة متوفرة.</string>
     <string name="budget_import_cannot_be_imported">تشير الميزانيات التالية إلى الحسابات غير المتزامنة:</string>
     <string name="budget_import_can_be_imported">يمكن استيراد الميزانيات التالية:</string>

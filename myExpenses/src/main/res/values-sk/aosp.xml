@@ -59,15 +59,10 @@
     <string name="wifi_not_connected">"Wi‑Fi nie je pripojené k internetu"</string>
     <string name="action_archive">"Archivovať"</string>
     <string name="percent_long">"{value,plural, =1{1 percento}few{# percentá}many{# percenta}other{# percent}}"</string>
-    <string name="matchAll">"Správy spĺňajúce všetky nasledujúce podmienky"</string>
-    <string name="matchAny">"Správy spĺňajúce aspoň jednu podmienku"</string>
     <string name="filter_is">je</string>
     <string name="filter_is_not">nie je</string>
-    <string name="apply">"Použiť"</string>
-    <string name="add_filter">"Pridať filter"</string>
     <string name="contains">"obsahuje"</string>
     <string name="does_not_contain">"neobsahuje"</string>
-    <string name="no_matches_found">Neboli nájdené žiadne výsledky</string>
     <string name="information">"Informácie"</string>
     <string name="menu_create_folder">"Nový priečinok"</string>
     <string name="delimiter_comma">"Čiarka"</string>
@@ -81,7 +76,6 @@
     <string name="done_label">"Hotovo"</string>
     <string name="action_move_top">"Presunúť na začiatok"</string>
     <string name="action_move_bottom">"Presunúť na koniec"</string>
-    <string name="negation">"Negácia"</string>
     <string name="bottom">"Dole"</string>
     <string name="left">"Vľavo"</string>
     <string name="right">"Vpravo"</string>

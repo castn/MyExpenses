@@ -230,21 +230,16 @@
     <!-- /opt/extra/AOSP/packages/modules/HealthFitness/apk$ grep -r "percent_long" res | sed 's/ msgid="[[:digit:]]*"//' | aosp_helper -->
     <string name="percent_long" description="Percentage value with unit. [ICU SYNTAX][CHAR LIMIT=160]">{value, plural, =1 {1 percent} other {# percent}}</string>
     <!-- thunderbird-l10n/*/mail/chrome/messenger/searchTermOverlay.dtd -->
-    <string name="matchAll">Match all of the following</string>
-    <string name="matchAny">"Match any of the following"</string>
     <!-- thunderbird-l10n/*/mail/chrome/messenger/search-operators.properties-->
     <string name="filter_is">is</string>
     <string name="filter_is_not">is not</string>
     <!--/opt/extra/AOSP/packages/apps/Settings$ grep -r "\"apply\"" res | sed 's/ msgid="[[:digit:]]*"//' | aosp_helper  -->
-    <string name="apply">"Apply"</string>
     <!-- LibreOffice sc/messages.po VXEdh-->
-    <string name="add_filter">Add filter</string>
     <!-- LibreOffice sc/messages.po 96Aos -->
     <string name="contains">contains</string>
     <!-- LibreOffice sc/messages.po X5K9F -->
     <string name="does_not_contain">does not contain</string>
     <!-- thunderbird-l10n/*/mail/chrome/messenger/search.properties -->
-    <string name="no_matches_found">No matches found</string>
     <!-- /opt/extra/AOSP/packages/modules/Permission/PermissionController$ grep -r safety_center_info_label res | sed 's/ msgid="[[:digit:]]*"//' | sed 's/safety_center_info_label/information/' | sed 's/-v33//' | aosp_helper -->
     <string name="information">"Information"</string>
     <string name="menu_create_folder">"New folder"</string>
@@ -269,7 +264,6 @@
     <!--  Android/Sdk/platforms/android-35/data grep -r "\"done_label\"" res |  sed 's/ msgid="[[:digit:]]*"//' | aosp_helper-->
     <string name="done_label">"Done"</string>
     <!-- LibreOffice /helpcontent2/source/text/scalc/01.po Cy2wm -->
-    <string name="negation">"Negation"</string>
     <!-- /opt/extra/AOSP/packages/inputmethods/LatinIME/java$ grep -ri keyboard_layout_set |  sed 's/ msgid="[[:digit:]]*"//' | sed 's/keyboard_layout_set/layout/' | aosp_helper -->
     <!-- LibreOffice cui/messages.po R7VbC -->
     <!-- LibreOffice cui/messages.po WU9cc -->

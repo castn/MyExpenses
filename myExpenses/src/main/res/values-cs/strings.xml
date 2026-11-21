@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Žádná aplikace pro zpracování e-mailu k dispozici.</string>
     <string name="no_app_handling_mime_type_available">Nejsou k dispozici žádné aplikace pro zpracování souborů %s.</string>
     <string name="no_categories">Žádné kategorie.</string>
-    <string name="no_expenses">Doposud žádné výdaje!</string>
     <string name="no_exportable_expenses">Neexistují žádné transakce, které ještě nebyly exportovány.</string>
     <string name="no_filemanager_installed">Není nainstalován žádný souborový manažer</string>
     <string name="image_capture_not_installed">Nebyla nalezena žádná aplikace pro focení.</string>
@@ -522,7 +521,6 @@
     <string name="goal_or_limit">Cíl / Limit</string>
     <string name="saving_goal">Ukládání cíle</string>
     <string name="credit_limit">Kreditní limit</string>
-    <string name="clear_all_filters">Vymazat všechny filtry</string>
     <string name="menu_budget">Rozpočty</string>
     <string name="dialog_title_edit_budget">Upravit rozpočet</string>
     <string name="budget_table_header_budgeted">V rozpočtu</string>
@@ -855,7 +853,6 @@
     <string name="budget_import_can_be_imported">Lze importovat následující rozpočty:</string>
     <string name="budget_import_cannot_be_imported">Následující rozpočty se týkají účtů, které nejsou synchronizované:</string>
     <string name="budget_import_none_found">Žádné rozpočty nenalezeny.</string>
-    <string name="filter_dialog_empty">Žádná kritéria zatím nebyla přidána. Klepněte na tlačítka výše, abyste definovali svůj dotaz a upřesnili výsledky.</string>
     <string name="initial_value">Počáteční hodnota</string>
     <string name="current_value">Současná hodnota</string>
     <string name="total_value">Celková hodnota</string>

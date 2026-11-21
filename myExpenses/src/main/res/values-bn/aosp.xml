@@ -106,7 +106,6 @@
     <string name="wifi_not_connected">"ওয়াই-ফাই ইন্টারনেটে কানেক্টেড নেই"</string>
     <string name="action_archive">"আর্কাইভ করুন"</string>
     <string name="percent_long">"{value,plural, =1{১ শতাংশ}one{# শতাংশ}other{# শতাংশ}}"</string>
-    <string name="apply">"অ্যাপ্লাই করুন"</string>
     <string name="information">"তথ্য"</string>
     <string name="menu_create_folder">"নতুন ফোল্ডার"</string>
     <string name="delimiter_comma">"কমা"</string>
@@ -120,7 +119,6 @@
     <string name="done_label">"সম্পন্ন হয়েছে"</string>
     <string name="action_move_top">"শীর্ষে সরান"</string>
     <string name="action_move_bottom">"নিচে সরান"</string>
-    <string name="negation">"তাৎপর্য"</string>
     <string name="bottom">নীচে</string>
     <string name="left">বাম</string>
     <string name="right">ডান</string>
@@ -137,14 +135,10 @@
     <string name="quality">কোয়ালিটি</string>
     <string name="buttons">বোতামগুলি</string>
     <string name="tags">ট্যাগগুলি</string>
-    <string name="matchAll">প্রত্যেকটি মিলতে হবে</string>
-    <string name="matchAny">যেকোনো একটি মিলতে হবে</string>
     <string name="filter_is">হয়</string>
     <string name="filter_is_not">সমান নয়</string>
-    <string name="add_filter">ফিল্টার যোগ করুন</string>
     <string name="contains">অন্তর্ভুক্ত আছে</string>
     <string name="does_not_contain">অন্তর্ভুক্ত নেই</string>
-    <string name="no_matches_found">কোনো মিল পাওয়া যায়নি</string>
     <string name="count">গণনা</string>
     <string name="empty">খালি</string>
 </resources>

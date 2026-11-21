@@ -59,15 +59,10 @@
     <string name="wifi_not_connected">"Wi‑Fi nav savienots ar internetu."</string>
     <string name="action_archive">"Arhīvs"</string>
     <string name="percent_long">"{value,plural, =1{1 procents}zero{# procentu}one{# procents}other{# procenti}}"</string>
-    <string name="matchAll">"Atbilst visiem šiem noteikumiem"</string>
-    <string name="matchAny">"Atbilst jebkuram no šiem"</string>
     <string name="filter_is">ir</string>
     <string name="filter_is_not">nav</string>
-    <string name="apply">"Lietot"</string>
-    <string name="add_filter">"Uzlikt filtru"</string>
     <string name="contains">"satur"</string>
     <string name="does_not_contain">"nesatur"</string>
-    <string name="no_matches_found">Atbilstība nav atrasta</string>
     <string name="information">"Informācija"</string>
     <string name="menu_create_folder">"Jauna mape"</string>
     <string name="delimiter_comma">"Komats"</string>
@@ -81,7 +76,6 @@
     <string name="done_label">"Gatavs"</string>
     <string name="action_move_top">"Pārvietot uz sākumu"</string>
     <string name="action_move_bottom">"Pārvietot uz beigām"</string>
-    <string name="negation">"Negācija"</string>
     <string name="bottom">"Apakšā"</string>
     <string name="left">"Pa kreisi"</string>
     <string name="right">"Pa labi"</string>

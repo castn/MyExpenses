@@ -6,10 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -111,8 +108,9 @@ import org.totschnig.myexpenses.viewmodel.data.getIndicatorPrefixForLabel
 import java.math.BigDecimal
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import kotlin.text.Typography.ellipsis
+
+const val COMMENT_SEPARATOR = " / "
 
 val inlineIconSize = 13.sp
 const val ANNOTATION_TAG = "TAG_BG"
@@ -606,83 +604,6 @@ class CompactTransactionRenderer(
     override fun Modifier.height() = this.height(IntrinsicSize.Min)
 }
 
-class NewTransactionRenderer(
-    private val dateTimeFormatter: DateTimeFormatter?,
-    withCategoryIcon: Boolean = true,
-    colorSource: ColorSource = ColorSource.TYPE,
-    onToggleCrStatus: ((Long) -> Unit)? = null,
-    withAccountLabel: Boolean = false,
-    tagStyle: TagStyle = TagStyle.OUTLINE,
-    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon,
-) : ItemRenderer(
-    withCategoryIcon,
-    colorSource,
-    onToggleCrStatus,
-    withAccountLabel,
-    tagStyle,
-    iconResolver
-) {
-    @Composable
-    override fun RowScope.RenderInner(
-        transaction: Transaction2,
-        resolvedExtraInfo: ResolvedExtraInfo?,
-    ) {
-        val context = LocalContext.current
-        val primaryInfo = transaction.buildPrimaryInfo(context, resolvedExtraInfo, false)
-        val secondaryInfo =
-            transaction.buildSecondaryInfo(context, false, resolvedExtraInfo, tagStyle)
-        transaction.CategoryIcon(resolvedExtraInfo)
-        transaction.StatusToggle()
-        Column(
-            modifier = Modifier
-                .padding(horizontal = 5.dp)
-                .weight(1f)
-        ) {
-            if (!transaction.isTransfer && transaction.accountLabel != null && withAccountLabel) {
-                Row(modifier = Modifier.height(IntrinsicSize.Min)) {
-                    transaction.AccountColor()
-                    Text(text = transaction.accountLabel)
-                }
-            }
-            primaryInfo.takeIf { it.isNotEmpty() }
-                ?.let { info ->
-                    Text(text = info)
-                }
-            secondaryInfo.first.takeIf { it.isNotEmpty() }?.let { info ->
-                TextWithInlineContent(
-                    text = info,
-                    icons = secondaryInfo.second,
-                    tagStyle = tagStyle
-                )
-            }
-            if (transaction.tagList.isNotEmpty()) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    transaction.tagList.forEach { (_, label, color) ->
-                        InlineChip(
-                            text = label,
-                            color = color?.let { Color(it) },
-                            tagStyle = tagStyle
-                        )
-                    }
-                }
-            }
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            transaction.ColoredAmountText(
-                style = MaterialTheme.typography.bodyLarge,
-                resolvedExtraInfo = resolvedExtraInfo
-            )
-            dateTimeFormatter?.let {
-                Text(text = it.format(transaction.date), style = MaterialTheme.typography.bodySmall)
-            }
-        }
-    }
-
-    override fun Modifier.height() = this.heightIn(min = 48.dp)
-}
-
 enum class RenderType {
     Legacy, New
 }
@@ -735,15 +656,6 @@ fun InlineChip(text: String, color: Color?, tagStyle: TagStyle = TagStyle.OUTLIN
         color = textColor,
         modifier = chipModifier,
     )
-}
-
-@Preview
-@Composable
-private fun RenderNew(@PreviewParameter(SampleProvider::class) transaction: Transaction2) {
-    NewTransactionRenderer(dateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT),
-        iconResolver = ExtraIcons::get
-    )
-        .Render(transaction)
 }
 
 @Preview

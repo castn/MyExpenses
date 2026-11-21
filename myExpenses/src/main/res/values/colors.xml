@@ -40,7 +40,6 @@
     <color name="material_grey_700">#ff616161</color>
 
 
-    <color name="future_background">#11000000</color>
     <color name="activatedBackground">@color/material_grey_300</color>
 
     <color name="UNRECONCILED">#888888</color>

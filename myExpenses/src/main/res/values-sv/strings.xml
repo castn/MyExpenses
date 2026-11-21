@@ -179,7 +179,6 @@
     <string name="sum_income">Inkomst</string>
     <string name="share_scheme_not_supported">Schemat %1$s stöds inte</string>
     <string name="pref_perform_share_title">Dela exporteringar och säkerhetskopior</string>
-    <string name="no_expenses">Inga utgifter än!</string>
     <string name="pm_type_credit">Kredit</string>
     <string name="pref_ui_language_title">Språk</string>
     <string name="no_methods">Inga betalningsmetoder.</string>
@@ -596,7 +595,6 @@
     <string name="warning_account_for_transaction_is_closed">Minst en av de valda transaktionerna kan inte redigeras:</string>
     <string name="object_sealed">Objektet refererar till ett avslutat konto.</string>
     <string name="content_description_download_exchange_rate">Ladda ner växelkurs</string>
-    <string name="clear_all_filters">Rensa alla filter</string>
     <string name="exchange_rate_not_supported">Den konfigurerade växelkurs-leverantören tillhandahåller inte priset %1$s : %2$s. Du kan försöka välja en annan i inställningarna.</string>
     <string name="pref_exchange_rate_provider_summary">Välj leverantör för att ladda ner växelkurser</string>
     <string name="pref_exchange_rate_provider_title">Leverantör av växelkurs</string>
@@ -741,7 +739,6 @@
     <string name="warning_archived_transfer_cannot_be_edited">Överföringen kan inte redigeras eftersom dess andra sida är arkiverad.</string>
     <string name="warning_budget_sync_import">Konfigurationen av denna budget importeras från synkroniseringsbackend. Alla lokala förändringar kommer att gå förlorade.</string>
     <string name="budget_import_cannot_be_imported">Följande budgetar avser konton som inte är synkroniserade:</string>
-    <string name="filter_dialog_empty">Inga kriterier tillagda än. Tryck på knapparna ovan för att definiera din sökning och förfina dina resultat.</string>
     <string name="dynamic_exchange_rate">Dynamisk växelkurs</string>
     <string name="equivalent_amount_plural">Motsvarande belopp</string>
     <string name="recalculate_equivalent_amounts_warning">Motsvarande belopp kommer att (om)beräknas om tillämpliga lagrade växelkurser finns tillgängliga.</string>

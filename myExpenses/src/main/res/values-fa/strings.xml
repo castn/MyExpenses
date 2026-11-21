@@ -132,7 +132,6 @@
     <string name="method">روش پرداخت</string>
     <string name="no_app_handling_email_available">هیچ اپلیکیشنی برای استفاده از ایمیل دردسترس نیست</string>
     <string name="no_categories">بدون دسته‌بندی</string>
-    <string name="no_expenses">هنوز هیچ هزینه‌ای وجود ندارد!</string>
     <string name="no_exportable_expenses">هیچ تراکنشی که تابه‌حال استخراج نشده‌ باشد وجود ندارد.</string>
     <string name="no_filemanager_installed">هیچ فایل‌منیجری نصب نشده است</string>
     <string name="no_templates">بدون قالب</string>
@@ -502,7 +501,6 @@
     <string name="sub_budget_exceeded_error_2">مقدار تخصیص یافته به دسته اصلی را افزایش دهید یا پول را از زیردسته‌های دیگر حذف کنید.</string>
     <string name="warning_ungroup_split_transactions">تراکنش‌های چند‌بخشی انتخاب شده تجزیه خواهند شد. به این صورت که بخش‌های آن‌ها تبدیل به تراکنش های عادی می‌شوند.</string>
     <string name="pref_sync_wifi_only_summary">فقط هنگام اتصال به Wi-Fi همگام‌سازی شود</string>
-    <string name="clear_all_filters">پاک کردن تمام فیلترها</string>
     <string name="menu_create_template_for_split">قالب چند‌بخشی جدید</string>
     <string name="credit_limit">محدودیت اعتبار</string>
     <string name="sort_order">ترتیب چینش</string>

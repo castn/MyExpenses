@@ -58,12 +58,8 @@
     <string name="wifi_not_connected">"Wi-Fi არ არის დაკავშირებული ინტერნეტთან"</string>
     <string name="action_archive">"დაარქივება"</string>
     <string name="percent_long">"{value,plural, =1{1 პროცენტი}other{# პროცენტი}}"</string>
-    <string name="matchAll">"ემთხვევა ყველას შემდეგიდან"</string>
-    <string name="matchAny">"ემთხვევა რომელიმეს შემდეგიდან"</string>
     <string name="filter_is">ემთხვევა</string>
     <string name="filter_is_not">არ ემთხვევა</string>
-    <string name="apply">"მისადაგება"</string>
-    <string name="no_matches_found">თანხვედრა ვერ მოიძებნა</string>
     <string name="information">"ინფორმაცია"</string>
     <string name="menu_create_folder">"ახალი საქაღალდე"</string>
     <string name="delimiter_comma">"მძიმე"</string>
@@ -77,7 +73,6 @@
     <string name="done_label">"დასრულდა"</string>
     <string name="action_move_top">"თავში გადატანა"</string>
     <string name="action_move_bottom">"ბოლოში გადატანა"</string>
-    <string name="negation">"უარყოფა"</string>
     <string name="bottom">"ქვემოთ"</string>
     <string name="left">"მარცხნივ"</string>
     <string name="right">"მარჯვნივ"</string>

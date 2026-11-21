@@ -119,15 +119,10 @@
     <string name="wifi_not_connected">"Sieć Wi-Fi nie jest połączona z internetem"</string>
     <string name="action_archive">"Archiwizuj"</string>
     <string name="percent_long">"{value,plural, =1{1 procent}few{# procent}many{# procent}other{# procent}}"</string>
-    <string name="matchAll">"Wszystkie warunki spełnione"</string>
-    <string name="matchAny">"Spełniony dowolny z warunków"</string>
     <string name="filter_is">to</string>
     <string name="filter_is_not">to nie</string>
-    <string name="apply">"Zastosuj"</string>
-    <string name="add_filter">"Dodaj filtr"</string>
     <string name="contains">"zawiera"</string>
     <string name="does_not_contain">"nie zawiera"</string>
-    <string name="no_matches_found">Wyszukiwany ciąg nie został znaleziony</string>
     <string name="information">"Informacje"</string>
     <string name="menu_create_folder">"Nowy folder"</string>
     <string name="delimiter_comma">"Przecinek"</string>
@@ -141,7 +136,6 @@
     <string name="done_label">"Gotowe"</string>
     <string name="action_move_top">"Przenieś na górę"</string>
     <string name="action_move_bottom">"Przenieś na koniec"</string>
-    <string name="negation">"Negacja"</string>
     <string name="bottom">"Dół"</string>
     <string name="left">"Z lewej"</string>
     <string name="right">"Z prawej"</string>

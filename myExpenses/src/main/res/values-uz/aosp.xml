@@ -52,12 +52,8 @@
     <string name="wifi_not_connected">"Wi-Fi aloqasi bor, lekin Internetga ulanmagansiz"</string>
     <string name="action_archive">"Arxivlash"</string>
     <string name="percent_long">"{value,plural, =1{1 foiz}other{# foiz}}"</string>
-    <string name="matchAll">"Quyidagilardan barchasini topish"</string>
-    <string name="matchAny">"Quyidagilardan har qaysisini topish"</string>
     <string name="filter_is">–</string>
     <string name="filter_is_not">– emas</string>
-    <string name="apply">"Tatbiq etish"</string>
-    <string name="no_matches_found">Hech nima topilmadi</string>
     <string name="information">"Axborot"</string>
     <string name="menu_create_folder">"Yangi jild"</string>
     <string name="enabled">"Yoniq"</string>

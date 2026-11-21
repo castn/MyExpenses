@@ -116,15 +116,10 @@
     <string name="wifi_not_connected">"Το Wi‑Fi δεν είναι συνδεδεμένο στο διαδίκτυο"</string>
     <string name="action_archive">"Αρχειοθέτηση"</string>
     <string name="percent_long">"{value,plural, =1{1 τοις εκατό}other{# τοις εκατό}}"</string>
-    <string name="matchAll">"Αντιστοίχιση όλων των παρακάτω"</string>
-    <string name="matchAny">"Αντιστοίχιση οποιωνδήποτε από τα παρακάτω"</string>
     <string name="filter_is">είναι</string>
     <string name="filter_is_not">δεν είναι</string>
-    <string name="apply">"Εφαρμογή"</string>
-    <string name="add_filter">"Προσθήκη φίλτρου"</string>
     <string name="contains">"περιέχει"</string>
     <string name="does_not_contain">"δεν περιέχει"</string>
-    <string name="no_matches_found">Δεν βρέθηκαν ταιριάσματα</string>
     <string name="information">"Πληροφορίες"</string>
     <string name="menu_create_folder">"Νέος φάκελος"</string>
     <string name="delimiter_comma">"Κόμμα"</string>
@@ -138,7 +133,6 @@
     <string name="done_label">"Τέλος"</string>
     <string name="action_move_top">"Μετακίνηση επάνω"</string>
     <string name="action_move_bottom">"Μετακίνηση κάτω"</string>
-    <string name="negation">"Άρνηση"</string>
     <string name="bottom">"Κάτω"</string>
     <string name="left">"Αριστερά"</string>
     <string name="right">"Δεξιά"</string>

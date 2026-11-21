@@ -166,7 +166,6 @@
     <string name="method">Betaalmethode</string>
     <string name="no_app_handling_email_available">Geen app-afhandeling van e-mail beschikbaar.</string>
     <string name="no_categories">Geen categorieën.</string>
-    <string name="no_expenses">Nog Geen Uitgaven!</string>
     <string name="no_filemanager_installed">Geen bestandsbeheerder geïnstalleerd</string>
     <string name="no_mapped_transactions">Gedurende deze periode zijn er geen transacties toegewezen aan categorieën.</string>
     <string name="no_split_parts">Geen gesplitste onderdelen.</string>
@@ -598,7 +597,6 @@
     <string name="pref_transaction_time_summary">Toestaan om de exacte transactietijd in te stellen.</string>
     <string name="pref_value_date_summary">Toestaan om valutadatum in te stellen naast de boekingsdatum. De transactietijd wordt verborgen. Deze instelling wordt niet toegepast op geldrekeningen.</string>
     <string name="sort_order">Sorteervolgorde</string>
-    <string name="clear_all_filters">Wis alle filters</string>
     <string name="budget_allocated_amount">Toegewezen bedrag</string>
     <string name="currency_code">Code</string>
     <string name="synchronization_select_folder_dialog_title">Selecteer een bestaande map of maak een nieuwe aan</string>
@@ -733,7 +731,6 @@
     <string name="budget_import_cannot_be_imported">De volgende budgetten verwijzen naar rekeningen die niet zijn gesynchroniseerd:</string>
     <string name="budget_import_none_found">Geen budgetten gevonden.</string>
     <string name="pref_sync_frequency_summary_0">Stel in op 0 om automatische synchronisatie uit te schakelen.</string>
-    <string name="filter_dialog_empty">Nog geen criteria toegevoegd. Tik op de bovenstaande knoppen om je vraag te definiëren en je resultaten te verfijnen.</string>
     <string name="quick_search">Snel zoeken</string>
     <string name="complex_search">Complexe zoekopdracht</string>
     <string name="account_closed">Account is gesloten</string>

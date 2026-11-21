@@ -117,7 +117,6 @@
     <string name="no_categories">کوئی زمرہ جات نہیں.</string>
     <string name="no_app_handling_email_available">کوئی ایپ ہینڈلنگ ای میل دستیاب نہیں ہے.</string>
     <string name="no_app_handling_mime_type_available">%s فائلوں کو ہینڈل کرنے والی کوئی ایپ دستیاب نہیں ہے.</string>
-    <string name="no_expenses">ابھی تک کوئی اخراجات نہیں!</string>
     <string name="no_exportable_expenses">ایسا کوئی لین دین نہیں ہے جو ابھی تک برآمد نہیں کیا گیا ہے.</string>
     <string name="no_filemanager_installed">کوئی فائل مینیجر انسٹال نہیں ہے</string>
     <string name="image_capture_not_installed">تصویر لینے کے لیے کوئی ایپ نہیں ملی.</string>
@@ -514,7 +513,6 @@
     <string name="saving_goal">بچت کا مقصد</string>
     <string name="credit_limit">ادھار کی حد</string>
     <string name="pref_sync_changes_immediately_summary">بیک اینڈ پر فوری طور پر مقامی تبدیلیاں لکھیں</string>
-    <string name="clear_all_filters">تمام فلٹرز صاف کریں</string>
     <string name="menu_budget">بجٹ سازی</string>
     <string name="sub_budget_exceeded_error_1_1">مرکزی زمرے کے لیے مختص کی گئی رقم %s کے علاوہ باقی تمام ذیلی زمروں کے لیے مختص کر دی گئی ہے.</string>
     <string name="sub_budget_exceeded_error_1_2">مرکزی زمرے کے لیے مختص تمام رقم دیگر ذیلی زمروں کے لیے مختص کی گئی ہے.</string>

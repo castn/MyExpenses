@@ -60,15 +60,10 @@
     <string name="wifi_not_connected">Wi‑Fi tidak terhubung ke internet</string>
     <string name="action_archive">Arsip</string>
     <string name="percent_long">{value, plural, =1 {1 persen} other {# persen}}</string>
-    <string name="matchAll">Cocokkan semua yang berikut</string>
-    <string name="matchAny">Cocokkan salah satu dari yang berikut</string>
     <string name="filter_is">adalah</string>
     <string name="filter_is_not">bukan</string>
-    <string name="apply">"Terapkan"</string>
-    <string name="add_filter">Tambahkan filter</string>
     <string name="contains">berisi</string>
     <string name="does_not_contain">tidak berisi</string>
-    <string name="no_matches_found">Tidak ada kecocokan ditemukan</string>
     <string name="information">"Informasi"</string>
     <string name="menu_create_folder">"Folder baru"</string>
     <string name="delimiter_comma">koma</string>
@@ -82,7 +77,6 @@
     <string name="done_label">"Selesai"</string>
     <string name="action_move_top">Pindah ke paling atas</string>
     <string name="action_move_bottom">Pindah ke paling bawah</string>
-    <string name="negation">Negasi</string>
     <string name="bottom">Bawah</string>
     <string name="left">"Kiri"</string>
     <string name="right">"Kanan"</string>

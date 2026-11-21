@@ -137,7 +137,6 @@
     <string name="no_app_handling_email_available">Nici o aplicaţie disponibilă pentru trimitere email.</string>
     <string name="no_app_handling_mime_type_available">Nici o aplicaţie disponibilă pentru fişiere %s</string>
     <string name="no_categories">Nici o categorie.</string>
-    <string name="no_expenses">Nici o cheltuială încă!</string>
     <string name="no_exportable_expenses">Nici o tranzacţie ce nu a fost exportată.</string>
     <string name="no_filemanager_installed">Nici un manager de fişiere instalat</string>
     <string name="no_mapped_transactions">Nici o tranzacţie nu a fost mapată la această categorie în această perioadă.</string>
@@ -529,7 +528,6 @@
     <string name="saving_goal">Salvare obiectiv</string>
     <string name="budget_allocated_amount">Suma alocată</string>
     <string name="budget_under_allocated_error">%s au fost deja alocate pe categorii. Dacă nu scoateți bani de la ei, trebuie cel puțin să bugetați această sumă.</string>
-    <string name="clear_all_filters">Ștergeți toate filtrele</string>
     <string name="budget_table_header_spent">Petrecut</string>
     <string name="content_description_remove_icon">Eliminați pictograma</string>
     <string name="budget_table_header_allocated">Alocat</string>

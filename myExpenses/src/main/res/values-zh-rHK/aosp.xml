@@ -102,7 +102,6 @@
     <string name="wifi_not_connected">"Wi-Fi 並未連線至互聯網"</string>
     <string name="action_archive">"封存"</string>
     <string name="percent_long">"{value,plural, =1{百分之 1}other{百分之 #}}"</string>
-    <string name="apply">"套用"</string>
     <string name="information">"資料"</string>
     <string name="menu_create_folder">"新資料夾"</string>
     <string name="enabled">"已啟用"</string>

@@ -48,7 +48,6 @@
     <string name="wifi_not_connected">"Hindi nakakonekta ang Wi‑Fi sa internet"</string>
     <string name="action_archive">"I-archive"</string>
     <string name="percent_long">"{value,plural, =1{1 porsyento}one{# porsyento}other{# na porsyento}}"</string>
-    <string name="apply">"Ilapat"</string>
     <string name="information">"Impormasyon"</string>
     <string name="menu_create_folder">"Bagong folder"</string>
     <string name="enabled">"Naka-enable"</string>

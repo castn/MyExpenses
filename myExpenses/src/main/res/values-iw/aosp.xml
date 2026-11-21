@@ -116,15 +116,10 @@
     <string name="wifi_not_connected">"‏רשת ה-Wi-Fi לא מחוברת לאינטרנט"</string>
     <string name="action_archive">"העברה לארכיון"</string>
     <string name="percent_long">"{value,plural, =1{אחוז אחד}one{# אחוזים}two{# אחוזים}other{# אחוזים}}"</string>
-    <string name="matchAll">"התאם את כל התנאים הבאים"</string>
-    <string name="matchAny">"התאם לפחות לתנאי אחד מהבאים"</string>
     <string name="filter_is">הינו</string>
     <string name="filter_is_not">אינו</string>
-    <string name="apply">"אישור"</string>
-    <string name="add_filter">"הוספת מסנן"</string>
     <string name="contains">"מכיל"</string>
     <string name="does_not_contain">"לא מכיל"</string>
-    <string name="no_matches_found">לא נמצאו התאמות</string>
     <string name="information">"מידע"</string>
     <string name="menu_create_folder">"תיקיה חדשה"</string>
     <string name="delimiter_comma">"Comma"</string>
@@ -138,7 +133,6 @@
     <string name="done_label">"סיום"</string>
     <string name="action_move_top">"העברה לראש הרשימה"</string>
     <string name="action_move_bottom">"העברה לסוף הרשימה"</string>
-    <string name="negation">"Negation"</string>
     <string name="bottom">"למטה"</string>
     <string name="left">"שמאל"</string>
     <string name="right">"ימין"</string>

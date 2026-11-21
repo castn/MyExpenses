@@ -139,7 +139,6 @@
     <string name="no_app_handling_email_available">Nenhum app de e-mail disponível.</string>
     <string name="no_app_handling_mime_type_available">Nenhum app de %s disponível.</string>
     <string name="no_categories">Nenhuma categoria.</string>
-    <string name="no_expenses">Nenhuma despesa ainda!</string>
     <string name="no_exportable_expenses">Não existe nenhuma transação que ainda não tenha sido exportada.</string>
     <string name="no_filemanager_installed">Nenhum gestor de ficheiros instalado</string>
     <string name="no_mapped_transactions">Não foi mapeada nenhuma transação para categorias durante este período.</string>
@@ -569,7 +568,6 @@
     <string name="budget_table_header_budgeted">Orçado</string>
     <string name="dialog_title_edit_budget">Editar o orçamento</string>
     <string name="menu_budget">Orçamento</string>
-    <string name="clear_all_filters">Limpar todos os filtros</string>
     <string name="credit_limit">Limite de crédito</string>
     <string name="saving_goal">Meta de poupança</string>
     <string name="goal_or_limit">Meta / Limite</string>
@@ -772,7 +770,6 @@
     <string name="budget_import_can_be_imported">Os seguintes orçamentos podem ser importados:</string>
     <string name="budget_import_cannot_be_imported">Os seguintes orçamentos referem-se a contas que não estão sincronizadas:</string>
     <string name="budget_import_none_found">Nenhum orçamento encontrado.</string>
-    <string name="filter_dialog_empty">Nenhum critério adicionado ainda. Toque nos botões acima para definir a sua consulta e refinar os seus resultados.</string>
     <string name="initial_value">Valor inicial</string>
     <string name="current_value">Valor atual</string>
     <string name="total_value">Valor total</string>

@@ -42,12 +42,8 @@
     <string name="debug">"ਡੀਬਗ ਕਰੋ"</string>
     <string name="wifi_not_connected">"ਵਾਈ-ਫਾਈ ਇੰਟਰਨੈੱਟ ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਹੈ"</string>
     <string name="percent_long">"{value,plural, =1{1 ਫ਼ੀਸਦ}one{# ਫ਼ੀਸਦ}other{# ਫ਼ੀਸਦ}}"</string>
-    <string name="matchAll">"ਹੇਠ ਦਿੱਤਿਆਂ ਵਿੱਚੋਂ ਸਭ ਮੇਲਾਓ"</string>
-    <string name="matchAny">"ਹੇਠ ਦਿੱਤਿਆਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਮੇਲਾਓ"</string>
     <string name="filter_is">ਹੈ</string>
     <string name="filter_is_not">ਨਹੀਂ ਹੈ</string>
-    <string name="apply">"ਲਾਗੂ ਕਰੋ"</string>
-    <string name="no_matches_found">ਕੋਈ ਮੇਲ ਨਹੀਂ ਲੱਭਿਆ</string>
     <string name="information">"ਜਾਣਕਾਰੀ"</string>
     <string name="menu_create_folder">"ਨਵਾਂ ਫੋਲਡਰ"</string>
     <string name="enabled">"ਚਾਲੂ ਕੀਤਾ ਗਿਆ"</string>

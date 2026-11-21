@@ -61,15 +61,10 @@
     <string name="wifi_not_connected">"Wi‑Fi er ikke koblet til Internett"</string>
     <string name="action_archive">"Arkivér"</string>
     <string name="percent_long">"{value,plural, =1{1 prosent}other{# prosent}}"</string>
-    <string name="matchAll">"Alle reglene passer"</string>
-    <string name="matchAny">"En av reglene passer"</string>
     <string name="filter_is">er</string>
     <string name="filter_is_not">er ikke</string>
-    <string name="apply">"Bruk"</string>
-    <string name="add_filter">"Legg til filter"</string>
     <string name="contains">"inneholder"</string>
     <string name="does_not_contain">"inneholder ikke"</string>
-    <string name="no_matches_found">Ingen treff</string>
     <string name="information">"Informasjon"</string>
     <string name="menu_create_folder">"Ny mappe"</string>
     <string name="delimiter_comma">"Komma"</string>
@@ -83,7 +78,6 @@
     <string name="done_label">"Ferdig"</string>
     <string name="action_move_top">"Flytt til toppen"</string>
     <string name="action_move_bottom">"Flytt nederst"</string>
-    <string name="negation">"Negasjon"</string>
     <string name="bottom">"Nederst"</string>
     <string name="left">"Venstre"</string>
     <string name="right">"Høyre"</string>

@@ -112,11 +112,6 @@
     <string name="wifi_not_connected">"Wi-Fi មិនត្រូវបានភ្ជាប់ទៅអ៊ីនធឺណិតទេ"</string>
     <string name="action_archive">"ប័ណ្ណសារ"</string>
     <string name="percent_long">"{value,plural, =1{1 ភាគ​រយ}other{# ភាគ​រយ}}"</string>
-    <string name="matchAll">"Համապատասխան հետևյալին"</string>
-    <string name="matchAny">"Համապատասխան ցանկ. հետևյալին"</string>
-    <string name="apply">"អនុវត្ត"</string>
-    <string name="add_filter">"បន្ថែម​តម្រង"</string>
-    <string name="no_matches_found">Չի գտնվե</string>
     <string name="information">"ព័ត៌មាន"</string>
     <string name="menu_create_folder">"ថត​ថ្មី"</string>
     <string name="delimiter_comma">"សញ្ញា​​ក្បៀស"</string>
@@ -130,7 +125,6 @@
     <string name="done_label">"រួចរាល់"</string>
     <string name="action_move_top">"ផ្លាស់ទីទៅកំពូល"</string>
     <string name="action_move_bottom">"ផ្លាស់ទីទៅបាត"</string>
-    <string name="negation">"អវិជ្ជមាន​កម្ម"</string>
     <string name="bottom">"បាត"</string>
     <string name="left">"ឆ្វេង"</string>
     <string name="right">"ស្ដាំ"</string>

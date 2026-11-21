@@ -117,15 +117,10 @@
     <string name="wifi_not_connected">"Wi-Fi мрежата не е свързана с интернет"</string>
     <string name="action_archive">"Архивиране"</string>
     <string name="percent_long">"{value,plural, =1{1 процент}other{# процента}}"</string>
-    <string name="matchAll">"Съвпадат с всички"</string>
-    <string name="matchAny">"Съвпадат с някое"</string>
     <string name="filter_is">е</string>
     <string name="filter_is_not">не е</string>
-    <string name="apply">"Прилагане"</string>
-    <string name="add_filter">"Добавяне на филтър"</string>
     <string name="contains">"съдържа"</string>
     <string name="does_not_contain">"не съдържа"</string>
-    <string name="no_matches_found">Няма съвпадения</string>
     <string name="information">"Информация"</string>
     <string name="menu_create_folder">"Нова папка"</string>
     <string name="delimiter_comma">"Запетая"</string>
@@ -139,7 +134,6 @@
     <string name="done_label">"Готово"</string>
     <string name="action_move_top">"Преместване най-горе"</string>
     <string name="action_move_bottom">"Преместване най-долу"</string>
-    <string name="negation">"Обръщане на знака"</string>
     <string name="bottom">"Отдолу"</string>
     <string name="left">"Отляво"</string>
     <string name="right">"Отдясно"</string>

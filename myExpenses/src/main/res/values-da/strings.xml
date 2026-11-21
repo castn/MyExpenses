@@ -132,7 +132,6 @@
     <string name="no_app_handling_email_available">Ingen app til håndtering af e-mail.</string>
     <string name="no_app_handling_mime_type_available">Ingen app til håndtering af %s-filer.</string>
     <string name="no_categories">Ingen kategorier.</string>
-    <string name="no_expenses">Ingen udgifter endnu!</string>
     <string name="no_exportable_expenses">Der er ingen transaktioner, der endnu ikke er blevet eksporteret.</string>
     <string name="no_filemanager_installed">Ingen filhåndtering installeret</string>
     <string name="no_mapped_transactions">Ingen transaktioner blev knyttet til kategorier i denne periode.</string>
@@ -439,7 +438,6 @@
     <string name="credit_limit">Kreditgrænse</string>
     <string name="goal_or_limit">Mål/grænse</string>
     <string name="split_transaction_one_success">Transaktion blev omdannet til en opdeling.</string>
-    <string name="clear_all_filters">Ryd alle filtre</string>
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Skift til årligt abonnement</string>
     <string name="dialog_confirm_sync_link_remote">Lokale data for denne konto slettes.</string>
     <string name="template">Skabelon</string>
@@ -757,7 +755,6 @@
     <string name="budget_import_can_be_imported">Følgende budgetter kan importeres:</string>
     <string name="budget_import_cannot_be_imported">Følgende budgetter henviser til konti, der ikke er synkroniseret:</string>
     <string name="budget_import_none_found">Ingen budgetter fundet.</string>
-    <string name="filter_dialog_empty">Ingen kriterier tilføjet endnu. Tryk på knapperne ovenfor for at definere din søgning og præcisere resultaterne.</string>
     <string name="pref_sync_frequency_summary_0">Sæt til 0 for at deaktivere automatisk synk.</string>
     <string name="initial_value">Oprindelig værdi</string>
     <string name="current_value">Aktuel værdi</string>

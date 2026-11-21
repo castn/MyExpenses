@@ -140,7 +140,6 @@
     <string name="no_app_handling_email_available">Відсутня програма для роботи з поштою.</string>
     <string name="no_app_handling_mime_type_available">Відсутня програма для роботи з %s-файлами.</string>
     <string name="no_categories">Немає категорій.</string>
-    <string name="no_expenses">Ще немає витрат!</string>
     <string name="no_exportable_expenses">Немає транзакцій, які ще не були експортовані.</string>
     <string name="no_filemanager_installed">Немає встановленого файлового менеджера</string>
     <string name="no_mapped_transactions">Протягом цього періоду жодній транзакції не було присвоєно категорію.</string>
@@ -514,7 +513,6 @@
     <string name="goal_or_limit">Ціль / Ліміт</string>
     <string name="saving_goal">Ціль заощадження</string>
     <string name="credit_limit">Кредитний ліміт</string>
-    <string name="clear_all_filters">Очистити всі фільтри</string>
     <string name="menu_budget">Бюджетування</string>
     <string name="dialog_title_edit_budget">Редагувати бюджет</string>
     <string name="budget_table_header_budgeted">Розподілено</string>
@@ -806,7 +804,6 @@
     <string name="content_description_exchange_rate">Курс обміну 1 %1$s в %2$s</string>
     <string name="warning_budget_sync_import">Конфігурація цього бюджету буде імпортована з сервера синхронізації. Всі локальні зміни будуть втрачені.</string>
     <string name="pref_sync_frequency_summary_0">Встановіть 0, щоб вимкнути автоматичну синхронізацію.</string>
-    <string name="filter_dialog_empty">Критерії ще не додано. Натисніть на кнопки вище, щоб визначити свій запит і уточнити результати.</string>
     <string name="quick_search">Швидкий пошук</string>
     <string name="complex_search">Комплексний пошук</string>
     <string name="balance_sheet">Балансовий звіт</string>

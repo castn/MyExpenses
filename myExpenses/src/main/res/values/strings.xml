@@ -144,7 +144,6 @@
     <!-- %s is replaced by extension, e.g. PDF or CSV -->
     <string name="no_app_handling_mime_type_available">No app handling %s files available.</string>
     <string name="no_categories">No categories.</string>
-    <string name="no_expenses">No Expenses Yet!</string>
     <string name="no_exportable_expenses">There are no transactions that have not yet been exported.</string>
     <string name="no_filemanager_installed">No filemanager installed</string>
     <string name="image_capture_not_installed">No app found for taking picture.</string>
@@ -519,7 +518,6 @@
     <string name="goal_or_limit">Goal / Limit</string>
     <string name="saving_goal">Saving goal</string>
     <string name="credit_limit">Credit limit</string>
-    <string name="clear_all_filters">Clear all filters</string>
     <string name="pref_scroll_to_current_date_title">Scroll transaction list to current date</string>
     <string name="pref_scroll_to_current_date_app_launch">only when app launches</string>
     <string name="pref_scroll_to_current_date_account_open">every time you navigate to account</string>
@@ -883,7 +881,6 @@
     <string name="budget_import_can_be_imported">The following budgets can be imported:</string>
     <string name="budget_import_cannot_be_imported">The following budgets refer to accounts that are not synchronized:</string>
     <string name="budget_import_none_found">No budgets found.</string>
-    <string name="filter_dialog_empty">No criteria added yet. Tap the buttons above to define your query and refine your results.</string>
     <string name="initial_value">Initial value</string>
     <string name="current_value">Current value</string>
     <string name="total_value">Total value</string>

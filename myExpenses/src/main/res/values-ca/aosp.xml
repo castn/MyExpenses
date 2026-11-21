@@ -117,15 +117,10 @@
     <string name="wifi_not_connected">"La Wi‑Fi no està connectada a Internet"</string>
     <string name="action_archive">"Arxiva"</string>
     <string name="percent_long">"{value,plural, =1{1 per cent}other{# per cent}}"</string>
-    <string name="matchAll">"Tots els següents"</string>
-    <string name="matchAny">"Qualsevol dels següents"</string>
     <string name="filter_is">és</string>
     <string name="filter_is_not">no és</string>
-    <string name="apply">"Aplica"</string>
-    <string name="add_filter">"Afegeix un filtre"</string>
     <string name="contains">"conté"</string>
     <string name="does_not_contain">"no conté"</string>
-    <string name="no_matches_found">No s\'ha trobat cap coincidència</string>
     <string name="information">"Informació"</string>
     <string name="menu_create_folder">"Carpeta nova"</string>
     <string name="delimiter_comma">"Coma"</string>
@@ -139,7 +134,6 @@
     <string name="done_label">"Fet"</string>
     <string name="action_move_top">"Mou a la part superior"</string>
     <string name="action_move_bottom">"Mou a la part inferior"</string>
-    <string name="negation">"Negació"</string>
     <string name="bottom">"Inferior"</string>
     <string name="left">"Esquerra"</string>
     <string name="right">"Dreta"</string>

@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Nie posiadasz aplikacji do obsługi E-mail</string>
     <string name="no_app_handling_mime_type_available">Brak aplikacji do obsługi %s.</string>
     <string name="no_categories">Brak kategorii.</string>
-    <string name="no_expenses">Brak wydatków!</string>
     <string name="no_exportable_expenses">Nie ma transakcji które nie zostały jeszcze wyeksportowane.</string>
     <string name="no_filemanager_installed">Nie zainstalowano menedżera plików</string>
     <string name="image_capture_not_installed">Nie odnaleziono aplikacji do robienia zdjęć.</string>
@@ -510,7 +509,6 @@
     <string name="goal_or_limit">Cel / Limit</string>
     <string name="saving_goal">Cel oszczędzania</string>
     <string name="credit_limit">Limit kredytu</string>
-    <string name="clear_all_filters">Wyczyść wszystkie filtry</string>
     <string name="menu_budget">Przydzielanie budżetu</string>
     <string name="dialog_title_edit_budget">Edycja budżetu</string>
     <string name="budget_table_header_budgeted">Rozdzielono</string>
@@ -821,7 +819,6 @@
     <string name="budget_import_can_be_imported">Można importować następujące budżety:</string>
     <string name="budget_import_cannot_be_imported">Poniższe budżety dotyczą kont, które nie są zsynchronizowane:</string>
     <string name="budget_import_none_found">Nie znaleziono żadnych budżetów.</string>
-    <string name="filter_dialog_empty">Nie dodano jeszcze żadnych kryteriów. Stuknij powyższe przyciski, aby zdefiniować swoje zapytanie i dopracować wyniki.</string>
     <string name="initial_value">Wartość początkowa:</string>
     <string name="current_value">Obecna wartość</string>
     <string name="total_value">Całkowita wartość</string>

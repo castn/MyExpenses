@@ -4,32 +4,17 @@ import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.os.Parcelable
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
 import androidx.core.net.toUri
 import androidx.core.os.BundleCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.paging.compose.collectAsLazyPagingItems
 import eltos.simpledialogfragment.form.AmountInput
 import eltos.simpledialogfragment.form.AmountInputHostDialog
 import kotlinx.coroutines.Dispatchers
@@ -37,23 +22,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.conditional
-import org.totschnig.myexpenses.compose.filter.FilterCard
-import org.totschnig.myexpenses.compose.filter.FilterDialog
-import org.totschnig.myexpenses.compose.filter.FilterHandler
-import org.totschnig.myexpenses.compose.filter.TYPE_COMPLEX
-import org.totschnig.myexpenses.compose.transactions.CompactTransactionRenderer
-import org.totschnig.myexpenses.compose.transactions.DateTimeFormatInfo
-import org.totschnig.myexpenses.compose.transactions.FutureCriterion
-import org.totschnig.myexpenses.compose.transactions.HeaderEvent
-import org.totschnig.myexpenses.compose.transactions.HeaderEventHandler
-import org.totschnig.myexpenses.compose.transactions.ItemRenderer
-import org.totschnig.myexpenses.compose.transactions.NewTransactionRenderer
-import org.totschnig.myexpenses.compose.transactions.RenderType
 import org.totschnig.myexpenses.compose.transactions.TransactionEvent
-import org.totschnig.myexpenses.compose.transactions.TransactionEventHandler
-import org.totschnig.myexpenses.compose.transactions.TransactionList
-import org.totschnig.myexpenses.compose.transactions.TransactionListContent
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions.TYPE_SPLIT
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions.TYPE_TRANSFER
@@ -63,7 +32,6 @@ import org.totschnig.myexpenses.dialog.BalanceDialogFragment
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_CHECKBOX_LABEL
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_COMMAND_POSITIVE
-import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_MESSAGE
 import org.totschnig.myexpenses.dialog.ExportDialogFragment
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment
@@ -79,9 +47,7 @@ import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING_GROUP
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model.PreDefinedPaymentMethod.Companion.translateIfPredefined
-import org.totschnig.myexpenses.preference.ColorSource
 import org.totschnig.myexpenses.preference.PrefKey
-import org.totschnig.myexpenses.preference.TagStyle
 import org.totschnig.myexpenses.provider.DataBaseAccount
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.isAggregate
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
@@ -93,9 +59,7 @@ import org.totschnig.myexpenses.provider.KEY_GROUPING
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_RECONCILED_TOTAL
 import org.totschnig.myexpenses.provider.KEY_ROWID
-import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
 import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
-import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.TransactionDatabase.SQLiteDowngradeFailedException
 import org.totschnig.myexpenses.provider.TransactionDatabase.SQLiteUpgradeFailedException
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
@@ -110,20 +74,15 @@ import org.totschnig.myexpenses.provider.filter.PayeeCriterion
 import org.totschnig.myexpenses.provider.filter.SimpleCriterion
 import org.totschnig.myexpenses.provider.filter.TagCriterion
 import org.totschnig.myexpenses.ui.SnackbarAction
-import org.totschnig.myexpenses.util.GroupingInfo
 import org.totschnig.myexpenses.util.TextUtils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
 import org.totschnig.myexpenses.util.distrib.ReviewManager
 import org.totschnig.myexpenses.util.formatMoney
 import org.totschnig.myexpenses.util.safeMessage
-import org.totschnig.myexpenses.util.ui.asDateTimeFormatter
-import org.totschnig.myexpenses.util.ui.dateTimeFormatter
-import org.totschnig.myexpenses.util.ui.dateTimeFormatterLegacy
 import org.totschnig.myexpenses.viewmodel.CompletedAction
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.DeleteState.DeleteComplete
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.DeleteState.DeleteProgress
-import org.totschnig.myexpenses.viewmodel.DistributionViewModelBase
 import org.totschnig.myexpenses.viewmodel.ExportViewModel
 import org.totschnig.myexpenses.viewmodel.KEY_ROW_IDS
 import org.totschnig.myexpenses.viewmodel.ModalProgressViewModel
@@ -136,28 +95,14 @@ import org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
 import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
-import org.totschnig.myexpenses.viewmodel.data.HeaderDataEmpty
-import org.totschnig.myexpenses.viewmodel.data.HeaderRow
-import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import org.totschnig.myexpenses.viewmodel.data.Transaction2
-import timber.log.Timber
 import java.math.BigDecimal
-import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.Optional
 import javax.inject.Inject
 import kotlin.jvm.optionals.getOrNull
 
 const val DIALOG_TAG_NEW_BALANCE = "NEW_BALANCE"
-
-typealias RenderFactory = (
-    renderType: RenderType,
-    account: PageAccount,
-    withCategoryIcon: Boolean,
-    colorSource: ColorSource,
-    onToggleCrStatus: ((Long) -> Unit)?,
-    tagStyle: TagStyle,
-) -> ItemRenderer
 
 abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivity(),
     NewProgressDialogFragment.Host {
@@ -179,9 +124,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         get() = viewModel.filterPersistence.getValue(selectedAccountId)
 
     abstract fun finishActionMode()
-
-    @get:Composable
-    abstract val transactionListWindowInsets: WindowInsets
 
     abstract val accountCount: Int
 
@@ -417,8 +359,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
                     }
                 }
             }
-
-            R.id.SEARCH_COMMAND -> showFilterDialog = true
 
             R.id.NEW_BALANCE_COMMAND -> {
                 if (selectedAccountId > 0) {
@@ -679,14 +619,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         putExtra(EXTRA_INCOME, isIncome)
     }
 
-    protected fun toggleCrStatus(transactionId: Long) {
-        lifecycleScope.launch {
-            if (checkSealed(listOf(transactionId), withTransfer = false)) {
-                viewModel.toggleCrStatus(transactionId)
-            }
-        }
-    }
-
     suspend fun checkSealed(itemIds: List<Long>, withTransfer: Boolean = true) =
         viewModel.checkSealedStatus(itemIds, withTransfer).fold(
             onSuccess = {
@@ -717,13 +649,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         showSnackBar(TextUtils.concatResStrings(this, *resIds.toIntArray()))
     }
 
-    private fun Intent.fillIntentForGroupingFromTag(tag: Int) {
-        val year = (tag / 1000)
-        val groupingSecond = (tag % 1000)
-        putExtra(KEY_YEAR, year)
-        putExtra(KEY_SECOND_GROUP, groupingSecond)
-    }
-
     private fun Intent.forwardCurrentConfiguration(currentAccount: DataBaseAccount) {
         if (currentAccount is AggregateAccount) {
             val accountGrouping = currentAccount.accountGrouping
@@ -746,12 +671,11 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         }
     }
 
-    /** The distribution of the account shown, optionally of the period of a header */
-    fun openDistribution(groupingInfo: GroupingInfo? = null) {
+    /** The distribution of the account shown */
+    fun openDistribution() {
         currentAccount?.let {
             val intent = Intent(this, DistributionActivity::class.java).apply {
                 forwardCurrentConfiguration(it)
-                putExtra(DistributionViewModelBase.KEY_GROUPING_INFO, groupingInfo as Parcelable?)
             }
             startActivity(intent)
         }
@@ -776,13 +700,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         ) {
             putLongArray(KEY_ROW_IDS, rowIds)
         }
-    }
-
-    private fun openBudget(budgetId: Long, headerId: Int) {
-        startActivity(Intent(this, BudgetActivity::class.java).apply {
-            putExtra(KEY_ROWID, budgetId)
-            fillIntentForGroupingFromTag(headerId)
-        })
     }
 
 
@@ -1119,47 +1036,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         }
     }
 
-    val rendererFactory: RenderFactory =
-        { renderType, account, withCategoryIcon, colorSource, onToggleCrStatus, tagStyle ->
-            when (renderType) {
-
-                RenderType.New -> {
-                    NewTransactionRenderer(
-                        dateTimeFormatter = dateTimeFormatter(account, prefHandler, this),
-                        withCategoryIcon = withCategoryIcon,
-                        colorSource = colorSource,
-                        onToggleCrStatus = onToggleCrStatus,
-                        withAccountLabel = account.isAggregate,
-                        tagStyle = tagStyle,
-                    )
-                }
-
-                RenderType.Legacy -> {
-                    CompactTransactionRenderer(
-                        dateTimeFormatInfo = dateTimeFormatterLegacy(
-                            account,
-                            prefHandler,
-                            this
-                        )?.let {
-                            DateTimeFormatInfo(
-                                (it.first as SimpleDateFormat).asDateTimeFormatter,
-                                it.second
-                            )
-                        },
-                        withCategoryIcon = withCategoryIcon,
-                        withOriginalAmount = prefHandler.getBoolean(
-                            PrefKey.UI_ITEM_RENDERER_ORIGINAL_AMOUNT,
-                            false
-                        ),
-                        colorSource = colorSource,
-                        withAccountLabel = account.isAggregate,
-                        onToggleCrStatus = onToggleCrStatus,
-                        tagStyle = tagStyle,
-                    )
-                }
-            }
-        }
-
     /**
      * check if this is the first invocation of a new version
      * in which case help dialog is presented
@@ -1264,234 +1140,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         }
     }
 
-    @Composable
-    fun Page(
-        account: PageAccount,
-        accountCount: Int,
-        isCurrentPage: Boolean,
-        v2: Boolean = false,
-        /** Replaces the default [TransactionList], e.g. in the redesigned UI */
-        transactionList: (@Composable ColumnScope.(TransactionListContent) -> Unit)? = null,
-        /** False if the caller shows the filter itself, e.g. the search of the redesigned UI */
-        withFilterUi: Boolean = true,
-    ) {
-        val coroutineScope = rememberCoroutineScope()
-        val preferredSearchType =
-            viewModel.preferredSearchType.flow.collectAsState(TYPE_COMPLEX).value
-        if (withFilterUi && showFilterDialog && isCurrentPage) {
-            Timber.d("showFilterDialog for page ${account.label}")
-            FilterDialog(
-                account = account,
-                sumInfo = sumInfo.value,
-                //we are only interested in the current value, since as soon as we persist new value,
-                //the dialog is dismissed
-                //noinspection StateFlowValueCalledInComposition
-                criterion = currentFilter.whereFilter.value,
-                initialPreferredSearchType = preferredSearchType,
-                onDismissRequest = {
-                    showFilterDialog = false
-                }, onConfirmRequest = { preferredSearchType, criterion ->
-                    coroutineScope.launch {
-                        viewModel.preferredSearchType.set(preferredSearchType)
-                        currentFilter.persist(criterion)
-                        showFilterDialog = false
-                        invalidateOptionsMenu()
-                    }
-                }
-            )
-        }
-
-        LaunchedEffect(key1 = account.sealed) {
-            if (account.sealed) finishActionMode()
-        }
-
-        val showStatusHandleState = viewModel.showStatusHandle.flow.collectAsState(initial = false)
-
-        val onToggleCrStatus = remember {
-            derivedStateOf {
-                if (if (account.isAggregate || !account.type.supportsReconciliation) {
-                        false
-                    } else {
-                        showStatusHandleState.value
-                    }
-                ) ::toggleCrStatus else null
-            }
-        }
-
-        val headerData = remember(account.queryKey, account.openingBalance) { viewModel.headerData(account, v2) }
-
-        val isProcessingFilter = remember { mutableStateOf(false) }
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .conditional(!v2) {
-                    background(MaterialTheme.colorScheme.background)
-                }
-        ) {
-
-            val persistence =
-                remember(account.id) { viewModel.filterPersistence.getValue(account.id) }
-            val filter = persistence.whereFilter.collectAsState(null)
-            filter.value?.takeIf { withFilterUi }?.let { filter ->
-                FilterHandler(account, "confirmFilterDirect_${account.id}", { oldValue, newValue ->
-                    if (newValue != null && oldValue != null) {
-                        lifecycleScope.launch {
-                            persistence.replaceCriterion(oldValue, newValue)
-                        }
-                    }
-                }) {
-                    FilterCard(
-                        filter,
-                        editFilter = { handleEdit(it) },
-                        clearAllFilter = { confirmClearFilter() },
-                        clearFilter = {
-                            if (isProcessingFilter.value) {
-                                Timber.d("double click: ignoring filter clear request")
-                            } else {
-                                isProcessingFilter.value = true
-                                lifecycleScope.launch {
-                                    try {
-                                        persistence.removeCriterion(it)
-                                        invalidateOptionsMenu()
-                                    } finally {
-                                        isProcessingFilter.value = false
-                                    }
-                                }
-                            }
-                        }
-                    )
-                }
-            }
-
-            headerData.collectAsState()
-                .value
-                .takeIf { it !is HeaderDataEmpty }
-                ?.let { headerData ->
-
-                    val lazyPagingItems =
-                        viewModel.getTransactions(account).collectAsLazyPagingItems()
-
-                    if (!account.sealed && isCurrentPage) {
-
-                        LaunchedEffect(viewModel.selectAllState.value) {
-                            if (viewModel.selectAllState.value) {
-                                if (lazyPagingItems.loadState.prepend.endOfPaginationReached &&
-                                    lazyPagingItems.loadState.append.endOfPaginationReached
-                                ) {
-                                    var index = 0
-                                    while (index < lazyPagingItems.itemCount) {
-                                        lazyPagingItems.peek(index)?.let {
-                                            viewModel.selectionHandler.selectConditional(it)
-                                        }
-                                        index++
-                                    }
-                                } else {
-                                    showSnackBar(
-                                        getString(
-                                            R.string.select_all_list_too_large,
-                                            getString(android.R.string.selectAll)
-                                        )
-                                    )
-                                }
-                                viewModel.selectAllState.value = false
-                            }
-                        }
-                    }
-                    val bulkDeleteState = viewModel.bulkDeleteState.collectAsState(initial = null)
-                    val modificationAllowed =
-                        !account.sealed && bulkDeleteState.value !is DeleteProgress
-                    val colorSource =
-                        viewModel.colorSource.collectAsState(initial = ColorSource.TYPE)
-                    val withCategoryIcon =
-                        viewModel.withCategoryIcon.collectAsState(initial = true)
-                    val renderType = viewModel.renderer.collectAsState(initial = RenderType.New)
-                    val tagStyle = viewModel.tagStyle.collectAsState(initial = TagStyle.OUTLINE)
-                    val renderer = remember(account.grouping) {
-                        derivedStateOf {
-                            Timber.d("init renderer ${renderType.value}")
-                            rendererFactory(
-                                renderType.value,
-                                account,
-                                withCategoryIcon.value,
-                                colorSource.value,
-                                onToggleCrStatus.value,
-                                tagStyle.value
-                            )
-                        }
-                    }
-                    val onTransactionEvent = object : TransactionEventHandler {
-                        override fun invoke(
-                            event: TransactionEvent,
-                            transaction: Transaction2,
-                        ) {
-                            handleTransactionEvent(event, transaction, isCurrentPage)
-                        }
-                    }
-                    val futureCriterion =
-                        viewModel.futureCriterion.collectAsState(initial = FutureCriterion.EndOfDay).value
-                    if (transactionList != null) {
-                        transactionList(
-                            TransactionListContent(
-                                lazyPagingItems = lazyPagingItems,
-                                headerData = headerData,
-                                selectionHandler = if (modificationAllowed) viewModel.selectionHandler else null,
-                                onEvent = onTransactionEvent,
-                                modificationAllowed = modificationAllowed,
-                                accountCount = accountCount,
-                                isFiltered = filter.value != null,
-                                futureCriterion = futureCriterion
-                            )
-                        )
-                        return@let
-                    }
-                    TransactionList(
-                        modifier = Modifier.weight(1f),
-                        lazyPagingItems = lazyPagingItems,
-                        headerData = headerData,
-                        budgetData = remember(account.grouping) { viewModel.budgetData(account) }
-                            .collectAsState(null),
-                        selectionHandler = if (modificationAllowed) viewModel.selectionHandler else null,
-                        onEvent = onTransactionEvent,
-                        onHeaderEvent = object : HeaderEventHandler {
-                            override fun invoke(event: HeaderEvent, row: HeaderRow) {
-                                handleHeaderEvent(event, row, account)
-                            }
-                        },
-                        futureCriterion = futureCriterion,
-                        expansionHandler = viewModel.expansionHandlerForTransactionGroups(account),
-                        onBudgetClick = { budgetId, headerId ->
-                            openBudget(budgetId, headerId)
-                        },
-                        showSumDetails = viewModel.showSumDetails.collectAsState(initial = true).value,
-                        scrollToCurrentDate = viewModel.scrollToCurrentDate.getValue(account.id),
-                        renderer = renderer.value,
-                        isFiltered = filter.value != null,
-                        splitInfoResolver = {
-                            viewModel.resolveExtraInfo(it)
-                        },
-                        windowInsets = transactionListWindowInsets,
-                        modificationsAllowed = modificationAllowed,
-                        accountCount = accountCount
-                    )
-                }
-        }
-    }
-
-
-    fun confirmClearFilter() {
-        ConfirmationDialogFragment.newInstance(Bundle().apply {
-            putString(KEY_MESSAGE, getString(R.string.clear_all_filters))
-            putInt(KEY_COMMAND_POSITIVE, R.id.CLEAR_FILTER_COMMAND)
-        }).show(supportFragmentManager, "CLEAR_FILTER")
-    }
-
-    protected var showFilterDialog
-        get() = viewModel.showFilterDialog
-        set(value) {
-            viewModel.showFilterDialog = value
-        }
-
     fun showTransactionFromIntent(intent: Intent) {
         val transactionId = intent.getLongExtra(KEY_TRANSACTIONID, -1L)
         if (transactionId != -1L) {
@@ -1540,18 +1188,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
             is OpenAction -> startActionView(action.targets[index ?: 0], action.mimeType)
 
             else -> {}
-        }
-    }
-
-    fun handleHeaderEvent(event: HeaderEvent, row: HeaderRow, account: PageAccount) {
-        when (event) {
-            HeaderEvent.Distribution -> {
-                if (row.mappedCategories) {
-                    openDistribution(GroupingInfo(account.grouping, row.year, row.second))
-                } else {
-                    showSnackBar(R.string.no_mapped_transactions)
-                }
-            }
         }
     }
 

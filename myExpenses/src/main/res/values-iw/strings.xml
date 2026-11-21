@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">אין ישום המטפל בדוא\"ל.</string>
     <string name="no_app_handling_mime_type_available">אין אפליקציה זמינה המטפלת בקבצי %s.</string>
     <string name="no_categories">אין קטגוריות.</string>
-    <string name="no_expenses">אין עדין הוצאות!</string>
     <string name="no_exportable_expenses">אין עסקאות שטרם יוצאו.</string>
     <string name="no_filemanager_installed">לא נמצאה אפליקציה לניהול קבצים</string>
     <string name="image_capture_not_installed">לא נמצא יישומון לצילום.</string>
@@ -513,7 +512,6 @@
     <string name="goal_or_limit">יעד / מגבלה</string>
     <string name="saving_goal">מטרת חיסכון</string>
     <string name="credit_limit">מסגרת אשראי</string>
-    <string name="clear_all_filters">ביטול כל המסננים</string>
     <string name="menu_budget">תקצוב</string>
     <string name="dialog_title_edit_budget">ערוך תקציב</string>
     <string name="budget_table_header_budgeted">מתוקצב</string>
@@ -808,7 +806,6 @@
     <string name="budget_import_cannot_be_imported">התקציבים הבאים מתייחסים לחשבונות שאינם מסונכרנים:</string>
     <string name="budget_import_can_be_imported">אפשר לייבא את התקציבים הבאים:</string>
     <string name="budget_import_none_found">לא נמצאו תקציבים.</string>
-    <string name="filter_dialog_empty">לא נוספו עדיין קריטריונים. נגיעה בכפתור שלעיל תאפשר להגדיר את השאילתה ולדייק את התוצאות שלך.</string>
     <string name="pref_scroll_to_current_date_title">גלילת רשימת העסקאות לתאריך הנוכחי</string>
     <string name="pref_scroll_to_current_date_app_launch">רק עם עליית היישום</string>
     <string name="pref_scroll_to_current_date_account_open">עם כל ניווט לחשבון</string>

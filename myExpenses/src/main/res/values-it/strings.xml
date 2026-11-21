@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">Nessuna applicazione disponibile per e-mail.</string>
     <string name="no_app_handling_mime_type_available">Nessuna applicazione che gestisce i file %s è disponibile.</string>
     <string name="no_categories">Non ci sono categorie.</string>
-    <string name="no_expenses">Non ci sono ancora spese!</string>
     <string name="no_exportable_expenses">Non ci sono operazioni che non sono ancora state esportate.</string>
     <string name="no_filemanager_installed">Nessun gestore di file installato</string>
     <string name="image_capture_not_installed">Non è stata trovata alcuna applicazione per scattare foto.</string>
@@ -508,7 +507,6 @@
     <string name="goal_or_limit">Obiettivo / Limite</string>
     <string name="saving_goal">Obiettivo risparmio</string>
     <string name="credit_limit">Limite di credito</string>
-    <string name="clear_all_filters">Cancella tutti i filtri</string>
     <string name="menu_budget">Bilancio</string>
     <string name="dialog_title_edit_budget">Modifica il budget</string>
     <string name="budget_table_header_budgeted">Preventivato</string>
@@ -827,7 +825,6 @@
     <string name="warning_budget_sync_import">La configurazione di questo budget verrà importata dal backend di sincronizzazione. Tutte le modifiche locali andranno perse.</string>
     <string name="budget_import_cannot_be_imported">I seguenti budget si riferiscono a conti non sincronizzati:</string>
     <string name="budget_import_none_found">Nessun budget trovato.</string>
-    <string name="filter_dialog_empty">Non sono ancora stati aggiunti criteri. Tocca i pulsanti in alto per definire la query e perfezionare i risultati.</string>
     <string name="initial_value">Valore iniziale</string>
     <string name="current_value">Valore attuale</string>
     <string name="price_history">Cronologia dei prezzi</string>

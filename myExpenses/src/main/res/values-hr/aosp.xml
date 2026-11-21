@@ -118,15 +118,10 @@
     <string name="wifi_not_connected">"Wi-Fi mreža nije povezana s internetom"</string>
     <string name="action_archive">"Arhiviraj"</string>
     <string name="percent_long">"{value,plural, =1{1 posto}one{# posto}few{# posto}other{# posto}}"</string>
-    <string name="matchAll">"Ispuni sve uvjete"</string>
-    <string name="matchAny">"Ispuni barem jedan uvjet"</string>
     <string name="filter_is">"je"</string>
     <string name="filter_is_not">"nije"</string>
-    <string name="apply">"Primijeni"</string>
-    <string name="add_filter">"Dodaj filtar"</string>
     <string name="contains">"sadrži"</string>
     <string name="does_not_contain">"ne sadrži"</string>
-    <string name="no_matches_found">"Nema podudaranja"</string>
     <string name="information">"Podatak"</string>
     <string name="menu_create_folder">"Nova mapa"</string>
     <string name="delimiter_comma">"Zarez"</string>
@@ -140,7 +135,6 @@
     <string name="done_label">"Gotovo"</string>
     <string name="action_move_top">"Premjesti na vrh"</string>
     <string name="action_move_bottom">"Premjesti na dno"</string>
-    <string name="negation">"Negacija"</string>
     <string name="bottom">"Dolje"</string>
     <string name="left">"Lijevo"</string>
     <string name="right">"Desno"</string>

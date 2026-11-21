@@ -141,7 +141,6 @@
     <string name="no_app_handling_email_available">ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ವಹಣಾ ಇಮೇಲ್ ಲಭ್ಯವಿಲ್ಲ.</string>
     <string name="no_app_handling_mime_type_available">%s ಫೈಲ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸುವ ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್ ಲಭ್ಯವಿಲ್ಲ.</string>
     <string name="no_categories">ಯಾವುದೇ ವರ್ಗಗಳಿಲ್ಲ.</string>
-    <string name="no_expenses">ಇನ್ನೂ ವೆಚ್ಚಗಳಿಲ್ಲ!</string>
     <string name="no_exportable_expenses">ಇನ್ನೂ ರಫ್ತು ಮಾಡದ ಯಾವುದೇ ವಹಿವಾಟುಗಳಿಲ್ಲ.</string>
     <string name="no_filemanager_installed">ಯಾವುದೇ ಫೈಲ್ ಮ್ಯಾನೇಜರ್ ಅನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ</string>
     <string name="no_mapped_transactions">ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ವಹಿವಾಟುಗಳನ್ನು ವರ್ಗಗಳಿಗೆ ಮ್ಯಾಪ್ ಮಾಡಲಾಗಿಲ್ಲ.</string>
@@ -502,7 +501,6 @@
     <string name="goal_or_limit">ಗುರಿ / ಮಿತಿ</string>
     <string name="saving_goal">ಗುರಿ ಉಳಿಸಲಾಗುತ್ತಿದೆ</string>
     <string name="credit_limit">ಸಾಲದ ಮಿತಿ</string>
-    <string name="clear_all_filters">ಎಲ್ಲಾ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</string>
     <string name="menu_budget">ಬಜೆಟ್</string>
     <string name="dialog_title_edit_budget">ಬಜೆಟ್ ಸಂಪಾದಿಸಿ</string>
     <string name="budget_table_header_budgeted">ಬಜೆಟ್ ಮಾಡಲಾಗಿದೆ</string>

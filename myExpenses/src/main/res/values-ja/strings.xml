@@ -140,7 +140,6 @@
     <string name="no_app_handling_email_available">利用可能なメール アプリがありません。</string>
     <string name="no_app_handling_mime_type_available">%s を利用可能なアプリがありません。</string>
     <string name="no_categories">分類がありません。</string>
-    <string name="no_expenses">まだ支出がありません!</string>
     <string name="no_exportable_expenses">まだエクスポートしていない取引はありません。</string>
     <string name="no_filemanager_installed">ファイルマネージャーがインストールされていません</string>
     <string name="no_mapped_transactions">この期間に、分類に配置する取引はありません。</string>
@@ -492,7 +491,6 @@
     <string name="goal_or_limit">目標 / 限度</string>
     <string name="saving_goal">貯蓄目標</string>
     <string name="credit_limit">クレジット限度</string>
-    <string name="clear_all_filters">すべてのフィルターをクリア</string>
     <string name="menu_budget">予算作成</string>
     <string name="dialog_title_edit_budget">予算を編集</string>
     <string name="budget_table_header_budgeted">予算計画済</string>

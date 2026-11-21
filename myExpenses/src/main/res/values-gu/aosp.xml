@@ -56,8 +56,6 @@
     <string name="wifi_not_connected">"વાઇ-ફાઇ ઇન્ટરનેટ સાથે કનેક્ટેડ નથી"</string>
     <string name="action_archive">"આર્કાઇવ"</string>
     <string name="percent_long">"{value,plural, =1{1 ટકો}one{# ટકો}other{# ટકા}}"</string>
-    <string name="apply">"લાગુ કરો"</string>
-    <string name="add_filter">"ફિલ્ટર ઉમેરો"</string>
     <string name="information">"માહિતી"</string>
     <string name="menu_create_folder">"નવું ફોલ્ડર"</string>
     <string name="delimiter_comma">"Comma"</string>
@@ -71,7 +69,6 @@
     <string name="done_label">"થઈ ગયું"</string>
     <string name="action_move_top">"ઉપર ખસેડો"</string>
     <string name="action_move_bottom">"તળિયા પર ખસેડો"</string>
-    <string name="negation">"Negation"</string>
     <string name="bottom">"તળિયું"</string>
     <string name="left">"ડાબુ"</string>
     <string name="right">"જમણું"</string>

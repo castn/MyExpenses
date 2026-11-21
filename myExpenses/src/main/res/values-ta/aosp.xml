@@ -115,8 +115,6 @@
     <string name="wifi_not_connected">"வைஃபை, இண்டர்நெட்டில் இணைக்கப்படவில்லை"</string>
     <string name="action_archive">"காப்பிடு"</string>
     <string name="percent_long">"{value,plural, =1{1 சதவீதம்}other{# சதவீதம்}}"</string>
-    <string name="apply">"பயன்படுத்து"</string>
-    <string name="add_filter">"வடிகட்டியைச் சேர்"</string>
     <string name="information">"தகவல்கள்"</string>
     <string name="menu_create_folder">"புதிய ஃபோல்டர்"</string>
     <string name="delimiter_comma">"காற்புள்ளி"</string>

@@ -102,12 +102,8 @@
     <string name="wifi_not_connected">"Wi-Fi tidak disambungkan ke Internet"</string>
     <string name="action_archive">"Arkib"</string>
     <string name="percent_long">"{value,plural, =1{1 peratus}other{# peratus}}"</string>
-    <string name="matchAll">"Sepadan semua yang berikut"</string>
-    <string name="matchAny">"Sepadan mana-mana yang berikut"</string>
     <string name="filter_is">adalah</string>
     <string name="filter_is_not">bukan</string>
-    <string name="apply">"Gunakan"</string>
-    <string name="no_matches_found">Tiada padanan ditemui</string>
     <string name="information">"Maklumat"</string>
     <string name="menu_create_folder">"Folder baharu"</string>
     <string name="enabled">"Didayakan"</string>

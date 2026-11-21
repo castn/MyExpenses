@@ -119,14 +119,9 @@
     <string name="wifi_not_connected">"‏شبكة Wi‑Fi غير متصلة بالإنترنت"</string>
     <string name="action_archive">"وضع في الأرشيف"</string>
     <string name="percent_long">"{value,plural, =1{1 في المئة}zero{# في المئة}two{# في المئة}few{# في المئة}many{# في المئة}other{# في المئة}}"</string>
-    <string name="matchAll">"طابق كلّ التالي"</string>
-    <string name="matchAny">"طابق أيًّا من التالي"</string>
     <string name="filter_is">هو</string>
     <string name="filter_is_not">ليس</string>
-    <string name="apply">"تطبيق"</string>
-    <string name="add_filter">"أضف مرشّحا"</string>
     <string name="does_not_contain">"لا يحوي"</string>
-    <string name="no_matches_found">م يُعثر على أي تطابق</string>
     <string name="information">"المعلومات"</string>
     <string name="menu_create_folder">"مجلد جديد"</string>
     <string name="delimiter_tab">"Tab"</string>
@@ -153,5 +148,4 @@
     <string name="contains">يتضمّن</string>
     <string name="delimiter_comma">فاصلة</string>
     <string name="delimiter_semicolon">فاصلة منقوطة</string>
-    <string name="negation">نفي</string>
 </resources>

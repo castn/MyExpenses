@@ -117,15 +117,10 @@
     <string name="wifi_not_connected">"В сети Wi-Fi нет доступа к Интернету"</string>
     <string name="action_archive">"В архив"</string>
     <string name="percent_long">"{value,plural, =1{1 процент}one{# процент}few{# процента}many{# процентов}other{# процента}}"</string>
-    <string name="matchAll">"Выполнении всех условий"</string>
-    <string name="matchAny">"Выполнении любого из условий"</string>
     <string name="filter_is">совпадает с</string>
     <string name="filter_is_not">не совпадает с</string>
-    <string name="apply">"Применить"</string>
-    <string name="add_filter">"Добавить фильтр"</string>
     <string name="contains">"содержит"</string>
     <string name="does_not_contain">"не содержит"</string>
-    <string name="no_matches_found">Совпадений нет</string>
     <string name="information">"Информация"</string>
     <string name="menu_create_folder">"Создать папку"</string>
     <string name="delimiter_comma">"Запятая"</string>
@@ -139,7 +134,6 @@
     <string name="done_label">"Готово"</string>
     <string name="action_move_top">"Переместить в начало"</string>
     <string name="action_move_bottom">"Переместить в конец"</string>
-    <string name="negation">"Унарный минус"</string>
     <string name="bottom">"По низу"</string>
     <string name="left">"По левому краю"</string>
     <string name="right">"По правому краю"</string>

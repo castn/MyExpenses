@@ -122,7 +122,6 @@
     <string name="no_app_handling_email_available">ईमेल सँभालने वाली कोई ऐप उपलब्ध नहीं है।</string>
     <string name="no_app_handling_mime_type_available">%s सँभालने वाली कोई ऐप उपलब्ध नहीं है।</string>
     <string name="no_categories">कोई श्रेणी नहीं</string>
-    <string name="no_expenses">कोई खर्चें नहीं!</string>
     <string name="no_filemanager_installed">कोई फाइल मैनेजर इंस्टाल्ड नहीं है</string>
     <string name="no_methods">कोई भुगतान विधियां नहीं</string>
     <string name="no_parties">कोई पार्टियां नहीं</string>

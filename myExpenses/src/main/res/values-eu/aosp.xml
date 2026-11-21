@@ -116,15 +116,10 @@
     <string name="wifi_not_connected">"Wifi-sarea ez dago Internetera konektatuta"</string>
     <string name="action_archive">"Artxibatu"</string>
     <string name="percent_long">"{value,plural, =1{Ehuneko 1}other{Ehuneko #}}"</string>
-    <string name="matchAll">"Arau hauetako guztiak"</string>
-    <string name="matchAny">"Arau hauetako edozein"</string>
     <string name="filter_is">hau da</string>
     <string name="filter_is_not">ez da</string>
-    <string name="apply">"Aplikatu"</string>
-    <string name="add_filter">"Gehitu iragazkia"</string>
     <string name="contains">"dauka"</string>
     <string name="does_not_contain">"ez dauka"</string>
-    <string name="no_matches_found">Ez da aurkitu bat datorrenik</string>
     <string name="information">"Informazioa"</string>
     <string name="menu_create_folder">"Karpeta berria"</string>
     <string name="delimiter_comma">"Koma"</string>
@@ -138,7 +133,6 @@
     <string name="done_label">"Eginda"</string>
     <string name="action_move_top">"Eraman goraino"</string>
     <string name="action_move_bottom">"Eraman beheraino"</string>
-    <string name="negation">"Ukapena"</string>
     <string name="bottom">"Behean"</string>
     <string name="left">"Ezkerrean"</string>
     <string name="right">"Eskuinean"</string>

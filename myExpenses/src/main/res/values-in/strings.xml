@@ -196,7 +196,6 @@
     <string name="no_app_handling_email_available">Tidak ada aplikasi yang tersedia untuk menangani email.</string>
     <string name="no_app_handling_mime_type_available">Tidak ada aplikasi yang tersedia untuk menangani file %s.</string>
     <string name="no_categories">Tidak ada kategori.</string>
-    <string name="no_expenses">Belum Ada Pengeluaran!</string>
     <string name="no_exportable_expenses">Tidak ada transaksi yang belum diekspor.</string>
     <string name="no_filemanager_installed">Tidak ada pengelola file yang terpasang</string>
     <string name="image_capture_not_installed">Tidak ditemukan aplikasi untuk mengambil gambar.</string>
@@ -496,7 +495,6 @@
     <string name="goal_or_limit">Target / Batas</string>
     <string name="saving_goal">Target tabungan</string>
     <string name="credit_limit">Batas kredit</string>
-    <string name="clear_all_filters">Hapus semua filter</string>
     <string name="pref_scroll_to_current_date_title">Gulir daftar transaksi ke tanggal saat ini</string>
     <string name="pref_scroll_to_current_date_app_launch">hanya saat aplikasi diluncurkan</string>
     <string name="pref_scroll_to_current_date_account_open">setiap kali Anda menavigasi ke akun</string>
@@ -707,7 +705,6 @@
     <string name="budget_import_can_be_imported">Anggaran berikut dapat diimpor:</string>
     <string name="budget_import_cannot_be_imported">Anggaran berikut merujuk ke akun yang tidak disinkronkan:</string>
     <string name="budget_import_none_found">Tidak ada anggaran yang ditemukan.</string>
-    <string name="filter_dialog_empty">Belum ada kriteria yang ditambahkan. Ketuk tombol di atas untuk menentukan kueri Anda dan menyempurnakan hasil.</string>
     <string name="initial_value">Nilai awal</string>
     <string name="current_value">Nilai saat ini</string>
     <string name="total_value">Nilai total</string>

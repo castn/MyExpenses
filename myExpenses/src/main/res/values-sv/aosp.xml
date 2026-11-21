@@ -60,15 +60,10 @@
     <string name="wifi_not_connected">"Ingen internetanslutning med wifi"</string>
     <string name="action_archive">"Arkivera"</string>
     <string name="percent_long">"{value,plural, =1{1 procent}other{# procent}}"</string>
-    <string name="matchAll">"Matcha alla följande"</string>
-    <string name="matchAny">"Matcha någon av följande"</string>
     <string name="filter_is">är</string>
     <string name="filter_is_not">är inte</string>
-    <string name="apply">"Tillämpa"</string>
-    <string name="add_filter">"Lägg till filter"</string>
     <string name="contains">"innehåller"</string>
     <string name="does_not_contain">"innehåller inte"</string>
-    <string name="no_matches_found">Inga träffar hittades</string>
     <string name="information">"Information"</string>
     <string name="menu_create_folder">"Ny mapp"</string>
     <string name="delimiter_comma">"Komma"</string>
@@ -82,7 +77,6 @@
     <string name="done_label">"Klart"</string>
     <string name="action_move_top">"Flytta högst upp"</string>
     <string name="action_move_bottom">"Flytta längst ned"</string>
-    <string name="negation">"Negation"</string>
     <string name="bottom">"Nederkant"</string>
     <string name="left">"Vänster"</string>
     <string name="right">"Höger"</string>

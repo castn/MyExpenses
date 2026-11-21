@@ -119,15 +119,10 @@
     <string name="wifi_not_connected">"Síť Wi‑Fi nemá přístup k internetu"</string>
     <string name="action_archive">"Archivovat"</string>
     <string name="percent_long">"{value,plural, =1{1 procento}few{# procenta}many{# procenta}other{# procent}}"</string>
-    <string name="matchAll">"Odpovídající všem pravidlům"</string>
-    <string name="matchAny">"Odpovídající některému pravidlu"</string>
     <string name="filter_is">je</string>
     <string name="filter_is_not">není</string>
-    <string name="apply">"Použít"</string>
-    <string name="add_filter">"Přidat filtr"</string>
     <string name="contains">"obsahuje"</string>
     <string name="does_not_contain">"neobsahuje"</string>
-    <string name="no_matches_found">Nic nebylo nalezeno</string>
     <string name="information">"Informace"</string>
     <string name="menu_create_folder">"Nová složka"</string>
     <string name="delimiter_comma">"Čárka"</string>
@@ -141,7 +136,6 @@
     <string name="done_label">"Hotovo"</string>
     <string name="action_move_top">"Přesunout na začátek"</string>
     <string name="action_move_bottom">"Přesunout na konec"</string>
-    <string name="negation">"Negace"</string>
     <string name="bottom">"Dole"</string>
     <string name="left">"Vlevo"</string>
     <string name="right">"Vpravo"</string>

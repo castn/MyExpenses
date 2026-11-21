@@ -59,15 +59,10 @@
     <string name="wifi_not_connected">"Wi-Fi-yhteyttä ei voi muodostaa."</string>
     <string name="action_archive">"Arkisto"</string>
     <string name="percent_long">"{value,plural, =1{1 prosentti}other{# prosenttia}}"</string>
-    <string name="matchAll">"Osumat täyttävät kaikki ehdot"</string>
-    <string name="matchAny">"Osumat täyttävät jotkin ehdoista"</string>
     <string name="filter_is">on</string>
     <string name="filter_is_not">ei ole</string>
-    <string name="apply">"Hae"</string>
-    <string name="add_filter">"Lisää suodatin"</string>
     <string name="contains">"sisältää"</string>
     <string name="does_not_contain">"ei sisällä"</string>
-    <string name="no_matches_found">Ei yhtään osumaa</string>
     <string name="information">"Tiedot"</string>
     <string name="menu_create_folder">"Uusi kansio"</string>
     <string name="delimiter_comma">"Pilkku"</string>

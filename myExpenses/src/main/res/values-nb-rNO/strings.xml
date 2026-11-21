@@ -151,7 +151,6 @@
     <string name="no_methods">Ingen betalingsmetoder.</string>
     <string name="no_filemanager_installed">Ingen filbehandler instalert</string>
     <string name="no_categories">Ingen kategorier enda.</string>
-    <string name="no_expenses">Ingen utgifter enda.</string>
     <string name="method">Betalingsmetode</string>
     <string name="button_label_close">Lukk</string>
     <string name="menu_save_and_new">Lagre og ny</string>

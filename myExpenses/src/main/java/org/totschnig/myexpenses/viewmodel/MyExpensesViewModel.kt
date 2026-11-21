@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
@@ -33,7 +32,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
@@ -48,14 +46,11 @@ import org.totschnig.myexpenses.adapter.ClearingLastPagingSourceFactory
 import org.totschnig.myexpenses.adapter.TransactionPagingSource
 import org.totschnig.myexpenses.compose.DataStoreExpansionHandler
 import org.totschnig.myexpenses.compose.addToSelection
-import org.totschnig.myexpenses.compose.filter.TYPE_COMPLEX
 import org.totschnig.myexpenses.compose.toggle
 import org.totschnig.myexpenses.compose.transactions.FutureCriterion
 import org.totschnig.myexpenses.compose.transactions.SelectionHandler
-import org.totschnig.myexpenses.compose.unselect
 import org.totschnig.myexpenses.db2.RepositoryTransaction
 import org.totschnig.myexpenses.db2.addAttachments
-import org.totschnig.myexpenses.db2.calculateSplitSummary
 import org.totschnig.myexpenses.db2.checkSealedStatus
 import org.totschnig.myexpenses.db2.checkTransferAccountOfSplitParts
 import org.totschnig.myexpenses.db2.createTransaction
@@ -65,7 +60,6 @@ import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.loadAttachments
 import org.totschnig.myexpenses.db2.loadBanks
 import org.totschnig.myexpenses.db2.loadTagsForTransaction
-import org.totschnig.myexpenses.db2.loadTrade
 import org.totschnig.myexpenses.db2.loadTransaction
 import org.totschnig.myexpenses.db2.saveTagsForTransaction
 import org.totschnig.myexpenses.db2.setAccountProperty
@@ -86,16 +80,12 @@ import org.totschnig.myexpenses.preference.Mapper
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.PreferenceAccessor
 import org.totschnig.myexpenses.preference.enumValueOrDefault
-import org.totschnig.myexpenses.provider.BaseTransactionProvider
 import org.totschnig.myexpenses.provider.BaseTransactionProvider.Companion.balanceUri
 import org.totschnig.myexpenses.provider.DataBaseAccount
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.GROUPING_AGGREGATE
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.SORT_BY_AGGREGATE
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.SORT_DIRECTION_AGGREGATE
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
-import org.totschnig.myexpenses.provider.KEY_BUDGET
-import org.totschnig.myexpenses.provider.KEY_BUDGETID
-import org.totschnig.myexpenses.provider.KEY_BUDGET_ROLLOVER_PREVIOUS
 import org.totschnig.myexpenses.provider.KEY_CATID
 import org.totschnig.myexpenses.provider.KEY_COMMODITY
 import org.totschnig.myexpenses.provider.KEY_CR_STATUS
@@ -104,18 +94,15 @@ import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_DYNAMIC
 import org.totschnig.myexpenses.provider.KEY_EXCLUDE_FROM_TOTALS
 import org.totschnig.myexpenses.provider.KEY_FLAG
-import org.totschnig.myexpenses.provider.KEY_ONE_TIME
 import org.totschnig.myexpenses.provider.KEY_PARENTID
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SEALED
-import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
 import org.totschnig.myexpenses.provider.KEY_TAGLIST
 import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
 import org.totschnig.myexpenses.provider.KEY_TRANSFER_PEER
 import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.KEY_VALUE_DATE
-import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.TransactionProvider.DUAL_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.KEY_REPLACE
 import org.totschnig.myexpenses.provider.TransactionProvider.LATEST_PRICES_URI
@@ -124,7 +111,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_MAP
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.UNSPLIT_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.URI_SEGMENT_LINK_TRANSFER
-import org.totschnig.myexpenses.provider.TransactionProvider.URI_SEGMENT_TOGGLE_CRSTATUS
 import org.totschnig.myexpenses.provider.TransactionProvider.URI_SEGMENT_TRANSFORM_TO_TRANSFER
 import org.totschnig.myexpenses.provider.TransactionProvider.URI_SEGMENT_UNLINK_TRANSFER
 import org.totschnig.myexpenses.provider.appendBooleanQueryParameter
@@ -133,18 +119,13 @@ import org.totschnig.myexpenses.provider.filter.CrStatusCriterion
 import org.totschnig.myexpenses.provider.filter.FilterPersistence
 import org.totschnig.myexpenses.provider.filter.NULL_ITEM_ID
 import org.totschnig.myexpenses.provider.getDouble
-import org.totschnig.myexpenses.provider.getInt
 import org.totschnig.myexpenses.provider.getLocalDate
-import org.totschnig.myexpenses.provider.getLongOrNull
 import org.totschnig.myexpenses.provider.getString
-import org.totschnig.myexpenses.provider.mapToListWithExtra
 import org.totschnig.myexpenses.provider.triggerAccountListRefresh
 import org.totschnig.myexpenses.util.ResultUnit
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.viewmodel.ExportViewModel.Companion.EXPORT_HANDLE_DELETED_UPDATE_BALANCE
-import org.totschnig.myexpenses.viewmodel.data.BudgetData
-import org.totschnig.myexpenses.viewmodel.data.BudgetRow
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.fromCursor
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.nest
@@ -174,23 +155,11 @@ open class MyExpensesViewModel(
     val savedStateHandle: SavedStateHandle,
 ) : ContentResolvingAndroidViewModel(application) {
 
-    @OptIn(SavedStateHandleSaveableApi::class)
-    var showFilterDialog: Boolean by savedStateHandle.saveable {
-        mutableStateOf(false)
-    }
-
     val showStatusHandle by lazy {
         PreferenceAccessor(
             dataStore,
             booleanPreferencesKey("showStatusHandle"),
             defaultValue = true
-        )
-    }
-
-    val preferredSearchType by lazy {
-        PreferenceAccessor(
-            dataStore,
-            intPreferencesKey("preferredSearchType"), defaultValue = TYPE_COMPLEX
         )
     }
 
@@ -225,12 +194,6 @@ open class MyExpensesViewModel(
                 listState.requestScrollToItem(position)
             }
     }
-
-    fun expansionHandlerForTransactionGroups(account: PageAccount) =
-        if (account.grouping == Grouping.NONE) null else
-            expansionHandler(
-                "collapsedHeaders_${account.id}_${account.grouping}"
-            )
 
     fun expansionHandler(key: String) = DataStoreExpansionHandler(key, dataStore, viewModelScope)
 
@@ -272,9 +235,6 @@ open class MyExpensesViewModel(
         }
         Timber.d("selectAccount($accountId)")
         savedStateHandle[SELECTED_ACCOUNT_KEY] = accountId // This updates the StateFlow
-        if (scrollToCurrentDatePreference == ScrollToCurrentDate.AccountOpen) {
-            scrollToCurrentDate.getValue(accountId).value = true
-        }
         prefHandler.putLong(PrefKey.CURRENT_ACCOUNT, accountId)
     }
 
@@ -305,12 +265,6 @@ open class MyExpensesViewModel(
 
         override fun isSelectable(transaction: Transaction2) = !transaction.isArchive
 
-    }
-
-    val showSumDetails: Flow<Boolean> by lazy {
-        dataStore.data.map {
-            it[prefHandler.getBooleanPreferencesKey(PrefKey.GROUP_HEADER)] != false
-        }
     }
 
     val futureCriterion: Flow<FutureCriterion> by lazy {
@@ -439,17 +393,6 @@ open class MyExpensesViewModel(
         )
     }
 
-    val scrollToCurrentDate: Map<Long, MutableState<Boolean>> =
-        lazyMap {
-            mutableStateOf(scrollToCurrentDatePreference != ScrollToCurrentDate.Never)
-        }
-
-    val scrollToCurrentDatePreference
-        get() = prefHandler.enumValueOrDefault(
-            PrefKey.SCROLL_TO_CURRENT_DATE,
-            ScrollToCurrentDate.Never
-        )
-
     var balanceDate =
         savedStateHandle.getLiveData<LocalDate>(BALANCE_DATE_KEY, LocalDate.now()).asFlow()
 
@@ -520,33 +463,6 @@ open class MyExpensesViewModel(
         } else this
 
     fun headerData(account: PageAccount, v2: Boolean) = buildHeaderData(account, v2)
-
-    fun budgetData(account: PageAccount): Flow<BudgetData?> =
-        when {
-            account.id != 0L -> account.id.toString() //real account or legacy aggregate
-            account.accountGrouping == AccountGrouping.CURRENCY -> account.currency
-            else -> null
-        }?.let { accountSegment ->
-            contentResolver.observeQuery(
-                uri = BaseTransactionProvider.defaultBudgetAllocationUri(
-                    accountSegment,
-                    account.grouping
-                )
-            ).map { it }
-                .mapToListWithExtra {
-                    BudgetRow(
-                        headerId = Grouping.groupId(
-                            it.getInt(KEY_YEAR),
-                            it.getInt(KEY_SECOND_GROUP)
-                        ),
-                        amount = it.getLongOrNull(KEY_BUDGET),
-                        rollOverPrevious = it.getLongOrNull(KEY_BUDGET_ROLLOVER_PREVIOUS),
-                        oneTime = it.getInt(KEY_ONE_TIME) == 1
-                    )
-                }.map {
-                    BudgetData(it.first.getLong(KEY_BUDGETID), it.second)
-                }
-        } ?: emptyFlow()
 
     fun sumInfo(account: PageAccount) = sums.getValue(account)
 
@@ -789,20 +705,6 @@ open class MyExpensesViewModel(
         }
     }
 
-    fun toggleCrStatus(id: Long) {
-        selectionState.unselect { it.id == id }
-        viewModelScope.launch(coroutineDispatcher) {
-            contentResolver.update(
-                TRANSACTIONS_URI
-                    .buildUpon()
-                    .appendPath(id.toString())
-                    .appendPath(URI_SEGMENT_TOGGLE_CRSTATUS)
-                    .build(),
-                null, null, null
-            )
-        }
-    }
-
     fun split(ids: LongArray) = liveData(context = coroutineContext()) {
         emit(repository.groupToSplitTransaction(ids))
     }
@@ -841,21 +743,6 @@ open class MyExpensesViewModel(
     fun unarchive(id: Long) {
         viewModelScope.launch(coroutineContext()) {
             repository.unarchive(id)
-        }
-    }
-
-    suspend fun resolveExtraInfo(transaction: Transaction2): ResolvedExtraInfo? {
-        return withContext(Dispatchers.IO) {
-            runCatching {
-                if (transaction.isTrade) {
-                    repository.loadTrade(transaction.id)?.let { ResolvedExtraInfo.Trade(it) }
-                } else if (transaction.isSplit) {
-                    repository.calculateSplitSummary(transaction.id)
-                        ?.let { ResolvedExtraInfo.Split(it) }
-                } else null
-            }.onFailure {
-                CrashHandler.report(it)
-            }.getOrNull()
         }
     }
 

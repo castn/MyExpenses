@@ -143,7 +143,6 @@
     <!-- %s is replaced by extension, e.g. PDF or CSV -->
     <string name="no_app_handling_mime_type_available">%s ফাইল পরিচালনা করার জন্য কোনও অ্যাপ নেই।</string>
     <string name="no_categories">কোন ক্যাটাগরি নেই।</string>
-    <string name="no_expenses">এখনও কোন ব্যয় নেই!</string>
     <string name="no_exportable_expenses">এমন কোন লেনদেন নেই যা এখনও এক্সপোর্ট করা হয়নি।</string>
     <string name="no_filemanager_installed">কোন ফাইল ম্যানেজার ইনস্টল করা নেই</string>
     <string name="image_capture_not_installed">ছবি তোলার জন্য কোন অ্যাপ পাওয়া যায়নি।</string>
@@ -515,7 +514,6 @@
     <string name="goal_or_limit">টার্গেট / সীমা</string>
     <string name="saving_goal">সেভিংের টার্গেট</string>
     <string name="credit_limit">ক্রেডিট সীমা</string>
-    <string name="clear_all_filters">সব ফিল্টার ক্লিয়ার করুন</string>
     <string name="pref_scroll_to_current_date_title">লেনদেন তালিকাকে বর্তমান তারিখে স্ক্রোল করুন</string>
     <string name="pref_scroll_to_current_date_app_launch">শুধুমাত্র যখন অ্যাপ চালু হয়</string>
     <string name="pref_scroll_to_current_date_account_open">প্রতিবার যখন আপনি অ্যাকাউন্টে নেভিগেট করেন</string>
@@ -875,7 +873,6 @@
     <string name="budget_import_can_be_imported">নিম্নলিখিত বাজেট ইমপোর্ট করা যেতে পারে:</string>
     <string name="budget_import_cannot_be_imported">নিম্নলিখিত বাজেটগুলি এমন অ্যাকাউন্টের উল্লেখ করে যা সিঙ্ক্রোনাইজড নয়:</string>
     <string name="budget_import_none_found">কোন বাজেট পাওয়া যায়নি।</string>
-    <string name="filter_dialog_empty">এখনো কোন মানদণ্ড যোগ করা হয়নি। আপনার কোয়েরি নির্ধারণ করতে এবং আপনার ফলাফল পরিমার্জন করতে উপরের বাটনগুলি ট্যাপ করুন।</string>
     <string name="initial_value">প্রাথমিক মূল্য</string>
     <string name="current_value">বর্তমান মূল্য</string>
     <string name="total_value">মোট মূল্য</string>

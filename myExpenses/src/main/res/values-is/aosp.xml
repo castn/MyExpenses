@@ -57,15 +57,10 @@
     <string name="wifi_not_connected">"Wi-Fi er ekki tengt internetinu"</string>
     <string name="action_archive">"Setja í geymslu"</string>
     <string name="percent_long">"{value,plural, =1{1 prósent}one{# prósent}other{# prósent}}"</string>
-    <string name="matchAll">"Passar við allt af eftirtöldu"</string>
-    <string name="matchAny">"Passar við eitthvað af eftirtöldu"</string>
     <string name="filter_is">er</string>
     <string name="filter_is_not">er ekki</string>
-    <string name="apply">"Nota"</string>
-    <string name="add_filter">"Bæta við síu"</string>
     <string name="contains">"inniheldur"</string>
     <string name="does_not_contain">"inniheldur ekki"</string>
-    <string name="no_matches_found">Engin samsvörun fannst</string>
     <string name="information">"Upplýsingar"</string>
     <string name="menu_create_folder">"Ný mappa"</string>
     <string name="delimiter_comma">"Komma"</string>
@@ -79,7 +74,6 @@
     <string name="done_label">"Lokið"</string>
     <string name="action_move_top">"Flytja alla leið upp"</string>
     <string name="action_move_bottom">"Færa neðst"</string>
-    <string name="negation">"Neitun"</string>
     <string name="bottom">"Neðst"</string>
     <string name="left">"Vinstri"</string>
     <string name="right">"Hægri"</string>

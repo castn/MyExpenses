@@ -60,13 +60,8 @@
     <string name="wifi_not_connected">"„Wi‑Fi“ tinkle nėra interneto ryšio"</string>
     <string name="action_archive">"Archyvas"</string>
     <string name="percent_long">"{value,plural, =1{1 procentas}one{# procentas}few{# procentai}many{# procento}other{# procentų}}"</string>
-    <string name="matchAll">"visos sąlygos"</string>
-    <string name="matchAny">"bent viena iš sąlygų"</string>
     <string name="filter_is">yra</string>
     <string name="filter_is_not">nėra</string>
-    <string name="apply">"Taikyti"</string>
-    <string name="add_filter">"Pridėti filtrą"</string>
-    <string name="no_matches_found">Nerasta</string>
     <string name="information">"Informacija"</string>
     <string name="menu_create_folder">"Naujas aplankas"</string>
     <string name="delimiter_comma">"Kablelis"</string>
@@ -80,7 +75,6 @@
     <string name="done_label">"Atlikta"</string>
     <string name="action_move_top">"Perkelti į viršų"</string>
     <string name="action_move_bottom">"Perkelti į apačią"</string>
-    <string name="negation">"Inversija"</string>
     <string name="bottom">"Apačioje"</string>
     <string name="left">"Kairėje"</string>
     <string name="right">"Dešinėje"</string>
