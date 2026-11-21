@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -85,7 +84,7 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
  */
 class MainActivity : BaseMyExpenses<MainViewModel>() {
 
-    /** Actions on transactions shown outside of the list of an account, e.g. those of a contract */
+    /** Actions on single transactions, in the list of an account and elsewhere, e.g. of a contract */
     private val transactionEvents = object : TransactionEventHandler {
         override fun invoke(event: TransactionEvent, transaction: Transaction2) {
             handleTransactionEvent(event, transaction, isCurrentPage = true)
@@ -110,10 +109,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
     override val currentAccount: BaseAccount?
         get() = viewModel.accountList.value.find { it.id == selectedAccountId }
-
-    @get:Composable
-    override val transactionListWindowInsets: WindowInsets
-        get() = WindowInsets()
 
     override val accountCount: Int
         get() = viewModel.accountDataV2.value?.getOrNull()?.size ?: 0
@@ -306,12 +301,19 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                     // sorted by date
                     val byDate = pageAccount.sortBy == KEY_DATE
                     val grouping = if (byDate) Grouping.DAY else Grouping.NONE
-                    Page(
-                        pageAccount.copy(grouping = grouping),
-                        accounts.size,
-                        true,
-                        v2 = true,
-                        withFilterUi = false,
+                    AccountTransactions(
+                        viewModel = viewModel,
+                        account = pageAccount.copy(grouping = grouping),
+                        accountCount = accounts.size,
+                        onEvent = transactionEvents,
+                        onSelectAllTooLarge = {
+                            showSnackBar(
+                                getString(
+                                    R.string.select_all_list_too_large,
+                                    getString(android.R.string.selectAll)
+                                )
+                            )
+                        },
                         transactionList = { content ->
                             if (content.isFiltered) {
                                 (content.headerData as? HeaderData)?.let { headerData ->
