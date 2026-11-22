@@ -13,7 +13,6 @@
     <ID>CyclomaticComplexMethod:BackupRestoreActivity.kt:BackupRestoreActivity$public override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
-    <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun SupportSQLiteDatabase.updateCurrency: Bundle</ID>
     <ID>CyclomaticComplexMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun budgetCategoryUpsert: Int</ID>
     <ID>CyclomaticComplexMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun buildAccountQuery: String</ID>
@@ -53,7 +52,6 @@
     <ID>CyclomaticComplexMethod:TransactionRenderer.kt:ItemRenderer$fun Transaction2.buildPrimaryInfo</ID>
     <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>LargeClass:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
-    <ID>LargeClass:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : ProtectedFragmentActivityHost</ID>
     <ID>LargeClass:BaseTransactionDatabase.kt:BaseTransactionDatabase : Callback</ID>
     <ID>LargeClass:BaseTransactionProvider.kt:BaseTransactionProvider : ContentProvider</ID>
     <ID>LargeClass:ExportTest.kt:ExportTest : BaseTestWithRepository</ID>
@@ -70,9 +68,6 @@
     <ID>LongMethod:BaseActivity.kt:BaseActivity$open fun handleRootWindowInsets</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
     <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
-    <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onCreate</ID>
-    <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onPositive</ID>
-    <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$protected fun handleTransactionEvent</ID>
     <ID>LongMethod:BaseTransactionDatabase.kt:BaseTransactionDatabase$fun SupportSQLiteDatabase.upgradeTo148</ID>
     <ID>LongMethod:BaseTransactionDatabase.kt:BaseTransactionDatabase$fun SupportSQLiteDatabase.upgradeTo173</ID>
     <ID>LongMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun SupportSQLiteDatabase.updateCurrency: Bundle</ID>
@@ -383,7 +378,7 @@
     <ID>TooManyFunctions:AppComponent.kt:AppComponent</ID>
     <ID>TooManyFunctions:AppDirHelper.kt:AppDirHelper</ID>
     <ID>TooManyFunctions:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
-    <ID>TooManyFunctions:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : ProtectedFragmentActivityHost</ID>
+    <ID>TooManyFunctions:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : ProtectedFragmentActivityHostHost</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:BaseTransactionDatabase : Callback</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:org.totschnig.myexpenses.provider.BaseTransactionDatabase.kt</ID>
     <ID>TooManyFunctions:BaseTransactionProvider.kt:BaseTransactionProvider : ContentProvider</ID>
