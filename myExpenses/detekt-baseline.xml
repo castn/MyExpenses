@@ -9,7 +9,6 @@
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(label != null || categoryInfo != null) &amp;&amp; (merged.label != null || merged.categoryInfo != null) &amp;&amp; ( merged.label != label || merged.categoryInfo != categoryInfo )</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(pictureUri != null || attachments != null) &amp;&amp; ( merged.pictureUri != null || merged.attachments != null ) &amp;&amp; ( merged.pictureUri != pictureUri || merged.attachments != attachments )</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; ( merged.tags != tags || merged.tagsV2 != tagsV2 )</ID>
-    <ID>ComplexCondition:TransactionList.kt:( sortDirection == SortDirection.ASC &amp;&amp; comparisonResult &gt; 0 ) || sortDirection == SortDirection.DESC &amp;&amp; comparisonResult &lt; 0</ID>
     <ID>CyclomaticComplexMethod:AbstractExporter.kt:AbstractExporter$@Throws(IOException::class) open fun export: Result&lt;DocumentFile&gt;</ID>
     <ID>CyclomaticComplexMethod:BackupRestoreActivity.kt:BackupRestoreActivity$public override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
@@ -49,7 +48,7 @@
     <ID>CyclomaticComplexMethod:TradeSaver.kt:TradeSaver$private fun saveAssetTransfer</ID>
     <ID>CyclomaticComplexMethod:TradeSaver.kt:TradeSaver$private fun saveTradeInternal</ID>
     <ID>CyclomaticComplexMethod:Transaction2.kt:Transaction2.Companion$fun fromCursor: Transaction2</ID>
-    <ID>CyclomaticComplexMethod:TransactionList.kt:fun transactionMenu</ID>
+    <ID>CyclomaticComplexMethod:TransactionListContent.kt:@OptIn(ExperimentalLayoutApi::class) fun transactionMenu</ID>
     <ID>CyclomaticComplexMethod:TransactionPagingSource.kt:TransactionPagingSource$@SuppressLint("InlinedApi") override suspend fun load: LoadResult&lt;Int, Transaction2&gt;</ID>
     <ID>CyclomaticComplexMethod:TransactionRenderer.kt:ItemRenderer$fun Transaction2.buildPrimaryInfo</ID>
     <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
@@ -146,14 +145,13 @@
     <ID>LongMethod:TradeSaver.kt:TradeSaver$private fun saveAssetTransfer</ID>
     <ID>LongMethod:TradeSaver.kt:TradeSaver$private fun saveTradeInternal</ID>
     <ID>LongMethod:Transaction2.kt:Transaction2.Companion$fun fromCursor: Transaction2</ID>
-    <ID>LongMethod:TransactionList.kt:fun transactionMenu</ID>
+    <ID>LongMethod:TransactionListContent.kt:@OptIn(ExperimentalLayoutApi::class) fun transactionMenu</ID>
     <ID>LongMethod:TransactionPagingSource.kt:TransactionPagingSource$@SuppressLint("InlinedApi") override suspend fun load: LoadResult&lt;Int, Transaction2&gt;</ID>
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitAddTransferPart</ID>
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitRemoveTransferPart</ID>
     <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
     <ID>LoopWithTooManyJumpStatements:SyncAdapter.kt:SyncAdapter$do</ID>
-    <ID>LoopWithTooManyJumpStatements:TransactionList.kt:while</ID>
     <ID>MagicNumber:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$10</ID>
     <ID>MagicNumber:AccountWidgetService.kt:AccountRemoteViewsFactory.Companion$48</ID>
     <ID>MagicNumber:AmountCriterion.kt:AmountCriterion.Companion$3</ID>
