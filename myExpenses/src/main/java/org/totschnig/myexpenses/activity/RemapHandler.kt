@@ -35,7 +35,13 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
+class RemapHandler(private val host: SelectionHost) : FragmentResultListener {
+
+    private val activity get() = host.activity
+    private val viewModel get() = host.viewModel
+    private val selectionState get() = host.viewModel.selectionState.value
+    private val currentAccount get() = host.currentAccount
+    private suspend fun checkSealed(itemIds: List<Long>) = host.checkSealed(itemIds)
 
     init {
         for (requestKey in listOf(MAP_ACCOUNT_REQUEST, MAP_METHOD_REQUEST)) {

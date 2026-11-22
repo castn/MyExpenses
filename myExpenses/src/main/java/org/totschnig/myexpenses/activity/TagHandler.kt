@@ -10,7 +10,9 @@ import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.fragment.ConfirmTagDialogFragment
 import org.totschnig.myexpenses.fragment.TagList.Companion.KEY_TAG_LIST
 
-class TagHandler(val activity: BaseMyExpenses<*>): FragmentResultListener {
+class TagHandler(private val host: SelectionHost) : FragmentResultListener {
+
+    private val activity get() = host.activity
 
     init {
         activity.supportFragmentManager.setFragmentResultListener(CONFIRM_MAP_TAG_REQUEST, activity, this)
@@ -26,21 +28,19 @@ class TagHandler(val activity: BaseMyExpenses<*>): FragmentResultListener {
         }
 
     fun tag() {
-        with(activity) {
-            lifecycleScope.launch {
-                if (checkSealed(selectionState.map { it.id })) {
-                    getTags.launch(Intent(this@with, ManageTags::class.java).apply {
-                        action = Action.SELECT_MAPPING.name
-                    })
-                }
+        activity.lifecycleScope.launch {
+            if (host.checkSealed(host.viewModel.selectionState.value.map { it.id })) {
+                getTags.launch(Intent(activity, ManageTags::class.java).apply {
+                    action = Action.SELECT_MAPPING.name
+                })
             }
         }
     }
 
     override fun onFragmentResult(requestKey: String, result: Bundle) {
-        with(activity) {
+        with(host) {
             viewModel.tag(
-                selectionState.map { it.id },
+                viewModel.selectionState.value.map { it.id },
                 result.getParcelableArrayList(KEY_TAG_LIST)!!,
                 result.getBoolean(KEY_REPLACE, false)
             )

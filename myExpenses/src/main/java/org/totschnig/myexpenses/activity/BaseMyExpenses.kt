@@ -6,47 +6,31 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.annotation.IdRes
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.net.toUri
 import androidx.core.os.BundleCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import eltos.simpledialogfragment.form.AmountInput
 import eltos.simpledialogfragment.form.AmountInputHostDialog
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.transactions.TransactionEvent
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions.TYPE_SPLIT
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions.TYPE_TRANSFER
-import org.totschnig.myexpenses.db2.SealedCheckResult
 import org.totschnig.myexpenses.dialog.ArchiveDialogFragment
 import org.totschnig.myexpenses.dialog.BalanceDialogFragment
-import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
-import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_CHECKBOX_LABEL
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_COMMAND_POSITIVE
 import org.totschnig.myexpenses.dialog.ExportDialogFragment
-import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment
-import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment
-import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment.Companion.KEY_IS_INCOME
-import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment.Companion.KEY_SOURCE
-import org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment.Companion.TRANSFORM_TO_TRANSFER_REQUEST
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.AccountGrouping
-import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.ExportFormat
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING_GROUP
 import org.totschnig.myexpenses.model.Money
-import org.totschnig.myexpenses.model.PreDefinedPaymentMethod.Companion.translateIfPredefined
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.DataBaseAccount
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.isAggregate
@@ -63,31 +47,17 @@ import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
 import org.totschnig.myexpenses.provider.TransactionDatabase.SQLiteDowngradeFailedException
 import org.totschnig.myexpenses.provider.TransactionDatabase.SQLiteUpgradeFailedException
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
-import org.totschnig.myexpenses.provider.filter.AmountCriterion
-import org.totschnig.myexpenses.provider.filter.CategoryCriterion
-import org.totschnig.myexpenses.provider.filter.CommentCriterion
 import org.totschnig.myexpenses.provider.filter.FilterPersistence
 import org.totschnig.myexpenses.provider.filter.KEY_FILTER
-import org.totschnig.myexpenses.provider.filter.MethodCriterion
-import org.totschnig.myexpenses.provider.filter.Operation
-import org.totschnig.myexpenses.provider.filter.PayeeCriterion
-import org.totschnig.myexpenses.provider.filter.SimpleCriterion
-import org.totschnig.myexpenses.provider.filter.TagCriterion
 import org.totschnig.myexpenses.ui.SnackbarAction
-import org.totschnig.myexpenses.util.TextUtils
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
 import org.totschnig.myexpenses.util.distrib.ReviewManager
 import org.totschnig.myexpenses.util.formatMoney
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.CompletedAction
-import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.DeleteState.DeleteComplete
-import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.DeleteState.DeleteProgress
 import org.totschnig.myexpenses.viewmodel.ExportViewModel
-import org.totschnig.myexpenses.viewmodel.KEY_ROW_IDS
 import org.totschnig.myexpenses.viewmodel.ModalProgressViewModel
 import org.totschnig.myexpenses.viewmodel.MyExpensesViewModel
-import org.totschnig.myexpenses.viewmodel.MyExpensesViewModel.SelectionInfo
 import org.totschnig.myexpenses.viewmodel.OpenAction
 import org.totschnig.myexpenses.viewmodel.ShareAction
 import org.totschnig.myexpenses.viewmodel.SumInfo
@@ -95,7 +65,6 @@ import org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
 import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
-import org.totschnig.myexpenses.viewmodel.data.Transaction2
 import java.math.BigDecimal
 import java.util.Locale
 import java.util.Optional
@@ -105,14 +74,12 @@ import kotlin.jvm.optionals.getOrNull
 const val DIALOG_TAG_NEW_BALANCE = "NEW_BALANCE"
 
 abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivity(),
-    NewProgressDialogFragment.Host {
+    NewProgressDialogFragment.Host, ExportDialogFragment.Host {
 
     @Inject
     lateinit var reviewManager: ReviewManager
 
     lateinit var viewModel: T
-    lateinit var remapHandler: RemapHandler
-    lateinit var tagHandler: TagHandler
 
     val upgradeHandlerViewModel: UpgradeHandlerViewModel by viewModels()
     private val exportViewModel: ExportViewModel by viewModels()
@@ -123,22 +90,12 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
     val currentFilter: FilterPersistence
         get() = viewModel.filterPersistence.getValue(selectedAccountId)
 
-    abstract fun finishActionMode()
-
     abstract val accountCount: Int
 
     abstract suspend fun accountForNewTransaction(): Optional<FullAccount>?
 
-    var selectionState
-        get() = viewModel.selectionState.value
-        set(value) {
-            viewModel.selectionState.value = value
-        }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        remapHandler = RemapHandler(this)
-        tagHandler = TagHandler(this)
         with(injector) {
             inject(upgradeHandlerViewModel)
             inject(exportViewModel)
@@ -192,63 +149,9 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
                 }
             }
         }
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.bulkDeleteState.filterNotNull().collect { result ->
-                    when (result) {
-                        is DeleteProgress -> {
-                            showProgressSnackBar(
-                                getString(R.string.progress_dialog_deleting),
-                                result.total,
-                                result.count
-                            )
-                        }
-
-                        is DeleteComplete -> {
-                            showSnackBar(
-                                buildList {
-                                    if (result.success > 0) {
-                                        add(
-                                            resources.getQuantityString(
-                                                R.plurals.delete_success,
-                                                result.success,
-                                                result.success
-                                            )
-                                        )
-                                    }
-                                    if (result.failure > 0) {
-                                        add(deleteFailureMessage(null))
-                                    }
-                                }.joinToString(" ")
-                            )
-                            viewModel.bulkDeleteCompleteShown()
-                        }
-                    }
-                }
-            }
-        }
-
-        supportFragmentManager.setFragmentResultListener(
-            TRANSFORM_TO_TRANSFER_REQUEST,
-            this
-        ) { _, bundle ->
-            val isIncome = bundle.getBoolean(KEY_IS_INCOME)
-            val target = bundle.getString(KEY_LABEL)
-            val source = bundle.getString(KEY_SOURCE)
-            val from = if (isIncome) target else source
-            val to = if (isIncome) source else target
-            showConfirmationDialog(
-                "TRANSFORM_TRANSFER",
-                getString(R.string.warning_transform_to_transfer, from, to),
-                R.id.TRANSFORM_TO_TRANSFER_COMMAND
-            ) {
-                putAll(bundle)
-            }
-        }
     }
 
-    fun startExport(args: Bundle) {
+    override fun startExport(args: Bundle) {
         args.addFilter()
         supportFragmentManager.beginTransaction()
             .add(
@@ -299,34 +202,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
                 selectedAccountId = prefHandler.getLong(PrefKey.CURRENT_ACCOUNT, 0L)
             }
         }
-
-        viewModel.cloneAndRemapProgress.observe(
-            this
-        ) { (first, second): Pair<Int, Int> ->
-            val progressDialog =
-                supportFragmentManager.findFragmentByTag(PROGRESS_TAG) as? ProgressDialogFragment
-            val totalProcessed = first + second
-            if (progressDialog != null) {
-                if (totalProcessed < progressDialog.max) {
-                    progressDialog.setProgress(totalProcessed)
-                } else {
-                    if (second == 0) {
-                        showSnackBar(R.string.clone_and_remap_result)
-                    } else {
-                        showSnackBar(
-                            String.format(
-                                Locale.ROOT,
-                                "%d out of %d failed",
-                                second,
-                                totalProcessed
-                            )
-                        )
-                    }
-                    supportFragmentManager.beginTransaction().remove(progressDialog).commit()
-                }
-            }
-        }
-
     }
 
     override fun dispatchCommand(command: Int, tag: Any?): Boolean {
@@ -619,36 +494,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         putExtra(EXTRA_INCOME, isIncome)
     }
 
-    suspend fun checkSealed(itemIds: List<Long>, withTransfer: Boolean = true) =
-        viewModel.checkSealedStatus(itemIds, withTransfer).fold(
-            onSuccess = {
-                if (it.hasSealedAccount || it.hasSealedDebt) {
-                    warnSealedAccount(it, itemIds.size > 1)
-                    false
-                } else {
-                    true
-                }
-            },
-            onFailure = {
-                showSnackBar(it.safeMessage)
-                false
-            }
-        )
-
-    private fun warnSealedAccount(result: SealedCheckResult, multiple: Boolean) {
-        val resIds = mutableListOf<Int>()
-        if (multiple) {
-            resIds.add(R.string.warning_account_for_transaction_is_closed)
-        }
-        if (result.hasSealedAccount) {
-            resIds.add(R.string.object_sealed)
-        }
-        if (result.hasSealedDebt) {
-            resIds.add(R.string.object_sealed_debt)
-        }
-        showSnackBar(TextUtils.concatResStrings(this, *resIds.toIntArray()))
-    }
-
     private fun Intent.forwardCurrentConfiguration(currentAccount: DataBaseAccount) {
         if (currentAccount is AggregateAccount) {
             val accountGrouping = currentAccount.accountGrouping
@@ -690,184 +535,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         }
     }
 
-    /** Asks before the selected transactions are grouped to a split */
-    private fun confirmSplit(rowIds: LongArray) {
-        showConfirmationDialog(
-            tag = "SPLIT_TRANSACTION",
-            message = getString(R.string.warning_split_transactions),
-            commandPositive = R.id.SPLIT_TRANSACTION_COMMAND,
-            commandPositiveLabel = R.string.menu_split_transaction
-        ) {
-            putLongArray(KEY_ROW_IDS, rowIds)
-        }
-    }
-
-
-    protected fun unarchive(transactionId: Long) {
-        showConfirmationDialog(
-            tag = "UNARCHIVE",
-            message = getString(R.string.warning_unarchive),
-            commandPositive = R.id.UNARCHIVE_COMMAND,
-            commandPositiveLabel = R.string.menu_unpack
-        ) {
-            putLong(KEY_ROWID, transactionId)
-        }
-    }
-
-    protected suspend fun deleteArchive(transaction: Transaction2) {
-        val count = withContext(Dispatchers.IO) {
-            viewModel.childCount(transaction.id)
-        }
-        if (checkSealed(listOf(transaction.id))) {
-            val message = buildString {
-                append(getString(R.string.warning_delete_archive, count))
-                if (transaction.crStatus == CrStatus.RECONCILED) {
-                    append(" ")
-                    append(getString(R.string.warning_delete_reconciled))
-                }
-            }
-
-            showConfirmationDialog(
-                tag = "DELETE_TRANSACTION",
-                message = message,
-                commandPositive = R.id.DELETE_COMMAND_DO,
-                commandPositiveLabel = R.string.menu_delete
-            ) {
-                putInt(
-                    ConfirmationDialogFragment.KEY_TITLE,
-                    R.string.dialog_title_warning_delete_archive
-                )
-                putLongArray(KEY_ROW_IDS, longArrayOf(transaction.id))
-            }
-        }
-    }
-
-    protected fun edit(transaction: Transaction2) {
-        lifecycleScope.launch {
-            if (checkSealed(listOf(transaction.id))) {
-                when {
-                    transaction.transferPeerIsArchived == true -> {
-                        showSnackBar(R.string.warning_archived_transfer_cannot_be_edited)
-                    }
-
-                    // Trades of portfolios are only shown, they are no longer entered in the app
-                    transaction.isPortfolio || transaction.transferPeerIsPortfolio == true -> Unit
-
-                    transaction.canBeEdited -> startEdit(editTransactionIntent(transaction.id))
-
-                    // Splits and transfers are only shown and deleted, the menus offer no editing
-                    else -> Unit
-                }
-            }
-        }
-    }
-
-    /** A template from [transaction], in the template screens of the new UI */
-    protected abstract fun createTemplate(transaction: Transaction2)
-
-    protected fun delete(transactions: List<Pair<Long, CrStatus>>) {
-        val hasReconciled = transactions.any { it.second == CrStatus.RECONCILED }
-        val hasNotVoid = transactions.any { it.second != CrStatus.VOID }
-        val itemIds = transactions.map { it.first }
-        lifecycleScope.launch {
-            if (checkSealed(itemIds)) {
-                var message = resources.getQuantityString(
-                    R.plurals.warning_delete_transaction,
-                    transactions.size,
-                    transactions.size
-                )
-                if (hasReconciled) {
-                    message += " " + getString(R.string.warning_delete_reconciled)
-                }
-                showConfirmationDialog(
-                    tag = "DELETE_TRANSACTION",
-                    message = message,
-                    commandPositive = R.id.DELETE_COMMAND_DO,
-                    commandPositiveLabel = R.string.menu_delete
-                ) {
-                    putInt(
-                        ConfirmationDialogFragment.KEY_TITLE,
-                        R.string.dialog_title_warning_delete_transaction
-                    )
-                    if (hasNotVoid) {
-                        putString(
-                            KEY_CHECKBOX_LABEL,
-                            getString(R.string.mark_void_instead_of_delete)
-                        )
-                    }
-                    putLongArray(KEY_ROW_IDS, itemIds.toLongArray())
-                }
-            }
-        }
-    }
-
-    protected fun undelete(itemIds: List<Long>) {
-        lifecycleScope.launch {
-            if (checkSealed(itemIds)) {
-                viewModel.undeleteTransactions(itemIds)
-                    .observe(this@BaseMyExpenses) { result: Int ->
-                        finishActionMode()
-                        showSnackBar("${getString(R.string.menu_undelete_transaction)}: $result")
-                    }
-            }
-        }
-    }
-
-    protected fun ungroupSplit(transaction: Transaction2) {
-        showConfirmationDialog(
-            tag = "UNSPLIT_TRANSACTION",
-            message = getString(R.string.warning_ungroup_split_transactions),
-            commandPositive = R.id.UNGROUP_SPLIT_COMMAND,
-            commandPositiveLabel = R.string.menu_ungroup_split_transaction
-        ) {
-            putLong(KEY_ROWID, transaction.id)
-        }
-    }
-
-    protected fun unlinkTransfer(transaction: Transaction2) {
-        showConfirmationDialog(
-            tag = "UNLINK_TRANSFER",
-            message = getString(R.string.warning_unlink_transfer),
-            commandPositive = R.id.UNLINK_TRANSFER_COMMAND,
-            commandPositiveLabel = R.string.menu_unlink_transfer
-        ) {
-            putLong(KEY_ROWID, transaction.id)
-        }
-    }
-
-    protected fun transformToTransfer(transaction: Transaction2) {
-        SelectTransformToTransferTargetDialogFragment.newInstance(transaction)
-            .show(supportFragmentManager, "SELECT_ACCOUNT")
-    }
-
-    fun addFilterCriterion(c: SimpleCriterion<*>) {
-        lifecycleScope.launch {
-            currentFilter.addCriterion(c)
-            invalidateOptionsMenu()
-        }
-    }
-
-    fun isContextMenuItemVisible(itemId: Int): Boolean {
-        val hasTransfer = selectionState.any { it.isTransfer }
-        val hasSplit = selectionState.any { it.isSplit }
-        val hasVoid = selectionState.any { it.crStatus == CrStatus.VOID }
-        val hasTrade = selectionState.any { it.isPortfolio }
-        return when (itemId) {
-            R.id.REMAP_ACCOUNT_COMMAND -> accountCount > 1 && !hasTrade
-            R.id.REMAP_PAYEE_COMMAND -> !hasTransfer && !hasTrade
-            R.id.REMAP_CATEGORY_COMMAND -> !hasSplit
-            R.id.REMAP_METHOD_COMMAND -> !hasTransfer && !hasTrade
-            R.id.SPLIT_TRANSACTION_COMMAND -> !hasSplit && !hasVoid
-            R.id.LINK_TRANSFER_COMMAND ->
-                selectionState.count() == 2 &&
-                        !hasSplit && !hasTransfer && !hasVoid &&
-                        viewModel.canLinkSelection()
-
-            R.id.UNDELETE_COMMAND -> hasVoid
-            else -> true
-        }
-    }
-
     fun BaseAccount?.isMenuItemVisible(itemId: Int): Boolean {
         return when (itemId) {
             R.id.SEARCH_COMMAND -> hasItems
@@ -892,127 +559,11 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
         }
     }
 
-    fun onContextItemClicked(@IdRes itemId: Int): Boolean {
-        if (remapHandler.handleActionItemClick(itemId)) return true
-        when (itemId) {
-            R.id.DELETE_COMMAND -> delete(selectionState.map { it.id to it.crStatus })
-            R.id.MAP_TAG_COMMAND -> tagHandler.tag()
-            R.id.SPLIT_TRANSACTION_COMMAND -> split(selectionState.map { it.id })
-            R.id.LINK_TRANSFER_COMMAND -> linkTransfer()
-            R.id.SELECT_ALL_COMMAND -> selectAll()
-            R.id.UNDELETE_COMMAND -> undelete(selectionState.map { it.id })
-            else -> return false
-        }
-        return true
-    }
-
-    private fun split(itemIds: List<Long>) {
-        lifecycleScope.launch {
-            if (checkSealed(itemIds)) {
-                confirmSplit(itemIds.toLongArray())
-            }
-        }
-    }
-
-    private fun selectAll() {
-        viewModel.selectAllState.value = true
-    }
-
-    private fun linkTransfer() {
-        val itemIds = selectionState.map { it.id }
-        lifecycleScope.launch {
-            if (checkSealed(itemIds)) {
-                showConfirmationDialog(
-                    tag = "LINK_TRANSFER",
-                    message =
-                        getString(R.string.warning_link_transfer) + " " + getString(R.string.continue_confirmation),
-                    commandPositive = R.id.LINK_TRANSFER_COMMAND,
-                    commandPositiveLabel = R.string.menu_create_transfer
-                ) {
-                    putLongArray(KEY_ROW_IDS, itemIds.toLongArray())
-                }
-            }
-        }
-    }
-
     override fun onPositive(args: Bundle, checked: Boolean) {
         super.onPositive(args, checked)
         when (args.getInt(KEY_COMMAND_POSITIVE)) {
-            R.id.DELETE_COMMAND_DO -> {
-                finishActionMode()
-                viewModel.deleteTransactions(args.getLongArray(KEY_ROW_IDS)!!, checked)
-            }
-
             R.id.BALANCE_COMMAND_DO -> {
                 balance(args.getLong(KEY_ROWID), checked)
-            }
-
-            R.id.REMAP_COMMAND -> {
-                remapHandler.remap(args, checked)
-                finishActionMode()
-            }
-
-            R.id.SPLIT_TRANSACTION_COMMAND -> {
-                finishActionMode()
-                val ids = args.getLongArray(KEY_ROW_IDS)!!
-                viewModel.split(ids).observe(this) { result ->
-                    showSnackBar(
-                        result.fold(
-                            onSuccess = {
-                                if (it) {
-                                    if (ids.size > 1)
-                                        getString(
-                                            R.string.split_transaction_group_success,
-                                            ids.size
-                                        )
-                                    else
-                                        getString(R.string.split_transaction_one_success)
-                                } else getString(R.string.split_transaction_not_possible)
-                            },
-                            onFailure = {
-                                report(it)
-                                it.safeMessage
-                            }
-                        ))
-                }
-            }
-
-            R.id.UNGROUP_SPLIT_COMMAND -> {
-                viewModel.revokeSplit(args.getLong(KEY_ROWID)).observe(this) { result ->
-                    result.onSuccess {
-                        showSnackBar(getString(R.string.ungroup_split_transaction_success))
-                    }.onFailure {
-                        report(it)
-                        showSnackBar(it.safeMessage)
-                    }
-                }
-            }
-
-            R.id.LINK_TRANSFER_COMMAND -> {
-                finishActionMode()
-                viewModel.linkTransfer(args.getLongArray(KEY_ROW_IDS)!!).observeAndReportFailure()
-            }
-
-            R.id.UNLINK_TRANSFER_COMMAND -> {
-                viewModel.unlinkTransfer(args.getLong(KEY_ROWID)).observeAndReportFailure()
-            }
-
-            R.id.TRANSFORM_TO_TRANSFER_COMMAND -> {
-
-                val transactionId = args.getLong(KEY_TRANSACTIONID)
-
-                lifecycleScope.launch {
-                    if (checkSealed(listOf(transactionId))) {
-                        viewModel.transformToTransfer(
-                            args.getLong(KEY_TRANSACTIONID),
-                            args.getLong(KEY_ROWID)
-                        ).observeAndReportFailure()
-                    }
-                }
-            }
-
-            R.id.UNARCHIVE_COMMAND -> {
-                viewModel.unarchive(args.getLong(KEY_ROWID))
             }
         }
     }
@@ -1022,15 +573,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
             this
         ) { result ->
             result.onFailure {
-                showSnackBar(it.safeMessage)
-            }
-        }
-    }
-
-    private fun LiveData<Result<Unit>>.observeAndReportFailure() {
-        observe(this@BaseMyExpenses) { result ->
-            result.onFailure {
-                report(it)
                 showSnackBar(it.safeMessage)
             }
         }
@@ -1059,86 +601,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> : ProtectedFragmentActivi
 
     val hasItems
         get() = sumInfo.value.hasItems
-
-    protected fun handleTransactionEvent(
-        event: TransactionEvent,
-        transaction: Transaction2,
-        isCurrentPage: Boolean,
-    ) {
-        if (!isCurrentPage) return
-        when (event) {
-            TransactionEvent.ShowDetails -> {
-                showDetails(
-                    transaction.id,
-                    transaction.isArchive,
-                    currentFilter.takeIf { transaction.isArchive },
-                    currentAccount?.sortOrder.takeIf { transaction.isArchive }
-                )
-            }
-
-            TransactionEvent.UnArchive -> unarchive(transaction.id)
-            TransactionEvent.Delete -> lifecycleScope.launch {
-                if (transaction.isArchive) {
-                    deleteArchive(transaction)
-                } else {
-                    delete(listOf(transaction.id to transaction.crStatus))
-                }
-            }
-
-            TransactionEvent.Edit -> edit(transaction)
-            TransactionEvent.CreateTemplate -> createTemplate(transaction)
-            TransactionEvent.UnDelete -> undelete(listOf(transaction.id))
-            TransactionEvent.Select -> viewModel.selectionState.value =
-                listOf(SelectionInfo(transaction))
-
-            TransactionEvent.Ungroup -> ungroupSplit(transaction)
-            TransactionEvent.Unlink -> unlinkTransfer(transaction)
-            TransactionEvent.TransformToTransfer -> transformToTransfer(
-                transaction
-            )
-
-            TransactionEvent.AddFilterCategory -> addFilterCriterion(
-                CategoryCriterion(
-                    transaction.categoryPath!!,
-                    transaction.catId!!
-                )
-            )
-
-            TransactionEvent.AddFilterPayee -> addFilterCriterion(
-                PayeeCriterion(
-                    transaction.party!!.name,
-                    transaction.party.id!!
-                )
-            )
-
-            TransactionEvent.AddFilterAmount -> addFilterCriterion(
-                AmountCriterion(
-                    operation = Operation.EQ,
-                    values = listOf(transaction.displayAmount.amountMinor),
-                    currency = transaction.displayAmount.currencyUnit.code,
-                    sign = transaction.displayAmount.amountMinor > 0
-                )
-            )
-
-            TransactionEvent.AddFilterMethod -> addFilterCriterion(
-                MethodCriterion(
-                    transaction.methodLabel!!.translateIfPredefined(this@BaseMyExpenses),
-                    transaction.methodId!!
-                )
-            )
-
-            TransactionEvent.AddFilterTag -> addFilterCriterion(
-                TagCriterion(
-                    transaction.tagList.joinToString { it.label },
-                    transaction.tagList.map { it.id }
-                )
-            )
-
-            TransactionEvent.AddFilterComment -> addFilterCriterion(
-                CommentCriterion(transaction.comment)
-            )
-        }
-    }
 
     fun showTransactionFromIntent(intent: Intent) {
         val transactionId = intent.getLongExtra(KEY_TRANSACTIONID, -1L)

@@ -58,7 +58,6 @@ import org.totschnig.myexpenses.next.settings.NextSettings
 import org.totschnig.myexpenses.next.settings.SettingsGroup
 import org.totschnig.myexpenses.next.transactions.AppFixedTransactions
 import org.totschnig.myexpenses.next.transactions.FixedTransactionsViewModel
-import org.totschnig.myexpenses.next.transactions.TemplatesActivity
 import org.totschnig.myexpenses.next.transactions.TransactionActions
 import org.totschnig.myexpenses.next.transactions.TransactionEditing
 import org.totschnig.myexpenses.next.transactions.toShown
@@ -76,18 +75,20 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
  * The main screen of the app, started by the launcher, widgets, notifications and after a restore
  * (see `MainScreenEntry` in :myExpenses).
  *
- * It still builds on [BaseMyExpenses] for the transaction list of an account, the actions on
- * transactions, the context menu and the commands of the menus, until those are ported to the
- * new UI. Here it adds:
+ * It still builds on [BaseMyExpenses] for the commands of the menus of an account, until those are
+ * ported to the new UI. Here it adds:
  * - the main screen of the new UI ([NextMainScreen]) in its theme ([NextTheme])
  * - navigation to screens of the new UI ([NextRouter])
+ * - the actions on transactions ([TransactionCommands])
  */
 class MainActivity : BaseMyExpenses<MainViewModel>() {
+
+    private lateinit var transactionCommands: TransactionCommands
 
     /** Actions on single transactions, in the list of an account and elsewhere, e.g. of a contract */
     private val transactionEvents = object : TransactionEventHandler {
         override fun invoke(event: TransactionEvent, transaction: Transaction2) {
-            handleTransactionEvent(event, transaction, isCurrentPage = true)
+            transactionCommands.onTransactionEvent(event, transaction)
         }
     }
 
@@ -113,10 +114,6 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
     override val accountCount: Int
         get() = viewModel.accountDataV2.value?.getOrNull()?.size ?: 0
 
-    override fun finishActionMode() {
-        viewModel.selectionState.value = emptyList()
-    }
-
     override fun onEditTransactionResult(isOk: Boolean) {
         if (isOk) {
             reviewManager.onEditTransactionResult(this)
@@ -131,6 +128,7 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         super.onCreate(savedInstanceState)
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
         injector.inject(viewModel)
+        transactionCommands = TransactionCommands(this, viewModel)
         if (!prefHandler.isOnboardingCompleted) {
             // Fresh install: the first start of the new UI, which opens this screen again once done
             startActivity(Intent(this, NextOnboarding::class.java))
@@ -237,7 +235,8 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
                     is AppEvent.SetTransactionSort -> viewModel.persistSortV2(event.transactionSort)
 
-                    is AppEvent.ContextMenuItemClicked -> onContextItemClicked(event.itemId)
+                    is AppEvent.ContextMenuItemClicked ->
+                        transactionCommands.onSelectionItemClicked(event.itemId)
 
                     is AppEvent.MenuItemClicked -> dispatchCommand(event.itemId, event.tag)
 
@@ -292,7 +291,7 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                 accounts = accounts,
                 selectedAccountId = selectedAccountId,
                 onAppEvent = onAppEvent,
-                onPrepareContextMenuItem = ::isContextMenuItemVisible,
+                onPrepareContextMenuItem = transactionCommands::isSelectionItemVisible,
                 onPrepareMenuItem = { itemId -> currentAccount.isMenuItemVisible(itemId) },
                 bankIcon = bankIcon,
                 isNavigationVisible = isNavigationVisible,
@@ -388,9 +387,9 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         features.all.forEach { it.onTransactionSaved(transactionId) }
     }
 
-    /** A new template from [transaction] in the form of the templates, see [TemplatesActivity] */
-    override fun createTemplate(transaction: Transaction2) {
-        startActivity(TemplatesActivity.fromTransaction(this, transaction.id))
+    override fun onPositive(args: Bundle, checked: Boolean) {
+        super.onPositive(args, checked)
+        transactionCommands.onPositive(args, checked)
     }
 
     override fun dispatchCommand(command: Int, tag: Any?): Boolean =
