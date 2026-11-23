@@ -12,7 +12,6 @@
     <ID>CyclomaticComplexMethod:AbstractExporter.kt:AbstractExporter$@Throws(IOException::class) open fun export: Result&lt;DocumentFile&gt;</ID>
     <ID>CyclomaticComplexMethod:BackupRestoreActivity.kt:BackupRestoreActivity$public override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
-    <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>CyclomaticComplexMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun SupportSQLiteDatabase.updateCurrency: Bundle</ID>
     <ID>CyclomaticComplexMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun budgetCategoryUpsert: Int</ID>
     <ID>CyclomaticComplexMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun buildAccountQuery: String</ID>
@@ -67,7 +66,6 @@
     <ID>LongMethod:BaseActivity.kt:BaseActivity$@CallSuper override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$open fun handleRootWindowInsets</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
-    <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:BaseTransactionDatabase.kt:BaseTransactionDatabase$fun SupportSQLiteDatabase.upgradeTo148</ID>
     <ID>LongMethod:BaseTransactionDatabase.kt:BaseTransactionDatabase$fun SupportSQLiteDatabase.upgradeTo173</ID>
     <ID>LongMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun SupportSQLiteDatabase.updateCurrency: Bundle</ID>
@@ -316,7 +314,6 @@
     <ID>ReturnCount:AbstractSyncSetup.kt:AbstractSyncSetup$override fun onResult: Boolean</ID>
     <ID>ReturnCount:AmountInputViewHolder.kt:AmountInputViewHolder$override fun validate: Boolean</ID>
     <ID>ReturnCount:BalanceSheet.kt:fun lookup: Int</ID>
-    <ID>ReturnCount:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:BaseTransactionProvider.kt:BaseTransactionProvider$private fun backupDb: Result&lt;Unit&gt;</ID>
     <ID>ReturnCount:BaseTransactionProvider.kt:BaseTransactionProvider$private fun ensureCategoryInternal: Pair&lt;Long, Boolean&gt;</ID>
     <ID>ReturnCount:CsvImportDataFragment.kt:CsvImportDataFragment$private fun validateMapping: Boolean</ID>
@@ -378,7 +375,6 @@
     <ID>TooManyFunctions:AppComponent.kt:AppComponent</ID>
     <ID>TooManyFunctions:AppDirHelper.kt:AppDirHelper</ID>
     <ID>TooManyFunctions:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
-    <ID>TooManyFunctions:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : ProtectedFragmentActivityHostHost</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:BaseTransactionDatabase : Callback</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:org.totschnig.myexpenses.provider.BaseTransactionDatabase.kt</ID>
     <ID>TooManyFunctions:BaseTransactionProvider.kt:BaseTransactionProvider : ContentProvider</ID>
