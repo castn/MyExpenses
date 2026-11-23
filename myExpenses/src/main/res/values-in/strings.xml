@@ -74,7 +74,6 @@
     <string name="title_activity_debt_overview">Ringkasan Utang</string>
     <string name="feature_download_requested">Fitur %s diminta dari Play Store.</string>
     <string name="download_completed">Unduhan (%s) telah selesai.</string>
-    <string name="dialog_command_disabled_insert_transfer">Transaksi transfer memerlukan akun kedua.</string>
     <string name="pref_planner_manual_time_noon">Pukul 12 siang</string>
     <string name="pref_planner_manual_time_current">Waktu penerapan</string>
     <string name="pref_ocr_time_formats_title">Format Waktu</string>

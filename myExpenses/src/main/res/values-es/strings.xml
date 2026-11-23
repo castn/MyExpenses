@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Eliminar transacciones reconciliadas</string>
     <string name="dialog_confirm_discard_changes">¿Descartar cambios?</string>
     <string name="dialog_command_disabled_balance">Ninguna transacción despejada para ser reconciliada.</string>
-    <string name="dialog_command_disabled_insert_transfer">Las transacciones de transferencia requieren una segunda cuenta.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Elimine esta limitación y acceda a más características actualizando <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> es de código abierto.</string>
     <string name="dialog_contrib_text_2">Por favor, contribuya actualizando <i>{app_name}</i> y obtenga acceso sin limitaciones a las siguientes características:</string>

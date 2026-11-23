@@ -400,7 +400,6 @@
     <string name="no_accounts">Fără conturi.</string>
     <string name="search_tag">Căutați etichetă</string>
     <string name="csv_import_records_discarded" tools:ignore="PluralsCandidate">Înregistrările %d au fost eliminate.</string>
-    <string name="dialog_command_disabled_insert_transfer">Tranzacțiile de transfer necesită un al doilea cont.</string>
     <string name="pref_auto_fill_summary">Completați datele din ultima tranzacție pentru același beneficiar/plătitor</string>
     <string name="warning_change_fraction_digits_1">Sumele din baza de date trebuie actualizate pentru a corespunde noului număr de fracții.</string>
     <string name="warning_change_fraction_digits_2_divided" tools:ignore="PluralsCandidate">Dacă sumele nu sunt actualizate, acestea vor fi afișate împărțite la %d după modificare.</string>

@@ -311,7 +311,6 @@
     <string name="cvs_import_set_first_line_as_header">Ці варта першы радок разглядаць як загаловак?</string>
     <string name="dialog_title_select_target">Абярыце мэта</string>
     <string name="dialog_contrib_reminder_remove_limitation">Выдаліце гэтае абмежаванне і атрымайце доступ да дадатковых функцый, абнавіўшы <i>{app_name}</i>.</string>
-    <string name="dialog_command_disabled_insert_transfer">Для аперацый перадачы патрабуецца другі акаўнт.</string>
     <string name="dialog_remind_rate_how_many_stars">Колькі зорачак вы б паставілі {app_name}?</string>
     <string name="password_security_answer_not_valid">Няправільны адказ. Паспрабуйце яшчэ раз!</string>
     <string name="move_category_success">Адна катэгорыя была паспяхова перамешчана.</string>

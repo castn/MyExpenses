@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Usuń pojednane transakcje</string>
     <string name="dialog_confirm_discard_changes">Odrzucić zmiany?</string>
     <string name="dialog_command_disabled_balance">Brak rozliczonych transakcji do uzgodnienia.</string>
-    <string name="dialog_command_disabled_insert_transfer">Transakcje transferowe wymagają drugiego konta.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Usuń to ograniczenie i uzyskaj dostęp do dodatkowych funkcji, aktualizując <i>{app_name} </i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> jest oferowany otwartoźródłowo.</string>
     <string name="dialog_contrib_text_2">Proszę przyczyń się ulepszając <i>{app_name}</i> i uzyskaj nieograniczony dostęp do następujących funkcji:</string>

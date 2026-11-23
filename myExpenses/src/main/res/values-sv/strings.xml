@@ -199,7 +199,6 @@
     <string name="pref_export_format_title">Dataformat</string>
     <string name="pm_type_debit">Skuld</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_on">Tillåts utan lösenord.</string>
-    <string name="dialog_command_disabled_insert_transfer">Överföringstransaktioner kräver ett ytterligare konto.</string>
     <string name="dialog_remind_rate_1">Vänligen ta en stund för att betygsätta och granska {app_name}.</string>
     <string name="dialog_remind_rate_1_suggest_improvement">Vänligen ta en stund för att skicka dina förbättringsförslag till oss.</string>
     <string name="menu_create_split">Ny uppdelning</string>

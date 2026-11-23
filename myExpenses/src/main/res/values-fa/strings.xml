@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">حذف معاملات منطبق</string>
     <string name="dialog_confirm_discard_changes">لغو تغییرات؟</string>
     <string name="dialog_command_disabled_balance">بدون تراکنش واضح برای وفق دادن.</string>
-    <string name="dialog_command_disabled_insert_transfer">تراکنشهای انتقال نیاز به حساب دوم دارند</string>
     <string name="dialog_contrib_reminder_remove_limitation">رفع این محدودیت و دسترسی به ویژگی‌های بیشتر از طریق ارتقاء <i>{app_name}</i></string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> به صورت متن‌باز ارائه شده است.</string>
     <string name="dialog_contrib_text_2">لطفاً با ارتقاء <i>{app_name}</i> به برنامه کمک کنید و به ویژگی‌های زیر دسترسی نامحدود پیدا کنید:</string>

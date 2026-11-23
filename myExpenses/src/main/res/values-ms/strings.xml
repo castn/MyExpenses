@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Padam transaksi tersesuai</string>
     <string name="dialog_confirm_discard_changes">Singkir perubahan?</string>
     <string name="dialog_command_disabled_balance">Tiada transaksi selesai yang disesuaikan.</string>
-    <string name="dialog_command_disabled_insert_transfer">Transaksi pemindahan memerlukan akaun kedua.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Buang sekatan ini dan capai lagi banyak fitur dengan menatar <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> merupakan sumber terbuka.</string>
     <string name="dialog_contrib_text_2">Berilah sumbangan dalam bentuk derma dengan menatar <i>{app_name}</i> dan peroleh capaian tanpa had fitur-fitur berikut:</string>

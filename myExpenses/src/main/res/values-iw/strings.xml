@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">מחק עסקאות שאומתו reconciled</string>
     <string name="dialog_confirm_discard_changes">למחוק שינויים?</string>
     <string name="dialog_command_disabled_balance">אין עסקאות מסולקות cleared שיש ליישב reconciled.</string>
-    <string name="dialog_command_disabled_insert_transfer">עסקאות העברה דורשות חשבון שני.</string>
     <string name="dialog_contrib_reminder_remove_limitation">שדרוג <i>{app_name}</i> יסיר את המגבלה הזאת ויעניק גישה ליכולות נוספות.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> מוצעת במסגרת קוד פתוח.</string>
     <string name="dialog_contrib_text_2">נא לתרום על ידי שדרוג <i>{app_name}</i>, תוענק לך גישה בלתי מוגבלת ליכולות הבאות:</string>

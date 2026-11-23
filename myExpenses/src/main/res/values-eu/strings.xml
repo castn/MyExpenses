@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Ezabatu berdinkatutako transakzioak</string>
     <string name="dialog_confirm_discard_changes">Baztertu aldaketak?</string>
     <string name="dialog_command_disabled_balance">Ez dago kitatutako transakziorik berdinkatzeko.</string>
-    <string name="dialog_command_disabled_insert_transfer">Transferentzia transakzioek bigarren kontu bat behar dute</string>
     <string name="dialog_contrib_reminder_remove_limitation">Kendu muga hau eta eskuratu eginbide gehiago <i>{app_name}</i> bertsio-berrituz.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> doan eta libre eskaintzen da.</string>
     <string name="dialog_contrib_text_2">Mesedez lagundu <i>{app_name}</i> bertsio-berrituz eta lortu murriztu gabeko sarbidea ondorengo eginbideetara:</string>

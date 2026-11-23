@@ -366,7 +366,6 @@
     <string name="no_accounts">Ingen konti.</string>
     <string name="account_types">Kontotyper</string>
     <string name="pref_sort_order_usages">Antal anvendelser</string>
-    <string name="dialog_command_disabled_insert_transfer">Overførselstransaktioner kræver en anden konto.</string>
     <string name="dialog_confirm_discard_changes">Kassér ændringer?</string>
     <string name="dialog_contrib_text_2">Bidrag venligst ved at opgradere <i>{app_name}</i>, og få ubegrænset adgang til følgende funktioner:</string>
     <string name="image_capture_not_installed">Ingen app til at tage billeder.</string>

@@ -8,6 +8,7 @@ import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -799,6 +800,11 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
                 true
             }
 
+            R.id.OCR_DOWNLOAD_COMMAND -> {
+                downloadOcrApp()
+                true
+            }
+
             R.id.QUIT_COMMAND -> {
                 finish()
                 true
@@ -1345,16 +1351,19 @@ abstract class BaseActivity : AppCompatActivity(), MessageDialogFragment.Message
         }
     }
 
-    fun showTransferAccountMissingMessage() {
-        showMessage(
-            getString(R.string.dialog_command_disabled_insert_transfer),
-            neutral = MessageDialogFragment.Button(
-                R.string.menu_create_account,
-                R.id.CREATE_ACCOUNT_FOR_TRANSFER_COMMAND,
-                null,
-                false
-            )
-        )
+    /** The OCR app offered by [org.totschnig.myexpenses.feature.OcrFeature.offerInstall], from F-Droid */
+    private fun downloadOcrApp() {
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            data = "market://details?id=org.totschnig.ocr.tesseract".toUri()
+        }
+        packageManager.queryIntentActivities(intent, 0)
+            .map { it.activityInfo }
+            .find { it.packageName == "org.fdroid.fdroid" || it.packageName == "org.fdroid.basic" }
+            ?.let {
+                intent.component = ComponentName(it.applicationInfo.packageName, it.name)
+                startActivity(intent)
+            }
+            ?: Toast.makeText(this, "F-Droid not installed", Toast.LENGTH_LONG).show()
     }
 
     private fun displayDateCandidate(pair: Pair<LocalDate, LocalTime?>) =

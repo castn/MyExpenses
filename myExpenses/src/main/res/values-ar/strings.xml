@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">حذف المعاملات التي تمت تسويتها</string>
     <string name="dialog_confirm_discard_changes">تجاهل التغييرات؟</string>
     <string name="dialog_command_disabled_balance">لا توجد معاملات تمت تسويتها.</string>
-    <string name="dialog_command_disabled_insert_transfer">تتطلب معاملات التحويل حساباً ثانياً.</string>
     <string name="dialog_contrib_reminder_remove_limitation">قم بإزالة هذا القيد والوصول إلى المزيد من الميزات عن طريق ترقية <i> {app_name}</i>.</string>
     <string name="dialog_contrib_text_1">إن <i>{app_name}</i> مفتوح المصدر.</string>
     <string name="dialog_contrib_text_2">يرجى المساهمة بترقية <i>{app_name}</i> والحصول على وصول غير مقيد إلى الميزات التالية:</string>

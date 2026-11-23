@@ -40,7 +40,6 @@
     <string name="description">वर्णन</string>
     <string name="dialog_balance_delete">मिलान किए गए लेन-देन हटाएं</string>
     <string name="dialog_confirm_discard_changes">परिवर्तन छोड़ें?</string>
-    <string name="dialog_command_disabled_insert_transfer">स्थानांतरण लेन-देन के लिए एक दूसरा खाता आवशयक है.</string>
     <string name="dialog_export_delete">निर्यात किए गए लेन-देन हटाएं</string>
     <string name="dialog_export_not_yet_exported">केवल वही लेन-देन निर्यात करे जो अभी तक निर्यात नहीं किए गए है</string>
     <string name="dialog_password_activate_protection">पासवर्ड सुरक्षा को सक्रिय करें</string>

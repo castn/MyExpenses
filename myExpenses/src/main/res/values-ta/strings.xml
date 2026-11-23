@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">நல்லிணக்கம் செய்யப்பட்ட பரிவர்த்தனைகளை நீக்குக</string>
     <string name="dialog_confirm_discard_changes">மாற்றங்களை கைவிடவா?</string>
     <string name="dialog_command_disabled_balance">ஒப்புக்கொள்ளப்பட்ட பரிவர்த்தனைகள் எதுவும் நல்லிணக்கம் செய்யப்பட வேண்டியதில்லை.</string>
-    <string name="dialog_command_disabled_insert_transfer">பரிமாற்ற பரிவர்த்தனைக்கு இரண்டாவது கணக்கு தேவை.</string>
     <string name="dialog_contrib_reminder_remove_limitation"><i>{app_name}</i> ஐ மேம்படுத்துவதன் மூலம் இந்த வரம்பை நீக்கி கூடுதல் அம்சங்களை பெறலாம்.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> திறந்த மூல செயலியாக வழங்கப்படுகிறது.</string>
     <string name="dialog_contrib_text_2"><i>{app_name}</i> ஐ மேம்படுத்துவதன் மூலம் (தயவுசெய்து) பங்களித்து பின்வரும் அம்சங்களுக்கு வரம்பற்ற அணுகலைப் பெறவும்:</string>

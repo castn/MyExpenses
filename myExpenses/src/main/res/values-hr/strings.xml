@@ -461,7 +461,6 @@
     <string name="pref_manage_stale_images_title">Stara slika</string>
     <string name="dialog_title_warning_delete_category">Izbrisati kategoriju\?</string>
     <string name="dialog_contrib_reminder_remove_limitation">Ukloni ovo ograničenje i pristupi dodatnim funkcijama nadogradnjom programa <i>{app_name}</i>.</string>
-    <string name="dialog_command_disabled_insert_transfer">Transakcije prijenosa trebaju drugi račun.</string>
     <string name="dialog_confirm_discard_changes">Odbaciti promjene\?</string>
     <string name="contrib_feature_attach_picture_label">Priloži sliku transakciji</string>
     <string name="account_types">Vrste računa</string>

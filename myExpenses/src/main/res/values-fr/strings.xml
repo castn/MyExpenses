@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Supprimer les transactions rapprochées</string>
     <string name="dialog_confirm_discard_changes">Annuler les changements ?</string>
     <string name="dialog_command_disabled_balance">Aucune transaction à rapprocher.</string>
-    <string name="dialog_command_disabled_insert_transfer">Les virements nécessitent un deuxième compte.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Enlevez cette limitation et accédez à plus de fonctions en passant <i>{app_name}</i> au niveau supérieur.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> vous est offert open source.</string>
     <string name="dialog_contrib_text_2">S\'il vous plaît, contribuez par la mise à niveau de &lt;i&gt;{app_name}&lt;/i&gt; et vous aurez accès sans restriction aux caractéristiques suivantes :</string>

@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.next
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -18,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,16 +41,19 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import java.util.Optional
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.activity.BaseMyExpenses
+import org.totschnig.myexpenses.activity.AccountEdit
+import org.totschnig.myexpenses.activity.EXTRA_INCOME
+import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
 import org.totschnig.myexpenses.compose.main.AppEvent
 import org.totschnig.myexpenses.compose.main.AppEventHandler
 import org.totschnig.myexpenses.compose.transactions.Action
 import org.totschnig.myexpenses.compose.transactions.TransactionEvent
 import org.totschnig.myexpenses.compose.transactions.TransactionEventHandler
 import org.totschnig.myexpenses.designsystem.ActionChipRow
+import org.totschnig.myexpenses.dialog.ExportDialogFragment
+import org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.next.core.model.transactions.ShownTransaction
@@ -61,10 +66,22 @@ import org.totschnig.myexpenses.next.transactions.FixedTransactionsViewModel
 import org.totschnig.myexpenses.next.transactions.TransactionActions
 import org.totschnig.myexpenses.next.transactions.TransactionEditing
 import org.totschnig.myexpenses.next.transactions.toShown
+import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
+import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
+import org.totschnig.myexpenses.provider.KEY_COLOR
+import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DATE
+import org.totschnig.myexpenses.provider.KEY_ROWID
+import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
+import org.totschnig.myexpenses.provider.TransactionDatabase.SQLiteDowngradeFailedException
+import org.totschnig.myexpenses.provider.TransactionDatabase.SQLiteUpgradeFailedException
+import org.totschnig.myexpenses.ui.SnackbarAction
+import org.totschnig.myexpenses.util.distrib.DistributionHelper
+import org.totschnig.myexpenses.viewmodel.CompletedAction
 import org.totschnig.myexpenses.viewmodel.MainViewModel
 import org.totschnig.myexpenses.viewmodel.SumInfo
+import org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
 import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
@@ -75,15 +92,31 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
  * The main screen of the app, started by the launcher, widgets, notifications and after a restore
  * (see `MainScreenEntry` in :myExpenses).
  *
- * It still builds on [BaseMyExpenses] for the commands of the menus of an account, until those are
- * ported to the new UI. Here it adds:
+ * It shows:
  * - the main screen of the new UI ([NextMainScreen]) in its theme ([NextTheme])
  * - navigation to screens of the new UI ([NextRouter])
  * - the actions on transactions ([TransactionCommands])
+ * - the commands of the menu of an account ([AccountCommands]), with export and reset ([AccountExport])
  */
-class MainActivity : BaseMyExpenses<MainViewModel>() {
+class MainActivity :
+    ProtectedFragmentActivity(),
+    NewProgressDialogFragment.Host,
+    ExportDialogFragment.Host {
 
+    private lateinit var viewModel: MainViewModel
     private lateinit var transactionCommands: TransactionCommands
+    private lateinit var accountExport: AccountExport
+    private lateinit var accountCommands: AccountCommands
+
+    private val upgradeHandlerViewModel: UpgradeHandlerViewModel by viewModels()
+
+    /** The sums of the account shown, e.g. whether it has transactions, see [AccountCommands] */
+    val sumInfo: MutableState<SumInfo> = mutableStateOf(SumInfo.EMPTY)
+
+    private val createAccount =
+        registerForActivityResult(AccountEdit.Companion.CreateContract()) {
+            if (it != null) viewModel.selectAccount(it)
+        }
 
     /** Actions on single transactions, in the list of an account and elsewhere, e.g. of a contract */
     private val transactionEvents = object : TransactionEventHandler {
@@ -108,27 +141,27 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
     override fun handleRootWindowInsets() {}
 
-    override val currentAccount: BaseAccount?
-        get() = viewModel.accountList.value.find { it.id == selectedAccountId }
+    /** The account shown, an aggregate account for several */
+    val currentAccount: BaseAccount?
+        get() = viewModel.accountList.value.find { it.id == viewModel.selectedAccountId.value }
 
-    override val accountCount: Int
+    val accountCount: Int
         get() = viewModel.accountDataV2.value?.getOrNull()?.size ?: 0
 
     override fun onEditTransactionResult(isOk: Boolean) {
         if (isOk) {
-            reviewManager.onEditTransactionResult(this)
+            injector.reviewManager().onEditTransactionResult(this)
         }
-    }
-
-    override fun injectDependencies() {
-        injector.inject(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.inject(upgradeHandlerViewModel)
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
         injector.inject(viewModel)
         transactionCommands = TransactionCommands(this, viewModel)
+        accountExport = AccountExport(this, viewModel)
+        accountCommands = AccountCommands(this, viewModel, accountExport)
         if (!prefHandler.isOnboardingCompleted) {
             // Fresh install: the first start of the new UI, which opens this screen again once done
             startActivity(Intent(this, NextOnboarding::class.java))
@@ -166,7 +199,7 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
     @Composable
     private fun LoadingFailure(throwable: Throwable) {
-        val (message, forceQuit) = throwable.processDataLoadingFailure()
+        val (message, forceQuit) = dataLoadingFailure(throwable)
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -211,7 +244,7 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         val onAppEvent = object : AppEventHandler {
             override fun invoke(event: AppEvent) {
                 when (event) {
-                    AppEvent.CreateAccount -> createAccount()
+                    AppEvent.CreateAccount -> createAccount.launch(Unit)
 
                     is AppEvent.CreateTransaction -> if (preCreateRowCheckForSealed()) {
                         when (event.action) {
@@ -219,9 +252,9 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
 
                             // The new editor in the account shown or the one used last, see getEditIntent; its
                             // result calls onTransactionSaved. Transfers and splits are not offered.
-                            Action.Expense -> createRowDo(event.action.type, isIncome = false)
+                            Action.Expense -> createRowDo(isIncome = false)
 
-                            Action.Income -> createRowDo(event.action.type, isIncome = true)
+                            Action.Income -> createRowDo(isIncome = true)
 
                             else -> Unit
                         }
@@ -292,7 +325,9 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
                 selectedAccountId = selectedAccountId,
                 onAppEvent = onAppEvent,
                 onPrepareContextMenuItem = transactionCommands::isSelectionItemVisible,
-                onPrepareMenuItem = { itemId -> currentAccount.isMenuItemVisible(itemId) },
+                onPrepareMenuItem = { itemId ->
+                    accountCommands.isMenuItemVisible(currentAccount, itemId)
+                },
                 bankIcon = bankIcon,
                 isNavigationVisible = isNavigationVisible,
                 transactionList = { pageAccount, search ->
@@ -363,24 +398,96 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
         startActivity(NextSettings.intent(this, SettingsGroup.INSIGHTS))
     }
 
-    override suspend fun accountForNewTransaction() = Optional.ofNullable(
-        when (val account = currentAccount) {
-            is FullAccount -> account
+    /** The account of a new transaction: the one shown, or for several the one used last */
+    private fun accountForNewTransaction(): FullAccount? = when (val account = currentAccount) {
+        is FullAccount -> account
 
-            is AggregateAccount -> viewModel.accountDataV2.value?.getOrNull()
-                ?.filter { it.currency == account.currency }
-                ?.maxByOrNull { it.lastUsed }
+        is AggregateAccount -> viewModel.accountDataV2.value?.getOrNull()
+            ?.filter { it.currency == account.currency }
+            ?.maxByOrNull { it.lastUsed }
 
-            else -> null
+        else -> null
+    }
+
+    override suspend fun getEditIntent(): Intent? = super.getEditIntent()!!.apply {
+        accountForNewTransaction()?.let {
+            putExtra(KEY_ACCOUNTID, it.id)
+            putExtra(KEY_CURRENCY, it.currency)
+            putExtra(KEY_COLOR, it.color)
         }
-    )
+    }
 
-    // Calls from BaseMyExpenses, which still updates the menu of the old main screen
-    override fun invalidateOptionsMenu() {}
+    /** A closed account takes no new transactions, the message offers to reopen it */
+    private fun preCreateRowCheckForSealed() =
+        if ((currentAccount as? FullAccount)?.sealed == true) {
+            showSnackBar(
+                message = getString(R.string.account_closed),
+                snackBarAction = SnackbarAction(getString(R.string.menu_reopen)) {
+                    (currentAccount as? FullAccount)?.let { viewModel.setSealed(it.id, false) }
+                }
+            )
+            false
+        } else {
+            true
+        }
 
-    override fun handleIntent(intent: Intent) {
+    private fun createRowDo(isIncome: Boolean) {
+        lifecycleScope.launch {
+            createRowIntent(isIncome)?.let { startEdit(it) }
+        }
+    }
+
+    /**
+     * The screen for a new expense or income in the account of [accountForNewTransaction], see
+     * `TransactionEditorEntry`
+     */
+    suspend fun createRowIntent(isIncome: Boolean) = getEditIntent()?.apply {
+        putExtra(EXTRA_INCOME, isIncome)
+    }
+
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            newVersionCheck()
+            showTransactionFromIntent(intent)
+            if (intent.extras?.containsKey(KEY_ROWID) == true) {
+                handleIntent(intent)
+            } else if (prefHandler.isSet(PrefKey.CURRENT_ACCOUNT)) {
+                viewModel.selectAccount(prefHandler.getLong(PrefKey.CURRENT_ACCOUNT, 0L))
+            }
+        }
+    }
+
+    /**
+     * On the first start of a new version: runs its upgrade steps and shows what is new; not on
+     * the first start after the install
+     */
+    private fun newVersionCheck() {
+        val prevVersion = prefHandler.getInt(PrefKey.CURRENT_VERSION, -1)
+        val currentVersion = DistributionHelper.versionNumber
+        if (prevVersion in 0 until currentVersion) {
+            upgradeHandlerViewModel.upgrade(this, prevVersion, currentVersion)
+            showVersionDialog(prevVersion)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    /** An account to show or a transaction to open, e.g. from a widget or a notification */
+    private fun handleIntent(intent: Intent) {
         viewModel.handleIntent(intent)
         showTransactionFromIntent(intent)
+    }
+
+    private fun showTransactionFromIntent(intent: Intent) {
+        val transactionId = intent.getLongExtra(KEY_TRANSACTIONID, -1L)
+        if (transactionId != -1L) {
+            showDetails(transactionId)
+            intent.removeExtra(KEY_TRANSACTIONID)
+        }
     }
 
     override fun onTransactionSaved(transactionId: Long) {
@@ -390,10 +497,34 @@ class MainActivity : BaseMyExpenses<MainViewModel>() {
     override fun onPositive(args: Bundle, checked: Boolean) {
         super.onPositive(args, checked)
         transactionCommands.onPositive(args, checked)
+        accountCommands.onPositive(args, checked)
     }
 
+    override fun onResult(dialogTag: String, which: Int, extras: Bundle): Boolean =
+        super.onResult(dialogTag, which, extras) ||
+            accountCommands.onResult(dialogTag, which, extras)
+
+    override fun startExport(args: Bundle) = accountExport.start(args)
+
+    override fun onAction(action: CompletedAction, index: Int?) =
+        accountExport.onAction(action, index)
+
     override fun dispatchCommand(command: Int, tag: Any?): Boolean =
-        NextRouter.route(this, command, tag) || super.dispatchCommand(command, tag)
+        NextRouter.route(this, command, tag) ||
+            super.dispatchCommand(command, tag) ||
+            accountCommands.dispatch(command, tag)
+}
+
+/** What to tell when the data cannot be loaded, and whether the app has to close */
+private fun Context.dataLoadingFailure(throwable: Throwable) = when (throwable) {
+    is SQLiteDowngradeFailedException ->
+        "Database cannot be downgraded from a newer version. Please either uninstall MyExpenses, " +
+            "before reinstalling, or upgrade to a new version." to true
+
+    is SQLiteUpgradeFailedException ->
+        "Database upgrade failed. Please contact ${getString(R.string.support_email)} !" to true
+
+    else -> "Data loading failed" to false
 }
 
 /**

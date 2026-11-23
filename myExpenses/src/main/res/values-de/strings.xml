@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Abgestimmte Buchungen löschen</string>
     <string name="dialog_confirm_discard_changes">Änderungen verwerfen?</string>
     <string name="dialog_command_disabled_balance">Keine verrechneten Buchungen zum Abstimmen.</string>
-    <string name="dialog_command_disabled_insert_transfer">Umbuchungen benötigen ein zweites Konto.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Entfernen Sie diese Einschränkung und erhalten Sie Zugriff auf mehr Funktionen, indem Sie <i>{app_name}</i> upgraden.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> wird Ihnen mit offenem Quellcode angeboten.</string>
     <string name="dialog_contrib_text_2">Bitte leisten Sie einen Beitrag durch ein Upgrade von <i>{app_name}</i> und erhalten Sie uneingeschränkten Zugriff auf die folgenden Funktionen:</string>

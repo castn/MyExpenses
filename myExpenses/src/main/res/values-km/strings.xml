@@ -41,7 +41,6 @@
     <string name="dialog_balance_delete">លុបប្រតិបត្តិការផ្សះផ្សា</string>
     <string name="dialog_confirm_discard_changes">បោះបង់ការផ្លាស់ប្តូរ?</string>
     <string name="dialog_command_disabled_balance">គ្មានប្រតិបត្តិការបោសសំអាតឱ្យស្រុះស្រួល។</string>
-    <string name="dialog_command_disabled_insert_transfer">ប្រតិបត្តិការផ្ទេរប្រាក់ត្រូវការគណនីទីពីរ។</string>
     <string name="dialog_contrib_reminder_remove_limitation">លុបការកម្រិតនេះ ហើយចូលប្រើមុខងារបន្ថែមទៀតដោយការអាប់ហ្គ្រេដ <i>{app_name}</i>។</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> ត្រូវបានផ្តល់ជូនជាកូដចំហ។</string>
     <string name="dialog_contrib_text_2">សូមរួមចំណែកដោយការអាប់ហ្គ្រេដ <i>{app_name}</i> និងទទួលបានការចូលប្រើប្រាស់ដោយគ្មានការកម្រិតចំពោះមុខងារខាងក្រោម៖</string>

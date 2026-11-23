@@ -27,7 +27,6 @@
     <string name="dialog_balance_delete">刪除已對帳的交易</string>
     <string name="dialog_confirm_discard_changes">要放棄變更？</string>
     <string name="dialog_command_disabled_balance">沒有已結算或已入帳的交易需要去對帳。</string>
-    <string name="dialog_command_disabled_insert_transfer">需要建立第二個帳戶才可以互相轉帳。</string>
     <string name="dialog_contrib_reminder_remove_limitation">升級版本後可以移除此限制與使用更多的功能<i>{app_name}</i>
     </string>
     <string name="dialog_contrib_text_1">

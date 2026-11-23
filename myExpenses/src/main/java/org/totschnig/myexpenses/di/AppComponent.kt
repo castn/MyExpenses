@@ -11,7 +11,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import okhttp3.OkHttpClient
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.activity.BaseActivity
-import org.totschnig.myexpenses.activity.BaseMyExpenses
 import org.totschnig.myexpenses.activity.CsvImportActivity
 import org.totschnig.myexpenses.activity.EditActivity
 import org.totschnig.myexpenses.activity.MainScreenEntry
@@ -59,7 +58,7 @@ import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
 import org.totschnig.myexpenses.viewmodel.DistributionViewModel
 import org.totschnig.myexpenses.viewmodel.ExportViewModel
 import org.totschnig.myexpenses.viewmodel.FeatureViewModel
-import org.totschnig.myexpenses.viewmodel.MainViewModel
+import org.totschnig.myexpenses.util.distrib.ReviewManager
 import org.totschnig.myexpenses.viewmodel.MyExpensesViewModel
 import org.totschnig.myexpenses.viewmodel.OcrViewModel
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel
@@ -171,7 +170,7 @@ interface AppComponent {
 
     fun inject(application: MyApplication)
 
-    fun inject(mainActivity: BaseMyExpenses<MainViewModel>)
+    fun reviewManager(): ReviewManager
 
     fun inject(preferenceActivity: PreferenceActivity)
 

@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Eliminare le transazioni riconciliate</string>
     <string name="dialog_confirm_discard_changes">Annullare le modifiche?</string>
     <string name="dialog_command_disabled_balance">Nessuna transazione liquidata di riconciliarsi.</string>
-    <string name="dialog_command_disabled_insert_transfer">Le operazioni di bonifico richiedono un secondo conto.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Rimuovere questa limitazione e accedere ad altre funzionalità aggiornando <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> è offerta open source.</string>
     <string name="dialog_contrib_text_2">Si prega di contribuire aggiornando <i>{app_name}</i> e ottenere l\'accesso illimitato alle seguenti caratteristiche:</string>

@@ -15,7 +15,8 @@ The search does not keep a state of its own. It reads and writes the filter that
 `FilterPersistence` stores for each account, the same the classic UI, the export and the sums
 use. `TransactionSearch` only remembers whether the search is open and what is being typed; the
 text is stored 300 ms after the last key, so the list does not reload for each letter.
-`BaseMyExpenses.Page(withFilterUi = false)` leaves out the classic filter dialog and filter card.
+`AccountTransactions` in the shell loads the list with that filter; the classic filter dialog and
+filter card are gone.
 
 ## The model
 

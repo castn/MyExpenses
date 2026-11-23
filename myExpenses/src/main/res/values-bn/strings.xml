@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">একই রকম লেনদেন মুছুন</string>
     <string name="dialog_confirm_discard_changes">পরিবর্তনগুলি বাতিল করবেন?</string>
     <string name="dialog_command_disabled_balance">ক্লিয়ার করার জন্য কোনও একই রকম লেনদেন নেই।</string>
-    <string name="dialog_command_disabled_insert_transfer">লেনদেন ট্রান্সফার জন্য দ্বিতীয় অ্যাকাউন্ট প্রয়োজন।</string>
     <string name="dialog_contrib_reminder_remove_limitation">এই সীমাবদ্ধতা সরান এবং <i>{app_name}</i> আপগ্রেড করে আরও ফিচার অ্যাক্সেস করুন।</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> ওপেন সোর্স অফার করে।</string>
     <string name="dialog_contrib_text_2">অনুগ্রহ করে <i>{app_name}</i> আপগ্রেড করে অবদান রাখুন এবং নিম্নলিখিত ফিচারগুলিতে অ্যাক্সেস পান:</string>

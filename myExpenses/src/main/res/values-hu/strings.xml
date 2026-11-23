@@ -42,7 +42,6 @@
     <string name="dialog_balance_delete">Egyeztetett tranzakciók törlése</string>
     <string name="dialog_confirm_discard_changes">Elveti a változásokat?</string>
     <string name="dialog_command_disabled_balance">Nincs kiegyenlíthető törölt tranzakció.</string>
-    <string name="dialog_command_disabled_insert_transfer">Az átutalási tranzakciókhoz egy második fiók szükséges.</string>
     <string name="dialog_contrib_reminder_remove_limitation">A(z) <i>{app_name}</i> alkalmazás előfizetésének bővítésével megszüntetheti ezt a korlátozást, és több funkciót használhat.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> nyitott forráskódú.</string>
     <string name="dialog_contrib_text_2">Kérjük támogasson a(z) <i>{app_name}</i> bővítésével, és korlátlanul használhatja a következő funkciókat:</string>

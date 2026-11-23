@@ -21,7 +21,6 @@
     <item name="CREATE_PART_COMMAND" type="id" />
     <item name="CREATE_SUB_COMMAND" type="id" />
     <item name="CREATE_ACCOUNT_COMMAND" type="id" />
-    <item name="CREATE_ACCOUNT_FOR_TRANSFER_COMMAND" type="id" />
     <item name="CREATE_TEMPLATE_COMMAND" type="id" />
     <item name="DELETE_COMMAND" type="id" />
     <item name="DELETE_COMMAND_DO" type="id" />
@@ -147,7 +146,6 @@
     <item name="BACK_COMMAND" type="id" />
     <item name="FORWARD_COMMAND" type="id" />
     <item name="ROADMAP_COMMAND" type="id" />
-    <item name="ACCOUNT_FLAGS_COMMAND" type="id" />
     <item name="BUDGET_ALLOCATED_ONLY" type="id" />
     <item name="REMAP_CATEGORY_COMMAND" type="id" />
     <item name="REMAP_PAYEE_COMMAND" type="id" />
@@ -208,13 +206,10 @@
     <item name="FRANKFURTER_ID" type="id" />
     <item name="COIN_API_ID" type="id" />
     <item name="OPENEXCHANGERATES_ID" type="id" />
-    <item name="CLEAR_FILTER_COMMAND" type="id" />
     <item name="BALANCE_SHEET_COMMAND" type="id" />
     <item name="SORT_ASCENDING_COMMAND" type="id" />
     <item name="SORT_DESCENDING_COMMAND" type="id" />
-    <item name="MANAGE_ACCOUNT_TYPES_COMMAND" type="id" />
     <item name="CLEANUP_COMMAND" type="id" />
     <item name="CLEANUP_COMMAND_DO" type="id" />
     <item name="TUNE_COMMAND" type="id" />
-    <item name="CURRENCIES_COMMAND" type="id" />
 </resources>

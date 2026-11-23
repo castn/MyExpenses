@@ -149,7 +149,6 @@
     <string name="pref_news_title">ข่าวสาร</string>
     <string name="pref_manage_accounts_title">บัญชี</string>
     <string name="dialog_confirm_discard_changes">ยกเลิกการเปลี่ยนแปลง?</string>
-    <string name="dialog_command_disabled_insert_transfer">รายการโอนเงินต้องมีบัญชีที่สอง</string>
     <string name="export_sdcard_success">ส่งออกข้อมูลไปยังไฟล์ \"%1$s\" เรียบร้อยแล้ว</string>
     <string name="menu_edit_template">แก้ไขแม่แบบ</string>
     <string name="menu_create_template_for_transfer">แม่แบบการโอนใหม่</string>

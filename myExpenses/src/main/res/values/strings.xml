@@ -43,7 +43,6 @@
     <string name="dialog_balance_delete">Delete reconciled transactions</string>
     <string name="dialog_confirm_discard_changes">Discard changes?</string>
     <string name="dialog_command_disabled_balance">No cleared transactions to be reconciled.</string>
-    <string name="dialog_command_disabled_insert_transfer">Transfer transactions require a second account.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Remove this limitation and access more features by upgrading <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> is offered open source.</string>
     <string name="dialog_contrib_text_2">Please contribute by upgrading <i>{app_name}</i> and gain unrestricted access to the following features:</string>

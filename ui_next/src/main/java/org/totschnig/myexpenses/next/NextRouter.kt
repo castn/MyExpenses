@@ -12,7 +12,7 @@ import org.totschnig.myexpenses.next.transactions.TemplatesActivity
  *
  * Commands are the menu ids dispatched by the main screen (e.g. `R.id.MANAGE_TEMPLATES_COMMAND`).
  * Return `true` if the command was handled by a screen of the new UI; return `false` to fall
- * back to the old screen (handled by `BaseMyExpenses`).
+ * back to the commands of the main screen ([AccountCommands]) and of [BaseActivity].
  *
  * To replace an old screen: build the new screen, then add its command here.
  */
