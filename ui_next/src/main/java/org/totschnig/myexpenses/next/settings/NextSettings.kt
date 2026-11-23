@@ -84,7 +84,7 @@ import org.totschnig.myexpenses.widget.updateWidgets
  */
 class NextSettings : ProtectedFragmentActivity() {
 
-    private val specs by lazy { LegacySpecs(this, prefHandler) }
+    private val specs by lazy { SettingSpecs(this, prefHandler) }
 
     private val dataStore get() = injector.preferencesDataStore()
 
@@ -286,7 +286,7 @@ class NextSettings : ProtectedFragmentActivity() {
             val key = prefHandler.getKey(prefKey)
             val default = native.defaultValue?.invoke(this@NextSettings) ?: spec.defaultValue
             val dependencyMet =
-                spec.dependency?.let { settings.getBoolean(it, specs.defaultOf(it) == "true") }
+                spec.dependency?.let { settings.getBoolean(it, spec.dependencyDefault) }
                     ?: true
             val nativeEnabled = native.isEnabled?.invoke(values) ?: true
             val isEnabled = dependencyMet && nativeEnabled &&
@@ -372,14 +372,14 @@ class NextSettings : ProtectedFragmentActivity() {
                     isEnabled = isEnabled,
                     onChange = { text ->
                         text.toIntOrNull()?.let {
-                            settings.edit().putInt(key, it.coerceAtLeast(spec.min ?: it)).apply()
+                            settings.edit().putInt(key, it).apply()
                         }
                     }
                 )
 
                 SettingKind.SLIDER -> SettingControl.Slider(
                     value = settings.getInt(key, default?.toIntOrNull() ?: 0),
-                    range = native.range ?: (spec.min ?: 0)..(spec.max ?: 100),
+                    range = native.range ?: 0..(spec.max ?: 100),
                     isEnabled = isEnabled,
                     onChange = { settings.edit().putInt(key, it).apply() },
                     isStepped = native.range != null,

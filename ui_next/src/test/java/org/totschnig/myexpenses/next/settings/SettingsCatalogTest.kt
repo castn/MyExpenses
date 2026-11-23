@@ -16,8 +16,8 @@ class SettingsCatalogTest {
         val file: String,
         val key: String,
         val widget: String,
-        val hasTitle: Boolean,
-        val hasOptions: Boolean
+        // What the descriptions in code have to match, see descriptionsMatchTheOldScreens
+        val described: String
     )
 
     private val xmlDir = File("../myExpenses/src/main/res/xml")
@@ -38,16 +38,28 @@ class SettingsCatalogTest {
                         file.nameWithoutExtension,
                         it.getAttribute(KEY),
                         it.widget,
-                        hasTitle =
-                            it.hasAttribute("android:title") || it.hasAttribute("android:summary"),
-                        hasOptions =
-                            it.hasAttribute("android:entries") &&
-                                it.hasAttribute("android:entryValues")
+                        it.described
                     )
                 }
         }
 
     private val Element.widget get() = tagName.substringAfterLast('.')
+
+    private val Element.described: String
+        get() {
+            val intent = (0 until childNodes.length).map { childNodes.item(it) }
+                .any { (it as? Element)?.tagName == "intent" }
+            val options = hasAttribute("android:entries") && hasAttribute("android:entryValues")
+            val default = getAttribute("android:defaultValue")
+                .takeUnless { it.startsWith("@array/") }
+            return listOf(
+                options,
+                !default.isNullOrEmpty(),
+                getAttribute("android:dependency"),
+                getAttribute("android:max"),
+                intent
+            ).joinToString()
+        }
 
     private val stringNames = R.string::class.java.fields.associate { it.getInt(null) to it.name }
     private val xmlNames = R.xml::class.java.fields.associate { it.getInt(null) to it.name }
@@ -141,11 +153,39 @@ class SettingsCatalogTest {
     }
 
     @Test
+    fun everyEntryOfAnOldScreenIsDescribed() {
+        val described = SettingsCatalog.entries.filter { it.legacy != null }.map { it.key }.toSet()
+        assertEquals(described, settingDescriptions.keys)
+    }
+
+    /** As long as the old screens exist, they store the same settings with the same defaults */
+    @Test
+    fun descriptionsMatchTheOldScreens() {
+        val wrong = SettingsCatalog.entries.filter { it.legacy != null }.mapNotNull { entry ->
+            val xml = settings.firstOrNull {
+                it.key == entry.key.token && it.file in entry.legacy!!.files
+            } ?: return@mapNotNull null
+            val description = settingDescriptions.getValue(entry.key)
+            val inCode = listOf(
+                description.options != null,
+                description.defaultValue != null,
+                description.dependency?.token ?: "",
+                description.max?.toString() ?: "",
+                description.intent != null
+            ).joinToString()
+            "${entry.key}: $inCode, xml: ${xml.described}".takeIf { inCode != xml.described }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    @Test
     fun everyEntryHasATitle() {
         val untitled = SettingsCatalog.entries.filter { entry ->
-            val token = entry.key.token ?: return@filter false
-            (entry.key as? SettingKey.Pref)?.prefKey !in LegacySpecs.titleOverrides &&
-                settings.none { it.key == token && it.hasTitle } &&
+            entry.key !is SettingKey.Next &&
+                (entry.key as? SettingKey.Pref)?.prefKey.let {
+                    it !in SettingSpecs.titleOverrides && it !in SettingTexts.titles
+                } &&
+                settingDescriptions[entry.key]?.title == null &&
                 // a header of the list of all screens, e.g. premium
                 entry.key != entry.legacy?.header
         }
@@ -160,7 +200,7 @@ class SettingsCatalogTest {
             when (entry.kind) {
                 SettingKind.CHOICE, SettingKind.MULTI_CHOICE ->
                     native.options == null &&
-                        settings.none { it.key == prefKey.token && it.hasOptions }
+                        settingDescriptions[entry.key]?.options == null
 
                 SettingKind.SWITCH, SettingKind.TEXT, SettingKind.NUMBER, SettingKind.SLIDER,
                 SettingKind.TIME, SettingKind.INFO, SettingKind.PASSWORD -> false

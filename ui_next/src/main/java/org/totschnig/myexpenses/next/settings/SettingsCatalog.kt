@@ -219,7 +219,8 @@ enum class SettingKind {
 
 /**
  * The screen of the old settings that holds a setting, opened with its [header] as initial screen
- * as long as the setting is not shown natively. [header] null is the main screen.
+ * as long as the setting is not shown natively. [header] null is the main screen. Only the tests
+ * read [xml], to check [settingDescriptions] and the catalog against the old screen.
  */
 enum class LegacyScreen(val xml: Int, val header: SettingKey?) {
     MAIN(R.xml.preference_headers, null),

@@ -99,7 +99,7 @@ interface SettingValues {
 
 /**
  * A setting that the new settings show themselves instead of opening its old screen. What is not
- * given here comes from its [LegacySpec].
+ * given here comes from its [SettingSpec].
  *
  * @param options value to label, instead of those of the old screen, e.g. the weekdays of the locale
  * @param defaultValue instead of the one of the old screen
