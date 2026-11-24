@@ -91,6 +91,7 @@ securityCrypto = "1.1.0"
 simpledialogfragments = "d1e6d27700"
 slf4jApi = "2.0.20"
 snakeyaml = "2.7"
+sonargraph = "26.6.1"
 sqlcipher = "4.19.1"
 tesseract4androidOpenmp = "4.8.0"
 mlkitTextRecognition = "16.0.1"
@@ -257,3 +258,4 @@ compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
+sonargraph = { id = "com.hello2morrow.sonargraph", version.ref = "sonargraph" }

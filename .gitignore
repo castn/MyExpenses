@@ -7,3 +7,6 @@ fastlane
 ChangeLog.install
 google-services.json
 .kotlin
+
+sonargraph/MyExpenses.sonargraph/Settings/Developers.properties
+sonargraph/MyExpenses.sonargraph/Treemaps/

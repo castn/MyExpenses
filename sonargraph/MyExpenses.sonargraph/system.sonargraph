@@ -1,0 +1,282 @@
+<?xml version="1.0" ?>
+<ns2:softwareSystem xmlns:ns2="http://www.hello2morrow.com/sonargraph/core" id="_sonargraph" version="26.6.1.206">
+	<description></description>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="PlayLicensingOrig" id="sonargraph_PlayLicensingOrig" language="Java">
+		<description></description>
+		<rootPath name="../PlayLicensingOrig/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="app" id="sonargraph_app" language="Java">
+		<description></description>
+		<rootPath name="../app/build/intermediates/built_in_kotlinc/internDebug/compileInternDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../app/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="charts" id="sonargraph_charts" language="Java">
+		<description></description>
+		<rootPath name="../charts/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../charts/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="designsystem" id="sonargraph_designsystem" language="Java">
+		<description></description>
+		<rootPath name="../designsystem/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../designsystem/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="dropbox" id="sonargraph_dropbox" language="Java">
+		<description></description>
+		<rootPath name="../dropbox/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../dropbox/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="fints" id="sonargraph_fints" language="Java">
+		<description></description>
+		<rootPath name="../fints/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath name="../fints/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../fints/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="fixturecollector" id="sonargraph_fixturecollector" language="Java">
+		<description></description>
+		<rootPath name="../fixturecollector/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath name="../fixturecollector/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../fixturecollector/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="item-group-model" id="sonargraph_item-group-model" language="Java">
+		<description></description>
+		<rootPath name="../item-group-model/build/classes/kotlin/main"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../item-group-model/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="jaxb-patch" id="sonargraph_jaxb-patch" language="Java">
+		<description></description>
+		<rootPath name="../jaxb-patch/build/classes/java/main"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../jaxb-patch/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="mlkit" id="sonargraph_mlkit" language="Java">
+		<description></description>
+		<rootPath name="../mlkit/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../mlkit/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="mlkit-core" id="sonargraph_mlkit-core" language="Java">
+		<description></description>
+		<rootPath name="../mlkit-core/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../mlkit-core/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="mlkit_latn" id="sonargraph_mlkit_latn" language="Java">
+		<description></description>
+		<rootPath name="../mlkit_latn/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../mlkit_latn/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="myExpenses" id="sonargraph_myExpenses" language="Java">
+		<description></description>
+		<rootPath name="../myExpenses/build/intermediates/built_in_kotlinc/internDebug/compileInternDebugKotlin/classes"></rootPath>
+		<rootPath name="../myExpenses/build/intermediates/javac/internDebug/compileInternDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../myExpenses/src/main/java"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../myExpenses/src/debug/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.core.common" id="sonargraph_next.core.common" language="Java">
+		<description></description>
+		<rootPath name="../next/core/common/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/core/common/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.core.model" id="sonargraph_next.core.model" language="Java">
+		<description></description>
+		<rootPath name="../next/core/model/build/classes/kotlin/main"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/core/model/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.core.ui" id="sonargraph_next.core.ui" language="Java">
+		<description></description>
+		<rootPath name="../next/core/ui/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/core/ui/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.analysis" id="sonargraph_next.data.analysis" language="Java">
+		<description></description>
+		<rootPath name="../next/data/analysis/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/analysis/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.attachments" id="sonargraph_next.data.attachments" language="Java">
+		<description></description>
+		<rootPath name="../next/data/attachments/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/attachments/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.balance" id="sonargraph_next.data.balance" language="Java">
+		<description></description>
+		<rootPath name="../next/data/balance/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/balance/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.budgets" id="sonargraph_next.data.budgets" language="Java">
+		<description></description>
+		<rootPath name="../next/data/budgets/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/budgets/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.cash" id="sonargraph_next.data.cash" language="Java">
+		<description></description>
+		<rootPath name="../next/data/cash/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/cash/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.categories" id="sonargraph_next.data.categories" language="Java">
+		<description></description>
+		<rootPath name="../next/data/categories/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/categories/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.contracts" id="sonargraph_next.data.contracts" language="Java">
+		<description></description>
+		<rootPath name="../next/data/contracts/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/contracts/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.debts" id="sonargraph_next.data.debts" language="Java">
+		<description></description>
+		<rootPath name="../next/data/debts/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/debts/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.guidance" id="sonargraph_next.data.guidance" language="Java">
+		<description></description>
+		<rootPath name="../next/data/guidance/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/guidance/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.merchants" id="sonargraph_next.data.merchants" language="Java">
+		<description></description>
+		<rootPath name="../next/data/merchants/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/merchants/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.receipts" id="sonargraph_next.data.receipts" language="Java">
+		<description></description>
+		<rootPath name="../next/data/receipts/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/receipts/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.setup" id="sonargraph_next.data.setup" language="Java">
+		<description></description>
+		<rootPath name="../next/data/setup/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/setup/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.tags" id="sonargraph_next.data.tags" language="Java">
+		<description></description>
+		<rootPath name="../next/data/tags/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/tags/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.tips" id="sonargraph_next.data.tips" language="Java">
+		<description></description>
+		<rootPath name="../next/data/tips/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/tips/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.data.transactions" id="sonargraph_next.data.transactions" language="Java">
+		<description></description>
+		<rootPath name="../next/data/transactions/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/data/transactions/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.analysis" id="sonargraph_next.feature.analysis" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/analysis/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/analysis/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.attachments" id="sonargraph_next.feature.attachments" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/attachments/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/attachments/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.balance" id="sonargraph_next.feature.balance" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/balance/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/balance/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.budgets" id="sonargraph_next.feature.budgets" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/budgets/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/budgets/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.categories" id="sonargraph_next.feature.categories" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/categories/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/categories/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.contracts" id="sonargraph_next.feature.contracts" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/contracts/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/contracts/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.debts" id="sonargraph_next.feature.debts" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/debts/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/debts/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.guidance" id="sonargraph_next.feature.guidance" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/guidance/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/guidance/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.merchants" id="sonargraph_next.feature.merchants" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/merchants/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/merchants/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.receipts" id="sonargraph_next.feature.receipts" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/receipts/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/receipts/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.setup" id="sonargraph_next.feature.setup" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/setup/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/setup/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.tags" id="sonargraph_next.feature.tags" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/tags/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/tags/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.tips" id="sonargraph_next.feature.tips" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/tips/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/tips/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="next.feature.transactions" id="sonargraph_next.feature.transactions" language="Java">
+		<description></description>
+		<rootPath name="../next/feature/transactions/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../next/feature/transactions/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="ocr" id="sonargraph_ocr" language="Java">
+		<description></description>
+		<rootPath name="../ocr/build/intermediates/built_in_kotlinc/internDebug/compileInternDebugKotlin/classes"></rootPath>
+		<rootPath name="../ocr/build/intermediates/javac/internDebug/compileInternDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../ocr/src/main/java"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../ocr/src/intern/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="ocr-model" id="sonargraph_ocr-model" language="Java">
+		<description></description>
+		<rootPath name="../ocr-model/build/classes/kotlin/main"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../ocr-model/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="onedrive" id="sonargraph_onedrive" language="Java">
+		<description></description>
+		<rootPath name="../onedrive/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath name="../onedrive/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../onedrive/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="preferences" id="sonargraph_preferences" language="Java">
+		<description></description>
+		<rootPath name="../preferences/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath name="../preferences/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../preferences/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="shared-test" id="sonargraph_shared-test" language="Java">
+		<description></description>
+		<rootPath name="../shared-test/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../shared-test/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="sqlcrypt" id="sonargraph_sqlcrypt" language="Java">
+		<description></description>
+		<rootPath name="../sqlcrypt/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../sqlcrypt/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="transactionscontract" id="sonargraph_transactionscontract" language="Java">
+		<description></description>
+		<rootPath name="../transactionscontract/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../transactionscontract/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="ui_next" id="sonargraph_ui_next" language="Java">
+		<description></description>
+		<rootPath name="../ui_next/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../ui_next/src/main/java"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdJavaModule" name="webdav" id="sonargraph_webdav" language="Java">
+		<description></description>
+		<rootPath name="../webdav/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"></rootPath>
+		<rootPath name="../webdav/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes"></rootPath>
+		<rootPath xsi:type="ns4:xsdSourceRootPath" name="../webdav/src/main/java"></rootPath>
+	</module>
+</ns2:softwareSystem>

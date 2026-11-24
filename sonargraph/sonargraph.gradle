@@ -1,0 +1,131 @@
+// Sonargraph (hello2morrow) for the whole build, applied from the root build.gradle, see sonargraph/README.md.
+//
+// The plugin's own sonargraphCreateOrUpdateSystem only knows Gradle source sets, so it skips every
+// Android module. sonargraphUpdateModules writes the modules of all projects into the system file instead
+// and keeps everything else in it (architecture files, scripts, settings made in Sonargraph-Architect).
+
+def systemDir = file("sonargraph/MyExpenses.sonargraph")
+def systemFile = new File(systemDir, "system.sonargraph")
+
+// Analysed Android variant: the first one a module has
+def androidVariants = ["internDebug", "debug"]
+
+sonargraph {
+    systemDirectory = systemDir.absolutePath
+    reportDirectory = layout.buildDirectory.dir("sonargraph").get().asFile.absolutePath
+    logFile = layout.buildDirectory.file("sonargraph_build.log").get().asFile.absolutePath
+    reportFormat = "html"
+    // License from ~/.gradle/gradle.properties or the environment, never committed
+    activationCode = providers.gradleProperty("SONARGRAPH_ACTIVATION_CODE")
+        .orElse(providers.environmentVariable("SONARGRAPH_ACTIVATION_CODE")).getOrNull()
+    licenseFile = providers.gradleProperty("SONARGRAPH_LICENSE_FILE")
+        .orElse(providers.environmentVariable("SONARGRAPH_LICENSE_FILE")).getOrNull()
+    failSet {
+        failOnEmptyWorkspace = true
+        failOnIssues = false
+    }
+}
+
+// The plugin reads Task.project at execution time
+tasks.matching { it.class.name.startsWith("com.hello2morrow.sonargraph.") }.configureEach {
+    notCompatibleWithConfigurationCache("Sonargraph plugin uses Task.project at execution time")
+}
+
+// Would overwrite the system file with the JVM modules only
+tasks.named("sonargraphCreateOrUpdateSystem") {
+    enabled = false
+}
+
+def capitalized = { String name -> name.capitalize() }
+
+def androidVariantOf = { Project p ->
+    androidVariants.find { p.tasks.names.contains("compile${capitalized(it)}Kotlin") }
+}
+
+def compileTaskNames = { Project p ->
+    if (p.extensions.findByName("android") != null) {
+        def variant = androidVariantOf(p)
+        variant == null ? [] : ["compile${capitalized(variant)}Kotlin", "compile${capitalized(variant)}JavaWithJavac"]
+    } else if (p.extensions.findByName("sourceSets") != null) {
+        ["classes"]
+    } else {
+        []
+    }
+}
+
+// Module name, class directories and source directories per project, as absolute paths
+def collectModules = {
+    subprojects.sort { it.path }.collect { Project p ->
+        def classDirs = []
+        def sourceDirs = []
+        if (p.extensions.findByName("android") != null) {
+            def variant = androidVariantOf(p)
+            if (variant == null) return null
+            def intermediates = p.layout.buildDirectory.dir("intermediates").get().asFile
+            classDirs += new File(intermediates, "built_in_kotlinc/$variant/compile${capitalized(variant)}Kotlin/classes")
+            classDirs += new File(intermediates, "javac/$variant/compile${capitalized(variant)}JavaWithJavac/classes")
+            // main, flavor, build type and variant source folders, e.g. main, intern, debug, internDebug
+            def parts = variant.split(/(?=[A-Z])/)*.uncapitalize()
+            (["main"] + parts + (parts.size() > 1 ? [variant] : [])).unique().each { set ->
+                ["java", "kotlin"].each { sourceDirs += p.file("src/$set/$it") }
+            }
+        } else if (p.extensions.findByName("sourceSets") != null) {
+            def main = p.sourceSets.findByName("main")
+            if (main == null) return null
+            classDirs += main.output.classesDirs.files
+            sourceDirs += main.allSource.srcDirs - main.resources.srcDirs
+        } else {
+            return null
+        }
+        [
+            name: p.path.substring(1).replace(':', '.'),
+            classDirs: classDirs*.absolutePath,
+            sourceDirs: sourceDirs*.absolutePath,
+        ]
+    }.findAll { it != null }
+}
+
+tasks.register("sonargraphCompile") {
+    group = "sonargraph"
+    description = "Compiles the classes Sonargraph analyses (Android: first of $androidVariants)"
+    dependsOn {
+        subprojects.collectMany { p -> compileTaskNames(p).findAll { p.tasks.names.contains(it) }.collect { "${p.path}:$it" } }
+    }
+}
+
+tasks.register("sonargraphUpdateModules") {
+    group = "sonargraph"
+    description = "Writes the modules of all projects into ${rootDir.toPath().relativize(systemFile.toPath())}"
+    dependsOn "sonargraphCompile"
+    def modules = providers.provider { collectModules() }
+    def output = systemFile
+    // Sonargraph resolves root paths relative to the folder that holds the system directory
+    def base = systemDir.parentFile.toPath()
+    inputs.property("modules", modules)
+    outputs.file(output)
+    // Which class folders exist only shows at execution time
+    outputs.upToDateWhen { false }
+    doLast {
+        def relative = { String path -> base.relativize(new File(path).toPath()).toString().replace(File.separatorChar, '/' as char) }
+        def xml = new StringBuilder()
+        modules.get().each { m ->
+            def classDirs = m.classDirs.findAll { new File(it).isDirectory() }
+            def sourceDirs = m.sourceDirs.findAll { new File(it).isDirectory() }
+            if (classDirs.isEmpty()) {
+                logger.warn("Sonargraph: no compiled classes for ${m.name}, module skipped")
+                return
+            }
+            xml << "\t<module xmlns:ns4=\"http://www.hello2morrow.com/sonargraph/languageprovider/java\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"ns4:xsdJavaModule\" name=\"${m.name}\" id=\"sonargraph_${m.name}\" language=\"Java\">\n"
+            xml << "\t\t<description></description>\n"
+            classDirs.each { xml << "\t\t<rootPath name=\"${relative(it)}\"></rootPath>\n" }
+            sourceDirs.each { xml << "\t\t<rootPath xsi:type=\"ns4:xsdSourceRootPath\" name=\"${relative(it)}\"></rootPath>\n" }
+            xml << "\t</module>\n"
+        }
+        def existing = output.isFile() ? output.text :
+            "<?xml version=\"1.0\" ?>\n<ns2:softwareSystem xmlns:ns2=\"http://www.hello2morrow.com/sonargraph/core\" id=\"_sonargraph\">\n\t<description></description>\n</ns2:softwareSystem>\n"
+        def withoutModules = existing.replaceAll(/(?s)[ \t]*<module\b.*?<\/module>\r?\n?/, "")
+        def closing = withoutModules.lastIndexOf("</ns2:softwareSystem>")
+        output.parentFile.mkdirs()
+        output.text = withoutModules.substring(0, closing) + xml + withoutModules.substring(closing)
+    }
+}

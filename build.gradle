@@ -8,9 +8,12 @@ plugins {
     alias libs.plugins.kotlin.jvm apply false
     alias libs.plugins.detekt apply false
     alias libs.plugins.ktlint apply false
+    alias libs.plugins.sonargraph
     //drive
     //id 'com.google.gms.google-services' version '4.4.0' apply false
 }
+
+apply from: "sonargraph/sonargraph.gradle"
 
 // versionCode derived from versionName major.minor.patch[-alpha|beta|rc.n] (minor, patch < 100, n < 30):
 // two digits each for major, minor and patch, two for the prerelease, the final release ending in 99.
