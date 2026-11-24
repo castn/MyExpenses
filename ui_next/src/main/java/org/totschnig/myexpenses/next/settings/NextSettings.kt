@@ -167,6 +167,8 @@ class NextSettings : ProtectedFragmentActivity() {
     }
 
     private val actions = object : SettingsActions {
+        override val catalog = SettingsCatalog(NextFeatures.insightSettings)
+
         override fun title(entry: SettingEntry) = specs.title(entry)
 
         override fun explanation(entry: SettingEntry) =

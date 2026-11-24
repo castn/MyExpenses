@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.next.NextFeatures
 import org.totschnig.myexpenses.preference.PrefKey
 import org.w3c.dom.Element
 
@@ -19,6 +20,8 @@ class SettingsCatalogTest {
         // What the descriptions in code have to match, see descriptionsMatchTheOldScreens
         val described: String
     )
+
+    private val catalog = SettingsCatalog(NextFeatures.insightSettings)
 
     private val xmlDir = File("../myExpenses/src/main/res/xml")
 
@@ -102,7 +105,7 @@ class SettingsCatalogTest {
     @Test
     fun everySettingOfTheOldScreensIsInTheCatalogOrOmitted() {
         assertTrue("found ${settings.size} settings", settings.size > 100)
-        val known = SettingsCatalog.entries.mapNotNull { it.key.token } +
+        val known = catalog.entries.mapNotNull { it.key.token } +
             SettingsCatalog.omitted.keys.map { it.token }
         val missing = settings.map { "${it.file}: ${it.key}" }.filter {
             it.substringAfter(": ") !in
@@ -113,16 +116,16 @@ class SettingsCatalogTest {
 
     @Test
     fun everySettingIsInTheCatalogOnce() {
-        val twice = SettingsCatalog.entries.groupBy { it.key }.filterValues { it.size > 1 }.keys
+        val twice = catalog.entries.groupBy { it.key }.filterValues { it.size > 1 }.keys
         assertEquals(emptySet<SettingKey>(), twice)
-        val omittedButListed = SettingsCatalog.entries.map { it.key }
+        val omittedButListed = catalog.entries.map { it.key }
             .filter { it is SettingKey.Pref && it.prefKey in SettingsCatalog.omitted }
         assertEquals(emptyList<SettingKey>(), omittedButListed)
     }
 
     @Test
     fun entriesOpenTheOldScreenThatHoldsThem() {
-        val wrong = SettingsCatalog.entries.filter { it.legacy != null }.filterNot { entry ->
+        val wrong = catalog.entries.filter { it.legacy != null }.filterNot { entry ->
             val legacy = entry.legacy!!
             entry.key == legacy.header ||
                 settings.any { it.key == entry.key.token && it.file in legacy.files }
@@ -133,7 +136,7 @@ class SettingsCatalogTest {
     @Test
     fun kindsMatchTheWidgetsOfTheOldScreens() {
         val widgets = settings.groupBy({ it.key }, { it.widget })
-        val wrong = SettingsCatalog.entries.filter { entry ->
+        val wrong = catalog.entries.filter { entry ->
             val token = entry.key.token ?: return@filter false
             widgets[token]?.any { entry.kind !in (KINDS[it] ?: error("unknown widget $it")) }
                 ?: false
@@ -154,14 +157,14 @@ class SettingsCatalogTest {
 
     @Test
     fun everyEntryOfAnOldScreenIsDescribed() {
-        val described = SettingsCatalog.entries.filter { it.legacy != null }.map { it.key }.toSet()
+        val described = catalog.entries.filter { it.legacy != null }.map { it.key }.toSet()
         assertEquals(described, settingDescriptions.keys)
     }
 
     /** As long as the old screens exist, they store the same settings with the same defaults */
     @Test
     fun descriptionsMatchTheOldScreens() {
-        val wrong = SettingsCatalog.entries.filter { it.legacy != null }.mapNotNull { entry ->
+        val wrong = catalog.entries.filter { it.legacy != null }.mapNotNull { entry ->
             val xml = settings.firstOrNull {
                 it.key == entry.key.token && it.file in entry.legacy!!.files
             } ?: return@mapNotNull null
@@ -180,7 +183,7 @@ class SettingsCatalogTest {
 
     @Test
     fun everyEntryHasATitle() {
-        val untitled = SettingsCatalog.entries.filter { entry ->
+        val untitled = catalog.entries.filter { entry ->
             entry.key !is SettingKey.Next &&
                 (entry.key as? SettingKey.Pref)?.prefKey.let {
                     it !in SettingSpecs.titleOverrides && it !in SettingTexts.titles
@@ -194,7 +197,7 @@ class SettingsCatalogTest {
 
     @Test
     fun nativeSettingsCanBeShownNatively() {
-        val byKey = SettingsCatalog.entries.associateBy { (it.key as? SettingKey.Pref)?.prefKey }
+        val byKey = catalog.entries.associateBy { (it.key as? SettingKey.Pref)?.prefKey }
         val wrong = NativeSettings.all.filter { (prefKey, native) ->
             val entry = byKey[prefKey] ?: return@filter true
             when (entry.kind) {
@@ -217,12 +220,12 @@ class SettingsCatalogTest {
 
     @Test
     fun everyGroupHasEntries() {
-        SettingsGroup.entries.forEach { assertTrue(it.name, SettingsCatalog.of(it).isNotEmpty()) }
+        SettingsGroup.entries.forEach { assertTrue(it.name, catalog.of(it).isNotEmpty()) }
     }
 
     @Test
     fun textsInEverydayWordsAreForEntriesOfTheCatalog() {
-        val keys = SettingsCatalog.entries.mapNotNull {
+        val keys = catalog.entries.mapNotNull {
             (it.key as? SettingKey.Pref)?.prefKey
         }.toSet()
         val explained = SettingTexts.titles.keys + SettingTexts.explanations.keys
@@ -232,7 +235,7 @@ class SettingsCatalogTest {
     @Test
     fun groupsWithSectionsHaveOneForEveryEntry() {
         val withSections = SettingsSection.entries.map { it.group }.toSet()
-        val wrong = SettingsCatalog.entries.filter { entry ->
+        val wrong = catalog.entries.filter { entry ->
             if (entry.group in withSections) {
                 entry.section?.group != entry.group
             } else {
@@ -244,10 +247,10 @@ class SettingsCatalogTest {
 
     @Test
     fun everySectionHasEntriesInOneBlock() {
-        SettingsSection.entries.forEach { assertTrue(it.name, SettingsCatalog.of(it).isNotEmpty()) }
+        SettingsSection.entries.forEach { assertTrue(it.name, catalog.of(it).isNotEmpty()) }
         SettingsGroup.entries.forEach { group ->
             // in the order of the enum and each in one block, as the page shows them
-            val blocks = SettingsCatalog.of(group).mapNotNull { it.section }
+            val blocks = catalog.of(group).mapNotNull { it.section }
                 .fold(
                     emptyList<SettingsSection>()
                 ) { blocks, section ->

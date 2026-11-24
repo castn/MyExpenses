@@ -2,7 +2,6 @@ package org.totschnig.myexpenses.next.settings
 
 import androidx.annotation.StringRes
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.next.NextFeatures
 import org.totschnig.myexpenses.next.core.common.R as NextR
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.PrefKey.ACCOUNT_LIST_DISPLAY_CONFIGURATION
@@ -187,10 +186,6 @@ class InsightSetting(
             NextR.string.next_settings_consent,
             NextR.string.next_settings_consent_summary
         )
-
-        /** The consent and then those of the areas, in the order of [NextFeatures.settings] */
-        val all: List<InsightSetting> get() = listOf(CONSENT) +
-            NextFeatures.settings.flatMap { it.settings }
     }
 }
 
@@ -251,8 +246,11 @@ data class SettingEntry(
 /**
  * Every setting in exactly one [SettingsGroup], in the order of the group. Settings of the old
  * screens that are left out on purpose are in [omitted].
+ *
+ * @param insightSettings the settings only ui_next has, see
+ * [org.totschnig.myexpenses.next.NextFeatures.insightSettings]
  */
-object SettingsCatalog {
+class SettingsCatalog(val insightSettings: List<InsightSetting>) {
 
     val entries: List<SettingEntry> = buildList {
         group(SettingsGroup.APPEARANCE) {
@@ -487,35 +485,48 @@ object SettingsCatalog {
         }
     }
 
-    /** Settings of the old screens that get no entry of their own */
-    val omitted: Map<PrefKey, String> = mapOf(
-        HELP to "help of a single old screen, the groups get their own help",
-        FAB_STYLE to "the plus button of the new account page has one style only, with its label",
-        UI_MAIN_SCREEN_VERSION to "hidden since the old main screen V1 is gone",
-        ACCOUNT_LIST_DISPLAY_CONFIGURATION to "account list of the old main screen V1",
-        UI_ITEM_RENDERER_CATEGORY_ICON to
-            "only the old transaction list, the new one has its own icons",
-        TAG_STYLE to "only the old transaction list, the new one shows tags as chips of its own",
-        CUSTOM_DATE_FORMAT_NEW_TRANSACTION_LIST to "only the old transaction list",
-        SCROLL_TO_CURRENT_DATE to "only the old transaction list",
-        GROUP_HEADER to "sums in the headers of the old transaction list",
-        OCR_TOTAL_INDICATORS to "only the old scan, receipts have their own parser",
-        OCR_DATE_FORMATS to "only the old scan, receipts have their own parser",
-        OCR_TIME_FORMATS to "only the old scan, receipts have their own parser",
-        SHARE_TARGET_USERNAME to
-            "needs a field that stores in the secure data store, the upload URL can hold the " +
-            "login",
-        SHARE_TARGET_PASSWORD to
-            "needs a field that stores in the secure data store, the upload URL can hold the login"
-    )
-
     fun of(group: SettingsGroup) = entries.filter { it.group == group }
 
     fun of(section: SettingsSection) = entries.filter { it.section == section }
+
+    private fun MutableList<SettingEntry>.group(
+        group: SettingsGroup,
+        block: GroupScope.() -> Unit
+    ) {
+        GroupScope(group, insightSettings, this).block()
+    }
+
+    companion object {
+        /** Settings of the old screens that get no entry of their own */
+        val omitted: Map<PrefKey, String> = mapOf(
+            HELP to "help of a single old screen, the groups get their own help",
+            FAB_STYLE to
+                "the plus button of the new account page has one style only, with its label",
+            UI_MAIN_SCREEN_VERSION to "hidden since the old main screen V1 is gone",
+            ACCOUNT_LIST_DISPLAY_CONFIGURATION to "account list of the old main screen V1",
+            UI_ITEM_RENDERER_CATEGORY_ICON to
+                "only the old transaction list, the new one has its own icons",
+            TAG_STYLE to
+                "only the old transaction list, the new one shows tags as chips of its own",
+            CUSTOM_DATE_FORMAT_NEW_TRANSACTION_LIST to "only the old transaction list",
+            SCROLL_TO_CURRENT_DATE to "only the old transaction list",
+            GROUP_HEADER to "sums in the headers of the old transaction list",
+            OCR_TOTAL_INDICATORS to "only the old scan, receipts have their own parser",
+            OCR_DATE_FORMATS to "only the old scan, receipts have their own parser",
+            OCR_TIME_FORMATS to "only the old scan, receipts have their own parser",
+            SHARE_TARGET_USERNAME to
+                "needs a field that stores in the secure data store, the upload URL can hold the " +
+                "login",
+            SHARE_TARGET_PASSWORD to
+                "needs a field that stores in the secure data store, the upload URL can hold the " +
+                "login"
+        )
+    }
 }
 
 private class ScreenScope(
     private val group: SettingsGroup,
+    private val insightSettings: List<InsightSetting>,
     private val screen: LegacyScreen?,
     private val section: SettingsSection?,
     private val entries: MutableList<SettingEntry>
@@ -525,7 +536,7 @@ private class ScreenScope(
     }
 
     /** The settings only ui_next has that belong to [group] */
-    fun next(group: SettingsGroup) = InsightSetting.all.filter { it.group == group }
+    fun next(group: SettingsGroup) = insightSettings.filter { it.group == group }
         .forEach { add(it.kind, SettingKey.Next(it)) }
 
     fun switch(key: PrefKey) = add(SettingKind.SWITCH, SettingKey.Pref(key))
@@ -542,6 +553,7 @@ private class ScreenScope(
 
 private class GroupScope(
     private val group: SettingsGroup,
+    private val insightSettings: List<InsightSetting>,
     private val entries: MutableList<SettingEntry>
 ) {
     private var section: SettingsSection? = null
@@ -553,10 +565,6 @@ private class GroupScope(
     }
 
     fun on(screen: LegacyScreen?, block: ScreenScope.() -> Unit) {
-        ScreenScope(group, screen, section, entries).block()
+        ScreenScope(group, insightSettings, screen, section, entries).block()
     }
-}
-
-private fun MutableList<SettingEntry>.group(group: SettingsGroup, block: GroupScope.() -> Unit) {
-    GroupScope(group, this).block()
 }

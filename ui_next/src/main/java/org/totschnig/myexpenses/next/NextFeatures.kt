@@ -17,6 +17,7 @@ import org.totschnig.myexpenses.next.merchants.MerchantsFeature
 import org.totschnig.myexpenses.next.receipts.ReceiptSettings
 import org.totschnig.myexpenses.next.receipts.ReceiptsFeature
 import org.totschnig.myexpenses.next.settings.AreaSettings
+import org.totschnig.myexpenses.next.settings.InsightSetting
 import org.totschnig.myexpenses.next.settings.NextSettings
 import org.totschnig.myexpenses.next.setup.SetupFeature
 import org.totschnig.myexpenses.next.setup.SetupSettings
@@ -88,5 +89,12 @@ class NextFeatures(activity: BaseActivity, data: NextData = NextData.of(activity
                 MerchantSettings,
                 ReceiptSettings
             )
+
+        /**
+         * The settings only ui_next has: the consent, then those of the areas in the order of
+         * [settings], see [org.totschnig.myexpenses.next.settings.SettingsCatalog]
+         */
+        val insightSettings: List<InsightSetting> get() =
+            listOf(InsightSetting.CONSENT) + settings.flatMap { it.settings }
     }
 }

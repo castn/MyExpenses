@@ -55,6 +55,9 @@ import org.totschnig.myexpenses.next.core.ui.rememberListDetailPages
 
 /** What the settings screens do with an entry */
 interface SettingsActions {
+    /** All entries, with the settings of the areas */
+    val catalog: SettingsCatalog
+
     /** The title of [entry] as shown in a group and in the results of the search */
     fun title(entry: SettingEntry): String
 
@@ -243,7 +246,7 @@ fun NextSettingsScreen(
                 )
             }
             entry<SettingsKey.Page>(metadata = extraPage()) { key ->
-                val setting = InsightSetting.all.firstOrNull { it.id == key.setting }
+                val setting = actions.catalog.insightSettings.firstOrNull { it.id == key.setting }
                 if (setting != null) {
                     actions.page(setting) { leave(key) }
                 } else {
@@ -268,7 +271,7 @@ private fun SettingsStart(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val onGroup: (SettingsGroup) -> Unit = { group ->
-        SettingsCatalog.of(group).singleOrNull()?.let(actions::open) ?: onOpenGroup(group, null)
+        actions.catalog.of(group).singleOrNull()?.let(actions::open) ?: onOpenGroup(group, null)
     }
     Column(
         Modifier
@@ -343,10 +346,10 @@ private fun SearchResults(
             entry.section?.let(sectionTitles::getValue)
         ).joinToString(" › ")
     }
-    val details = remember(actions) { SettingsCatalog.entries.associateWith(actions::details) }
+    val details = remember(actions) { actions.catalog.entries.associateWith(actions::details) }
     val results = searchSettings(
         query,
-        SettingsCatalog.entries,
+        actions.catalog.entries,
         actions::title,
         place,
         details::getValue
@@ -398,7 +401,7 @@ private fun SettingsGroupPage(
         }
     }
     DetailScaffold(onBack = onBack, title = stringResource(group.title)) {
-        SettingsCatalog.of(group).filter(actions::isVisible).groupBy {
+        actions.catalog.of(group).filter(actions::isVisible).groupBy {
             it.section
         }.forEach { (section, entries) ->
             if (section == null) {
