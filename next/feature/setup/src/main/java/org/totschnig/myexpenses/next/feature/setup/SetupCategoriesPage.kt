@@ -231,7 +231,7 @@ private const val SLIDE_PART = 3
  * @param missingTaps how often "Next" was tapped on the card shown while something was missing,
  * which lights it up
  */
-internal class CardInput(val always: Boolean, val missingTaps: Int)
+internal data class CardInput(val always: Boolean, val missingTaps: Int)
 
 /** The bar below the cards: "Later" and "Next", which is always enabled */
 @Composable
