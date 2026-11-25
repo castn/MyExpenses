@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.activity.BaseActivity.Companion.PROGRESS_TAG
+import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
 import org.totschnig.myexpenses.activity.RemapHandler
 import org.totschnig.myexpenses.activity.SelectionHost
 import org.totschnig.myexpenses.activity.TagHandler
@@ -58,7 +59,8 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
  * Create it in [MainActivity.onCreate], since it registers for results of dialogs and screens.
  */
 class TransactionCommands(
-    override val activity: MainActivity,
+    override val activity: ProtectedFragmentActivity,
+    private val host: MainHost,
     override val viewModel: MainViewModel
 ) : SelectionHost {
 
@@ -69,7 +71,7 @@ class TransactionCommands(
     private val selection get() = viewModel.selectionState.value
 
     override val currentAccount: BaseAccount?
-        get() = activity.currentAccount
+        get() = host.currentAccount
 
     private val currentFilter
         get() = viewModel.filterPersistence.getValue(viewModel.selectedAccountId.value)
@@ -260,7 +262,7 @@ class TransactionCommands(
         val hasVoid = selection.any { it.crStatus == CrStatus.VOID }
         val hasTrade = selection.any { it.isPortfolio }
         return when (itemId) {
-            R.id.REMAP_ACCOUNT_COMMAND -> activity.accountCount > 1 && !hasTrade
+            R.id.REMAP_ACCOUNT_COMMAND -> host.accountCount > 1 && !hasTrade
 
             R.id.REMAP_PAYEE_COMMAND -> !hasTransfer && !hasTrade
 

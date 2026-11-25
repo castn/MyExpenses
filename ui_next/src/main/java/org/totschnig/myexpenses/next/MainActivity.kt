@@ -101,7 +101,8 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
 class MainActivity :
     ProtectedFragmentActivity(),
     NewProgressDialogFragment.Host,
-    ExportDialogFragment.Host {
+    ExportDialogFragment.Host,
+    MainHost {
 
     private lateinit var viewModel: MainViewModel
     private lateinit var transactionCommands: TransactionCommands
@@ -111,7 +112,7 @@ class MainActivity :
     private val upgradeHandlerViewModel: UpgradeHandlerViewModel by viewModels()
 
     /** The sums of the account shown, e.g. whether it has transactions, see [AccountCommands] */
-    val sumInfo: MutableState<SumInfo> = mutableStateOf(SumInfo.EMPTY)
+    override val sumInfo: MutableState<SumInfo> = mutableStateOf(SumInfo.EMPTY)
 
     private val createAccount =
         registerForActivityResult(AccountEdit.Companion.CreateContract()) {
@@ -142,10 +143,10 @@ class MainActivity :
     override fun handleRootWindowInsets() {}
 
     /** The account shown, an aggregate account for several */
-    val currentAccount: BaseAccount?
+    override val currentAccount: BaseAccount?
         get() = viewModel.accountList.value.find { it.id == viewModel.selectedAccountId.value }
 
-    val accountCount: Int
+    override val accountCount: Int
         get() = viewModel.accountDataV2.value?.getOrNull()?.size ?: 0
 
     override fun onEditTransactionResult(isOk: Boolean) {
@@ -159,9 +160,9 @@ class MainActivity :
         injector.inject(upgradeHandlerViewModel)
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
         injector.inject(viewModel)
-        transactionCommands = TransactionCommands(this, viewModel)
+        transactionCommands = TransactionCommands(this, this, viewModel)
         accountExport = AccountExport(this, viewModel)
-        accountCommands = AccountCommands(this, viewModel, accountExport)
+        accountCommands = AccountCommands(this, this, viewModel, accountExport)
         if (!prefHandler.isOnboardingCompleted) {
             // Fresh install: the first start of the new UI, which opens this screen again once done
             startActivity(Intent(this, NextOnboarding::class.java))
@@ -441,7 +442,7 @@ class MainActivity :
      * The screen for a new expense or income in the account of [accountForNewTransaction], see
      * `TransactionEditorEntry`
      */
-    suspend fun createRowIntent(isIncome: Boolean) = getEditIntent()?.apply {
+    override suspend fun createRowIntent(isIncome: Boolean) = getEditIntent()?.apply {
         putExtra(EXTRA_INCOME, isIncome)
     }
 

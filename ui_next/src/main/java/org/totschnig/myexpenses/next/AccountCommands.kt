@@ -16,6 +16,7 @@ import org.totschnig.myexpenses.activity.DistributionActivity
 import org.totschnig.myexpenses.activity.HistoryActivity
 import org.totschnig.myexpenses.activity.ManageBudgets
 import org.totschnig.myexpenses.activity.ManageParties
+import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
 import org.totschnig.myexpenses.dialog.ArchiveDialogFragment
 import org.totschnig.myexpenses.dialog.BalanceDialogFragment
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_COMMAND_POSITIVE
@@ -50,12 +51,13 @@ private const val DIALOG_TAG_NEW_BALANCE = "NEW_BALANCE"
  * [onResult], which [activity] forwards.
  */
 class AccountCommands(
-    private val activity: MainActivity,
+    private val activity: ProtectedFragmentActivity,
+    private val host: MainHost,
     private val viewModel: MainViewModel,
     private val export: AccountExport
 ) {
 
-    private val currentAccount get() = activity.currentAccount
+    private val currentAccount get() = host.currentAccount
 
     private val currentFilter
         get() = viewModel.filterPersistence.getValue(viewModel.selectedAccountId.value)
@@ -116,7 +118,7 @@ class AccountCommands(
 
     /** Whether the menu of [account] offers [itemId] */
     fun isMenuItemVisible(account: BaseAccount?, itemId: Int): Boolean {
-        val sumInfo = activity.sumInfo.value
+        val sumInfo = host.sumInfo.value
         val fullAccount = account as? FullAccount
         val isReal = fullAccount != null && !fullAccount.isAggregate
         return when {
@@ -166,7 +168,7 @@ class AccountCommands(
             val newBalance =
                 BundleCompat.getSerializable(extras, KEY_AMOUNT, BigDecimal::class.java)!!
             activity.lifecycleScope.launch {
-                activity.createRowIntent(isIncome = false)?.let {
+                host.createRowIntent(isIncome = false)?.let {
                     it.putExtra(
                         KEY_AMOUNT,
                         newBalance - Money(account.currencyUnit, account.currentBalance).amountMajor

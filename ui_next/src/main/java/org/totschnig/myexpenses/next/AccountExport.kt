@@ -10,6 +10,7 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity.Companion.PROGRESS_TAG
+import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
 import org.totschnig.myexpenses.dialog.ExportDialogFragment
 import org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment
 import org.totschnig.myexpenses.injector
@@ -37,7 +38,10 @@ import org.totschnig.myexpenses.viewmodel.data.FullAccount
  *
  * Create it in [MainActivity.onCreate], since it collects the progress of the export.
  */
-class AccountExport(private val activity: MainActivity, private val viewModel: MainViewModel) {
+class AccountExport(
+    private val activity: ProtectedFragmentActivity,
+    private val viewModel: MainViewModel
+) {
 
     private val exportViewModel = ViewModelProvider(activity)[ExportViewModel::class.java]
     private val progressViewModel = ViewModelProvider(activity)[ModalProgressViewModel::class.java]
