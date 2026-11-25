@@ -51,13 +51,11 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.window.core.layout.WindowSizeClass
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
 import org.totschnig.myexpenses.activity.HELP_VARIANT_ACCOUNTS
 import org.totschnig.myexpenses.activity.HELP_VARIANT_BALANCE_SHEET
 import org.totschnig.myexpenses.activity.HELP_VARIANT_PORTFOLIO
@@ -551,43 +549,4 @@ private fun MenuSheet(items: List<MenuItem>, onClick: (MenuItem) -> Unit, onDism
         },
         onDismiss = onDismiss
     )
-}
-
-/**
- * The pages of the new design, the overview with the accounts at the bottom of the back stack; each area adds the keys
- * of its pages here
- */
-@Serializable
-sealed interface NextKey : NavKey {
-    @Serializable
-    data object Overview : NextKey
-
-    /** @param openContract signature of a contract shown from the start */
-    @Serializable
-    data class Contracts(val openContract: String? = null) : NextKey
-
-    @Serializable
-    data object SavingTips : NextKey
-
-    @Serializable
-    data object Analysis : NextKey
-
-    /**
-     * @param openPot id of a pot shown from the start, e.g. tapped in the overview
-     * @param addPot whether to start with adding a pot
-     */
-    @Serializable
-    data class Budget(val openPot: String? = null, val addPot: Boolean = false) : NextKey
-
-    /** The breakdown behind the balance card */
-    @Serializable
-    data object Balance : NextKey
-
-    /** @param openDebt id of a debt shown from the start */
-    @Serializable
-    data class Debts(val openDebt: Long? = null) : NextKey
-
-    /** The guided setup after the first start, opened from its card on the overview */
-    @Serializable
-    data object Setup : NextKey
 }
