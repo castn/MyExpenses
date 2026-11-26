@@ -38,7 +38,6 @@ import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.CsvImportActivity
 import org.totschnig.myexpenses.activity.PreferenceActivity
-import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
 import org.totschnig.myexpenses.activity.changeHomeCurrency
 import org.totschnig.myexpenses.designsystem.ConfirmDialog
 import org.totschnig.myexpenses.designsystem.DestructiveTextButton
@@ -82,7 +81,7 @@ import org.totschnig.myexpenses.widget.updateWidgets
  * The settings of the new UI, see [SettingsCatalog]. Settings in [NativeSettings] are changed
  * right here, the others open the old screen that holds them, without the list of all old screens.
  */
-class NextSettings : ProtectedFragmentActivity() {
+class NextSettings : NativeSettingsHost() {
 
     private val specs by lazy { SettingSpecs(this, prefHandler) }
 
@@ -115,11 +114,11 @@ class NextSettings : ProtectedFragmentActivity() {
     private val priceCalculationViewModel: PriceCalculationViewModel by viewModels()
 
     /** The currencies the home currency is picked from */
-    internal var currencies by mutableStateOf<List<Currency>>(emptyList())
+    override var currencies by mutableStateOf<List<Currency>>(emptyList())
         private set
 
     /** The home currency picked, until the user agrees to calculate amounts anew */
-    internal var homeCurrencyRequest by mutableStateOf<String?>(null)
+    override var homeCurrencyRequest by mutableStateOf<String?>(null)
 
     /** Path of the category of transfers, as the old screen shows it */
     private var defaultTransferCategory by mutableStateOf<String?>(null)
@@ -641,7 +640,7 @@ class NextSettings : ProtectedFragmentActivity() {
     }
 
     /** As the old screen does, a language that is not installed yet is downloaded first */
-    internal fun changeLanguage(language: String) {
+    override fun changeLanguage(language: String) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU &&
             language != MyApplication.DEFAULT_LANGUAGE
         ) {

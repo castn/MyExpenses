@@ -118,19 +118,19 @@ interface SettingValues {
  */
 class NativeSetting(
     val storage: Storage = Storage.PREFERENCES,
-    val options: (NextSettings.() -> List<Pair<String, String>>)? = null,
+    val options: (NativeSettingsHost.() -> List<Pair<String, String>>)? = null,
     val defaultValue: (Context.() -> String)? = null,
     val isEnabled: ((SettingValues) -> Boolean)? = null,
-    val isVisible: (NextSettings.() -> Boolean)? = null,
+    val isVisible: (NativeSettingsHost.() -> Boolean)? = null,
     val summary: (Context.() -> String)? = null,
     val validate: (Context.(String) -> String?)? = null,
-    val read: (NextSettings.() -> String?)? = null,
-    val write: (NextSettings.(String) -> Unit)? = null,
+    val read: (NativeSettingsHost.() -> String?)? = null,
+    val write: (NativeSettingsHost.(String) -> Unit)? = null,
     val range: IntRange? = null,
-    val valueText: (NextSettings.(Int) -> String)? = null,
-    val sampleScale: (NextSettings.(Int) -> Float)? = null,
-    val legend: (NextSettings.() -> String)? = null,
-    val preview: (NextSettings.(String) -> String?)? = null
+    val valueText: (NativeSettingsHost.(Int) -> String)? = null,
+    val sampleScale: (NativeSettingsHost.(Int) -> Float)? = null,
+    val legend: (NativeSettingsHost.() -> String)? = null,
+    val preview: (NativeSettingsHost.(String) -> String?)? = null
 )
 
 object NativeSettings {
@@ -142,10 +142,10 @@ object NativeSettings {
      */
     private fun localizedFormat(
         key: PrefKey,
-        default: NextSettings.() -> String?,
-        patterns: NextSettings.() -> List<String>,
-        example: NextSettings.(String) -> String?,
-        legend: NextSettings.() -> String,
+        default: NativeSettingsHost.() -> String?,
+        patterns: NativeSettingsHost.() -> List<String>,
+        example: NativeSettingsHost.(String) -> String?,
+        legend: NativeSettingsHost.() -> String,
         validate: Context.(String) -> String?
     ) = NativeSetting(
         options = {
@@ -179,7 +179,7 @@ object NativeSettings {
         default: Int,
         values: List<Int>,
         isEnabled: ((SettingValues) -> Boolean)? = null,
-        label: NextSettings.(Int) -> String
+        label: NativeSettingsHost.(Int) -> String
     ) = NativeSetting(
         options = {
             (values + prefHandler.getInt(key, default)).distinct().sorted().map {
