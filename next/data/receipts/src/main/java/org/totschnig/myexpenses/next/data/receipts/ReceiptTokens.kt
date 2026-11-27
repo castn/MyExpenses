@@ -2,9 +2,6 @@ package org.totschnig.myexpenses.next.data.receipts
 
 import java.math.BigDecimal
 
-/** Unit of a quantity on a receipt */
-internal enum class ReceiptUnit { PIECE, KG }
-
 /**
  * A piece of a receipt row: a number, a sign or a word, with the errors of recognition evened
  * out. [start] and [end] point into the text of the row, so that names can be cut from it as
