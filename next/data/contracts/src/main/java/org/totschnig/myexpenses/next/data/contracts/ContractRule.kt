@@ -1,9 +1,7 @@
 package org.totschnig.myexpenses.next.data.contracts
 
 import java.time.LocalDate
-import java.util.UUID
 import kotlin.math.absoluteValue
-import kotlin.math.roundToLong
 
 /**
  * Decision of the user about which payments form a contract (or a regular income), or that they
@@ -79,53 +77,5 @@ data class ContractRule(
 
         /** Margin around the amounts of a contract, when a rule has to tell them apart from other payments */
         const val AMOUNT_RANGE_TOLERANCE = 0.2
-
-        /**
-         * Rule for the payments of a detected [contract].
-         *
-         * @param transactions all analysed transactions, to find out whether the payee also has
-         * payments that do not belong to the contract
-         */
-        fun of(
-            contract: Contract,
-            transactions: List<ContractTransaction>,
-            kind: Kind = Kind.CONTRACT,
-            id: String = UUID.randomUUID().toString()
-        ): ContractRule {
-            val payments = contract.transactions
-            val (movements, others) = payments.partition { it.targetAccountId != null }
-            val targetAccountIds = movements.mapNotNullTo(HashSet()) { it.targetAccountId }
-            // Payments from a template stay with it, even if the payee is changed
-            val templateId = others.map { it.templateId }.distinct().singleOrNull()
-            val payeeIds = if (templateId != null) {
-                emptySet()
-            } else {
-                others.mapNotNullTo(HashSet()) { it.payeeId }
-            }
-            val rule = ContractRule(
-                id = id,
-                kind = kind,
-                direction = contract.direction,
-                payeeIds = payeeIds,
-                templateId = templateId,
-                interval = contract.interval,
-                name = contract.customName,
-                reserve = contract.reserveChoice,
-                targetAccountIds = targetAccountIds,
-                areaKey = when (val choice = contract.areaChoice) {
-                    AreaChoice.Automatic -> null
-                    is AreaChoice.Fixed -> choice.area?.key ?: ContractSettings.AREA_NONE
-                }
-            )
-            val ids = payments.mapTo(HashSet()) { it.id }
-            val otherPayments = transactions.filter { it.id !in ids && rule.matches(it) }
-            if (otherPayments.isEmpty()) return rule
-            val amounts = payments.map { it.amount.absoluteValue }
-            val low = (amounts.min() * (1 - AMOUNT_RANGE_TOLERANCE)).roundToLong()
-            val high = (amounts.max() * (1 + AMOUNT_RANGE_TOLERANCE)).roundToLong()
-            val withRange = rule.copy(amountRange = low..high)
-            // A range that does not tell anything apart would only cut off a future raise
-            return if (otherPayments.any { !withRange.matches(it) }) withRange else rule
-        }
     }
 }

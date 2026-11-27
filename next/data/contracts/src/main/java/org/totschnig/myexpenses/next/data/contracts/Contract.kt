@@ -3,8 +3,10 @@ package org.totschnig.myexpenses.next.data.contracts
 import java.time.LocalDate
 import java.time.Period
 import java.time.temporal.ChronoUnit
+import java.util.UUID
 import kotlin.math.absoluteValue
 import kotlin.math.max
+import kotlin.math.roundToLong
 import org.totschnig.myexpenses.next.core.common.NO_NAME
 
 /**
@@ -194,3 +196,51 @@ const val SNAPSHOT_TRANSACTION_ID = -1L
  * Days beyond [ContractInterval.maxDays] without payment until a contract counts as ended
  */
 internal fun ContractInterval.graceDays() = max(ContractDetector.MIN_GRACE_DAYS, maxDays / 10)
+
+/**
+ * Rule for the payments of a detected [contract].
+ *
+ * @param transactions all analysed transactions, to find out whether the payee also has
+ * payments that do not belong to the contract
+ */
+fun ContractRule.Companion.of(
+    contract: Contract,
+    transactions: List<ContractTransaction>,
+    kind: ContractRule.Kind = ContractRule.Kind.CONTRACT,
+    id: String = UUID.randomUUID().toString()
+): ContractRule {
+    val payments = contract.transactions
+    val (movements, others) = payments.partition { it.targetAccountId != null }
+    val targetAccountIds = movements.mapNotNullTo(HashSet()) { it.targetAccountId }
+    // Payments from a template stay with it, even if the payee is changed
+    val templateId = others.map { it.templateId }.distinct().singleOrNull()
+    val payeeIds = if (templateId != null) {
+        emptySet()
+    } else {
+        others.mapNotNullTo(HashSet()) { it.payeeId }
+    }
+    val rule = ContractRule(
+        id = id,
+        kind = kind,
+        direction = contract.direction,
+        payeeIds = payeeIds,
+        templateId = templateId,
+        interval = contract.interval,
+        name = contract.customName,
+        reserve = contract.reserveChoice,
+        targetAccountIds = targetAccountIds,
+        areaKey = when (val choice = contract.areaChoice) {
+            AreaChoice.Automatic -> null
+            is AreaChoice.Fixed -> choice.area?.key ?: ContractSettings.AREA_NONE
+        }
+    )
+    val ids = payments.mapTo(HashSet()) { it.id }
+    val otherPayments = transactions.filter { it.id !in ids && rule.matches(it) }
+    if (otherPayments.isEmpty()) return rule
+    val amounts = payments.map { it.amount.absoluteValue }
+    val low = (amounts.min() * (1 - AMOUNT_RANGE_TOLERANCE)).roundToLong()
+    val high = (amounts.max() * (1 + AMOUNT_RANGE_TOLERANCE)).roundToLong()
+    val withRange = rule.copy(amountRange = low..high)
+    // A range that does not tell anything apart would only cut off a future raise
+    return if (otherPayments.any { !withRange.matches(it) }) withRange else rule
+}
