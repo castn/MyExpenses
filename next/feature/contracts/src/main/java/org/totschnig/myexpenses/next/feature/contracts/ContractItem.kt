@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -212,3 +213,7 @@ private fun PriceChangeIndicator(contract: Contract, currency: CurrencyInfo) {
         modifier = Modifier.size(16.dp)
     )
 }
+
+internal class SuggestionActions(val confirm: EditAction, val reject: EditAction)
+
+internal class EditAction(val icon: ImageVector, val label: String, val onClick: () -> Unit)

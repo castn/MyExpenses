@@ -34,7 +34,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -472,8 +471,6 @@ private fun SectionHeader(title: String, count: Int, total: Long?, currency: Cur
     )
 }
 
-internal class SuggestionActions(val confirm: EditAction, val reject: EditAction)
-
 /**
  * The suggested contracts (or incomes) of a list on a page of their own, the user decides on them
  * with the buttons of each item. Goes back once all are decided.
@@ -588,5 +585,3 @@ private fun SuggestionItem(
         }
     )
 }
-
-internal class EditAction(val icon: ImageVector, val label: String, val onClick: () -> Unit)
