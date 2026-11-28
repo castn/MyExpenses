@@ -67,6 +67,21 @@ data class TransactionDraft(
     }
 }
 
+/**
+ * The part of a [TransactionDraft] that only a template has
+ *
+ * @param id of the template changed, [TransactionDraft.NEW] for a new one
+ * @param saveDirectly see [TemplateSummary.saveDirectly]
+ */
+data class TemplateFields(val id: Long, val title: String, val saveDirectly: Boolean) :
+    Serializable {
+    val isNew get() = id == TransactionDraft.NEW
+
+    private companion object {
+        private const val serialVersionUID = 1L
+    }
+}
+
 /** The draft for changing [this] */
 fun EditableTransaction.toDraft(decimalSeparator: Char, zone: ZoneId) = TransactionDraft(
     id = id,

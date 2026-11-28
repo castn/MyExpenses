@@ -1,6 +1,5 @@
 package org.totschnig.myexpenses.next.data.transactions
 
-import java.io.Serializable
 import java.time.LocalDate
 import org.totschnig.myexpenses.next.core.model.ledger.CurrencyInfo
 
@@ -68,21 +67,6 @@ data class EditableTemplate(
     val categoryPath: String?,
     val fractionDigits: Int
 )
-
-/**
- * The part of a [TransactionDraft] that only a template has
- *
- * @param id of the template changed, [TransactionDraft.NEW] for a new one
- * @param saveDirectly see [TemplateSummary.saveDirectly]
- */
-data class TemplateFields(val id: Long, val title: String, val saveDirectly: Boolean) :
-    Serializable {
-    val isNew get() = id == TransactionDraft.NEW
-
-    private companion object {
-        private const val serialVersionUID = 1L
-    }
-}
 
 /** What saving a transaction from a template at once ended with */
 sealed interface TemplateApplied {
