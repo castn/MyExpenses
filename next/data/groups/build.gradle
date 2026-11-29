@@ -1,0 +1,15 @@
+plugins {
+    id 'next.data'
+}
+
+android {
+    namespace 'org.totschnig.myexpenses.next.data.groups'
+}
+
+// Expenses shared in a group, e.g. a holiday with friends: who paid what, who owes whom, and the
+// debts with the members once the group is settled.
+dependencies {
+    implementation project(':next:data:debts')
+    // Reads amounts as they are typed, like the form of transactions
+    implementation project(':next:data:transactions')
+}
