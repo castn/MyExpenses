@@ -217,6 +217,7 @@ private fun Showcase() {
             DetailCard {
                 InfoRow("Info", "Value", isFirst = true)
                 InfoRow("Changeable", "Tap to change", onClick = {})
+                InfoRow("With a line below", "12,00 €", supportingText = "How it comes about")
                 HintRow(
                     "Warning about a consequence, e.g. no longer matching the bank",
                     isWarning = true

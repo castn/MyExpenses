@@ -1,8 +1,5 @@
 package org.totschnig.myexpenses.next.feature.debts
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
@@ -33,9 +30,9 @@ import org.totschnig.myexpenses.designsystem.theme.LocalSemanticColors
 import org.totschnig.myexpenses.next.core.common.R
 import org.totschnig.myexpenses.next.core.ui.LocalAmountFormatter
 import org.totschnig.myexpenses.next.core.ui.rememberDateFormatter
+import org.totschnig.myexpenses.next.core.ui.shareText
 import org.totschnig.myexpenses.next.data.debts.Debt
 import org.totschnig.myexpenses.next.data.debts.DebtEntry
-import timber.log.Timber
 
 /**
  * A debt: what is left, its history with the balance after each payment, and editing, closing,
@@ -53,7 +50,7 @@ internal fun DebtDetailPage(
     val shown = detail
     val debt = shown?.summary?.debt
     val context = LocalContext.current
-    val shareText = shown?.let { shareText(it) }
+    val summaryText = shown?.let { summaryText(it) }
     DetailScaffold(
         onBack = onBack,
         title = debt?.label,
@@ -76,7 +73,7 @@ internal fun DebtDetailPage(
                             viewModel.setSealed(debt, !debt.isSealed)
                         },
                         MenuEntry(shareLabel, Icons.Outlined.Share) {
-                            shareText?.let { context.share(debt.label, it) }
+                            summaryText?.let { context.shareText(debt.label, it) }
                         },
                         MenuEntry(deleteLabel, Icons.Outlined.Delete) { confirmDelete = true }
                     ),
@@ -170,7 +167,7 @@ private fun historyLines(debt: Debt, history: List<DebtEntry>): List<HistoryLine
 
 /** The debt as text to share: label, who owes whom, note, then a line per entry of the history */
 @Composable
-private fun shareText(detail: DebtDetail): String {
+private fun summaryText(detail: DebtDetail): String {
     val debt = detail.summary.debt
     val lines = historyLines(debt, detail.history)
     return buildString {
@@ -179,22 +176,5 @@ private fun shareText(detail: DebtDetail): String {
         debt.description.takeIf { it.isNotBlank() }?.let { appendLine(it) }
         appendLine()
         lines.forEach { appendLine("${it.label} | ${it.value}") }
-    }
-}
-
-private fun Context.share(subject: String, text: String) {
-    try {
-        startActivity(
-            Intent.createChooser(
-                Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_SUBJECT, subject)
-                    putExtra(Intent.EXTRA_TEXT, text)
-                },
-                subject
-            )
-        )
-    } catch (e: ActivityNotFoundException) {
-        Timber.w(e)
     }
 }

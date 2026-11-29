@@ -190,3 +190,16 @@ sealed interface DebtCheck {
 
     data class Invalid(val problems: Set<DebtProblem>) : DebtCheck
 }
+
+/** Payees offered below the field while typing */
+private const val PAYEE_SUGGESTIONS = 4
+
+/**
+ * Payees whose name contains what is typed, none once the name is complete, e.g. below the field
+ * of the payee of a debt
+ */
+fun payeeSuggestions(payees: List<String>, typed: String): List<String> {
+    val text = typed.trim()
+    if (text.isEmpty() || payees.any { it.equals(text, ignoreCase = true) }) return emptyList()
+    return payees.filter { it.contains(text, ignoreCase = true) }.take(PAYEE_SUGGESTIONS)
+}

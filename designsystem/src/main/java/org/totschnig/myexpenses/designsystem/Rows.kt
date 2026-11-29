@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.dp
  * @param valueColor e.g. for amounts, see [org.totschnig.myexpenses.designsystem.theme.SemanticColors.amountColor]
  * @param onClick changes the value, e.g. picks another date; a small pencil after the value shows
  * that it can be changed. Null for a value that is only shown.
+ * @param supportingText a line below the label, e.g. how the value comes about
  */
 @Composable
 fun InfoRow(
@@ -76,7 +77,8 @@ fun InfoRow(
     value: String,
     isFirst: Boolean = false,
     valueColor: Color = Color.Unspecified,
-    onClick: (() -> Unit)? = null
+    onClick: (() -> Unit)? = null,
+    supportingText: String? = null
 ) {
     if (!isFirst) RowDivider()
     Row(
@@ -92,11 +94,26 @@ fun InfoRow(
             .padding(horizontal = Spacing.content, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            label,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        if (supportingText == null) {
+            Text(
+                label,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            Column {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    supportingText,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
         Text(
             value,
             style = MaterialTheme.typography.bodyLarge,

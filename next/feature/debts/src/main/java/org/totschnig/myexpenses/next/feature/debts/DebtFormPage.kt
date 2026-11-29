@@ -32,9 +32,7 @@ import org.totschnig.myexpenses.next.core.model.ledger.CurrencyInfo
 import org.totschnig.myexpenses.next.core.ui.rememberDateFormatter
 import org.totschnig.myexpenses.next.data.debts.DebtDraft
 import org.totschnig.myexpenses.next.data.debts.DebtProblem
-
-/** Payees offered below the field while typing */
-private const val PAYEE_SUGGESTIONS = 4
+import org.totschnig.myexpenses.next.data.debts.payeeSuggestions
 
 /**
  * The form of a debt: with whom, name, note, who owes whom, amount and currency, its value in the
@@ -172,10 +170,3 @@ private fun DebtFields(
 
 private fun directionLabel(isOwedToMe: Boolean) =
     if (isOwedToMe) R.string.next_debt_direction_owed_to_me else R.string.next_debt_direction_i_owe
-
-/** Payees whose name contains what is typed, none once the name is complete */
-internal fun payeeSuggestions(payees: List<String>, typed: String): List<String> {
-    val text = typed.trim()
-    if (text.isEmpty() || payees.any { it.equals(text, ignoreCase = true) }) return emptyList()
-    return payees.filter { it.contains(text, ignoreCase = true) }.take(PAYEE_SUGGESTIONS)
-}
