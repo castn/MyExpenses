@@ -1,0 +1,45 @@
+@startuml groups
+' How a group becomes debts and bookings, see README.md in this package.
+' Arrows point from what reads to what is read; dashed arrows to what is changed: the debts
+' and the settlement by GroupSettling, the category and tag of payments through GroupBookings.
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam linetype ortho
+top to bottom direction
+
+package "groups" {
+  database "GroupStore\n(DataStore)" as store
+  [GroupRepository] as repository
+  [GroupSettling] as settling
+  artifact "balances, settlementPlan,\nopenWithMe" as balances
+  artifact settlementStates
+  artifact dueBookings
+}
+
+package "debts" {
+  interface DebtDatabase
+  interface DebtWriting
+}
+
+package "shell" {
+  interface GroupBookings
+  [NextData.applyAutomaticDecisions] as decisions
+}
+
+[GroupsViewModel] as viewModel
+
+viewModel --> repository
+viewModel --> settling
+repository --> store
+repository --> DebtDatabase
+repository --> settlementStates
+repository --> dueBookings
+settling --> balances
+settling ..> DebtWriting
+settling ..> store
+decisions --> repository
+repository ..> GroupBookings
+@enduml
