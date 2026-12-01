@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
@@ -12,6 +13,7 @@ import org.totschnig.myexpenses.next.BehindStatusBar
 import org.totschnig.myexpenses.next.NextData
 import org.totschnig.myexpenses.next.NextFeature
 import org.totschnig.myexpenses.next.NextKey
+import org.totschnig.myexpenses.next.NextNavigation
 import org.totschnig.myexpenses.next.NextShell
 import org.totschnig.myexpenses.next.NextTab
 import org.totschnig.myexpenses.next.core.common.R
@@ -22,15 +24,20 @@ import org.totschnig.myexpenses.next.feature.analysis.TagAnalysisViewModel
 import org.totschnig.myexpenses.next.guidance.GuidanceFeature
 import org.totschnig.myexpenses.next.viewModelsOf
 
+/** Shown in the evaluation of a trip, e.g. its expenses shared with others */
+typealias TripCard = @Composable (tagId: Long, label: String, navigation: NextNavigation) -> Unit
+
 /**
  * The tab with the analyses: tags, spending per category and the flow of money
  *
  * @param guidance what the data is ready for, shown above the analyses
+ * @param tripCard shown in the evaluation of a trip, e.g. the expenses shared with others
  */
 class AnalysisFeature(
     activity: ComponentActivity,
     private val data: NextData,
-    private val guidance: GuidanceFeature
+    private val guidance: GuidanceFeature,
+    private val tripCard: TripCard = { _, _, _ -> }
 ) : NextFeature {
     val tags by activity.viewModelsOf { TagAnalysisViewModel(data.ledgerSource, data.tags.facts) }
     val categorySpending by activity.viewModelsOf {
@@ -54,7 +61,8 @@ class AnalysisFeature(
                     homeCurrency,
                     onInsightSettings = shell.openInsightSettings,
                     readiness = guidance.readiness.readiness,
-                    transactionDetails = shell.transactionDetails
+                    transactionDetails = shell.transactionDetails,
+                    tripExtra = { tripCard(it.tagId, it.label, shell.navigation) }
                 )
             }
         }

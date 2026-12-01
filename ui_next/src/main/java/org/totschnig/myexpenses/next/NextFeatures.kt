@@ -49,7 +49,9 @@ class NextFeatures(activity: BaseActivity, data: NextData = NextData.of(activity
     val guidance =
         GuidanceFeature(activity, data, { categories.isAsking() }, explained = NextKey.Analysis)
     val savingTips = SavingTipsFeature(activity, data, contracts, tags) { guidance.PendingTips(it) }
-    val analysis = AnalysisFeature(activity, data, guidance)
+    val analysis = AnalysisFeature(activity, data, guidance) { tagId, label, navigation ->
+        groups.TripCard(tagId, label, navigation)
+    }
     val receipts = ReceiptsFeature(activity, data) { contracts.isContractPayment(it) }
     val setup = SetupFeature(
         activity,

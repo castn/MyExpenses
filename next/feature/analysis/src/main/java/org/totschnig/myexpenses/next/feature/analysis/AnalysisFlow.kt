@@ -27,6 +27,7 @@ import org.totschnig.myexpenses.next.data.analysis.CategoryAnalysis
 import org.totschnig.myexpenses.next.data.analysis.CategorySpending
 import org.totschnig.myexpenses.next.data.analysis.MoneyFlow
 import org.totschnig.myexpenses.next.data.analysis.TagAnalysis
+import org.totschnig.myexpenses.next.data.analysis.TagEvaluation
 import org.totschnig.myexpenses.next.data.analysis.TagGroup
 import org.totschnig.myexpenses.next.data.guidance.DataGap
 import org.totschnig.myexpenses.next.data.guidance.DataReadiness
@@ -87,7 +88,9 @@ fun AnalysisFlow(
     onInsightSettings: () -> Unit,
     modifier: Modifier = Modifier,
     readiness: StateFlow<DataReadiness?>? = null,
-    transactionDetails: (@Composable (ShownTransaction) -> Unit)? = null
+    transactionDetails: (@Composable (ShownTransaction) -> Unit)? = null,
+    /** Shown in the evaluation of a trip below its total, e.g. the expenses shared with others */
+    tripExtra: (@Composable (TagEvaluation) -> Unit)? = null
 ) {
     val content = AnalysisContent(
         viewModel = viewModel,
@@ -97,6 +100,7 @@ fun AnalysisFlow(
         currency = currency,
         onInsightSettings = onInsightSettings,
         transactionDetails = transactionDetails,
+        tripExtra = tripExtra,
         gaps = readiness?.collectAsStateWithLifecycle()?.value?.gaps,
         state = viewModel.analysis.collectAsStateWithLifecycle().value,
         currentMonth = spendingViewModel.currentMonth.collectAsStateWithLifecycle().value,
@@ -141,6 +145,7 @@ private class AnalysisContent(
     val currency: CurrencyInfo,
     val onInsightSettings: () -> Unit,
     val transactionDetails: (@Composable (ShownTransaction) -> Unit)?,
+    val tripExtra: (@Composable (TagEvaluation) -> Unit)?,
     /** What the analysis still lacks, null while it is not known */
     val gaps: List<DataGap>?,
     val state: AnalysisState<TagAnalysis>,
@@ -219,7 +224,10 @@ private fun TagEntry(
             content.viewModel::selectYear
         } else {
             null
-        }
+        },
+        extra = content.tripExtra
+            ?.takeIf { evaluation.group == TagGroup.TRIP }
+            ?.let { extra -> { extra(evaluation) } }
     )
 }
 

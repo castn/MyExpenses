@@ -46,7 +46,9 @@ fun TagEvaluationScreen(
     modifier: Modifier = Modifier,
     years: List<Int> = emptyList(),
     year: Int? = null,
-    onSelectYear: ((Int) -> Unit)? = null
+    onSelectYear: ((Int) -> Unit)? = null,
+    /** Below the total, e.g. the expenses of a trip shared with others */
+    extra: (@Composable () -> Unit)? = null
 ) {
     val amount = rememberAmountFormat(currency)
     val dateFormatter = rememberDateFormatter()
@@ -92,6 +94,7 @@ fun TagEvaluationScreen(
                 TagGroup.BUSINESS -> {}
             }
         }
+        extra?.invoke()
         if (evaluation.group == TagGroup.THEME) {
             SectionTitle(stringResource(R.string.next_analysis_by_month))
             DetailCard {
