@@ -725,6 +725,7 @@
     <!-- Appears in the transaction form as label for the checkbox that allows to link the transaction to a debt  -->
     <string name="debt">Debt</string>
     <string name="debts">Debts</string>
+    <string name="shared_expenses">Shared expenses</string>
     <!-- When user want to delete a party for which debts are defined, we ask for confirmation. -->
     <string name="warning_party_delete_debt">When deleting this party, debts defined for it will be deleted as well.</string>
     <string name="object_sealed_debt">Object refers to a closed debt.</string>

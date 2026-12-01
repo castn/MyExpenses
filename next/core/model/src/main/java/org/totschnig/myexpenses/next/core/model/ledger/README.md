@@ -31,6 +31,7 @@ offer; a view model shows the flows of its repository and changes its store.
 | `DataReadinessRepository` | ledger, `ReceiptFacts` | how well the transactions are described |
 | `CashRepository` | ledger, the cash account | moves new cash withdrawals to the cash account (`movedToAccount`), opens and takes back the account for the setup |
 | `SetupRepository` | ledger, `CategoryRepository`, `CashRepository`, `SetupContracts`, its progress | to `SetupViewModel` the payees and cash withdrawals to decide on, coverage, automatic share, steps |
+| `GroupRepository` | its groups, debts and their payments (not the ledger) | to `GroupsViewModel` the groups with the state of their settlement; gives the payments of the debts of a settled group its category and tag (`appliedBookings`) |
 
 `ReceiptFacts` come from `NextData.receiptFacts`, the facts of `ReceiptRepository`; without the area of
 receipts they are `ReceiptFacts.None`, and what needs scanned receipts is not offered (rule `feat-optional-area`).

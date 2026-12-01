@@ -34,6 +34,8 @@ import org.totschnig.myexpenses.next.data.categories.CategoryStore
 import org.totschnig.myexpenses.next.data.categories.categoryInput
 import org.totschnig.myexpenses.next.data.contracts.ContractRepository
 import org.totschnig.myexpenses.next.data.contracts.ContractStore
+import org.totschnig.myexpenses.next.data.groups.GroupRepository
+import org.totschnig.myexpenses.next.data.groups.GroupStore
 import org.totschnig.myexpenses.next.data.guidance.DataReadinessRepository
 import org.totschnig.myexpenses.next.data.merchants.MerchantLogoConsent
 import org.totschnig.myexpenses.next.data.merchants.MerchantLogoStore
@@ -48,6 +50,8 @@ import org.totschnig.myexpenses.next.data.tags.TagStore
 import org.totschnig.myexpenses.next.data.tips.SavingTipsRepository
 import org.totschnig.myexpenses.next.data.tips.TipStore
 import org.totschnig.myexpenses.next.data.transactions.CategorySuggestions
+import org.totschnig.myexpenses.next.debts.RepositoryDebtDatabase
+import org.totschnig.myexpenses.next.groups.AppGroupBookings
 import org.totschnig.myexpenses.next.insights.ProviderLedgerSource
 import org.totschnig.myexpenses.next.insights.today
 import org.totschnig.myexpenses.next.receipts.ProviderReceiptDatabase
@@ -176,12 +180,27 @@ class NextData private constructor(context: Context) {
         cash
     )
 
+    /** Expenses shared with others, settled with debts */
+    val groups = RepositoryDebtDatabase(context.injector.repository()).let { debts ->
+        GroupRepository(
+            GroupStore(dataStore),
+            debts,
+            debts,
+            AppGroupBookings(
+                ProviderCategoryWriting(context.contentResolver),
+                RepositoryTagDatabase(context.injector.repository())
+            ),
+            scope
+        )
+    }
+
     /** The logos of payees, loaded only with consent, see [keepLogosOnlyWithConsent] */
     val merchantLogos = MerchantLogoStore(context.noBackupFilesDir.resolve("merchant-logos"))
 
     /**
      * Makes the automatic decisions of the areas while it runs: contracts, the rules of tags,
-     * certain categories for new transactions and cash withdrawals moved to the cash account.
+     * certain categories for new transactions and cash withdrawals moved to the cash account,
+     * and the category and tag of a group for the payments of its settlement.
      * Called while the app is shown and after an import, so that nothing is analysed in the
      * background otherwise.
      */
@@ -190,6 +209,7 @@ class NextData private constructor(context: Context) {
         launch { tags.appliedRules.collect() }
         launch { categories.appliedAutomatically.collect() }
         launch { cash.movedToAccount.collect() }
+        launch { groups.appliedBookings.collect() }
         awaitCancellation()
     }
 

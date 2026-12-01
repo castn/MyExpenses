@@ -170,6 +170,7 @@
     <item name="MERGE_COMMAND" type="id" />
     <item name="SHOW_PASSWORD_COMMAND" type="id" />
     <item name="DEBT_COMMAND" type="id" />
+    <item name="SHARED_EXPENSES_COMMAND" type="id" />
     <item name="MANAGE_PARTIES_COMMAND" type="id" />
     <item name="TOGGLE_PARENT_CATEGORY_SELECTION_ON_TAP" type="id" />
     <item name="PURGE_BACKUPS_COMMAND" type="id" />

@@ -694,6 +694,7 @@
     <string name="object_sealed_debt">Objekt bezieht sich auf eine geschlossene Schuld.</string>
     <string name="warning_party_delete_debt">Wenn Sie diese Partei löschen, werden auch die für sie definierten Schulden gelöscht.</string>
     <string name="debts">Schulden</string>
+    <string name="shared_expenses">Geteilte Ausgaben</string>
     <string name="debt_I_owe">Ich schulde %s</string>
     <string name="debt_owes_me">%s schuldet mir</string>
     <string name="debt">Schuld</string>

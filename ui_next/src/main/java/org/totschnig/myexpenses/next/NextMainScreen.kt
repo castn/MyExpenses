@@ -34,6 +34,7 @@ import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -278,31 +279,34 @@ fun NextMainScreen(
                         )
                     }
             ) {
-                NavDisplay(
-                    backStack = backStack,
-                    onBack = { backStack.removeLastOrNull() },
-                    entryProvider = entryProvider {
-                        entry<NextKey.Overview> {
-                            AccountPanes(
-                                viewModel = viewModel,
-                                navigator = navigator,
-                                adaptiveInfo = adaptiveInfo,
-                                useNextBar = useNextBar,
-                                accounts = accounts,
-                                accountGrouping = accountGrouping,
-                                selectedAccountId = selectedAccountId,
-                                features = features,
-                                navigation = navigation,
-                                bankIcon = bankIcon,
-                                onAppEvent = onAppEvent,
-                                onPrepareContextMenuItem = onPrepareContextMenuItem,
-                                onPrepareMenuItem = onPrepareMenuItem,
-                                transactionList = transactionList
-                            )
+                // Parts of the areas without navigation handed in, e.g. the details of a transaction
+                CompositionLocalProvider(LocalNextNavigation provides navigation) {
+                    NavDisplay(
+                        backStack = backStack,
+                        onBack = { backStack.removeLastOrNull() },
+                        entryProvider = entryProvider {
+                            entry<NextKey.Overview> {
+                                AccountPanes(
+                                    viewModel = viewModel,
+                                    navigator = navigator,
+                                    adaptiveInfo = adaptiveInfo,
+                                    useNextBar = useNextBar,
+                                    accounts = accounts,
+                                    accountGrouping = accountGrouping,
+                                    selectedAccountId = selectedAccountId,
+                                    features = features,
+                                    navigation = navigation,
+                                    bankIcon = bankIcon,
+                                    onAppEvent = onAppEvent,
+                                    onPrepareContextMenuItem = onPrepareContextMenuItem,
+                                    onPrepareMenuItem = onPrepareMenuItem,
+                                    transactionList = transactionList
+                                )
+                            }
+                            features.forEach { with(it) { pages(shell) } }
                         }
-                        features.forEach { with(it) { pages(shell) } }
-                    }
-                )
+                    )
+                }
             }
         }
         if (useNextBar) {

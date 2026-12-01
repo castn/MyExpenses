@@ -30,6 +30,7 @@ package "next/data" as pNextData {
     [:categories] as mNextDataCategories
     [:contracts] as mNextDataContracts
     [:debts] as mNextDataDebts
+    [:groups] as mNextDataGroups
     [:guidance] as mNextDataGuidance
     [:merchants] as mNextDataMerchants
     [:receipts] as mNextDataReceipts
@@ -47,6 +48,7 @@ package "next/feature" as pNextFeature {
     [:categories] as mNextFeatureCategories
     [:contracts] as mNextFeatureContracts
     [:debts] as mNextFeatureDebts
+    [:groups] as mNextFeatureGroups
     [:guidance] as mNextFeatureGuidance
     [:merchants] as mNextFeatureMerchants
     [:receipts] as mNextFeatureReceipts
@@ -74,6 +76,7 @@ mNextDataCash --> mNextCoreCommon
 mNextDataCategories --> mNextDataMerchants
 mNextDataContracts --> mNextDataMerchants
 mNextDataDebts --> mNextDataTransactions
+mNextDataGroups --> mNextDataDebts
 mNextDataGuidance --> mNextDataTips
 mNextDataMerchants --> mNextCoreCommon
 mNextDataReceipts --> mItemGroupModel
@@ -95,6 +98,7 @@ mNextFeatureBudgets --> mNextDataBudgets
 mNextFeatureCategories --> mNextDataCategories
 mNextFeatureContracts --> mNextDataContracts
 mNextFeatureDebts --> mNextDataDebts
+mNextFeatureGroups --> mNextDataGroups
 mNextFeatureGuidance --> mNextDataGuidance
 mNextFeatureMerchants --> mNextDataMerchants
 mNextFeatureReceipts --> mNextDataReceipts

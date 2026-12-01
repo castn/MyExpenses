@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.next
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidedValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -88,6 +89,12 @@ interface NextNavigation {
     /** Closes the page of [key] */
     fun close(key: NextKey)
 }
+
+/**
+ * The navigation of the main screen, for parts of the areas that get none handed in, e.g. the
+ * sections in the details of a transaction; null outside of the main screen
+ */
+val LocalNextNavigation = staticCompositionLocalOf<NextNavigation?> { null }
 
 /** What the shell gives the pages of the areas */
 class NextShell(

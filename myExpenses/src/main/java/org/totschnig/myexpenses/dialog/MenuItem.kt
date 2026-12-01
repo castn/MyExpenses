@@ -89,6 +89,13 @@ sealed class MenuItem(
         R.drawable.ic_debt_up
     )
 
+    /** The groups of shared expenses of the new UI, see NextFeature.onMenuCommand */
+    data object SharedExpenses : MenuItem(
+        R.id.SHARED_EXPENSES_COMMAND,
+        R.string.shared_expenses,
+        R.drawable.ic_group
+    )
+
     data object ScanMode : MenuItem(
         R.id.SCAN_MODE_COMMAND,
         R.string.menu_scan_mode,
@@ -272,6 +279,7 @@ sealed class MenuItem(
                 Budget,
                 Parties,
                 Debts,
+                SharedExpenses,
                 Settings,
                 Help,
                 Backup,

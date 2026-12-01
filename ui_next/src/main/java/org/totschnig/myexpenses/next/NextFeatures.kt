@@ -10,6 +10,7 @@ import org.totschnig.myexpenses.next.categories.CategoriesFeature
 import org.totschnig.myexpenses.next.categories.CategorySettings
 import org.totschnig.myexpenses.next.contracts.ContractsFeature
 import org.totschnig.myexpenses.next.debts.DebtsFeature
+import org.totschnig.myexpenses.next.groups.GroupsFeature
 import org.totschnig.myexpenses.next.guidance.GuidanceFeature
 import org.totschnig.myexpenses.next.guidance.HintSettings
 import org.totschnig.myexpenses.next.merchants.MerchantSettings
@@ -39,6 +40,7 @@ class NextFeatures(activity: BaseActivity, data: NextData = NextData.of(activity
     val tags = TagsFeature(activity, data)
     val attachments = AttachmentsFeature(activity, data)
     val debts = DebtsFeature(activity, data)
+    val groups = GroupsFeature(activity, data)
     val transactions =
         TransactionsFeature(activity, data, attachments::attach) { tagIds, onChange ->
             tags.TagField(tagIds, onChange)
@@ -65,6 +67,7 @@ class NextFeatures(activity: BaseActivity, data: NextData = NextData.of(activity
         receipts,
         attachments,
         debts,
+        groups,
         guidance,
         merchants,
         balance,

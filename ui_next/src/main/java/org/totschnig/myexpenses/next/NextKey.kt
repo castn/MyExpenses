@@ -37,6 +37,24 @@ sealed interface NextKey : NavKey {
     @Serializable
     data class Debts(val openDebt: Long? = null) : NextKey
 
+    /**
+     * The groups of shared expenses
+     *
+     * @param groupId a group shown from the start
+     * @param transactionId with [groupId]: the form of an expense paid with this transaction
+     * @param label with [transactionId]: what the expense was for
+     * @param newName the form of a new group with this name, e.g. of a trip
+     * @param newTagId with [newName]: the tag of the new group
+     */
+    @Serializable
+    data class Groups(
+        val groupId: String? = null,
+        val transactionId: Long? = null,
+        val label: String = "",
+        val newName: String? = null,
+        val newTagId: Long? = null
+    ) : NextKey
+
     /** The guided setup after the first start, opened from its card on the overview */
     @Serializable
     data object Setup : NextKey
