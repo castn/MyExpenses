@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -41,6 +42,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.AccountEdit
@@ -56,6 +58,7 @@ import org.totschnig.myexpenses.dialog.ExportDialogFragment
 import org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.Grouping
+import org.totschnig.myexpenses.next.core.common.R as NextR
 import org.totschnig.myexpenses.next.core.model.transactions.ShownTransaction
 import org.totschnig.myexpenses.next.onboarding.NextOnboarding
 import org.totschnig.myexpenses.next.search.SearchResult
@@ -66,6 +69,8 @@ import org.totschnig.myexpenses.next.transactions.FixedTransactionsViewModel
 import org.totschnig.myexpenses.next.transactions.TransactionActions
 import org.totschnig.myexpenses.next.transactions.TransactionEditing
 import org.totschnig.myexpenses.next.transactions.toShown
+import org.totschnig.myexpenses.next.update.Release
+import org.totschnig.myexpenses.next.update.UpdateCheckViewModel
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
@@ -137,6 +142,8 @@ class MainActivity :
         FixedTransactionsViewModel(application, injector.currencyContext(), prefHandler)
     }
 
+    private val updateCheck by viewModelsOf { UpdateCheckViewModel() }
+
     // Changes transactions from their details, see [TransactionEditActions]
     private val transactionEditViewModel get() = features.transactions.viewModel
 
@@ -173,6 +180,16 @@ class MainActivity :
         // Automatic decisions for new transactions, while the app is shown, see NextData
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { nextData.applyAutomaticDecisions() }
+        }
+
+        // Builds on GitHub point to a newer release, see UpdateCheck
+        if (DistributionHelper.isGithub) {
+            updateCheck.check(DistributionHelper.versionNumber)
+            lifecycleScope.launch {
+                repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    updateCheck.newRelease.filterNotNull().collect(::showNewRelease)
+                }
+            }
         }
 
         setContent {
@@ -397,6 +414,18 @@ class MainActivity :
 
     private fun openInsightSettings() {
         startActivity(NextSettings.intent(this, SettingsGroup.INSIGHTS))
+    }
+
+    /** Offers the page of [release] with its APK, for some seconds, since it comes on every start */
+    private fun showNewRelease(release: Release) {
+        showSnackBar(
+            message = getString(NextR.string.next_update_available, release.version),
+            duration = 10_000,
+            snackBarAction = SnackbarAction(getString(NextR.string.next_update_open)) {
+                startActivity(Intent(Intent.ACTION_VIEW, release.url.toUri()))
+            }
+        )
+        updateCheck.consumed()
     }
 
     /** The account of a new transaction: the one shown, or for several the one used last */

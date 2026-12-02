@@ -1421,4 +1421,6 @@
     <string name="next_group_trip_create">Mit anderen teilen</string>
     <string name="next_group_trip_hint">Trage ein, was die anderen bezahlt haben, und sieh, wer wem was schuldet.</string>
     <string name="next_group_summary_line">%1$s zahlt %2$s %3$s</string>
+    <string name="next_update_available">Version %1$s ist verfügbar</string>
+    <string name="next_update_open">Herunterladen</string>
 </resources>
