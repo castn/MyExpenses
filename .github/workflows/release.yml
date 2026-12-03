@@ -56,7 +56,23 @@ jobs:
           ORG_GRADLE_PROJECT_RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           ORG_GRADLE_PROJECT_RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleInternRelease
+        # No workflow fills the Gradle cache on the default branch, which is the only one a tag can
+        # read, so the run downloads all dependencies and Maven Central sometimes answers with
+        # 429 Too Many Requests. Gradle retries each download
+        # longer, and once it gives up on the repository, the build starts again after a pause.
+        # shell: bash sets pipefail, so that tee does not hide a failed build.
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew :app:assembleInternRelease \
+              -Dorg.gradle.internal.repository.max.retries=8 \
+              -Dorg.gradle.internal.repository.initial.backoff=2000 \
+              2>&1 | tee "$RUNNER_TEMP/build.log" && exit 0
+            grep -q "Too Many Requests" "$RUNNER_TEMP/build.log" && [ "$attempt" -lt 3 ] || exit 1
+            echo "::warning::Maven Central throttled the build (429), attempt $attempt, retrying"
+            sleep $((attempt * 120))
+          done
+          exit 1
 
       - name: Publish release
         env:
